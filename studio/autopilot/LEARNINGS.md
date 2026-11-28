@@ -119,3 +119,8 @@
 - Same as the pre-v27/v28 checks (only Lake Nyos likes 10 -> 13). Total ~1,870 views over 9 public videos; 6 usable samples; still no retention-rule video (v15+) public, so 21 Nov hook styles cannot be compared yet.
 - Verdict: no new evidence; nothing changed. Ranking by % viewed unchanged: concrete-act opener (69%) > engineering/place/mystery (43-52%) > slow monument opener (35%). Keep RETENTION RULES + concrete-act hook note. Publish time 19:36 IST unchanged (no hourly data).
 - Next study: first run after 20:00 IST 29 Nov (>= 14:30 UTC), plus a pre-video check before v29.
+
+## Pre-v29 check 2026-11-28 19:30 UTC (01:00 IST 29 Nov), Windsor.ai YouTube (1 call, last_30dT per-video)
+- Rows: 12, identical to the 15:08 UTC study (Video 1 927 views 35.1%; Video 4 426 views 45.6%; Video 5 174 views 52.0%; Video 3 130 views 43.3%; Video 6 123 views 45.1%; Video 2 86 views 69.3%; Videos 7-12 1-3 views, lag). No retention-rule video (v15+) public yet.
+- Verdict: no new evidence; nothing changed. v29 follows RETENTION RULES + concrete-act hook note.
+- v29 Meenakshi & Chanda Sahib (28 Nov UTC / 29 Nov IST): hook 'Did a fake oath kill Madurai's last queen?' (question, 8 words; concrete act: a false oath leads to a queen's death; wrapped bundle slams down, cord snaps, crack runs to the queen + flash at 0.0 s), length ~57.2 s (154 words), topic type: betrayal / broken oath / end of a dynasty, legend vs record (Wilks's brick vs the oath on the Quran; poison and date of death disputed 1736-1739). First Nayak-era betrayal with a colonial-historian twist. End: 'A broken oath, or a tale told by his enemies? Tell me below. Watch again, and watch the bundle.' Art 'Rosewood Marquetry & Brass Inlay', music gen:dust 61973 (music_sim PASS).

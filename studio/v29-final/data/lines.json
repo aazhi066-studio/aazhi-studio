@@ -1,0 +1,82 @@
+{
+ "duration": 57.205,
+ "lines": [
+  {
+   "text": "Did a fake oath kill Madurai's last queen?",
+   "caps": "did a *fake oath | *kill | Madurai's *last queen?",
+   "start": 0.15,
+   "end": 2.46,
+   "i": 0
+  },
+  {
+   "text": "Seventeen thirty one. The Nayak king died with no heir, and his widow, Meenakshi, ruled for a boy she adopted.",
+   "caps": "*1731 | the *Nayak king | died with *no heir | his widow | *Meenakshi | ruled for a boy | she *adopted",
+   "start": 2.81,
+   "end": 10.081,
+   "i": 1
+  },
+  {
+   "text": "The boy's own father, Bangaru Tirumala, wanted the throne, and rose against her.",
+   "caps": "the boy's *own father | *Bangaru Tirumala | wanted the *throne | and *rose against her",
+   "start": 10.481,
+   "end": 15.378,
+   "i": 2
+  },
+  {
+   "text": "Then Chanda Sahib came, with an army from Arcot.",
+   "caps": "then *Chanda Sahib | came with an *army | from *Arcot",
+   "start": 15.778,
+   "end": 18.894,
+   "i": 3
+  },
+  {
+   "text": "The story goes that the queen paid him, and he swore to protect her, on a wrapped holy book.",
+   "caps": "the *story goes | the queen *paid him | he *swore | to *protect her | on a *wrapped | holy book",
+   "start": 19.294,
+   "end": 24.644,
+   "i": 4
+  },
+  {
+   "text": "So she let him into her fort.",
+   "caps": "so she *let him | into her *fort",
+   "start": 25.044,
+   "end": 26.563,
+   "i": 5
+  },
+  {
+   "text": "By about seventeen thirty six, he was its master, and the queen was shut inside her palace.",
+   "caps": "by about *1736 | he was its *master | the queen | was *shut inside | her *palace",
+   "start": 26.963,
+   "end": 32.604,
+   "i": 6
+  },
+  {
+   "text": "Tradition says she took poison. When? Accounts disagree, and one old record may place her alive in seventeen thirty nine.",
+   "caps": "*tradition says | she took *poison | *when? | accounts *disagree | one old record | may place her *alive | in *1739",
+   "start": 33.004,
+   "end": 41.08,
+   "i": 7
+  },
+  {
+   "text": "And the oath? A British historian, Wilks, wrote that the bundle held only a brick.",
+   "caps": "and the *oath? | a British historian | *Wilks | wrote the bundle | held only | a *brick",
+   "start": 41.48,
+   "end": 46.421,
+   "i": 8
+  },
+  {
+   "text": "Years later, Chanda Sahib was himself beheaded.",
+   "caps": "years *later | Chanda Sahib | was himself | *beheaded",
+   "start": 46.821,
+   "end": 49.727,
+   "i": 9
+  },
+  {
+   "text": "A broken oath, or a tale told by his enemies? Tell me below. Watch again, and watch the bundle.",
+   "caps": "a *broken oath | or a *tale | told by his *enemies? | tell me *below | watch *again | watch the *bundle",
+   "start": 50.177,
+   "end": 56.405,
+   "i": 10
+  }
+ ]
+}

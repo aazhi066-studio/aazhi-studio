@@ -1,3 +1,5 @@
+heartbeat: 2026-11-28T16:09Z (run 16:08 UTC 28 Nov finished: idle; lock free)
+Run 16:08 UTC 28 Nov (21:38 IST 28 Nov): idle by plan. IST 28 Nov upload 1/1 (v15), production 2/2 (v27, v28). Zapier calls this run: 0. Next: upload v16 + start v29 at first run >= 18:30 UTC 28 Nov; publish Video 8 Mangammal at first run >= 13:30 UTC 29 Nov. Memory /areas/aazhi-channel.md still not reachable.
 heartbeat: 2026-11-28T15:09Z (run 15:06 UTC 28 Nov finished: analytics; lock free)
 Run 15:06 UTC 28 Nov (20:36 IST 28 Nov): daily analytics study done (Windsor.ai 1 call; no new evidence, nothing changed; see LEARNINGS.md). Zapier calls this run: 0. Next: upload v16 + start v29 at first run >= 18:30 UTC 28 Nov; publish Video 8 Mangammal at first run >= 13:30 UTC 29 Nov. Memory /areas/aazhi-channel.md still not reachable.
 heartbeat: 2026-11-28T15:07Z (15:06 UTC run = 20:36 IST 28 Nov: analytics study run; lock TAKEN)

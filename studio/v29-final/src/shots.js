@@ -1,4 +1,4 @@
-// EPISODE 28 · VEL PARI ("Indigo Batik & Wax Crackle")
+// EPISODE 29 · MEENAKSHI & CHANDA SAHIB ("Rosewood Marquetry & Brass Inlay")
 import { buildA } from './shots_a.js';
 import { buildB } from './shots_b.js';
 import { buildC } from './shots_c.js';

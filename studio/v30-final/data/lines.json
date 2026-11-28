@@ -1,0 +1,82 @@
+{
+ "duration": 56.285,
+ "lines": [
+  {
+   "text": "He locked himself in a room. Nobody saw him again.",
+   "caps": "he *locked himself | in a *room | *nobody saw him | *again",
+   "start": 0.15,
+   "end": 3.231,
+   "i": 0
+  },
+  {
+   "text": "His name was Ramalinga, remembered as Vallalar, born in eighteen twenty three, near Chidambaram.",
+   "caps": "his name was | *Ramalinga | remembered as | *Vallalar | born in *1823 | near *Chidambaram",
+   "start": 3.581,
+   "end": 9.859,
+   "i": 1
+  },
+  {
+   "text": "At Vadalur he fed the hungry, and devotees say the kitchen fire he lit in eighteen sixty seven still burns.",
+   "caps": "at *Vadalur | he *fed the hungry | devotees say | the kitchen *fire | he lit in *1867 | *still burns",
+   "start": 10.259,
+   "end": 17.085,
+   "i": 2
+  },
+  {
+   "text": "Then, on the thirtieth of January, eighteen seventy four, at Mettukuppam, he walked into a small room.",
+   "caps": "then | on *30 January | *1874 | at *Mettukuppam | he walked into | a *small room",
+   "start": 17.485,
+   "end": 24.363,
+   "i": 3
+  },
+  {
+   "text": "He told his followers not to open the door.",
+   "caps": "he told his followers | *not to open | the *door",
+   "start": 24.763,
+   "end": 27.208,
+   "i": 4
+  },
+  {
+   "text": "The door stayed shut.",
+   "caps": "the door | stayed *shut",
+   "start": 27.608,
+   "end": 28.787,
+   "i": 5
+  },
+  {
+   "text": "A British Collector, Garstin, later wrote that he was never seen again.",
+   "caps": "a British *Collector | *Garstin | later wrote | he was *never seen | again",
+   "start": 29.237,
+   "end": 33.279,
+   "i": 6
+  },
+  {
+   "text": "Some accounts say officials forced the room open that May, and found it empty.",
+   "caps": "some *accounts say | officials *forced | the room open | that *May | and found it | *empty",
+   "start": 33.679,
+   "end": 38.142,
+   "i": 7
+  },
+  {
+   "text": "No body. No grave. No record of how.",
+   "caps": "*no body | *no grave | no record | of *how",
+   "start": 38.542,
+   "end": 41.253,
+   "i": 8
+  },
+  {
+   "text": "His followers believe he merged into divine light. Sceptics suspect a quieter, human end, that nobody wrote down.",
+   "caps": "his followers *believe | he merged into | divine *light | *sceptics suspect | a quieter | *human end | nobody *wrote down",
+   "start": 41.653,
+   "end": 49.62,
+   "i": 9
+  },
+  {
+   "text": "Miracle, or a mystery nobody solved? Tell me below. Watch again, and watch the door.",
+   "caps": "*miracle | or a *mystery | nobody *solved? | tell me *below | watch *again | watch the *door",
+   "start": 50.02,
+   "end": 55.485,
+   "i": 10
+  }
+ ]
+}

@@ -113,7 +113,7 @@ export function buildA(add, cue) {
       C.tag('LOCKED', 540, 270, 84, { s: C.pop(lt, LOCK), rot: -0.05 });
       ILLU(lt);
       C.vignette(0.5);
-      C.sunFlash(lt, -0.1, 0.5); C.sunFlash(lt, HIT, 0.75);
+      C.sunFlash(lt, -0.1, 0.28); C.sunFlash(lt, HIT, 0.75);
     } });
   cue(0, 'slam', { gain: 1 }); cue(0, 'swell', { gain: 0.5 }); cue(HIT, 'thud', { gain: 0.9 }); cue(BOLT, 'tock', { gain: 0.9 }); cue(LOCK, 'tock', { gain: 0.6, pan: 0.2 });
 
@@ -186,7 +186,7 @@ export function buildA(add, cue) {
     draw: (lt) => {
       C.paper(lt + 6, { tone: 'blue' });
       land(lt, seg(lt, 0, 1.3));
-      C.title('1823', 540, 650, 240, { p: seg(lt, 0, 0.6) });
+      C.title('1823', 540, 650, 240, { p: seg(lt, -0.2, 0.5) });
       C.lightLeak(lt, 0.3);
     } });
   cue(t1823, 'thud', { gain: 0.6 }); cue(t1823 + 0.05, 'sparkle', { gain: 0.4 });
@@ -235,7 +235,7 @@ export function buildA(add, cue) {
     draw: (lt) => {
       C.paper(lt + 10, { tone: 'blue' });
       C.glow(540, 1500, 700, P.amber, 0.22 + 0.04 * Math.sin(lt * 9));
-      C.crowd(110, 970, 1320, 7, lt, { kind: 'follower', s: 1.0, p: seg(lt, 0, 0.6) });
+      C.crowd(110, 970, 1320, 7, lt, { kind: 'follower', s: 1.0, p: 0.45 + 0.55 * seg(lt, 0, 0.5) });
       C.tag('DEVOTEES SAY', 540, 380, 66, { s: C.pop(lt, 0.1), rot: 0.03 });
       embers(540, 1500, lt, 14, 900, 700, 0.6);
     } });
@@ -259,7 +259,7 @@ export function buildA(add, cue) {
       C.fire(540, 1390, 1.3, lt);
       embers(540, 1300, lt, 24, 600, 1000);
       C.tag('DEVOTEES SAY', 540, 260, 34, { s: C.pop(lt, 0.05), bg: P.cyanW });
-      C.title('1867', 540, 600, 260, { p: seg(lt, 0, 0.6) });
+      C.title('1867', 540, 600, 260, { p: seg(lt, -0.2, 0.5) });
       C.sunFlash(lt, 0, 0.35);
     } });
   cue(t1867, 'thud', { gain: 0.6 }); cue(t1867, 'sparkle', { gain: 0.4 });
@@ -295,7 +295,7 @@ export function buildA(add, cue) {
       C.paper(lt + 15, { tone: 'deep' });
       stars(lt + 3, 60, 1300, 0.8);
       C.expose(moonPts(860, 260, 70), 1, { halo: 0.6 });
-      C.title('1874', 540, 760, 300, { p: seg(lt, 0.05, 0.8) });
+      C.title('1874', 540, 760, 300, { p: seg(lt, -0.2, 0.6) });
       C.tag('30 JAN 1874', 540, 1040, 60, { s: C.pop(lt, 0.7), rot: -0.03 });
       C.sunFlash(lt, 0.05, 0.45);
     } });

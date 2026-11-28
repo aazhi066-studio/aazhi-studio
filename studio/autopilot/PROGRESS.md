@@ -1,3 +1,4 @@
+heartbeat: 2026-11-28T20:52Z (v30 kit src/cyano.js done; 3 shot workers running; lock held)
 heartbeat: 2026-11-28T20:35Z (v30 Vallalar 1874: script+voice+desc done, kit being written; lock held)
 heartbeat: 2026-11-28T20:10Z (run 20:08 UTC 28 Nov = 01:38 IST 29 Nov: v30 production; lock TAKEN)
 heartbeat: 2026-11-28T20:20Z (run 19:07 UTC 28 Nov finished: upload v16 + v29 done; lock free)

@@ -1,3 +1,4 @@
+heartbeat: 2026-11-29T19:17:20Z (19:07 UTC run: v31 desc + pre-v31 Windsor check done; 3 shot workers running; lock held)
 heartbeat: 2026-11-29T19:16:17Z (19:07 UTC run: v31 kit src/strings.js + ART.md done; music gen:ember 53171 PASS; shot workers starting; lock held)
 heartbeat: 2026-11-29T19:12:05Z (19:07 UTC run: v31 Kattabomman 1799 script + voice done (57.4 s); writing kit; lock held)
 heartbeat: 2026-11-29T19:09:33Z (19:07 UTC run: v17 upload done (sheet row 18, WhatsApp sent); starting v31; lock held)

@@ -136,3 +136,8 @@
 - Total ~2,000 views, 7 usable samples; still no retention-rule video (v15+) public, so 21 Nov hook styles cannot be compared yet.
 - Verdict: no new evidence; nothing changed. Ranking by % viewed: concrete-act opener (69%) > lost-place mystery (Korkai 58%) > engineering/place (43-53%) > slow monument opener (35%). Keep RETENTION RULES + concrete-act hook note + mystery/lost signal. Publish time 19:36 IST unchanged (no hourly data).
 - Next study: first run after 20:00 IST 30 Nov (>= 14:30 UTC), plus a pre-video check before v31.
+
+## Pre-v31 check 2026-11-29 19:35 UTC (01:05 IST 30 Nov), Windsor.ai YouTube (1 call, last_30dT per-video)
+- Rows: 13, unchanged vs the 15:10 UTC study (Video 1 928 views 35.0%; Video 4 428 45.6%; Video 5 185 53.3%; Video 6 147 47.5%; Video 3 131 42.8%; Video 2 88 69.3%; Video 7 Korkai 88 57.6%; Videos 8-13 1-3 views, lag/owner checks). No retention-rule video (v15+) public yet.
+- Verdict: no new evidence; nothing changed. v31 keeps RETENTION RULES + concrete-act hook note.
+- v31 Kattabomman 1799 (29 Nov UTC / 30 Nov IST): hook 'Who handed this rebel to the British hangman?' (question, 8 words; concrete act: betrayal to an execution; jute rope snaps taut + red flash at 0.0 s), length ~57.4 s (143 words), topic type: colonial-era betrayal / disputed blame (Pudukottai Tondaiman's men in the records vs popular memory blaming Ettappan) + hero-vs-tax-chief debate. End: 'Who do you blame? Tell me below. Then watch again: the rope was there from the first second.' Art 'String Art: Nails & Thread on a Laterite Board', music gen:ember 53171 (music_sim PASS).

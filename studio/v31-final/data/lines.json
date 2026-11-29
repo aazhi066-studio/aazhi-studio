@@ -1,0 +1,75 @@
+{
+ "duration": 57.37,
+ "lines": [
+  {
+   "text": "Who handed this rebel to the British hangman?",
+   "caps": "*who handed | this *rebel | to the British | *hangman?",
+   "start": 0.15,
+   "end": 2.384,
+   "i": 0
+  },
+  {
+   "text": "His name was Kattabomman, chief of Panchalankurichi, in the dry far south.",
+   "caps": "his name was | *Kattabomman | chief of | *Panchalankurichi | in the *dry | far *south",
+   "start": 2.734,
+   "end": 8.03,
+   "i": 1
+  },
+  {
+   "text": "He refused to pay the East India Company its tribute.",
+   "caps": "he *refused | to *pay | the East India *Company | its *tribute",
+   "start": 8.43,
+   "end": 11.51,
+   "i": 2
+  },
+  {
+   "text": "In seventeen ninety eight, a meeting with Collector Jackson at Ramanathapuram ended in a fight, and a British officer, Clarke, was killed.",
+   "caps": "in *1798 | a meeting with | Collector *Jackson | at *Ramanathapuram | ended in a *fight | a British officer | *Clarke | was *killed",
+   "start": 11.91,
+   "end": 20.615,
+   "i": 3
+  },
+  {
+   "text": "In September seventeen ninety nine, Major Bannerman's guns pounded his fort. He slipped away.",
+   "caps": "in *September | *1799 | Major *Bannerman's | guns *pounded | his *fort | he *slipped away",
+   "start": 21.015,
+   "end": 26.915,
+   "i": 4
+  },
+  {
+   "text": "Weeks later, he was caught in the Pudukottai jungle, by the Tondaiman king's men, under British pressure.",
+   "caps": "weeks *later | he was *caught | in the *Pudukottai | jungle | by the *Tondaiman | king's men | under British | *pressure",
+   "start": 27.315,
+   "end": 33.514,
+   "i": 5
+  },
+  {
+   "text": "Popular memory blames a rival chief, Ettappan. Who really gave him up is still argued.",
+   "caps": "popular *memory | *blames | a rival chief | *Ettappan | who *really | gave him up | is still *argued",
+   "start": 33.914,
+   "end": 39.588,
+   "i": 6
+  },
+  {
+   "text": "On the sixteenth of October, at Kayathar, he was hanged, tradition says from a tamarind tree.",
+   "caps": "on *16 October | at *Kayathar | he was *hanged | tradition says | from a *tamarind | *tree",
+   "start": 40.038,
+   "end": 45.767,
+   "i": 7
+  },
+  {
+   "text": "Freedom fighter, or a chief defending his own taxes? Historians disagree.",
+   "caps": "*freedom fighter | or a chief | defending his | own *taxes? | historians | *disagree",
+   "start": 46.167,
+   "end": 51.204,
+   "i": 8
+  },
+  {
+   "text": "Who do you blame? Tell me below. Then watch again: the rope was there from the first second.",
+   "caps": "who do you *blame? | tell me *below | then watch *again | the *rope | was there | from the *first second",
+   "start": 51.604,
+   "end": 56.57,
+   "i": 9
+  }
+ ]
+}

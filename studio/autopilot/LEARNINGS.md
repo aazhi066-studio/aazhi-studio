@@ -130,3 +130,9 @@
 - Korkai (lost port / mystery, place-story) is now the 2nd best % viewed (57.6%) after the concrete-act opener (69%); supports the 'lost / vanished' mystery topic type. Still no retention-rule video (v15+) public, so 21 Nov hook styles cannot be compared yet. Total ~1,995 views, 7 usable samples.
 - Verdict: small supporting evidence only; nothing big changed. v30 picks a vanishing mystery (fits the 'mystery / lost' signal) and keeps RETENTION RULES + concrete-act hook note.
 - v30 Vallalar 1874 (28 Nov UTC / 29 Nov IST): hook 'He locked himself in a room. Nobody saw him again.' (claim, 2 short sentences, 10 words; concrete act: a door slams on a man who is never seen again; door slam + bolt + white sun-flash at 0.0 s), length ~56.3 s (141 words), topic type: unsolved disappearance / locked-room mystery, belief vs sceptic vs colonial record.
+
+## Study 2026-11-29 15:10 UTC (20:40 IST), Windsor.ai YouTube (1 call, last_30dT per-video)
+- Rows: 14 (analytics lag ~2-3 days). Identical to the pre-v30 check: Video 1 Rajaraja 928 views 35.0% (avg 35.5 s, +11 subs, 24 likes, 5 comments); Video 4 Lake Nyos 428 views 45.6%; Video 5 Kallanai 185 views 53.3%; Video 6 Buckingham 147 views 47.5%; Video 3 Srivijaya 131 views 42.8%; Video 2 Gangaikonda 88 views 69.3%; Video 7 Korkai 88 views 57.6%. Videos 9 Kuyili, 10 Vatapi (public 28 Nov) and 8 Mangammal (public 29 Nov) 1-2 views (lag); unlisted 1 view (owner checks), ignored.
+- Total ~2,000 views, 7 usable samples; still no retention-rule video (v15+) public, so 21 Nov hook styles cannot be compared yet.
+- Verdict: no new evidence; nothing changed. Ranking by % viewed: concrete-act opener (69%) > lost-place mystery (Korkai 58%) > engineering/place (43-53%) > slow monument opener (35%). Keep RETENTION RULES + concrete-act hook note + mystery/lost signal. Publish time 19:36 IST unchanged (no hourly data).
+- Next study: first run after 20:00 IST 30 Nov (>= 14:30 UTC), plus a pre-video check before v31.

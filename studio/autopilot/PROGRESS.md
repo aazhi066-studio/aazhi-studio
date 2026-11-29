@@ -1,3 +1,5 @@
+YT PUBLIC l8wOiRDzK30 (Video 8 Mangammal) 14:1x UTC 29 Nov (PUT 200, 1st try). FB Page video 989835513783182. IG try 1 still processing (180); retrying after ~200 s. Sheet read 1: row 9 Video 8 approved + unpublished; rows 12-13 (11 Muziris, 12 Serfoji II) approved unpublished; rows 14-17 Pending.
+heartbeat: 2026-11-29T14:16Z (14:07 UTC publish run: Video 8 YT+FB done, IG retry pending; lock TAKEN)
 heartbeat: 2026-11-29T14:09Z (14:07 UTC 29 Nov publish run: lock TAKEN)
 heartbeat: 2026-11-29T13:08Z (run 13:07 UTC 29 Nov finished: idle; lock free)
 Run 13:07 UTC 29 Nov (18:37 IST 29 Nov): idle by plan (before 13:30 UTC publish point). IST 29 Nov upload 1/1 (v16), production 2/2 (v29, v30). Zapier calls this run: 0. Next: publish Video 8 Mangammal at first run >= 13:30 UTC 29 Nov; analytics >= 14:30 UTC; upload v17 + start v31 at first run >= 18:30 UTC 29 Nov. Memory /areas/aazhi-channel.md still not reachable.

@@ -281,9 +281,9 @@ export function buildA(add, cue) {
   add({ id: 'a13_table_jackson', at: a13, cam: [540, 900], zoom: 0.1, note: 'long table winds in, chief vs indigo Jackson, COLLECTOR JACKSON',
     draw: (lt) => {
       S.board(lt);
-      fig(110, 1180, 1.15, { kind: 'chief', p: seg(lt, 0, 0.6) });
-      fig(970, 1180, 1.15, { kind: 'redcoat', dir: -1, p: seg(lt, 0.2, 0.8), arm: 0.3 + 0.1 * Math.sin(lt * 3) });
-      S.table(540, 1090, 0.8, seg(lt, 0.1, 0.9));
+      fig(150, 1180, 1.1, { kind: 'chief', p: seg(lt, 0, 0.6) });
+      fig(930, 1180, 1.1, { kind: 'redcoat', dir: -1, p: seg(lt, 0.2, 0.8), arm: 0.3 + 0.1 * Math.sin(lt * 3) });
+      S.table(540, 1090, 0.72, seg(lt, 0.1, 0.9));
       // tension thread across the table, plucked
       S.thread([[200, 930], [880, 930]], seg(lt, 0.4, 0.8), { col: P.red, w: 2, vib: 2 + S.pluck(lt, tJack - a13, 10), lt, glow: 0.4 });
       S.tag('COLLECTOR JACKSON', 600, 480, { s: 0.8, col: P.khaki, p: S.pop(lt, tJack - a13 - 0.05) });

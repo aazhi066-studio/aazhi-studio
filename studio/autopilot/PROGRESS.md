@@ -1,3 +1,4 @@
+heartbeat: 2026-11-29T19:09:33Z (19:07 UTC run: v17 upload done (sheet row 18, WhatsApp sent); starting v31; lock held)
 YT UPLOADED v17 Kalabhras unlisted iAPOKWMgRXc 19:08:39 UTC (https://www.youtube.com/watch?v=iAPOKWMgRXc); next: sheet row 18 + WhatsApp
 heartbeat: 2026-11-29T19:07:57Z (19:07 UTC run = 00:37 IST 30 Nov: lock taken; uploading v17, then v31)
 heartbeat: 2026-11-29T18:08Z (run 18:06 UTC 29 Nov finished: idle; lock free)

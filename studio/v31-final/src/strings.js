@@ -220,7 +220,7 @@ function figPts(kind, s, dir, walk, arm) {
   const H = 330 * s, hw = (kind === 'redcoat' || kind === 'pudu') ? 42 * s : 46 * s;
   const head = kind === 'chief' ? [[-24, -H + 40], [-30, -H - 10], [-10, -H - 38], [16, -H - 40], [32, -H - 12], [26, -H + 40]] : kind === 'redcoat'
     ? [[-20, -H + 40], [-22, -H - 30], [22, -H - 30], [20, -H + 40]] : [[-20, -H + 40], [-24, -H + 6], [0, -H - 14], [24, -H + 6], [20, -H + 40]];
-  const hd = head.map(([x, y]) => [x * s * d, y * (kind === 'chief' ? 1 : 1) ]);
+  const hd = head.map(([x, y]) => [x * s * d, -H + (y + H) * s + 22 * s]);
   const coat = kind === 'chief' ? 1.25 : 1;
   const body = [[-hw, -H + 60 * s], [-hw * coat - (arm ? 0 : 6 * s), -H * 0.45], [-hw * coat * 1.1, -H * 0.28], [-18 * s + sw, 0], [-4 * s, -H * 0.32], [4 * s, -H * 0.32], [18 * s - sw, 0], [hw * coat * 1.1, -H * 0.28], [hw * coat, -H * 0.45], [hw, -H + 60 * s]];
   return { head: hd.map(([x, y]) => [x, y + (kind === 'chief' ? 0 : 0)]), body: body.map(([x, y]) => [x * d, y]), H, hw };

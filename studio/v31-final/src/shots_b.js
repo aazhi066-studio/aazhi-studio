@@ -49,7 +49,7 @@ export function buildB(add, cue) {
       S.figure(380, 1200, 1.2, { kind: 'redcoat', p: seg(lt, 0, 0.7), arm: eo(seg(lt, tm + 0.2, tm + 0.6)) });
       S.thread([[-40, 1420], [300, 1395], [700, 1410], [1120, 1380]], seg(lt, 0, 0.4), { col: P.juteDk, w: 4 });
       for (let i = 0; i < 3; i++) S.cannon(200 + i * 330, 1395 - i * 10, 0.9 - i * 0.1, { p: seg(lt, 0.2 + i * 0.2, 0.75 + i * 0.2), lt });
-      S.fort(900, 760, 0.32, { lt, p: seg(lt, 0.3, 0.9) });
+      S.fort(850, 760, 0.32, { lt, p: seg(lt, 0.3, 0.9) });
       S.tag('SEPT 1799', 900, 330, { s: 0.55, p: 1, rot: 0.05 });
       S.tag('MAJOR BANNERMAN', 520, 200, { s: 0.85, p: S.pop(lt, tm), col: P.paper });
     } });
@@ -180,15 +180,17 @@ export function buildB(add, cue) {
       S.glow(540, 420, 600, P.indigo, 0.2);
       const pp = tPress - s10;
       // British puppeteers high up
-      const brit = [[260, 640, 1.0], [800, 620, 1.05]];
-      brit.forEach(([x, y, s], i) => S.figure(x, y, s, { kind: 'redcoat', arm: 0.75 + 0.15 * Math.sin(lt * 3 + i), dir: i ? -1 : 1, p: seg(lt, 0, 0.4) }));
+      const brit = [[250, 760, 1.0], [830, 740, 1.05]];
+      const arms = brit.map(([, , ], i) => 0.55 + 0.15 * Math.sin(lt * 3 + i));
+      brit.forEach(([x, y, s], i) => S.figure(x, y, s, { kind: 'redcoat', arm: arms[i], dir: i ? -1 : 1, p: seg(lt, 0, 0.4) }));
       // ochre men below, jerked up and down by the strings
       const men = [[180, 1400], [420, 1420], [660, 1420], [900, 1400]];
       men.forEach(([x, y], i) => {
         const jerk = Math.max(0, Math.sin(lt * 5 + i * 1.3)) * 22 + S.pluck(lt, pp, 10);
         const fy = y - jerk;
         S.figure(x, fy, 0.72, { kind: 'pudu', arm: 0.3 + jerk / 60, dir: i < 2 ? 1 : -1 });
-        const b = brit[i < 2 ? 0 : 1], hx = b[0] + (i < 2 ? 1 : -1) * 120, hy = b[1] - 330 * b[2] + 20;
+        const bi = i < 2 ? 0 : 1, b = brit[bi], bs = b[2], bd = bi ? -1 : 1, ang = lerp(1.35, -1.1, arms[bi]);
+        const hx = b[0] + (42 * bs * 0.9 + Math.cos(ang) * 130 * bs) * bd, hy = b[1] - 330 * bs + 80 * bs + Math.sin(ang) * 130 * bs;
         const vib = S.pluck(lt, pp + i * 0.05, 16) + S.pluck(lt, 0.2 + i * 0.1, 8);
         S.thread([[hx, hy], [x, headY(fy, 0.72)]], seg(lt, 0.15 + i * 0.08, 0.5 + i * 0.08), { col: P.indigoHi, w: 2.5, vib, lt, glow: 0.5 });
         S.thread([[hx, hy], [x + (i < 2 ? 1 : -1) * 70, wristY(fy, 0.72) - 20]], seg(lt, 0.25 + i * 0.08, 0.6 + i * 0.08), { col: P.indigo, w: 2, vib: vib * 0.6, lt, nails: false });
@@ -211,6 +213,7 @@ export function buildB(add, cue) {
         S.thread([[x, y], target], seg(lt, 0.3 + i * 0.05, 0.8 + i * 0.05), { col: P.white, w: 2, vib: S.pluck(lt, 1.0 + i * 0.04, 8), lt, nails: false });
       }
       S.nail(target[0], target[1], 2.4); S.glow(target[0], target[1], 80, P.grey, 0.5);
+      S.qmark(target[0] + 20, target[1] - 40, 0.8, seg(lt, 0.8, 1.3), P.grey);
       S.tag('POPULAR MEMORY', 600, 330, { s: 0.85, p: S.pop(lt, 0.15) });
     } });
   cue(s11, 'whoosh', { gain: 0.35 }); cue(s11 + 0.15, 'pop', { gain: 0.4 }); cue(s11 + 0.4, 'slide', { gain: 0.3 }); cue(tMem + 0.6, 'zip', { gain: 0.25 });
@@ -221,16 +224,16 @@ export function buildB(add, cue) {
     draw(lt) {
       S.board(lt, { tone: 'dark' });
       S.glow(460, 1000, 500, P.grey, 0.12);
-      S.figure(460, 1420, 2.0, { kind: 'rival', p: seg(lt, 0, 0.9) });
-      S.qmark(860, 700, 1.4, seg(lt, 0.5, 1.2), P.grey);
-      for (let i = 0; i < 5; i++) S.thread([[1100, 900 + i * 120], [540, 900 + i * 40]], seg(lt, 0.2, 0.7), { col: P.white, w: 1.6, sag: 30 + Math.sin(lt * 2 + i) * 10, lt, nails: false });
+      S.figure(420, 1400, 1.25, { kind: 'rival', p: seg(lt, 0, 0.9) });
+      S.qmark(820, 760, 1.6, seg(lt, 0.5, 1.2), P.grey);
+      for (let i = 0; i < 5; i++) S.thread([[1100, 1000 + i * 90], [480, 1000 + i * 40]], seg(lt, 0.2, 0.7), { col: P.white, w: 1.6, sag: 30 + Math.sin(lt * 2 + i) * 10, lt, nails: false });
       S.tag('ETTAPPAN?', 540, 230, { s: 0.95, p: S.pop(lt, tEtt - s12), col: P.paper });
     } });
   cue(s12, 'slide', { gain: 0.4 }); cue(tEtt, 'pop', { gain: 0.45 }); cue(tEtt + 0.1, 'heartbeat', { gain: 0.45 });
 
   // b13: RECORDS SAY: two thread routes to the bound chief, the red blame thread wavers
   const s13 = tWho;
-  const blame = (lt) => (Math.sin(lt * 3.2) * 0.5 + 0.5);
+  const blame = (lt) => { const v = Math.sin(lt * 2.6); return 0.5 + 0.5 * Math.sign(v) * Math.pow(Math.abs(v), 0.35); };
   const twoRoutes = (lt, p) => {
     const chief = [540, 1400];
     // grey rival left, ochre men right, indigo above the ochre men (pressure)
@@ -244,7 +247,7 @@ export function buildB(add, cue) {
     S.thread([[800, 940], [700, 1080], [610, wy]], p, { col: P.ochre, w: 3, vib: S.pluck(lt, 0.6, 8), lt });
     S.rope(470, wy, 610, wy, { lt, w: 11, slack: 14 });
     // the red blame thread: from a nail above, its end wavers between the two
-    const b = blame(lt), ex = lerp(230, 860, b), ey = lerp(840, 880, b);
+    const b = blame(lt), ex = lerp(215, 815, b), ey = lerp(900, 930, b);
     S.thread([[540, 600], [lerp(540, ex, 0.5), 720 + Math.sin(lt * 9) * 8], [ex, ey]], p, { col: P.red, w: 4, glow: 0.6, nails: false });
     S.nail(540, 600, 2.2);
     S.glow(ex, ey, 60, P.redHi, 0.6);

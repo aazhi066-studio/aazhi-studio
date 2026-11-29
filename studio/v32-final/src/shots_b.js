@@ -268,22 +268,22 @@ export function buildB(add, cue) {
   cue(tEle, 'rumble', { gain: 0.7, dur: 1.4 }); cue(Wd('elephants', 6), 'pop', { gain: 0.6 });
 
   // ── B11 the balance: gold doll vs her weight (bitten mango on the empty pan); camera slides from doll to the pan
-  add({ id: 'b11-scale', at: tDoll, cam: [540, 900], zoom: 0.12, note: 'gold doll on a balance vs her weight', draw: (lt, d) => {
+  add({ id: 'b11-scale', at: tDoll, cam: [540, 1000], zoom: 0.05, note: 'gold doll on a balance vs her weight', draw: (lt, d) => {
     R.paper(lt);
     R.htRect(0, 110, W, 1340, INK.yellow, 0.3, { cell: 22, ang: 0.6 });
-    const px = lerp(70, -70, eio(seg(lt, 0.3, d))); ctx.save(); ctx.translate(px, 0);
+    const px = lerp(60, -20, eio(seg(lt, 0.3, d))); ctx.save(); ctx.translate(px, 0);
     const th = Wd('heavy', 6) - tDoll, tilt = lerp(-0.2, 0, eio(seg(lt, th, th + 0.5))) + Math.sin(lt * 5) * 0.01 * (1 - seg(lt, th, th + 0.5));
     R.glow(240, 720, 360, INK.yellow, 0.7 * R.bloom(lt, Wd('gold', 6) - tDoll, 0.4));
-    const sp = R.scale(540, 1420, 0.92, { tilt, lt });
-    const ly = pan(sp.lx, sp.ly), ry = pan(sp.rx, sp.ry);
-    R.doll(sp.lx, ly - 6, 0.95, { lt, a: R.pop(lt, 0.05) });
-    R.mango(sp.rx, ry - 70, 0.75, { rot: 1.3, bite: 1 });
+    const sp = R.scale(540, 1430, 1.0, { tilt, lt });
+    const ly = pan(sp.lx, sp.ly, 1.1), ry = pan(sp.rx, sp.ry, 1.1);
+    R.doll(sp.lx, ly - 6, 1.1, { lt, a: R.pop(lt, 0.05) });
+    R.mango(sp.rx, ry - 80, 0.9, { rot: 1.3, bite: 1 });
     const tg = Wd('gold', 6) - tDoll;
     sparkle(sp.lx + 60, ly - 280, 50, lt, tg); sparkle(sp.lx - 70, ly - 160, 36, lt, tg + 0.2); sparkle(sp.lx + 40, ly - 80, 30, lt, tg + 0.45);
-    R.tag('GOLD DOLL', sp.lx + 50, ly - 380, { p: R.pop(lt, Wd('doll', 6) - tDoll), col: INK.orange, s: 0.9 });
-    R.tag('HER WEIGHT', sp.rx, ry - 210, { p: R.pop(lt, Wd('girl', 6) - tDoll - 0.2), col: INK.pink, s: 0.9 });
+    R.tag('GOLD DOLL', Math.max(sp.lx + 70, 250 - px), ly - 420, { p: R.pop(lt, Wd('doll', 6) - tDoll), col: INK.orange, s: 0.9 });
+    R.tag('HER WEIGHT', Math.min(sp.rx - 30, 820 - px), ry - 230, { p: R.pop(lt, Wd('girl', 6) - tDoll - 0.2), col: INK.pink, s: 0.9 });
     ctx.restore();
-    R.title('=', 540 + px, 560, { size: 200, p: R.pop(lt, th + 0.1) });
+    R.title('=', 540 + px, 480, { size: 240, p: R.pop(lt, th + 0.1) });
   } });
   cue(tDoll, 'slide', { gain: 0.5 }); cue(Wd('gold', 6), 'sparkle', { gain: 0.9 }); cue(Wd('gold', 6) + 0.25, 'bell', { gain: 0.5 }); cue(Wd('girl', 6) - 0.2, 'pop', { gain: 0.6 });
 

@@ -499,3 +499,5 @@ heartbeat: 2026-11-24T08:09:40Z (08:07 UTC run = 13:39 IST 24 Nov: idle by plan;
 heartbeat: 2026-11-24T14:10:26Z (14:07 UTC run = 19:38 IST 24 Nov: PUBLISH check run (sheet read once); lock TAKEN)
 SHEET 14:1x UTC 24 Nov (publish run, 1 Zapier read): no approved unpublished rows (rows 2-5 PUBLISHED; rows 6-12 v5-v11 no status; row 13 v12 'Pending') -> nothing published today. No other Zapier calls.
 heartbeat: 2026-11-24T14:10:53Z (14:07 UTC run done: publish check, nothing approved; next analytics >= 14:30 UTC, upload v13 + start v21 >= 18:30 UTC; lock free)
+heartbeat: 2026-11-29T12:10Z (run 12:08 UTC 29 Nov finished: idle; lock free)
+Run 12:08 UTC 29 Nov (17:38 IST 29 Nov): idle by plan. IST 29 Nov upload 1/1 (v16), production 2/2 (v29, v30). Zapier calls this run: 0. Next: publish Video 8 Mangammal at first run >= 13:30 UTC 29 Nov; analytics >= 14:30 UTC; upload v17 + start v31 at first run >= 18:30 UTC 29 Nov. Memory /areas/aazhi-channel.md still not reachable.

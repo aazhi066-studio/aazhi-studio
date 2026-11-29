@@ -1,0 +1,82 @@
+{
+ "duration": 51.979,
+ "lines": [
+  {
+   "text": "A king killed a girl for eating one mango.",
+   "caps": "a king *killed | a *girl | for eating | one *mango",
+   "start": 0.15,
+   "end": 2.501,
+   "i": 0
+  },
+  {
+   "text": "So say Tamil poems nearly two thousand years old.",
+   "caps": "so say | Tamil *poems | nearly *2,000 | years *old",
+   "start": 2.851,
+   "end": 5.896,
+   "i": 1
+  },
+  {
+   "text": "The chief was Nannan, lord of Ezhimalai, on the western coast.",
+   "caps": "the chief was | *Nannan | lord of | *Ezhimalai | on the *western | coast",
+   "start": 6.296,
+   "end": 10.063,
+   "i": 2
+  },
+  {
+   "text": "Chiefs then guarded a sacred tree. His was a mango.",
+   "caps": "chiefs then | *guarded | a *sacred tree | his was | a *mango",
+   "start": 10.463,
+   "end": 13.724,
+   "i": 3
+  },
+  {
+   "text": "One fruit fell into a stream and floated away. A girl bathing downstream picked it up, and ate it.",
+   "caps": "one *fruit | fell into | a *stream | and floated *away | a *girl | bathing *downstream | picked it up | and *ate it",
+   "start": 14.124,
+   "end": 20.302,
+   "i": 4
+  },
+  {
+   "text": "He ordered her death.",
+   "caps": "he *ordered | her *death",
+   "start": 20.702,
+   "end": 21.898,
+   "i": 5
+  },
+  {
+   "text": "A poem says he was offered eighty one elephants, and a doll of gold as heavy as the girl. He refused.",
+   "caps": "a poem says | he was *offered | *81 elephants | and a doll | of *gold | as heavy | as the *girl | he *refused",
+   "start": 22.348,
+   "end": 28.791,
+   "i": 6
+  },
+  {
+   "text": "The poet Paranar turned it into a curse. The name stuck: Nannan, who killed a woman.",
+   "caps": "the poet | *Paranar | turned it | into a *curse | the name *stuck | *Nannan | who *killed | a *woman",
+   "start": 29.191,
+   "end": 34.183,
+   "i": 7
+  },
+  {
+   "text": "Later poems say enemies cut his mango tree down, and a Chera king killed him in battle.",
+   "caps": "later poems say | *enemies | cut his | *mango tree | *down | and a *Chera king | *killed him | in *battle",
+   "start": 34.583,
+   "end": 39.929,
+   "i": 8
+  },
+  {
+   "text": "Only poems tell this story. Was it the same Nannan? Scholars are not sure.",
+   "caps": "only *poems | tell this story | the *same | *Nannan? | scholars | are *not sure",
+   "start": 40.329,
+   "end": 45.111,
+   "i": 9
+  },
+  {
+   "text": "Justice for a stolen fruit, or murder? Tell me below. Then watch again, and follow the mango.",
+   "caps": "*justice | for a *stolen | fruit | or *murder? | tell me *below | then watch *again | and follow | the *mango",
+   "start": 45.511,
+   "end": 51.179,
+   "i": 10
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "title": "He Killed a Girl for Eating One Mango? | Nannan, Sangam Age #shorts",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead": 0.15,
+ "outro": 0.5,
+ "music": "gen:abyss",
+ "music_seed": 40771,
+ "lines": [
+  {
+   "text": "A king killed a girl for eating one mango.",
+   "caps": "a king *killed | a *girl | for eating | one *mango",
+   "gap": 0.35
+  },
+  {
+   "text": "So say Tamil poems nearly two thousand years old.",
+   "caps": "so say | Tamil *poems | nearly *2,000 | years *old",
+   "gap": 0.4
+  },
+  {
+   "text": "The chief was Nannan, lord of Ezhimalai, on the western coast.",
+   "caps": "the chief was | *Nannan | lord of | *Ezhimalai | on the *western | coast",
+   "gap": 0.4
+  },
+  {
+   "text": "Chiefs then guarded a sacred tree. His was a mango.",
+   "caps": "chiefs then | *guarded | a *sacred tree | his was | a *mango",
+   "gap": 0.4
+  },
+  {
+   "text": "One fruit fell into a stream and floated away. A girl bathing downstream picked it up, and ate it.",
+   "caps": "one *fruit | fell into | a *stream | and floated *away | a *girl | bathing *downstream | picked it up | and *ate it",
+   "gap": 0.4
+  },
+  {
+   "text": "He ordered her death.",
+   "caps": "he *ordered | her *death",
+   "gap": 0.45
+  },
+  {
+   "text": "A poem says he was offered eighty one elephants, and a doll of gold as heavy as the girl. He refused.",
+   "caps": "a poem says | he was *offered | *81 elephants | and a doll | of *gold | as heavy | as the *girl | he *refused",
+   "gap": 0.4
+  },
+  {
+   "text": "The poet Paranar turned it into a curse. The name stuck: Nannan, who killed a woman.",
+   "caps": "the poet | *Paranar | turned it | into a *curse | the name *stuck | *Nannan | who *killed | a *woman",
+   "gap": 0.4
+  },
+  {
+   "text": "Later poems say enemies cut his mango tree down, and a Chera king killed him in battle.",
+   "caps": "later poems say | *enemies | cut his | *mango tree | *down | and a *Chera king | *killed him | in *battle",
+   "gap": 0.4
+  },
+  {
+   "text": "Only poems tell this story. Was it the same Nannan? Scholars are not sure.",
+   "caps": "only *poems | tell this story | the *same | *Nannan? | scholars | are *not sure",
+   "gap": 0.4
+  },
+  {
+   "text": "Justice for a stolen fruit, or murder? Tell me below. Then watch again, and follow the mango.",
+   "caps": "*justice | for a *stolen | fruit | or *murder? | tell me *below | then watch *again | and follow | the *mango",
+   "gap": 0.3
+  }
+ ]
+}

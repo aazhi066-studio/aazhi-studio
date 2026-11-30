@@ -6,7 +6,7 @@ name = sys.argv[1]
 REF_URL = "https://github.com/AI4Bharat/IndicF5/raw/refs/heads/main/prompts/TAM_F_HAPPY_00001.wav"
 REF_TEXT = "நான் நெனச்ச மாதிரியே அமேசான்ல பெரிய தள்ளுபடி வந்திருக்கு. கம்மி காசுக்கே அந்தப் புது சேம்சங் மாடல வாங்கிடலாம்."
 tmp = tempfile.mkdtemp(); ref = f"{tmp}/ref.wav"; open(ref, "wb").write(requests.get(REF_URL, timeout=60).content)
-model = AutoModel.from_pretrained("ai4bharat/IndicF5", trust_remote_code=True)
+model = AutoModel.from_pretrained("ai4bharat/IndicF5", trust_remote_code=True, low_cpu_mem_usage=False)
 model = model.to(torch.device("cpu"))
 lines = [l for l in open(f"voice/jobs/{name}.txt", encoding="utf-8").read().splitlines() if l.strip() and not l.startswith("#")]
 parts = []

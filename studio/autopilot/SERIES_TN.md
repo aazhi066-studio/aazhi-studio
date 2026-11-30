@@ -1,0 +1,9 @@
+# SERIES DRAFT: AAZHI TAMIL NADU MAP SERIES (awaiting user go-ahead; do not produce yet)
+Idea (user, 30 Nov 2026): one series that goes through ALL of Tamil Nadu city by city, each episode showing the real map of Tamil Nadu with the current city lit up, then telling the story of iconic and heroic people from that city. Each episode says we are travelling through every city.
+Design notes (Claude):
+- Hook first: the first 1.5 s is the strongest line of the city story; the map appears at about 3-6 s as a 2 s zoom to the city and a small corner progress tracker (for example 7 / 38 districts) stays on screen.
+- Map accuracy: use real district boundary data (open GeoJSON, for example DataMeet / Survey of India derived district maps or Natural Earth; record the source and licence in the repo); never hand-draw outlines.
+- People: faceless silhouettes; no invented portraits, quotes or inscription text; legend vs record labelled; 2 checkable sources per episode; only people long dead or historical; no living politicians.
+- Each episode: one dramatic question answered inside the episode, and ONE open loop for the series: 'next stop: <city>' with a hidden-detail teaser (retention-storyteller skill: reward first, then curiosity).
+- Order: not alphabetical; start with the biggest audience cities (Madurai, Thanjavur, Chennai, Tiruchirappalli, Coimbatore, Tirunelveli, Vellore, Salem, Kanyakumari ...) and let comments ('do my city') choose next.
+- Length 45-65 s; two cities may share one episode only if both stories are short.

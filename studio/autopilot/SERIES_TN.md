@@ -1,4 +1,4 @@
-# SERIES DRAFT: AAZHI TAMIL NADU MAP SERIES (awaiting user go-ahead; do not produce yet)
+# SERIES DRAFT: AAZHI TAMIL NADU MAP SERIES (APPROVED by user 30 Nov 2026: replaces all new topics, south to north, 38 districts, painted-map continuity shot; see SCHEDULE_PROMPT.md SERIES REPLACES TOPICS)
 Idea (user, 30 Nov 2026): one series that goes through ALL of Tamil Nadu city by city, each episode showing the real map of Tamil Nadu with the current city lit up, then telling the story of iconic and heroic people from that city. Each episode says we are travelling through every city.
 Design notes (Claude):
 - Hook first: the first 1.5 s is the strongest line of the city story; the map appears at about 3-6 s as a 2 s zoom to the city and a small corner progress tracker (for example 7 / 38 districts) stays on screen.

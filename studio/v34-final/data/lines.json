@@ -1,0 +1,96 @@
+{
+ "duration": 60.186,
+ "lines": [
+  {
+   "text": "Why did this whole town burn in 1908?",
+   "caps": "why did | this *whole town | *burn | in *1908?",
+   "start": 0.15,
+   "end": 2.622,
+   "i": 0
+  },
+  {
+   "text": "Aazhi thirty eight, stop two: Tirunelveli.",
+   "caps": "AAZHI *38 | stop *two | *Tirunelveli",
+   "start": 2.922,
+   "end": 5.323,
+   "i": 1
+  },
+  {
+   "text": "The spark: V O Chidambaram Pillai, who ran Indian steamships against British lines.",
+   "caps": "the *spark | *V.O. Chidambaram | *Pillai | who ran | *Indian steamships | against | *British lines",
+   "start": 5.673,
+   "end": 11.096,
+   "i": 2
+  },
+  {
+   "text": "In March 1908, he and Subramania Siva were arrested.",
+   "caps": "in *March 1908 | he and | *Subramania Siva | were *arrested",
+   "start": 11.446,
+   "end": 15.181,
+   "i": 3
+  },
+  {
+   "text": "Tirunelveli exploded. Reports say crowds burned the municipal office, post office and a police station.",
+   "caps": "Tirunelveli | *exploded | reports say | crowds *burned | the *municipal office | *post office | and a | *police station",
+   "start": 15.531,
+   "end": 22.313,
+   "i": 4
+  },
+  {
+   "text": "Police fired. Records count four dead.",
+   "caps": "police *fired | records count | *four dead",
+   "start": 22.663,
+   "end": 25.234,
+   "i": 5
+  },
+  {
+   "text": "The hidden cost: three hundred extra police, and a punitive tax on the town.",
+   "caps": "the *hidden cost | *300 | extra police | and a | *punitive tax | on the *town",
+   "start": 25.634,
+   "end": 30.307,
+   "i": 6
+  },
+  {
+   "text": "V O C got two life terms. On appeal, cut to six years.",
+   "caps": "V.O.C. got | *two life terms | on *appeal | cut to | *six years",
+   "start": 30.657,
+   "end": 34.668,
+   "i": 7
+  },
+  {
+   "text": "Accounts say in Coimbatore jail, he was yoked to an oil press, like a bullock.",
+   "caps": "accounts say | in *Coimbatore jail | he was *yoked | to an *oil press | like a *bullock",
+   "start": 35.018,
+   "end": 39.678,
+   "i": 8
+  },
+  {
+   "text": "His shipping company was wound up and sold off.",
+   "caps": "his *shipping company | was *wound up | and *sold off",
+   "start": 40.028,
+   "end": 42.585,
+   "i": 9
+  },
+  {
+   "text": "Riot or uprising? British records say riot. Tirunelveli marks it every March as an uprising.",
+   "caps": "*riot | or *uprising? | British records | say *riot | Tirunelveli | marks it | every *March | as an *uprising",
+   "start": 42.985,
+   "end": 49.441,
+   "i": 10
+  },
+  {
+   "text": "Two districts painted. Thirty six to go. Next stop: Tenkasi.",
+   "caps": "two districts | *painted | *36 | to go | next stop | *Tenkasi",
+   "start": 49.791,
+   "end": 53.97,
+   "i": 11
+  },
+  {
+   "text": "Was the fire worth it? Tell me below. Watch again: one arrest, and a whole town paid.",
+   "caps": "was the *fire | *worth it? | tell me *below | watch *again | *one arrest | and a | *whole town | *paid",
+   "start": 54.32,
+   "end": 59.386,
+   "i": 12
+  }
+ ]
+}

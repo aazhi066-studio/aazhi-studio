@@ -9,8 +9,19 @@ D=json.load(open(root/'data'/'pronunciations.json'))
 S=json.load(open(sys.argv[1])); out=Path(sys.argv[2]); out.mkdir(parents=True,exist_ok=True)
 k=Kokoro('/root/.faceless-shorts/kokoro/kokoro-v1.0.onnx','/root/.faceless-shorts/kokoro/voices-v1.0.bin'); t=Tokenizer()
 SR=24000
+
+_ON='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
+_TE='_ _ twenty thirty forty fifty sixty seventy eighty ninety'.split()
+def _n2(n): return _ON[n] if n<20 else _TE[n//10]+('-'+_ON[n%10] if n%10 else '')
+def _num(m):
+    s=m.group(0); n=int(s)
+    if len(s)==4 and 1000<n<2000: hi,lo=divmod(n,100); return _n2(hi)+(' hundred' if lo==0 else ' oh '+_ON[lo] if lo<10 else ' '+_n2(lo))
+    if n<100: return _n2(n)
+    if n<1000: return _ON[n//100]+' hundred'+(' '+_n2(n%100) if n%100 else '')
+    return s
+def spell(text): return re.sub(r'\d+',_num,text)
 def ph(text):
-    toks=re.findall(r"[A-Za-z']+|[.,;!?]",text); res=[]; run=[]
+    toks=re.findall(r"[A-Za-z']+|[.,;!?]",spell(text)); res=[]; run=[]
     def flush():
         if run: res.append(t.phonemize(' '.join(run),'en-us').strip()); run.clear()
     for w in toks:

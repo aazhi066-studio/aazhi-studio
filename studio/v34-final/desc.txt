@@ -1,0 +1,24 @@
+Would you have joined the crowd?
+
+AAZHI 38 | The Tamil Nadu Journey, stop 2 of 38: Tirunelveli district. In March 1908, the British arrested V. O. Chidambaram Pillai (V.O.C.), the man who had launched Indian-owned (Swadeshi) steamships from Tuticorin to compete with British shipping lines, together with Subramania Siva. Tirunelveli exploded: shops and schools shut, and contemporary reports say crowds looted and burned the municipal office, the post office and a police station. Police opened fire; records count four dead. Then came the hidden cost: more than 300 extra 'punitive' police were posted for months and the townspeople were made to pay a punitive tax. V.O.C. was sentenced to two life terms of transportation (about 40 years); on appeal it was cut, to six years by the account given in the British Parliament in 1912. Accounts say that in Coimbatore jail he was yoked to an oil press like a bullock. His shipping company was wound up and its ships sold off. British records called it a riot; Tirunelveli now remembers it every March as the Tirunelveli Uprising. Was the fire worth it? Next stop: Tenkasi.
+
+SOURCES AND PROOF
+1. Tinnevely riot of 1908 (Wikipedia) https://en.wikipedia.org/wiki/Tinnevely_riot_of_1908
+   Supports: the March 1908 riot after the arrests of V. O. Chidambaram Pillai and Subramania Siva, the burning of the municipal, post and police offices, the police firing and four deaths, the punitive police force (300+ for six months) and punitive tax, and the 27 people convicted.
+2. V. O. Chidambaram Pillai (Wikipedia) https://en.wikipedia.org/wiki/V._O._Chidambaram_Pillai
+   Supports: the Swadeshi Steam Navigation Company at Tuticorin against British India Steam Navigation, the 1908 arrest and sedition trial, the two life sentences reduced on appeal, his time in Coimbatore Central Prison (oil press), and the liquidation of his company.
+3. UK Parliament, House of Commons debate "Rioting at Tinnevelly", 17 March 1908 https://api.parliament.uk/historic-hansard/commons/1908/mar/17/rioting-at-tinnevelly
+   Supports: contemporary British report that public offices were looted and burnt and that police fired on the crowd.
+4. UK Parliament, House of Commons "Prison Treatment (India)", 7 March 1912 https://api.parliament.uk/historic-hansard/commons/1912/mar/07/prison-treatment-india
+   Supports: the Madras High Court reduced Chidambaram Pillai's sentence to six years' transportation, served in an Indian jail.
+
+WHAT IS ILLUSTRATION
+Everything on screen is a gouache travel-poster illustration. V.O.C., Subramania Siva, the police, the judge and the crowd are faceless silhouettes; no portrait or likeness is used. The town buildings, ships, courtroom, jail and oil press are simplified drawings, not the real buildings. The four pairs of empty sandals stand for the four people who died; no one is shown being shot. The glowing ember is a symbol linking the scenes. No quotes are invented. The Tamil Nadu district map is drawn from real boundary data (district boundaries: Survey of India derived, soi-geojson); it is not for legal or administrative use.
+
+WHAT IS UNCERTAIN
+- The exact day of the riot (13 March is commemorated; British reports in Parliament were from 17 March) and the details of what was burned vary between accounts; casualty figures differ in some retellings (four is the usual count).
+- The sentence details vary: two life sentences (about 40 years) at first; on appeal described as six years' transportation in 1912 parliamentary records, and as shorter imprisonment plus exile in other summaries. His release year is usually given as 1912.
+- The oil press story comes from accounts of his jail treatment; how long and how often it happened is not documented in detail.
+- Whether to call it a riot or an uprising is a matter of viewpoint: British records say riot, Tirunelveli commemorates it as an uprising.
+
+#shorts #aazhi38 #tamilnadu38 #tirunelveli #voc #vochidambarampillai #swadeshi #tamilhistory #freedomstruggle #1908 #aazhi

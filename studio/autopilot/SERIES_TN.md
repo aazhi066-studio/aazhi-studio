@@ -27,3 +27,5 @@ Design notes (Claude):
 
 ## EPISODE LOG
 - #1 Kanyakumari = v33 (30 Nov 2026 UTC): Colachel 1741 / De Lannoy. Series look 'Gouache Travel Poster' (studio/v33-final/src/poster.js; copy it to every episode, new shots only). Main.js loads the map at boot (src/tnstate.js TNS.TN) and supports shot flag nocap:true for the continuity shot. Captions restyled in src/core/kit.js CAPLOOK (dark strip, crimson edge, Inter Black). Next: #2 Tirunelveli (copy v33-final as the template: poster.js, tnstate.js, main.js, kit.js, tn_map.js; set ep: 2).
+- #2 Tirunelveli = v34 (30 Nov 2026 UTC): 1908 Tirunelveli uprising / V.O.C. Device: the travelling ember. Next: #3 Tenkasi (candidate: Puli Thevar of Nerkattumseval, or Vanchinathan of Sengottai; check which is better sourced).
+- NOTE: write years as digits in script text is now safe (voice_ph.py spells numbers since 30 Nov 20:xx UTC); before that numbers were silently dropped.

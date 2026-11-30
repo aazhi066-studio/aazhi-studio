@@ -1,3 +1,4 @@
+heartbeat: 2026-11-30T14:12Z (14:08 UTC 30 Nov publish run: lock TAKEN)
 heartbeat: 2026-11-30T13:09Z (run 13:08 UTC 30 Nov finished: idle; lock free)
 Run 13:08 UTC 30 Nov (18:38 IST 30 Nov): idle by plan (before 19:00 IST publish window). IST 30 Nov upload 1/1 (v17), production 2/2 (v31, v32). Zapier calls this run: 0. Next: publish Video 11 Muziris at first run >= 13:30 UTC 30 Nov; analytics >= 14:30 UTC; upload v18 + start v33 at first run >= 18:30 UTC 30 Nov. Memory /areas/aazhi-channel.md still not reachable.
 heartbeat: 2026-11-30T12:08Z (run 12:07 UTC 30 Nov finished: idle; lock free)

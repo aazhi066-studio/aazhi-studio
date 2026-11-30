@@ -1,0 +1,27 @@
+name: indicf5
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: 'job name in voice/jobs (without .txt)'
+        required: true
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install transformers soundfile requests numpy librosa f5-tts "huggingface_hub" accelerate
+      - run: python voice/indicf5/make_indicf5.py "${{ github.event.inputs.job }}"
+      - name: commit audio
+        run: |
+          git config user.name "aazhi-voice-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add voice/out
+          git diff --cached --quiet || (git commit -m "IndicF5 Tamil audio" && git pull --rebase -q && git push)

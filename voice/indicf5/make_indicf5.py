@@ -2,6 +2,11 @@
 Usage: python voice/indicf5/make_indicf5.py <job_name>   (reads voice/jobs/<job_name>.txt, writes voice/out/<job_name>.indicf5.mp3)"""
 import sys, os, re, io, subprocess, tempfile, requests, numpy as np, soundfile as sf, torch
 from transformers import AutoModel
+import torchaudio
+def _load(path, *a, **k):
+    d, sr = sf.read(path, dtype='float32', always_2d=True)
+    return torch.from_numpy(d.T.copy()), sr
+torchaudio.load = _load
 name = sys.argv[1]
 REF_URL = "https://github.com/AI4Bharat/IndicF5/raw/refs/heads/main/prompts/TAM_F_HAPPY_00001.wav"
 REF_TEXT = "நான் நெனச்ச மாதிரியே அமேசான்ல பெரிய தள்ளுபடி வந்திருக்கு. கம்மி காசுக்கே அந்தப் புது சேம்சங் மாடல வாங்கிடலாம்."

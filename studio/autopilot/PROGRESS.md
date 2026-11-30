@@ -1,4 +1,4 @@
-heartbeat: 2026-11-30T19:15Z (run 19:07 UTC 30 Nov ACTIVE: v18 uploaded; producing v33 AAZHI 38 #1 Kanyakumari)
+heartbeat: 2026-11-30T19:50Z (run 19:07 UTC 30 Nov ACTIVE: v33 AAZHI 38 #1 Kanyakumari in production)
 Run 19:07 UTC 30 Nov (00:37 IST 1 Dec) step 1: v18 Maruthu/Penang UPLOADED unlisted ztQ3fwxt-wg 19:10:33 UTC (https://www.youtube.com/watch?v=ztQ3fwxt-wg); description now starts with the one-line question (rule D); sheet row 19 (Video 18, Pending, IG Yes); WhatsApp 'uploaded' sent. Upload IST 1 Dec 1/1 (rolling 24h: 1). UPLOAD QUEUE: v19..v32 (series episodes jump ahead when finished). Zapier calls so far: YT upload 1, sheet row 1, WhatsApp 1.
 Run 18:09 UTC 30 Nov (23:39 IST 30 Nov): idle by plan (before 18:30 UTC upload/production point). IST 30 Nov upload 1/1 (v17), production 2/2 (v31, v32). Zapier calls this run: 0. Next: upload v18 + start v33 = AAZHI 38 #1 Kanyakumari at first run >= 18:30 UTC 30 Nov (reuse tools/tn_map.js); publish Video 12 Serfoji II at first run >= 16:00 UTC 1 Dec. Memory /areas/aazhi-channel.md still not reachable.
 heartbeat: 2026-11-30T17:19Z (run 17:09 UTC 30 Nov finished: tn_map.js continuity module; lock free)

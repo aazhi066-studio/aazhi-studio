@@ -19,6 +19,8 @@ jobs:
       - run: pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
       - run: pip install transformers soundfile requests numpy librosa f5-tts "huggingface_hub" accelerate
       - run: python voice/indicf5/make_indicf5.py "${{ github.event.inputs.job }}"
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
       - name: commit audio
         run: |
           git config user.name "aazhi-voice-bot"

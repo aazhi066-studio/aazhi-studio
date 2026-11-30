@@ -24,3 +24,6 @@ Design notes (Claude):
   - `drawTNMap(ctx, TN, {view|box, done, current, paint, t})` + `zoomView/fitView/labelXY` for custom shots.
 - Fixed paint colour per district (`PAINT[ep]`), so the map looks the same and grows across episodes. `done` defaults to 1..ep-1.
 - Preview of all three shots (ep 1, 12, 38): studio/autopilot/data/tn_map_preview.jpg (checked 30 Nov: boundaries correct, Chennai/Kanyakumari zooms OK).
+
+## EPISODE LOG
+- #1 Kanyakumari = v33 (30 Nov 2026 UTC): Colachel 1741 / De Lannoy. Series look 'Gouache Travel Poster' (studio/v33-final/src/poster.js; copy it to every episode, new shots only). Main.js loads the map at boot (src/tnstate.js TNS.TN) and supports shot flag nocap:true for the continuity shot. Captions restyled in src/core/kit.js CAPLOOK (dark strip, crimson edge, Inter Black). Next: #2 Tirunelveli (copy v33-final as the template: poster.js, tnstate.js, main.js, kit.js, tn_map.js; set ep: 2).

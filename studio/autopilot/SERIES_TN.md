@@ -14,3 +14,13 @@ Design notes (Claude):
 - LICENCE: the repo's code is MIT, but its README says the GeoJSON is excluded from MIT and that redistribution terms for the Survey of India source data are NOT confirmed. Survey of India data has been liberalised under the 2021 Guidelines for geospatial data and the National Geospatial Policy 2022, but this exact file has no stated licence. Use: rendered as a stylised map graphic inside our videos (not redistributing the data as a dataset); credit on screen/description as "District boundaries: Survey of India derived (soi-geojson)". USER: confirm this is acceptable or tell us to switch.
 - Rejected alternative: udit-001/india-maps-data tamil-nadu.geojson: only 37 districts (no Mayiladuthurai, 2011 census base) and no licence.
 - Map shows Tamil Nadu only; Puducherry/Karaikal enclaves appear as gaps (correct, not TN). Not for legal/administrative use.
+
+## CONTINUITY MODULE (added run 17:09 UTC 30 Nov 2026)
+- File: studio/autopilot/tools/tn_map.js (plain ES module, canvas 2D, deterministic). Copy it to the episode's src/ and the GeoJSON to data/.
+- `loadTN('data/tn_districts.geojson')` once at boot; then:
+  - `drawMini(ctx, TN, {ep, lt, d})` 1-2 s card right after the hook (map + 'NAME · N / 38'),
+  - `drawZoom(ctx, TN, {ep, lt, d})` ~2 s full-frame zoom from whole state to the district, district paints in, name pin,
+  - `drawContinuity(ctx, TN, {ep, lt, d})` ~4 s END shot: AAZHI 38 / THE TAMIL NADU JOURNEY header, finished districts painted, current district paints south -> north, counter ticks to 'N / 38 DISTRICTS', progress bar, 'THE JOURNEY GOES ON TO EVERY DISTRICT', 'NEXT STOP: <district>'. Map ends at y ~1430 and text at ~1600, so keep captions off (or at the very bottom) during this shot.
+  - `drawTNMap(ctx, TN, {view|box, done, current, paint, t})` + `zoomView/fitView/labelXY` for custom shots.
+- Fixed paint colour per district (`PAINT[ep]`), so the map looks the same and grows across episodes. `done` defaults to 1..ep-1.
+- Preview of all three shots (ep 1, 12, 38): studio/autopilot/data/tn_map_preview.jpg (checked 30 Nov: boundaries correct, Chennai/Kanyakumari zooms OK).

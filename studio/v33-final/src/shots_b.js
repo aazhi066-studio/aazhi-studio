@@ -74,7 +74,7 @@ function spearLine(x0, x1, y, rise, lt, n = 14) {
   for (let i = 0; i < n; i++) {
     const x = lerp(x0, x1, i / (n - 1)) + rnd(i + 3) * 20, yy = y - rise * (120 + rnd(i) * 70) + Math.sin(lt * 4 + i) * 6;
     P.person(x - 50, yy + 330, 0.5, { col: i % 2 ? G.crimson : G.crimsonDk, spear: true, t: lt + i });
-    if (i % 3 === 0) stripeFlag(x + 4, yy + 10, 70, 20, [G.crimson, G.crimsonDk], lt + i, 6);
+    if (i % 3 === 0 && rise > 0.15) stripeFlag(x + 4, yy + 10, 70, 20, [G.crimson, G.crimsonDk], lt + i, 6);
   }
 }
 const shake = (fn, dx, dy) => { ctx.save(); ctx.translate(dx, dy); fn(); ctx.restore(); };

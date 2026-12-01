@@ -1,3 +1,4 @@
+YT PUBLIC 3lZEiu7SHi0 (Video 15 Aditya Karikalan) 16:1x UTC 1 Dec (PUT 200, 1st try). Next FB + IG.
 SHEET read 16:1x UTC 1 Dec: approved unpublished = Videos 12-18 (13-18 newly approved). Rule A: rule-era (v15+) first, so publishing Video 15 Aditya Karikalan 3lZEiu7SHi0 now (v/v15.mp4); Video 12 waits behind 16, 17, 18.
 heartbeat: 2026-12-01T16:12Z (run 16:10 UTC 1 Dec publish run (rule E 21:30 IST test); lock TAKEN)
 heartbeat: 2026-12-01T15:10Z (run 15:08 UTC 1 Dec finished: analytics study; lock free)

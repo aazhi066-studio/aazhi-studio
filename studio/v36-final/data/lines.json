@@ -1,0 +1,96 @@
+{
+ "duration": 60.92,
+ "lines": [
+  {
+   "text": "Did a temple elephant kill Tamil's great poet?",
+   "caps": "did a *temple elephant | *kill | Tamil's *great poet?",
+   "start": 0.15,
+   "end": 2.966,
+   "i": 0
+  },
+  {
+   "text": "Aazhi thirty eight, stop four: Thoothukudi.",
+   "caps": "AAZHI *38 | stop *four | *Thoothukudi",
+   "start": 3.316,
+   "end": 5.676,
+   "i": 1
+  },
+  {
+   "text": "Subramania Bharathi was born in 1882, in Ettayapuram, in today's Thoothukudi district.",
+   "caps": "*Subramania Bharathi | born in *1882 | in *Ettayapuram | today's | *Thoothukudi district",
+   "start": 6.026,
+   "end": 12.468,
+   "i": 2
+  },
+  {
+   "text": "His fiery songs against British rule made him a wanted man.",
+   "caps": "his *fiery songs | against *British rule | made him | a *wanted man",
+   "start": 12.818,
+   "end": 16.555,
+   "i": 3
+  },
+  {
+   "text": "In 1908, facing arrest, he slipped into French Pondicherry, and stayed about ten years.",
+   "caps": "in *1908 | facing *arrest | he slipped into | *French Pondicherry | and stayed | about *ten years",
+   "start": 16.905,
+   "end": 22.809,
+   "i": 4
+  },
+  {
+   "text": "He came back poor. In Madras, he went to the Parthasarathy temple, and fed its elephant.",
+   "caps": "he came back *poor | in *Madras | he went to the | *Parthasarathy temple | and *fed | its *elephant",
+   "start": 23.209,
+   "end": 28.784,
+   "i": 5
+  },
+  {
+   "text": "In 1921, the elephant struck him down.",
+   "caps": "in *1921 | the elephant | *struck him down",
+   "start": 29.134,
+   "end": 32.083,
+   "i": 6
+  },
+  {
+   "text": "A friend dragged him out, alive.",
+   "caps": "a friend | *dragged him out | *alive",
+   "start": 32.433,
+   "end": 34.323,
+   "i": 7
+  },
+  {
+   "text": "Weeks later he fell ill, and in September 1921, he died. He was only thirty eight.",
+   "caps": "weeks later | he fell *ill | in *September 1921 | he *died | he was only | *38",
+   "start": 34.723,
+   "end": 40.683,
+   "i": 8
+  },
+  {
+   "text": "Was it the elephant's blow, or a later illness? Accounts still differ.",
+   "caps": "the elephant's *blow? | or a later *illness? | accounts | still *differ",
+   "start": 41.084,
+   "end": 45.297,
+   "i": 9
+  },
+  {
+   "text": "Even his funeral is argued. Most say only about a dozen people came.",
+   "caps": "even his *funeral | is *argued | most say | only about | a *dozen | people came",
+   "start": 45.647,
+   "end": 50.238,
+   "i": 10
+  },
+  {
+   "text": "Four districts painted. Thirty four to go. Next stop: Virudhunagar.",
+   "caps": "four districts | *painted | *34 | to go | next stop | *Virudhunagar",
+   "start": 50.638,
+   "end": 54.951,
+   "i": 11
+  },
+  {
+   "text": "The elephant, or the illness? Tell me below. Watch again, and count the mourners.",
+   "caps": "the *elephant? | or the *illness? | tell me *below | watch *again | and count | the *mourners",
+   "start": 55.301,
+   "end": 60.12,
+   "i": 12
+  }
+ ]
+}

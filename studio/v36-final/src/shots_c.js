@@ -439,7 +439,7 @@ export function buildC(add, cue) {
     let sx = 0, sy = 0; for (const t0 of [te, ti]) { const [a, b] = P.shk(lt, t0, 18, 0.35); sx += a; sy += b; }
     ctx.save(); ctx.translate(sx, sy);
     P.burst(560, 470, lt, te, { col: G.sunHot, r: 420, n: 14 });
-    if (lt >= te) P.title('ELEPHANT?', 560, 470, 140, ELE_DK, { sc: 1 + 1.3 * (1 - eo(clamp((lt - te) / 0.2))), rot: -0.05, shadow: G.cream });
+    if (lt >= te) P.title('ELEPHANT?', 540, 470, 108, ELE_DK, { sc: 1 + 1.3 * (1 - eo(clamp((lt - te) / 0.2))), rot: -0.05, shadow: G.cream });
     P.burst(480, 1020, lt, ti, { col: FEVER, r: 420, n: 14 });
     if (lt >= ti) P.title('ILLNESS?', 480, 1020, 140, G.cream, { sc: 1 + 1.3 * (1 - eo(clamp((lt - ti) / 0.2))), rot: 0.04, shadow: FEVER });
     ctx.restore();

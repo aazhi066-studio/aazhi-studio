@@ -1,0 +1,103 @@
+{
+ "duration": 63.592,
+ "lines": [
+  {
+   "text": "His chains were found broken. The prisoner was gone.",
+   "caps": "his *chains | were found *broken | the *prisoner | was *gone",
+   "start": 0.15,
+   "end": 3.241,
+   "i": 0
+  },
+  {
+   "text": "Aazhi thirty eight, stop three: Tenkasi.",
+   "caps": "AAZHI *38 | stop *three | *Tenkasi",
+   "start": 3.591,
+   "end": 5.96,
+   "i": 1
+  },
+  {
+   "text": "Puli Thevar, chief of Nerkattumseval, refused tribute to the Nawab of Arcot and the East India Company.",
+   "caps": "*Puli Thevar | chief of | *Nerkattumseval | refused *tribute | to the *Nawab of Arcot | and the | *East India Company",
+   "start": 6.31,
+   "end": 13.494,
+   "i": 2
+  },
+  {
+   "text": "From about 1755, he fought them from his forts below these hills.",
+   "caps": "from about *1755 | he *fought them | from his *forts | below these *hills",
+   "start": 13.844,
+   "end": 18.266,
+   "i": 3
+  },
+  {
+   "text": "Then the Company sent Yusuf Khan, with heavy guns.",
+   "caps": "then the Company | sent *Yusuf Khan | with *heavy guns",
+   "start": 18.616,
+   "end": 21.579,
+   "i": 4
+  },
+  {
+   "text": "In May 1761, after two months of shelling, his forts fell.",
+   "caps": "in *May 1761 | after *two months | of *shelling | his forts *fell",
+   "start": 21.929,
+   "end": 26.295,
+   "i": 5
+  },
+  {
+   "text": "Here, the record breaks.",
+   "caps": "here | the *record | *breaks",
+   "start": 26.695,
+   "end": 28.074,
+   "i": 6
+  },
+  {
+   "text": "Legend says he was led away in chains, and asked to pray at the Sankarankovil temple.",
+   "caps": "*legend says | he was led away | in *chains | and asked | to *pray | at the *Sankarankovil | temple",
+   "start": 28.474,
+   "end": 33.876,
+   "i": 7
+  },
+  {
+   "text": "Guards waited outside. Inside, they found only broken chains.",
+   "caps": "guards waited | *outside | inside | they found only | *broken chains",
+   "start": 34.226,
+   "end": 38.316,
+   "i": 8
+  },
+  {
+   "text": "A miracle? Some accounts say he simply escaped. Others say he was caught and hanged.",
+   "caps": "a *miracle? | some accounts say | he simply *escaped | others say | he was *caught | and *hanged",
+   "start": 38.716,
+   "end": 43.661,
+   "i": 9
+  },
+  {
+   "text": "Another says he came back, fought on until 1767, and died in exile.",
+   "caps": "another says | he *came back | fought on | until *1767 | and died | in *exile",
+   "start": 44.011,
+   "end": 49.451,
+   "i": 10
+  },
+  {
+   "text": "No verified record says how he really died.",
+   "caps": "*no verified record | says how | he *really died",
+   "start": 49.801,
+   "end": 52.65,
+   "i": 11
+  },
+  {
+   "text": "Three districts painted. Thirty five to go. Next stop: Thoothukudi.",
+   "caps": "three districts | *painted | *35 | to go | next stop | *Thoothukudi",
+   "start": 53.05,
+   "end": 57.368,
+   "i": 12
+  },
+  {
+   "text": "Miracle, escape, or the hangman? Tell me below. Watch again, and watch the chains.",
+   "caps": "*miracle | *escape | or the *hangman? | tell me *below | watch *again | and watch | the *chains",
+   "start": 57.718,
+   "end": 62.792,
+   "i": 13
+  }
+ ]
+}

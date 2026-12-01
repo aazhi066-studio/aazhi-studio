@@ -187,13 +187,13 @@ export function buildB(add, cue) {
       P.cannon(fx, 1070, 0.55, Math.PI); bullock(fx - 260, 1100, 0.45, lt + 0.5); bullock(fx - 420, 1100, 0.45, lt + 0.8);
       ctx.strokeStyle = '#5A4430'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(fx - 100, 1060); ctx.lineTo(fx - 330, 1040); ctx.stroke();
       // near gun
-      const gx = lerp(1150, 640, eo(clamp(lt / 0.9))) - lt * 20, strain = Math.sin(lt * 7) * 4;
-      const b1x = gx - 420, b2x = gx - 720;
+      const gx = lerp(1250, 860, eo(clamp(lt / 0.9))) - lt * 30, strain = Math.sin(lt * 7) * 4;
+      const b1x = gx - 370, b2x = gx - 640;
       ctx.strokeStyle = '#5A4430'; ctx.lineWidth = 9;
-      ctx.beginPath(); ctx.moveTo(gx - 150, 1330); ctx.lineTo(b1x + 120, 1290 + strain); ctx.lineTo(b2x + 120, 1290 + strain); ctx.stroke();
-      bullock(b2x, 1460, 0.95, lt); bullock(b1x, 1460, 0.95, lt + 0.4);
+      ctx.beginPath(); ctx.moveTo(gx - 150, 1330); ctx.lineTo(b1x + 110, 1320 + strain); ctx.moveTo(b1x - 150, 1320 + strain); ctx.lineTo(b2x + 110, 1320 + strain); ctx.stroke();
+      bullock(b2x, 1460, 0.82, lt); bullock(b1x, 1460, 0.82, lt + 0.4);
       ctx.save(); ctx.translate(gx, 1380); ctx.scale(-1, 1); P.cannon(0, 0, 1.55, 0.06 + strain * 0.003); ctx.restore();
-      sepoy(gx + 170, 1460, 0.8, lt, true, 'point'); sepoy(gx + 290, 1470, 0.75, lt + 0.3, true, 'point');
+      sepoy(gx + 150, 1460, 0.8, lt, true, 'point'); sepoy(gx + 40, 1250, 0.5, lt + 0.3, true, 'march');
       for (let i = 0; i < 4; i++) puff(b2x + i * 240, 1460, 50 + (lt * 40 + i * 20) % 40, 0.4, '#E6C98F', i + 2);
     }, dx, dy);
     P.tag('HEAVY GUNS', 540, 420, lt, tG - b2, { bg: G.ink, fg: G.gold, size: 84, rot: -0.04 });
@@ -240,7 +240,7 @@ export function buildB(add, cue) {
     ctx.fillStyle = dk < 0.5 ? G.sun : '#E9E1C8'; ctx.beginPath(); ctx.arc(sx, sy, dk < 0.5 ? 110 : 70, 0, TAU); ctx.fill();
     P.hills(880, P.mix(GHAT[1], '#1C2A3A', dk), 4, 120);
     hillFort(640, 1020, 0.55, P.mix(G.laterite, '#4A2A2A', dk), P.mix(G.lateriteDk, '#2A1A1E', dk));
-    ctx.fillStyle = P.mix('#3B2E26', '#151018', dk); ctx.fillRect(-300, 1240, W + 600, H);
+    ctx.fillStyle = P.mix('#6B5240', '#4A3A44', dk); ctx.fillRect(-300, 1240, W + 600, H);
     // repeated firing: every 0.28s a gun flashes
     for (let k = 0; k < 6; k++) {
       const st = k * 0.24 + 0.05, f = clamp((lt - st) / 0.5), x = 120 + (k % 3) * 320;
@@ -249,7 +249,7 @@ export function buildB(add, cue) {
     }
     // tally strokes counting days
     const n = Math.floor(clamp(lt / d) * 30);
-    for (let i = 0; i < n; i++) { const g = Math.floor(i / 5), j = i % 5; ctx.fillStyle = G.cream; if (j < 4) ctx.fillRect(140 + g * 140 + j * 24, 520, 10, 80); else { ctx.save(); ctx.translate(140 + g * 140 + 40, 560); ctx.rotate(-0.9); ctx.fillRect(-60, -5, 120, 10); ctx.restore(); } }
+    for (let i = 0; i < n; i++) { const g = Math.floor(i / 5), j = i % 5; ctx.fillStyle = G.cream; if (j < 4) ctx.fillRect(140 + g * 140 + j * 24, 520, 10, 80); else { ctx.save(); ctx.translate(140 + g * 140 + 36, 560); ctx.rotate(-0.55); ctx.fillRect(-56, -5, 112, 10); ctx.restore(); } }
     P.tag('2 MONTHS', 540, 380, lt, tTwo - b4, { bg: G.crimson, size: 90, rot: 0.04 });
     P.tag('SHELLING', 760, 700, lt, tShell - b4, { bg: G.ink, fg: G.sunHot, size: 44, rot: -0.05 });
     P.grain(); P.border();
@@ -379,13 +379,19 @@ export function buildB(add, cue) {
     mist(860, lt, 0.25);
     const bob = Math.sin(lt * 8) * 18 * walk, sway = Math.sin(lt * 4) * (0.25 * walk + 0.08 * (1 - walk) * Math.exp(-(lt - tp) * 2));
     // torso from the chest down (no head in frame)
-    ctx.fillStyle = GREEN; ctx.beginPath(); ctx.moveTo(250, 1940); ctx.lineTo(300, 100 + bob); ctx.lineTo(780, 100 + bob); ctx.lineTo(830, 1940); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = G.gold; ctx.lineWidth = 70; ctx.beginPath(); ctx.moveTo(300, 200 + bob); ctx.lineTo(800, 900 + bob); ctx.stroke();
+    ctx.save(); ctx.translate(0, bob);
+    ctx.fillStyle = GREEN; ctx.beginPath(); ctx.moveTo(150, 160); ctx.quadraticCurveTo(540, 40, 930, 160); ctx.lineTo(800, 1000); ctx.lineTo(280, 1000); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#E6D3B0'; ctx.beginPath(); ctx.moveTo(280, 990); ctx.lineTo(800, 990); ctx.lineTo(860, 1960); ctx.lineTo(220, 1960); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#CDB78E'; for (let i = 0; i < 4; i++) ctx.fillRect(380 + i * 110, 1040, 14, 900);
+    ctx.save(); ctx.beginPath(); ctx.moveTo(150, 160); ctx.quadraticCurveTo(540, 40, 930, 160); ctx.lineTo(800, 1000); ctx.lineTo(280, 1000); ctx.closePath(); ctx.clip();
+    ctx.strokeStyle = G.gold; ctx.lineWidth = 80; ctx.beginPath(); ctx.moveTo(240, 120); ctx.lineTo(820, 1000); ctx.stroke(); ctx.restore();
+    ctx.fillStyle = G.gold; ctx.fillRect(270, 960, 540, 50);
+    ctx.restore();
     // forearms meeting in front
     ctx.strokeStyle = '#24543E'; ctx.lineCap = 'round'; ctx.lineWidth = 110;
     const ly = 1080 + bob - walk * 0 + (1 - walk) * -40;
-    ctx.beginPath(); ctx.moveTo(160, 700 + bob); ctx.lineTo(380, ly); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(920, 700 + bob); ctx.lineTo(700, ly); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(170, 230 + bob); ctx.lineTo(150, 700 + bob); ctx.lineTo(380, ly); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(910, 230 + bob); ctx.lineTo(930, 700 + bob); ctx.lineTo(700, ly); ctx.stroke();
     cuff(390, ly, 2.0, 0.9); cuff(690, ly, 2.0, -0.9);
     ctx.save(); ctx.translate(540, ly); ctx.rotate(sway); chain(-130, 0, 130, 0, lt, { n: 7, sag: 140 }); ctx.restore();
     if (lt > tp) P.burst(540, ly + 140, lt, tp, { col: G.gold, r: 120, n: 8 });
@@ -408,7 +414,7 @@ export function buildB(add, cue) {
     ctx.save(); ctx.globalAlpha = 0.55 * fl * clamp(lt / 0.5); ctx.fillStyle = LAMP; ctx.beginPath(); ctx.moveTo(450, 1260); ctx.lineTo(630, 1260); ctx.lineTo(900, 1900); ctx.lineTo(180, 1900); ctx.closePath(); ctx.fill(); ctx.restore();
     mist(1240, lt, 0.2, '#E8D6C8', 50);
     // guards halt left and right, prisoner continues into the door (shrinks + fades)
-    const w = clamp((lt - 0.4) / (d - 0.5)), ps = lerp(0.62, 0.18, eio(w)), py = lerp(1560, 1262, eio(w));
+    const D = t8 - b10, w = clamp((lt - 0.3) / (D - 0.65)), ps = lerp(0.62, 0.18, eio(w)), py = lerp(1560, 1262, eio(w));
     const gs = 0.62, gk = clamp((lt - 0.4) / 0.6);
     sepoy(lerp(380, 300, gk), 1560, gs, lt, false, gk < 1 ? 'march' : 'stand'); sepoy(lerp(700, 780, gk), 1560, gs, lt + 0.3, true, gk < 1 ? 'march' : 'stand');
     ctx.save(); ctx.globalAlpha = 1 - clamp((w - 0.75) / 0.25); prisoner(540, py, ps, lt); ctx.restore();

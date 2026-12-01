@@ -203,7 +203,7 @@ export function buildA(add, cue) {
     ctx.restore();
     P.burst(540, 930, lt, -0.12, { col: G.gold, r: 420, n: 16 });
     P.burst(540, 930, lt, 0.02, { col: G.cream, r: 240, n: 10 });
-    P.flash((1 - clamp(lt / 0.22)) * 0.6, G.cream);
+    P.flash((1 - clamp(lt / 0.2)) * 0.3, G.cream);
     P.tag('ILLUSTRATION', 780, 1380, lt, 0.35, { bg: G.ink, fg: G.cream, size: 30 });
     P.vignette(0.5); P.grain(); P.border();
   } });
@@ -263,7 +263,9 @@ export function buildA(add, cue) {
     ctx.save(); ctx.translate(0, sl(lt, 0, 0.5, 120)); ghats(780, lt, 1); ctx.restore();
     mound(-300, 1380, 1500, 540, 1020 + sl(lt, 0.05, 0.5, 300), '#5C6B3E');
     const fy = 1060 + sl(lt, 0.05, 0.5, 300), rise = eob(clamp((lt - 0.25) / 0.5));
+    ctx.save(); ctx.beginPath(); ctx.rect(-300, -300, W + 600, fy + 300); ctx.clip();
     P.person(540, fy + 30 + (1 - rise) * 420, 1.15, { col: PULI, sash: G.gold, hat: 'turban', pose: lt > 0.8 ? 'raise' : 'stand', t: lt });
+    ctx.restore();
     rfort(540, fy + 140, 1.1, G.laterite);
     for (const [x, s] of [[80, 1.15], [1010, 1.05]]) palmyra(x + sl(lt, 0.1, 0.45, x < 540 ? -400 : 400), 1560, s, lt);
     P.tag('PULI THEVAR', 540, 250, lt, t.puli - a6, { bg: PULI, size: 58 });
@@ -305,9 +307,9 @@ export function buildA(add, cue) {
     const cx = lerp(1300, 780, eo(clamp(lt / 0.35))) + back * 520;
     P.person(cx - 170, 1360, 1.05, { col: G.navy, hat: 'cap', pose: 'march', t: lt * (back > 0 ? -1 : 1), flip: back <= 0 });
     P.person(cx + 170, 1360, 1.05, { col: G.navy, hat: 'cap', pose: 'march', t: lt * (back > 0 ? -1 : 1) + 0.4, flip: back <= 0 });
-    chest(cx, 1260, 1.05, lid);
+    chest(cx, 1350, 1.5, lid);
     ctx.restore();
-    P.burst(cx, 1150, lt, g + 0.2, { col: G.orange, r: 300, n: 12 });
+    P.burst(cx, 1180, lt, g + 0.2, { col: G.orange, r: 300, n: 12 });
     P.tag('REFUSED', 540, 260, lt, g + 0.15, { bg: G.crimson, size: 72, rot: -0.06 });
     P.tag('TRIBUTE', 780, 1000, lt, t.tribute - a8, { bg: G.ink, size: 40, rot: 0.05 });
     P.grain(); P.border();
@@ -318,11 +320,11 @@ export function buildA(add, cue) {
   add({ id: 'a9-nawab', at: a9, cam: [500, 1000], zoom: 0.06, note: 'navy column + orange pennants slide in from the left, NAWAB OF ARCOT', draw: (lt) => {
     P.bg(lt, { bands: [G.sky1, G.sky2, G.sky3], sun: [820, 520, 160], horizon: 1000 });
     ghats(860, lt, 1, { cols: ['#6E8F8A', '#4F7570'] });
+    rfort(860 + sl(lt, 0.15, 0.5, 500), 1060, 0.45);
     paddy(1180, lt, lt * 120);
     const dx = sl(lt, 0, 0.55, -900) + lt * 70;
     for (let i = 0; i < 5; i++) pennant(dx + 60 + i * 190, 1060 - (i % 2) * 30, 520, lt + i);
     for (let i = 0; i < 7; i++) P.person(dx - 40 + i * 150, 1300 + (i % 2) * 20, 0.95, { col: G.navy, hat: 'cap', pose: 'march', t: lt + i * 0.13, gun: i % 2 === 1 });
-    rfort(1020 + sl(lt, 0.15, 0.5, 500), 1200, 0.55);
     P.tag('NAWAB OF ARCOT', 480, 300, lt, t.nawab - a9, { bg: G.navy, size: 56 });
     P.grain(); P.border();
   } });
@@ -374,7 +376,7 @@ export function buildA(add, cue) {
     for (let i = 0; i < 16; i++) {
       const p = clamp((lt - g * 0.3 - i * 0.05) * 0.75 + rnd(i) * 0.1), u = p;
       const x = lerp(220, 1000, u) + (rnd(i + 4) - 0.5) * 80, y = lerp(700, 1300, u * u * 0.4 + u * 0.6) + (rnd(i + 8) - 0.5) * 60;
-      if (p > 0) P.person(x, y, 0.45 + u * 0.35, { col: PULI, hat: i % 3 ? 'none' : 'turban', hatCol: G.cream, pose: 'march', t: lt * 1.4 + i, spear: true });
+      if (p > 0) P.person(x, y, 0.6 + u * 0.5, { col: PULI, hat: i % 3 ? 'none' : 'turban', hatCol: G.cream, pose: 'march', t: lt * 1.4 + i, spear: true });
     }
     // dust behind them
     mist(600, 1100, lt, { n: 10, spread: 700, len: -120, a: 0.25, col: G.sand, speed: 0.6 });
@@ -390,13 +392,13 @@ export function buildA(add, cue) {
     const hk = clamp((lt - (t.hills - a13) + 0.15) / 0.6);
     ghats(780, lt, hk);
     ctx.fillStyle = '#5C6B3E'; ctx.fillRect(-300, 1160, W + 600, 900);
-    paddy(1300, lt, lt * 50);
-    [[200, 0], [540, 0.18], [880, 0.36]].forEach(([x, d0], i) => {
+    paddy(1330, lt, lt * 50);
+    [[190, 0], [540, 0.18], [890, 0.36]].forEach(([x, d0], i) => {
       const k = P.pop(lt, 0.1 + d0, 0.4);
       if (k <= 0) return;
-      ctx.save(); ctx.translate(x, 1200); ctx.scale(k, k); rfort(0, 0, 0.42, i === 1 ? G.laterite : P.mix(G.laterite, G.lateriteDk, 0.3)); ctx.restore();
+      ctx.save(); ctx.translate(x, i === 1 ? 1200 : 1240); ctx.scale(k, k); rfort(0, 0, i === 1 ? 0.5 : 0.44, i === 1 ? G.laterite : P.mix(G.laterite, G.lateriteDk, 0.3)); ctx.restore();
     });
-    for (let i = 0; i < 4; i++) palmyra(((i * 330 + 120 - lt * 60) % 1400 + 1400) % 1400 - 150, 1480, 0.6, lt);
+    for (const x of [40, 1040]) palmyra(x - lt * 40, 1580, 0.8, lt);
     P.tag('c.1755', 540, 300, lt, -1, { bg: PULI, size: 50 });
     P.grain(); P.border();
   } });

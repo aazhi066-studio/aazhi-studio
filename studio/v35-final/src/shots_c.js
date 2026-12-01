@@ -426,7 +426,7 @@ export function buildC(add, cue) {
   cue(tFight, 'drum', { gain: 0.55 }); cue(tFight + 0.4, 'drum', { gain: 0.5 }); cue(tFight + 0.3, 'swell', { gain: 0.35, dur: 0.8 }); cue(t1767, 'pop', { gain: 0.6 });
 
   // 10 ── FAR: the road again, years pass (sun sinks fast), he walks away smaller ─────────────────────────────────
-  S('c_far', tFar, { cam: [540, 940], zoom: -0.05, note: 'the long road again, camera pulls back, sun sinks fast (years passing), green figure walks away smaller' }, (lt, d) => {
+  S('c_far', tFar, { cam: [540, 1100], zoom: 0.05, note: 'the long road again, camera pulls back, sun sinks fast (years passing), green figure walks away smaller' }, (lt, d) => {
     const k = clamp(lt / d);
     P.bg(lt, { bands: [P.mix(DUSK[0], '#6E3A48', k), P.mix(DUSK[1], '#4A2A4E', k), P.mix(DUSK[2], '#2A1830', k)], sun: [540, lerp(760, 960, k), 150], sunCol: P.mix(G.sun, G.orange, k) });
     P.hills(880, P.mix(GHAT[1], '#2A3040', k), 1.7, 90); P.hills(940, P.mix(GHAT[2], '#1E2430', k), 4.4, 50);
@@ -515,7 +515,7 @@ export function buildC(add, cue) {
   for (const q of Q) { cue(q[4], 'slam', { gain: 0.7 }); cue(q[4] + 0.02, 'drum', { gain: 0.4 }); }
 
   // 16 ── TELL ME BELOW: bands shrink up, a gold painted arrow points down to the captions ──────────────────────
-  S('c_below', tTell, { cam: [540, 700], zoom: 0.06, note: 'three answer bands stacked small at the top with tiny icons, gold painted arrow draws down to the captions on "below" and bobs' }, (lt, d) => {
+  S('c_below', tTell, { cam: [540, 700], zoom: 0.06, note: 'three answer bands stacked small at the top, spinning gold link, gold painted arrow draws down to the captions on "below" and bobs' }, (lt, d) => {
     P.bg(lt, { bands: ['#1E1222', PLUM, PLUM2], sun: null });
     Q.forEach(([txt, bc, fc], i) => {
       const k = P.inn(lt, i * 0.06, 0.35), y = 260 + i * 170, x = 540 + (1 - k) * 1100 * (i % 2 ? 1 : -1);
@@ -536,6 +536,7 @@ export function buildC(add, cue) {
     for (let i = 0; i < 14; i++) { const y = 200 + i * 90, x = ((i * 330 + lt * 2400) % 1800) - 400; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 260, y); ctx.stroke(); }
     ctx.restore();
     const k = eo(clamp(lt / 0.75)), y = 880, amp = (1 - k) * 260;
+    glow(540, y, 700, 0.5, '233,178,60'); ctx.save(); ctx.globalAlpha = 0.18; ctx.fillStyle = G.cream; ctx.fillRect(-300, y - 150, W + 600, 300); ctx.restore();
     const wav = (dir) => (u) => Math.sin(u * 9 - lt * 22 * dir) * amp * u;
     chain(-120, y + 60, lerp(-300, 495, k), y, 1.5, { sag: 30 * k, wav: (u) => wav(1)(u) });
     chain(W + 120, y + 60, lerp(W + 300, 585, k), y, 1.5, { sag: 30 * k, wav: (u) => wav(-1)(u) });

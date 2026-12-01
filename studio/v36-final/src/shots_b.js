@@ -110,7 +110,7 @@ function glow(x, y, r, a, col = LAMP) {
 }
 function lantern(x, y, s, lt, i = 0) {
   const sw = Math.sin(lt * 5 + i) * 0.18;
-  glow(x, y + 30 * s, 150 * s, 0.55 + 0.15 * Math.sin(lt * 13 + i * 2));
+  glow(x, y + 40 * s, 90 * s, 0.45 + 0.15 * Math.sin(lt * 13 + i * 2));
   ctx.save(); ctx.translate(x, y); ctx.rotate(sw); ctx.scale(s, s);
   ctx.strokeStyle = G.ink; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 16); ctx.stroke();
   ctx.fillStyle = G.ink; ctx.fillRect(-20, 14, 40, 10); ctx.fillRect(-20, 66, 40, 10);
@@ -205,7 +205,7 @@ export function buildB(add, cue) {
       }
       // lanterns coming
       for (let i = 0; i < 4; i++) {
-        const u = clamp(0.1 + lt * 0.32 + i * 0.06), uu = u * u, x = lerp(540, 540 + (i - 1.5) * 170, uu), y = lerp(915, 1420, uu), s = lerp(0.12, 0.55, uu);
+        const u = clamp(0.3 + lt * 0.42 + i * 0.07), uu = u * u, x = lerp(540, 540 + (i - 1.5) * 170, uu), y = lerp(915, 1420, uu), s = lerp(0.12, 0.55, uu);
         P.person(x, y, s, { col: G.navy, hat: 'cap', pose: 'march', t: lt + i * 0.2 });
         lantern(x + 50 * s, y - 170 * s, s, lt, i);
       }
@@ -231,8 +231,8 @@ export function buildB(add, cue) {
     const head = lerp(1300, 140, eo(clamp(lt / 1.0)));
     for (let i = 0; i < 5; i++) {
       const x = head + i * 230; ctx.save(); ctx.globalAlpha = 0.35; ctx.fillStyle = '#0C0812'; ctx.beginPath(); ctx.ellipse(x + 160, 1440, 190, 20, 0, 0, TAU); ctx.fill(); ctx.restore();
-      police(x, 1440, 0.95, lt, i);
     }
+    for (let i = 0; i < 5; i++) police(head + i * 230, 1440, 0.95, lt, i);
     P.tag('ARREST', 560, 420, lt, yAr, { bg: G.crimson, size: 96, rot: -0.06 });
     P.vignette(0.45); P.grain(); P.border();
   } });
@@ -247,11 +247,11 @@ export function buildB(add, cue) {
       P.bg(lt, { bands: NIGHTB, sun: null });
       const g = ctx.createLinearGradient(0, 0, W, 0); g.addColorStop(0, 'rgba(14,22,40,0)'); g.addColorStop(1, 'rgba(244,160,120,0.55)');
       ctx.fillStyle = g; ctx.fillRect(-300, -300, W + 600, 1300);
+      P.hills(980, '#0E1628', 4, 50);
       ctx.fillStyle = '#1C2540'; ctx.fillRect(-300, 960, W + 600, H);
       ctx.fillStyle = '#4A3E5C'; ctx.beginPath(); ctx.moveTo(620, 960); ctx.lineTo(W + 300, 960); ctx.lineTo(W + 300, H); ctx.lineTo(560, H); ctx.closePath(); ctx.fill();
       ctx.save(); ctx.strokeStyle = G.cream; ctx.lineWidth = 16; ctx.setLineDash([46, 34]); ctx.lineDashOffset = -lt * 80;
       ctx.globalAlpha = 0.75 + 0.25 * Math.sin(lt * 9); ctx.beginPath(); ctx.moveTo(620, 960); ctx.lineTo(560, H); ctx.stroke(); ctx.restore();
-      ctx.fillStyle = '#0E1628'; P.hills(980, '#0E1628', 4, 50);
       const x = lerp(220, 860, eio(clamp((lt + 0.05) / 0.85)));
       ctx.save(); ctx.globalAlpha = 0.4; ctx.fillStyle = '#0A0F1C'; ctx.beginPath(); ctx.ellipse(x, 1440, 90, 16, 0, 0, TAU); ctx.fill(); ctx.restore();
       bh(x, 1440, 1.05, lt * 1.4, { pose: 'march' });
@@ -429,12 +429,12 @@ export function buildB(add, cue) {
       if (lt < tc) { const u = lt / tc; cx = lerp(560, 600, u); cy = lerp(250, 1290, u * u); cr = lt * 14; }
       else { const v = lt - tc; cx = 600 + v * 360 * Math.exp(-v * 0.6); cy = 1290 - Math.abs(Math.sin(v * 9)) * 160 * Math.exp(-v * 4); cr = 4.9 + v * 9; }
       ctx.save(); ctx.globalAlpha = 0.35; ctx.fillStyle = '#2A0E14'; ctx.beginPath(); ctx.ellipse(cx, 1330, 50, 10, 0, 0, TAU); ctx.fill(); ctx.restore();
-      coconut(cx, cy, 46, cr);
+      coconut(cx, cy, 60, cr);
       // turban
       const tt = 0.62; let ux, uy, ur;
       if (lt < tt) { const u = lt / tt; ux = lerp(380, 400, u); uy = lerp(120, 1300, u * u); ur = u * 3.2; }
       else { const v = lt - tt; ux = 400 - v * 60 * Math.exp(-v * 2); uy = 1300 - Math.abs(Math.sin(v * 7)) * 50 * Math.exp(-v * 5); ur = 3.2 + Math.sin(v * 6) * 0.1 * Math.exp(-v * 3); }
-      turban(ux, uy, 1.15, ur);
+      turban(ux, uy, 1.7, ur);
       if (lt > tc) dust(600, 1330, 60, 0.6 * (1 - clamp((lt - tc) / 0.5)), 3);
       if (lt > tt) dust(400, 1330, 70, 0.6 * (1 - clamp((lt - tt) / 0.5)), 7);
       P.burst(560, 760, lt, 0, { col: G.crimson, r: 620, n: 16 }); P.burst(560, 760, lt, 0.06, { col: G.orange, r: 380, n: 12 });

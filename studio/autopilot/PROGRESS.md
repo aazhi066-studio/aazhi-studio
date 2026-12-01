@@ -1,3 +1,4 @@
+heartbeat: 2026-12-01T20:23Z (run 20:08 UTC 1 Dec: v36 shots A/B/C merged, check OK; QA next; lock TAKEN)
 heartbeat: 2026-12-01T20:52Z (run 20:08 UTC 1 Dec: v36 desc/pinned + pre-v36 Windsor check done; 3 shot workers running; lock TAKEN)
 heartbeat: 2026-12-01T20:40Z (run 20:08 UTC 1 Dec: v36 Thoothukudi Bharathi script+voice (60.9 s) + ART.md done; shot workers starting; lock TAKEN)
 heartbeat: 2026-12-01T20:11Z (run 20:08 UTC 1 Dec: v36 AAZHI 38 #4 Thoothukudi production; lock TAKEN)

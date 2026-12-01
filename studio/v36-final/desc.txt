@@ -1,24 +1,24 @@
-Did a captured rebel really vanish from a temple?
+Did a temple elephant really kill the poet Bharathi?
 
-AAZHI 38 | The Tamil Nadu Journey, stop 3 of 38: Tenkasi district. Puli Thevar was the chief (palayakkarar) of Nerkattumseval, today in Tenkasi district. He refused to pay tribute to the Nawab of Arcot and the East India Company, and from about 1755 he resisted them from his forts at the foot of the Western Ghats. The Company sent its commander Yusuf Khan with heavy guns. Accounts say that in May 1761, after about two months of bombardment, his forts fell. Here the record breaks. A well-known legend says he was led away in chains and asked to pray at the Sankarankovil temple; the guards waited outside, and inside only his broken chains were found. Other accounts say he simply escaped, or that he was caught and hanged. Another says he came back, held out until about 1767, and died in exile. No verified record tells us how he died. Miracle, escape, or the hangman? Next stop: Thoothukudi.
+AAZHI 38 | The Tamil Nadu Journey, stop 4 of 38: Thoothukudi district. Subramania Bharathi was born on 11 December 1882 in Ettayapuram, today in Thoothukudi district. His fiery patriotic songs and writing against British rule put him in danger of arrest, and in 1908 he went to French-ruled Pondicherry, where he stayed for about ten years. He came back to British India in 1918 and lived in poverty. In Madras (Chennai) he often visited the Parthasarathy temple in Triplicane and fed its elephant. In 1921 the elephant attacked him; accounts say it happened when he offered it a coconut, and that a friend pulled him away alive. He seemed to recover, but his health got worse and he died in September 1921, aged 38. Was it the elephant's blow, or a later illness? Accounts differ. Even his funeral is argued about: most accounts say only about a dozen to fourteen people came. Next stop: Virudhunagar.
 
 SOURCES AND PROOF
-1. Puli Thevar (Wikipedia) https://en.wikipedia.org/wiki/Puli_Thevar
-   Supports: Puli Thevar as palayakkarar of Nerkattumseval, his refusal to pay tribute and his resistance to the Nawab of Arcot and the East India Company from the 1750s, Yusuf Khan's campaign and the fall of his forts in 1761, the Sankarankovil escape legend, and the differing accounts of his end (dates given up to 1767).
-2. The First Polygar War (1752-1767) (Heritage Tamil) https://heritagetamil.in/the-first-polygar-war-1752-1767/
-   Supports: the fall of Nerkattumseval on 16 May 1761 after about two months of bombardment by Yusuf Khan, his later return and the competing accounts (escape, hanging, exile).
-3. Sankarankovil (Wikipedia) https://en.wikipedia.org/wiki/Sankarankoil
-   Supports: the Sankarankovil temple and town in Tenkasi district, and the local tradition linking Puli Thevar's disappearance to the temple.
-4. Maruthanayagam Pillai / Yusuf Khan (Wikipedia) https://en.wikipedia.org/wiki/Maruthanayagam
-   Supports: Yusuf Khan as the commander used by the Company and the Nawab against the southern palayakkarars, including Puli Thevar, in the early 1760s.
+1. Subramania Bharati (Wikipedia) https://en.wikipedia.org/wiki/Subramania_Bharati
+   Supports: birth in Ettayapuram in 1882, his move to French Pondicherry in 1908 to escape arrest and return in 1918, poverty in his last years, the Parthasarathy temple elephant (named Lavanya in some accounts) that attacked him in 1921, the rescue, his death in September 1921, and the small funeral.
+2. Subramania Bharati (Encyclopaedia Britannica) https://www.britannica.com/biography/Subrahmanya-C-Bharati
+   Supports: his life as a poet and nationalist, his years in Pondicherry, and his death in Madras in 1921, which Britannica links to injuries from a temple elephant.
+3. "The last days of Bharathi, the reformist poet" (DT Next, 12 Sept 2021) https://www.dtnext.in/news/tamilnadu/the-last-days-of-bharathi-the-reformist-poet
+   Supports: the elephant incident, a friend carrying him out, his decline after the attack, and the report that only about a dozen people attended his funeral.
+4. "Bharati's death certificate says he passed away on September 12" (DT Next) https://www.dtnext.in/amp/story/news/chennai/bharatis-death-certificate-says-he-passed-away-on-september-12
+   Supports: that even the date of his death is debated (11 vs 12 September 1921).
 
 WHAT IS ILLUSTRATION
-Everything on screen is a gouache travel-poster illustration. Puli Thevar, Yusuf Khan, the guards and the fighters are faceless silhouettes; nobody knows exactly what they looked like and no portrait is used. Forts, cannons, the temple tower and the chains are simplified drawings, not real plans; the temple is shown only as a plain silhouette. The gold chain link is a symbol. The hanging is shown only as an empty noose, because it is one disputed account. No quotes are invented. The Tamil Nadu district map is drawn from real boundary data (district boundaries: Survey of India derived, soi-geojson); it is not for legal or administrative use.
+Everything on screen is a gouache travel-poster illustration. Bharathi, his friend, the police and the mourners are faceless silhouettes; no portrait or likeness is used. The elephant, the temple tower, the streets of Pondicherry and Madras and the room are simplified drawings; the temple is shown only as a plain silhouette. The coconut is a symbol taken from the accounts of the attack. The song sheets are blank: no real poem text is shown. No quotes are invented. The attack is not shown, only suggested. The Tamil Nadu district map is drawn from real boundary data (district boundaries: Survey of India derived, soi-geojson); it is not for legal or administrative use.
 
 WHAT IS UNCERTAIN
-- The chains-in-the-temple story is LEGEND (local tradition), not a verified record.
-- His death is disputed: escape, capture and hanging, or return and death in exile (around 1767) are all told; no verified record settles it.
-- The start of his resistance (given around 1750-1755) and the length of the 1761 siege vary between accounts.
-- Exactly which forts fell when, and the size of the forces, differ between sources.
+- The cause of death is disputed: some sources link it directly to the elephant's injuries, others to an illness weeks later (his health had declined after the attack).
+- The month of the attack (June or July 1921) and the friend's name differ between accounts.
+- His death date is given as 11 September 1921, but his death certificate reportedly records 1 am on 12 September.
+- The funeral count (about 12 to 14 people, or some say about 20) comes from later accounts, not an official record.
 
-#shorts #aazhi38 #tamilnadu38 #tenkasi #pulithevar #sankarankovil #nerkattumseval #tamilhistory #polygarwar #aazhi
+#shorts #aazhi38 #tamilnadu38 #thoothukudi #bharathiyar #subramaniabharathi #ettayapuram #tamilhistory #tamilpoet #aazhi

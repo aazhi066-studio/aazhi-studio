@@ -1,24 +1,24 @@
-Would you have joined the crowd?
+Did a captured rebel really vanish from a temple?
 
-AAZHI 38 | The Tamil Nadu Journey, stop 2 of 38: Tirunelveli district. In March 1908, the British arrested V. O. Chidambaram Pillai (V.O.C.), the man who had launched Indian-owned (Swadeshi) steamships from Tuticorin to compete with British shipping lines, together with Subramania Siva. Tirunelveli exploded: shops and schools shut, and contemporary reports say crowds looted and burned the municipal office, the post office and a police station. Police opened fire; records count four dead. Then came the hidden cost: more than 300 extra 'punitive' police were posted for months and the townspeople were made to pay a punitive tax. V.O.C. was sentenced to two life terms of transportation (about 40 years); on appeal it was cut, to six years by the account given in the British Parliament in 1912. Accounts say that in Coimbatore jail he was yoked to an oil press like a bullock. His shipping company was wound up and its ships sold off. British records called it a riot; Tirunelveli now remembers it every March as the Tirunelveli Uprising. Was the fire worth it? Next stop: Tenkasi.
+AAZHI 38 | The Tamil Nadu Journey, stop 3 of 38: Tenkasi district. Puli Thevar was the chief (palayakkarar) of Nerkattumseval, today in Tenkasi district. He refused to pay tribute to the Nawab of Arcot and the East India Company, and from about 1755 he resisted them from his forts at the foot of the Western Ghats. The Company sent its commander Yusuf Khan with heavy guns. Accounts say that in May 1761, after about two months of bombardment, his forts fell. Here the record breaks. A well-known legend says he was led away in chains and asked to pray at the Sankarankovil temple; the guards waited outside, and inside only his broken chains were found. Other accounts say he simply escaped, or that he was caught and hanged. Another says he came back, held out until about 1767, and died in exile. No verified record tells us how he died. Miracle, escape, or the hangman? Next stop: Thoothukudi.
 
 SOURCES AND PROOF
-1. Tinnevely riot of 1908 (Wikipedia) https://en.wikipedia.org/wiki/Tinnevely_riot_of_1908
-   Supports: the March 1908 riot after the arrests of V. O. Chidambaram Pillai and Subramania Siva, the burning of the municipal, post and police offices, the police firing and four deaths, the punitive police force (300+ for six months) and punitive tax, and the 27 people convicted.
-2. V. O. Chidambaram Pillai (Wikipedia) https://en.wikipedia.org/wiki/V._O._Chidambaram_Pillai
-   Supports: the Swadeshi Steam Navigation Company at Tuticorin against British India Steam Navigation, the 1908 arrest and sedition trial, the two life sentences reduced on appeal, his time in Coimbatore Central Prison (oil press), and the liquidation of his company.
-3. UK Parliament, House of Commons debate "Rioting at Tinnevelly", 17 March 1908 https://api.parliament.uk/historic-hansard/commons/1908/mar/17/rioting-at-tinnevelly
-   Supports: contemporary British report that public offices were looted and burnt and that police fired on the crowd.
-4. UK Parliament, House of Commons "Prison Treatment (India)", 7 March 1912 https://api.parliament.uk/historic-hansard/commons/1912/mar/07/prison-treatment-india
-   Supports: the Madras High Court reduced Chidambaram Pillai's sentence to six years' transportation, served in an Indian jail.
+1. Puli Thevar (Wikipedia) https://en.wikipedia.org/wiki/Puli_Thevar
+   Supports: Puli Thevar as palayakkarar of Nerkattumseval, his refusal to pay tribute and his resistance to the Nawab of Arcot and the East India Company from the 1750s, Yusuf Khan's campaign and the fall of his forts in 1761, the Sankarankovil escape legend, and the differing accounts of his end (dates given up to 1767).
+2. The First Polygar War (1752-1767) (Heritage Tamil) https://heritagetamil.in/the-first-polygar-war-1752-1767/
+   Supports: the fall of Nerkattumseval on 16 May 1761 after about two months of bombardment by Yusuf Khan, his later return and the competing accounts (escape, hanging, exile).
+3. Sankarankovil (Wikipedia) https://en.wikipedia.org/wiki/Sankarankoil
+   Supports: the Sankarankovil temple and town in Tenkasi district, and the local tradition linking Puli Thevar's disappearance to the temple.
+4. Maruthanayagam Pillai / Yusuf Khan (Wikipedia) https://en.wikipedia.org/wiki/Maruthanayagam
+   Supports: Yusuf Khan as the commander used by the Company and the Nawab against the southern palayakkarars, including Puli Thevar, in the early 1760s.
 
 WHAT IS ILLUSTRATION
-Everything on screen is a gouache travel-poster illustration. V.O.C., Subramania Siva, the police, the judge and the crowd are faceless silhouettes; no portrait or likeness is used. The town buildings, ships, courtroom, jail and oil press are simplified drawings, not the real buildings. The four pairs of empty sandals stand for the four people who died; no one is shown being shot. The glowing ember is a symbol linking the scenes. No quotes are invented. The Tamil Nadu district map is drawn from real boundary data (district boundaries: Survey of India derived, soi-geojson); it is not for legal or administrative use.
+Everything on screen is a gouache travel-poster illustration. Puli Thevar, Yusuf Khan, the guards and the fighters are faceless silhouettes; nobody knows exactly what they looked like and no portrait is used. Forts, cannons, the temple tower and the chains are simplified drawings, not real plans; the temple is shown only as a plain silhouette. The gold chain link is a symbol. The hanging is shown only as an empty noose, because it is one disputed account. No quotes are invented. The Tamil Nadu district map is drawn from real boundary data (district boundaries: Survey of India derived, soi-geojson); it is not for legal or administrative use.
 
 WHAT IS UNCERTAIN
-- The exact day of the riot (13 March is commemorated; British reports in Parliament were from 17 March) and the details of what was burned vary between accounts; casualty figures differ in some retellings (four is the usual count).
-- The sentence details vary: two life sentences (about 40 years) at first; on appeal described as six years' transportation in 1912 parliamentary records, and as shorter imprisonment plus exile in other summaries. His release year is usually given as 1912.
-- The oil press story comes from accounts of his jail treatment; how long and how often it happened is not documented in detail.
-- Whether to call it a riot or an uprising is a matter of viewpoint: British records say riot, Tirunelveli commemorates it as an uprising.
+- The chains-in-the-temple story is LEGEND (local tradition), not a verified record.
+- His death is disputed: escape, capture and hanging, or return and death in exile (around 1767) are all told; no verified record settles it.
+- The start of his resistance (given around 1750-1755) and the length of the 1761 siege vary between accounts.
+- Exactly which forts fell when, and the size of the forces, differ between sources.
 
-#shorts #aazhi38 #tamilnadu38 #tirunelveli #voc #vochidambarampillai #swadeshi #tamilhistory #freedomstruggle #1908 #aazhi
+#shorts #aazhi38 #tamilnadu38 #tenkasi #pulithevar #sankarankovil #nerkattumseval #tamilhistory #polygarwar #aazhi

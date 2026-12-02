@@ -1,0 +1,61 @@
+{
+ "title": "Little Japan's Secret: Who Really Made the Matches? | Virudhunagar | AAZHI 38 #5 #shorts",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead": 0.15,
+ "outro": 0.6,
+ "music": "gen:frost",
+ "music_seed": 47129,
+ "lines": [
+  {
+   "text": "For decades, children packed the matches that lit India.",
+   "caps": "for *decades | *children | packed the *matches | that lit *India",
+   "gap": 0.5
+  },
+  {
+   "text": "This is Aazhi thirty eight: one story from every district of Tamil Nadu.",
+   "caps": "this is *AAZHI 38 | one story | from *every district | of *Tamil Nadu",
+   "gap": 0.4
+  },
+  {
+   "text": "Stop five: Virudhunagar.",
+   "caps": "stop *five | *Virudhunagar",
+   "gap": 0.5
+  },
+  {
+   "text": "In 1922, two young cousins from Sivakasi went to Calcutta, to learn how matches are made.",
+   "caps": "in *1922 | two young *cousins | from *Sivakasi | went to *Calcutta | to learn | how *matches | are made",
+   "gap": 0.45
+  },
+  {
+   "text": "They came home, and built factories in the hot, dry town.",
+   "caps": "they came *home | and built *factories | in the *hot, dry | town",
+   "gap": 0.45
+  },
+  {
+   "text": "Matches, then fireworks. Sivakasi got a nickname: Little Japan.",
+   "caps": "*matches | then *fireworks | a nickname | *Little Japan",
+   "gap": 0.5
+  },
+  {
+   "text": "But the work was tiny and fast, and reports found children doing much of it.",
+   "caps": "but the work | was *tiny | and *fast | reports found | *children | doing much of it",
+   "gap": 0.5
+  },
+  {
+   "text": "In 1996, India's Supreme Court ordered twenty thousand rupees for each child employed against the law.",
+   "caps": "in *1996 | India's *Supreme Court | ordered | *Rs 20,000 | for *each child | employed | *against the law",
+   "gap": 0.5
+  },
+  {
+   "text": "Five districts painted. Thirty three to go. Next stop: Ramanathapuram.",
+   "caps": "five districts | *painted | *33 | to go | next stop | *Ramanathapuram",
+   "gap": 0.4
+  },
+  {
+   "text": "Who pays for a lost childhood? Tell me below. Watch again, and count the hands.",
+   "caps": "who *pays | for a *lost childhood? | tell me *below | watch *again | and count | the *hands",
+   "gap": 0.3
+  }
+ ]
+}

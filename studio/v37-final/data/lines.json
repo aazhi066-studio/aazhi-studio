@@ -1,0 +1,75 @@
+{
+ "duration": 49.519,
+ "lines": [
+  {
+   "text": "For decades, children packed the matches that lit India.",
+   "caps": "for *decades | *children | packed the *matches | that lit *India",
+   "start": 0.15,
+   "end": 3.498,
+   "i": 0
+  },
+  {
+   "text": "This is Aazhi thirty eight: one story from every district of Tamil Nadu.",
+   "caps": "this is *AAZHI 38 | one story | from *every district | of *Tamil Nadu",
+   "start": 3.998,
+   "end": 8.429,
+   "i": 1
+  },
+  {
+   "text": "Stop five: Virudhunagar.",
+   "caps": "stop *five | *Virudhunagar",
+   "start": 8.829,
+   "end": 10.33,
+   "i": 2
+  },
+  {
+   "text": "In 1922, two young cousins from Sivakasi went to Calcutta, to learn how matches are made.",
+   "caps": "in *1922 | two young *cousins | from *Sivakasi | went to *Calcutta | to learn | how *matches | are made",
+   "start": 10.83,
+   "end": 17.213,
+   "i": 3
+  },
+  {
+   "text": "They came home, and built factories in the hot, dry town.",
+   "caps": "they came *home | and built *factories | in the *hot, dry | town",
+   "start": 17.663,
+   "end": 21.076,
+   "i": 4
+  },
+  {
+   "text": "Matches, then fireworks. Sivakasi got a nickname: Little Japan.",
+   "caps": "*matches | then *fireworks | a nickname | *Little Japan",
+   "start": 21.526,
+   "end": 25.803,
+   "i": 5
+  },
+  {
+   "text": "But the work was tiny and fast, and reports found children doing much of it.",
+   "caps": "but the work | was *tiny | and *fast | reports found | *children | doing much of it",
+   "start": 26.303,
+   "end": 30.727,
+   "i": 6
+  },
+  {
+   "text": "In 1996, India's Supreme Court ordered twenty thousand rupees for each child employed against the law.",
+   "caps": "in *1996 | India's *Supreme Court | ordered | *Rs 20,000 | for *each child | employed | *against the law",
+   "start": 31.227,
+   "end": 38.332,
+   "i": 7
+  },
+  {
+   "text": "Five districts painted. Thirty three to go. Next stop: Ramanathapuram.",
+   "caps": "five districts | *painted | *33 | to go | next stop | *Ramanathapuram",
+   "start": 38.832,
+   "end": 43.519,
+   "i": 8
+  },
+  {
+   "text": "Who pays for a lost childhood? Tell me below. Watch again, and count the hands.",
+   "caps": "who *pays | for a *lost childhood? | tell me *below | watch *again | and count | the *hands",
+   "start": 43.919,
+   "end": 48.619,
+   "i": 9
+  }
+ ]
+}

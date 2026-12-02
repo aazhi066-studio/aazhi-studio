@@ -144,7 +144,7 @@ export function buildA(add, cue) {
     // the opening: hot white light beyond (only visible before the slam)
     const ex = 540, ey = 1180, y0 = 240, y1 = 1410;
     ctx.fillStyle = '#FFF8E6'; ctx.fillRect(150, y0, 780, y1 - y0);
-    const k = clamp(lt / SLAM), th = (Math.PI / 2) * 0.86 * (1 - k * k);
+    const k = clamp(lt / SLAM), th = (Math.PI / 2) * 0.5 * (1 - k * k);
     bigDoor(150, y0, y1, 390, th, -1, ex, ey);
     bigDoor(930, y0, y1, 390, th, 1, ex, ey);
     // light leaks through the seam and under the doors after the slam, fading

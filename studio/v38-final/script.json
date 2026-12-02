@@ -1,0 +1,61 @@
+{
+ "title": "The Boy King Who Never Left a British Fort | Ramanathapuram | AAZHI 38 #6 #shorts",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead": 0.15,
+ "outro": 0.6,
+ "music": "gen:tide",
+ "music_seed": 38641,
+ "lines": [
+  {
+   "text": "This king went into a British fort. He never came out.",
+   "caps": "this *king | went into | a *British fort | he *never | came out",
+   "gap": 0.5
+  },
+  {
+   "text": "This is Aazhi thirty eight: one story from every district of Tamil Nadu.",
+   "caps": "this is *AAZHI 38 | one story | from *every district | of *Tamil Nadu",
+   "gap": 0.4
+  },
+  {
+   "text": "Stop six: Ramanathapuram.",
+   "caps": "stop *six | *Ramanathapuram",
+   "gap": 0.5
+  },
+  {
+   "text": "Muthuramalinga Sethupathi was made king of Ramnad as a small child.",
+   "caps": "*Muthuramalinga | *Sethupathi | was made *king | of *Ramnad | as a *small child",
+   "gap": 0.45
+  },
+  {
+   "text": "In 1772, the Nawab of Arcot and Company troops took his fort, and took the boy.",
+   "caps": "in *1772 | the *Nawab of Arcot | and *Company troops | took his *fort | and took | the *boy",
+   "gap": 0.5
+  },
+  {
+   "text": "Freed in 1781, he ruled again, and clashed with the Company.",
+   "caps": "*freed | in *1781 | he ruled *again | and *clashed | with the *Company",
+   "gap": 0.5
+  },
+  {
+   "text": "In 1795, they arrested him again, and locked him in Fort Saint George, in Madras.",
+   "caps": "in *1795 | they *arrested him | *again | locked him in | *Fort St George | in *Madras",
+   "gap": 0.5
+  },
+  {
+   "text": "He died there, a prisoner. In 1801, or 1809? Records disagree.",
+   "caps": "he *died there | a *prisoner | in *1801 | or *1809? | records *disagree",
+   "gap": 0.5
+  },
+  {
+   "text": "Six districts painted. Thirty two to go. Next stop: Sivaganga.",
+   "caps": "six districts | *painted | *32 | to go | next stop | *Sivaganga",
+   "gap": 0.4
+  },
+  {
+   "text": "Rebel, or just in the way? Tell me below. Watch again, and watch the gate.",
+   "caps": "*rebel | or just | *in the way? | tell me *below | watch *again | and watch | the *gate",
+   "gap": 0.3
+  }
+ ]
+}

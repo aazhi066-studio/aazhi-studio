@@ -1,0 +1,75 @@
+{
+ "duration": 49.484,
+ "lines": [
+  {
+   "text": "This king went into a British fort. He never came out.",
+   "caps": "this *king | went into | a *British fort | he *never | came out",
+   "start": 0.15,
+   "end": 3.199,
+   "i": 0
+  },
+  {
+   "text": "This is Aazhi thirty eight: one story from every district of Tamil Nadu.",
+   "caps": "this is *AAZHI 38 | one story | from *every district | of *Tamil Nadu",
+   "start": 3.699,
+   "end": 8.129,
+   "i": 1
+  },
+  {
+   "text": "Stop six: Ramanathapuram.",
+   "caps": "stop *six | *Ramanathapuram",
+   "start": 8.529,
+   "end": 10.176,
+   "i": 2
+  },
+  {
+   "text": "Muthuramalinga Sethupathi was made king of Ramnad as a small child.",
+   "caps": "*Muthuramalinga | *Sethupathi | was made *king | of *Ramnad | as a *small child",
+   "start": 10.676,
+   "end": 15.076,
+   "i": 3
+  },
+  {
+   "text": "In 1772, the Nawab of Arcot and Company troops took his fort, and took the boy.",
+   "caps": "in *1772 | the *Nawab of Arcot | and *Company troops | took his *fort | and took | the *boy",
+   "start": 15.526,
+   "end": 21.494,
+   "i": 4
+  },
+  {
+   "text": "Freed in 1781, he ruled again, and clashed with the Company.",
+   "caps": "*freed | in *1781 | he ruled *again | and *clashed | with the *Company",
+   "start": 21.994,
+   "end": 26.43,
+   "i": 5
+  },
+  {
+   "text": "In 1795, they arrested him again, and locked him in Fort Saint George, in Madras.",
+   "caps": "in *1795 | they *arrested him | *again | locked him in | *Fort St George | in *Madras",
+   "start": 26.93,
+   "end": 33.071,
+   "i": 6
+  },
+  {
+   "text": "He died there, a prisoner. In 1801, or 1809? Records disagree.",
+   "caps": "he *died there | a *prisoner | in *1801 | or *1809? | records *disagree",
+   "start": 33.571,
+   "end": 38.921,
+   "i": 7
+  },
+  {
+   "text": "Six districts painted. Thirty two to go. Next stop: Sivaganga.",
+   "caps": "six districts | *painted | *32 | to go | next stop | *Sivaganga",
+   "start": 39.421,
+   "end": 43.702,
+   "i": 8
+  },
+  {
+   "text": "Rebel, or just in the way? Tell me below. Watch again, and watch the gate.",
+   "caps": "*rebel | or just | *in the way? | tell me *below | watch *again | and watch | the *gate",
+   "start": 44.102,
+   "end": 48.584,
+   "i": 9
+  }
+ ]
+}

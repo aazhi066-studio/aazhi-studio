@@ -61,7 +61,7 @@ function flatDoor(x, y, w, h, o = {}) {
 }
 // one big door in fake 3D: hinge edge at screen x hx (z=0), door width dw, open angle th (0 = shut), eye centre (ex, ey).
 // y0/y1 = top/bottom of the door at z = 0. side = -1 left door (opens to the left), +1 right door.
-function bigDoor(hx, y0, y1, dw, th, side, ex, ey, D = 900) {
+function bigDoor(hx, y0, y1, dw, th, side, ex, ey, D = 520) {
   const X = -side * dw * Math.cos(th), Z = -dw * Math.sin(th), k = D / (D + Z);
   const fx = ex + (hx + X - ex) * k, fy0 = ey + (y0 - ey) * k, fy1 = ey + (y1 - ey) * k;
   const Pt = (u, v) => { // u 0 hinge -> 1 free edge, v 0 top -> 1 bottom (bilinear on the quad)
@@ -144,7 +144,7 @@ export function buildA(add, cue) {
     // the opening: hot white light beyond (only visible before the slam)
     const ex = 540, ey = 1180, y0 = 240, y1 = 1410;
     ctx.fillStyle = '#FFF8E6'; ctx.fillRect(150, y0, 780, y1 - y0);
-    const k = clamp(lt / SLAM), th = (Math.PI / 2) * 0.62 * (1 - k * k);
+    const k = clamp(lt / SLAM), th = (Math.PI / 2) * 0.86 * (1 - k * k);
     bigDoor(150, y0, y1, 390, th, -1, ex, ey);
     bigDoor(930, y0, y1, 390, th, 1, ex, ey);
     // light leaks through the seam and under the doors after the slam, fading
@@ -218,12 +218,12 @@ export function buildA(add, cue) {
     if (w > 0.5) {
       const gl = ctx.createRadialGradient(540, 1072, 4, 540, 1072, 40 + w * 1.4);
       gl.addColorStop(0, `rgba(255,214,130,${0.55 * w / 180 + 0.2})`); gl.addColorStop(1, 'rgba(255,214,130,0)');
-      ctx.fillStyle = gl; ctx.fillRect(300, 980, 480, 200);
+      ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(540, 1072, 40 + w * 1.4, 0, TAU); ctx.fill();
       ctx.fillStyle = '#FFE3A0'; ctx.fillRect(540 - w / 2, 1066, w, 7);
     }
     // a faint path to the gate
     ctx.fillStyle = 'rgba(120,130,160,0.18)'; ctx.beginPath(); ctx.moveTo(500, 1075); ctx.lineTo(580, 1075); ctx.lineTo(760, 1520); ctx.lineTo(320, 1520); ctx.closePath(); ctx.fill();
-    P.tag('GONE?', 540, 470, lt, gone, { size: 130, bg: G.crimson, rot: -0.05 });
+    P.tag('GONE?', 520, 610, lt, gone, { size: 130, bg: G.crimson, rot: -0.05 });
     P.vignette(0.55); P.grain(); P.border();
   } });
   cue(t.out, 'slam', { gain: 0.8 });
@@ -238,7 +238,7 @@ export function buildA(add, cue) {
     const rise = eo(clamp(lt / 0.8)), ev = t.every - a4;
     const th = { outline: 'rgba(28,26,34,0.9)', outlineDim: 'rgba(28,26,34,0.42)', empty: 'rgba(120,90,50,0.10)', accent: G.orange };
     ctx.save(); ctx.globalAlpha = rise;
-    const v = drawTNMap(ctx, TN, { box: { x: 100, y: 400 + (1 - rise) * 60, w: 880, h: 1040 }, done: DONE, current: null, t: lt, lw: 2.6, theme: th });
+    const v = drawTNMap(ctx, TN, { box: { x: 110, y: 395 + (1 - rise) * 60, w: 860, h: 950 }, done: DONE, current: null, t: lt, lw: 2.6, theme: th });
     ctx.save(); ctx.translate(v.ox, v.oy); ctx.scale(v.s, v.s); ctx.lineJoin = 'round';
     ORDER.forEach((ep, k) => {
       const u = (lt - ev - k * 0.03) / 0.45; if (u < 0 || u > 1) return;
@@ -262,7 +262,7 @@ export function buildA(add, cue) {
     const k = P.pop(lt, t.aazhi - a4 - 0.1, 0.45);
     if (k > 0) P.title('AAZHI 38', 540, 210 + sl(lt, t.aazhi - a4 - 0.1, 0.45, -80), 150, BRICK, { sc: k, track: 8 });
     P.title('THE TAMIL NADU JOURNEY', 540, 330, 50, G.ink, { shadow: null, a: clamp((lt - (t.aazhi - a4) - 0.3) / 0.4), track: 8 });
-    P.tag('EVERY DISTRICT', 540, 1410, lt, ev, { size: 52, bg: G.navy, rot: -0.03 });
+    P.tag('EVERY DISTRICT', 540, 1420, lt, ev, { size: 52, bg: G.navy, rot: -0.03 });
     P.grain(); P.border();
   } });
   cue(a4, 'swell', { gain: 0.4, dur: 1.2 }); cue(t.aazhi, 'bell', { gain: 0.6 }); cue(t.every, 'sparkle', { gain: 0.7 });

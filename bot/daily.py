@@ -1,7 +1,7 @@
 """Daily jobs of the AAZHI bot.
 
-    python bot/daily.py upload    # next ready video -> YouTube (unlisted, via Make) + sheet row + Telegram
-    python bot/daily.py publish   # oldest approved row -> YouTube public + Instagram Reel + Facebook + Run note + Telegram
+    python bot/daily.py upload    # next ready video -> YouTube (unlisted, via Make) + sheet row + WhatsApp
+    python bot/daily.py publish   # oldest approved row -> YouTube public + Instagram Reel + Facebook + Run note + WhatsApp
     python bot/daily.py status    # print what would happen (no changes)
 
 Queue rule (user, 30 Nov): AAZHI 38 series episodes go before older finished videos.

@@ -41,5 +41,5 @@ Windsor.ai YouTube per-video stats (1-2 calls). Same rules as before (studio/aut
 no big change. If a change is justified, edit bot/RULEBOOK.md (that is what the other models follow) and log it in LEARNINGS.md.
 
 ## 5. Finish
-Commit + push. Write a 3-line summary at the top of STATE.md (what you checked, passed, fixed). No Telegram/WhatsApp
+Commit + push. Write a 3-line summary at the top of STATE.md (what you checked, passed, fixed). No WhatsApp/WhatsApp
 messages from you; the bot sends those.

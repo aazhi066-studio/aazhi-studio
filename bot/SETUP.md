@@ -3,13 +3,22 @@
 Every key goes in ONE place: GitHub → aazhi066-studio/aazhi-studio → **Settings → Secrets and variables → Actions →
 New repository secret**. Never paste a key into a chat, a file, or the sheet. GitHub hides secrets, even in a public repo.
 
+
+## How to add ONE key (do this for every key below)
+1. Copy the key from the site (there is usually a copy button).
+2. Open https://github.com/aazhi066-studio/aazhi-studio/settings/secrets/actions (signed in to GitHub).
+3. Click the green **New repository secret**.
+4. **Name**: type the exact name from the table (e.g. `XAI_API_KEY`). **Secret**: paste the key. Click **Add secret**.
+5. Done. GitHub shows only the name from now on; nobody (not even Claude) can read the value back.
+You never send keys to Claude. When all are added, just tell Claude "keys are in".
+
 | Secret name | What it is | Needed for |
 |---|---|---|
 | `XAI_API_KEY` | Grok key | writing scripts (main writer) |
 | `MISTRAL_API_KEY` | Mistral key (free) | checking scripts (second model) |
 | `GROQ_API_KEY` | Groq key (free) | backup writer + helper |
 | `CEREBRAS_API_KEY` | Cerebras key (free, optional) | extra backup |
-| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | your Telegram bot | messages to you |
+| `WHATSAPP_PHONE`, `CALLMEBOT_APIKEY` | your WhatsApp number + CallMeBot key | WhatsApp messages to you |
 | `GOOGLE_SERVICE_ACCOUNT_JSON` | Google service account key (whole JSON) | the Approvals sheet |
 | `META_PAGE_TOKEN`, `META_PAGE_ID`, `META_IG_USER_ID` | Meta Page token + ids | Instagram + Facebook posting |
 | `MAKE_YT_WEBHOOK` | Make.com webhook URL | YouTube upload + make public |
@@ -20,11 +29,11 @@ New repository secret**. Never paste a key into a chat, a file, or the sheet. Gi
 - **Groq**: console.groq.com → API Keys → Create → `GROQ_API_KEY`.
 - **Cerebras** (optional): cloud.cerebras.ai → API Keys → `CEREBRAS_API_KEY`.
 
-## 2. Telegram (5 min)
-1. In Telegram open **@BotFather** → `/newbot` → give it a name (e.g. AAZHI Bot) → copy the token → secret `TELEGRAM_BOT_TOKEN`.
-2. Open your new bot and send it any message (e.g. "hi").
-3. In your browser open `https://api.telegram.org/bot<TOKEN>/getUpdates` (put your token in place of `<TOKEN>`).
-   Find `"chat":{"id": 123456789` → that number is secret `TELEGRAM_CHAT_ID`.
+## 2. WhatsApp messages (5 min, free CallMeBot)
+1. Open callmebot.com → WhatsApp API page → save the CallMeBot WhatsApp number shown there as a contact on your phone.
+2. On WhatsApp, send that contact exactly: `I allow callmebot to send me messages`
+3. Within 2 minutes it replies "API Activated for your phone number. Your APIKEY is ......" (if not, try again after 24 hours).
+4. Secret `CALLMEBOT_APIKEY` = that number. Secret `WHATSAPP_PHONE` = your WhatsApp number with country code, e.g. `+919876543210`.
 
 ## 3. Google Sheet access (10 min)
 1. console.cloud.google.com (sign in with aazhi066@gmail.com) → create a project "aazhi-bot".
@@ -65,7 +74,7 @@ The app can stay in Development mode: it only posts to your own Page and Instagr
 Free plan = 1,000 credits a month; one upload uses about 4 and one publish about 3, so ~60 videos a month fit.
 
 ## 6. Test
-GitHub → **Actions → aazhi-check-keys → Run workflow**. Open the run: every line should say OK, and you get a Telegram
+GitHub → **Actions → aazhi-check-keys → Run workflow**. Open the run: every line should say OK, and you get a WhatsApp
 message. Then tell Claude "keys are in": Claude switches off the old hourly autopilot and turns the bot on
 (`"enabled": true` in bot/state.json), so nothing uploads twice.
 

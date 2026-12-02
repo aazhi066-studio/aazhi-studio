@@ -1,23 +1,27 @@
-"""Telegram messages to the owner (free). Secrets: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID.
+"""WhatsApp messages to the owner through CallMeBot (free, personal use, text only).
+Secrets: WHATSAPP_PHONE (your number with country code, e.g. +919876543210), CALLMEBOT_APIKEY (sent to you by the bot).
 Never raises: a failed message must not stop an upload or publish."""
-import os
+import os, time
 import requests
 
 
 def send(text):
-    tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
-    if not tok or not chat:
-        print("[notify] (no Telegram secrets) " + text)
+    phone, key = os.environ.get("WHATSAPP_PHONE"), os.environ.get("CALLMEBOT_APIKEY")
+    if not phone or not key:
+        print("[notify] (no WhatsApp secrets) " + text)
         return False
-    try:
-        r = requests.post(f"https://api.telegram.org/bot{tok}/sendMessage",
-                          json={"chat_id": chat, "text": text[:4000], "disable_web_page_preview": False}, timeout=30)
-        ok = r.ok and r.json().get("ok")
-        print("[notify]", "sent" if ok else f"failed HTTP {r.status_code}")
-        return bool(ok)
-    except requests.RequestException as e:
-        print("[notify] failed", type(e).__name__)
-        return False
+    for attempt in range(3):  # free shared service: sometimes slow or busy
+        try:
+            r = requests.get("https://api.callmebot.com/whatsapp.php",
+                             params={"phone": phone, "text": text[:1000], "apikey": key}, timeout=60)
+            if r.ok and "error" not in r.text.lower()[:300]:
+                print("[notify] sent")
+                return True
+            print(f"[notify] try {attempt + 1} failed HTTP {r.status_code}")
+        except requests.RequestException as e:
+            print(f"[notify] try {attempt + 1} failed", type(e).__name__)
+        time.sleep(20)
+    return False
 
 
 if __name__ == "__main__":

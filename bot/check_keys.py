@@ -14,7 +14,7 @@ for p in llm.PROVIDERS:
     except Exception as e:  # noqa: BLE001
         print(f"  {p}: FAILED {e}")
 
-print("== Telegram")
+print("== WhatsApp")
 from publish import notify  # noqa: E402
 print("  OK" if notify.send("AAZHI bot: connection test OK") else "  not set or failed")
 

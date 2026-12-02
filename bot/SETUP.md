@@ -18,7 +18,7 @@ You never send keys to Claude. When all are added, just tell Claude "keys are in
 | `MISTRAL_API_KEY` | Mistral key (free) | checking scripts (second model) |
 | `GROQ_API_KEY` | Groq key (free) | backup writer + helper |
 | `CEREBRAS_API_KEY` | Cerebras key (free, optional) | extra backup |
-| `WHATSAPP_PHONE`, `CALLMEBOT_APIKEY` | your WhatsApp number + CallMeBot key | WhatsApp messages to you |
+| `WHATSAPP_PHONE`, `GREENAPI_ID`, `GREENAPI_TOKEN`, `GREENAPI_URL` (or `CALLMEBOT_APIKEY`) | WhatsApp route | WhatsApp messages to you |
 | `GOOGLE_SERVICE_ACCOUNT_JSON` | Google service account key (whole JSON) | the Approvals sheet |
 | `META_PAGE_TOKEN`, `META_PAGE_ID`, `META_IG_USER_ID` | Meta Page token + ids | Instagram + Facebook posting |
 | `MAKE_YT_WEBHOOK` | Make.com webhook URL | YouTube upload + make public |
@@ -29,11 +29,15 @@ You never send keys to Claude. When all are added, just tell Claude "keys are in
 - **Groq**: console.groq.com → API Keys → Create → `GROQ_API_KEY`.
 - **Cerebras** (optional): cloud.cerebras.ai → API Keys → `CEREBRAS_API_KEY`.
 
-## 2. WhatsApp messages (5 min, free CallMeBot)
-1. Open callmebot.com → WhatsApp API page → save the CallMeBot WhatsApp number shown there as a contact on your phone.
-2. On WhatsApp, send that contact exactly: `I allow callmebot to send me messages`
-3. Within 2 minutes it replies "API Activated for your phone number. Your APIKEY is ......" (if not, try again after 24 hours).
-4. Secret `CALLMEBOT_APIKEY` = that number. Secret `WHATSAPP_PHONE` = your WhatsApp number with country code, e.g. `+919876543210`.
+## 2. WhatsApp messages (free)
+Option A, Green-API (works now):
+1. green-api.com → sign up → Console → create an instance on the free **Developer** plan.
+2. Open the instance → scan the QR code with WhatsApp (Linked devices), like WhatsApp Web. Best with a spare WhatsApp
+   number; with your own number the messages arrive in your "message yourself" chat.
+3. Copy **idInstance** → secret `GREENAPI_ID`, **apiTokenInstance** → secret `GREENAPI_TOKEN`, **apiUrl** → secret `GREENAPI_URL`.
+4. Secret `WHATSAPP_PHONE` = the number that should receive the messages, with country code, e.g. `+919876543210`.
+Option B, CallMeBot (only when it is not "full"): save its number from callmebot.com, send it
+`I allow callmebot to send me messages`, put the APIKEY it replies with in secret `CALLMEBOT_APIKEY`.
 
 ## 3. Google Sheet access (10 min)
 1. console.cloud.google.com (sign in with aazhi066@gmail.com) → create a project "aazhi-bot".

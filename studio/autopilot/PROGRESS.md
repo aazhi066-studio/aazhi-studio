@@ -1,4 +1,4 @@
-heartbeat: 2026-12-02T19:40Z (run 19:07 UTC 2 Dec: v37 desc + 3 shot workers running; lock TAKEN)
+heartbeat: 2026-12-02T19:55Z (run 19:07 UTC 2 Dec: v37 worker B done, A + C running; lock TAKEN)
 YT UPLOADED v34 AAZHI 38 #2 Tirunelveli unlisted TyHHNxYZd2Y 19:08:05 UTC 2 Dec (Video 20). Upload IST 3 Dec 1/1. Next: sheet row 21 + WhatsApp.
 SHEET row 21 (Video 20, Pending, IG Yes) + WhatsApp uploaded sent 19:1x UTC 2 Dec. Next: pre-v37 Windsor check + v37 AAZHI 38 #5 Virudhunagar.
 heartbeat: 2026-12-02T18:10Z (run 18:09 UTC 2 Dec finished: idle; lock free)

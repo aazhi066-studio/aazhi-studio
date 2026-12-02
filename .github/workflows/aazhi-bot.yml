@@ -1,0 +1,59 @@
+# AAZHI bot: runs on GitHub's servers every 2 hours (laptop can be off, Claude not needed).
+# One heavy step per run: publish > upload > promote > render > script. See bot/pipeline.py.
+name: aazhi-bot
+on:
+  schedule:
+    - cron: '17 */2 * * *'
+  workflow_dispatch:
+    inputs:
+      step:
+        description: 'tick (normal) | render | script'
+        default: 'tick'
+permissions:
+  contents: write
+concurrency:
+  group: aazhi-bot
+  cancel-in-progress: false
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: tools
+        run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          pip install -q kokoro-onnx scipy numpy requests google-auth pillow
+      - uses: actions/cache@v4
+        with: { path: ~/.kokoro, key: kokoro-v1.0 }
+      - name: run
+        env:
+          KOKORO_DIR: /home/runner/.kokoro
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          MAKE_YT_WEBHOOK: ${{ secrets.MAKE_YT_WEBHOOK }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+        run: python bot/pipeline.py "${{ github.event.inputs.step || 'tick' }}"
+      - name: save state
+        if: always()
+        run: |
+          git config user.name "aazhi-bot"; git config user.email "bot@users.noreply.github.com"
+          git add bot/state.json studio
+          git diff --cached --quiet && exit 0
+          git commit -q -m "bot: $(date -u +%FT%H:%MZ) tick"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done

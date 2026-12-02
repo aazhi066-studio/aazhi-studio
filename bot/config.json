@@ -1,0 +1,32 @@
+{
+  "llm": {
+    "roles": {
+      "writer": ["xai", "groq", "mistral", "cerebras", "openrouter"],
+      "reviewer": ["mistral", "cerebras", "groq", "openrouter", "xai"],
+      "helper": ["groq", "cerebras", "mistral", "xai"]
+    },
+    "models": {
+      "xai": null,
+      "groq": "openai/gpt-oss-120b",
+      "mistral": "mistral-large-latest",
+      "cerebras": "gpt-oss-120b",
+      "openrouter": null
+    },
+    "max_review_rounds": 3
+  },
+  "channel": {
+    "sheet_id": "1PeKpfx2zq7oCEoTtotyLLU-J3krC_T18zjU26NiKrCU",
+    "sheet_tab": "0",
+    "instagram_user_id": "17841414857582076",
+    "facebook_page_name": "Aazhi06",
+    "videos_raw_base": "https://raw.githubusercontent.com/aazhi066-studio/aazhi-studio/videos/v/",
+    "publish_hour_ist": 21,
+    "publish_minute_ist": 36,
+    "uploads_per_day": 1,
+    "productions_per_day": 2
+  },
+  "review": {
+    "claude_window_hours": 24,
+    "unchecked_label": "NOT CHECKED BY CLAUDE (bot checks only)"
+  }
+}

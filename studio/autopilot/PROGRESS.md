@@ -1,3 +1,4 @@
+YT PUBLIC kvKA4L8LzPg (Video 19 AAZHI 38 #1 Kanyakumari) 16:1x UTC 2 Dec (PUT 200, 1st try). Next FB + IG.
 SHEET read 16:1x UTC 2 Dec: approved unpublished = Videos 12, 13, 14, 16, 17, 18, 19. Series first: publishing Video 19 = AAZHI 38 #1 Kanyakumari kvKA4L8LzPg (v/v33.mp4). USER NOTE on Video 19 (for NEW videos): slower pace, shorter (~45 s), map/series-concept establish FIRST, explain the series more clearly; keep this upload time if good else experiment earlier.
 heartbeat: 2026-12-02T16:10Z (run 16:09 UTC 2 Dec publish run (rule E 21:30 IST test); lock TAKEN)
 heartbeat: 2026-12-02T15:14Z (run 15:10 UTC 2 Dec finished: analytics attempt failed; lock free)

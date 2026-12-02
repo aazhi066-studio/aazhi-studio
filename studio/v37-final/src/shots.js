@@ -1,4 +1,4 @@
-// AAZHI 38 #4 · THOOTHUKUDI · BHARATHI ("Gouache Travel Poster", series look)
+// AAZHI 38 #5 · VIRUDHUNAGAR · SIVAKASI MATCHES ("Gouache Travel Poster", series look)
 import { buildA } from './shots_a.js';
 import { buildB } from './shots_b.js';
 import { buildC } from './shots_c.js';

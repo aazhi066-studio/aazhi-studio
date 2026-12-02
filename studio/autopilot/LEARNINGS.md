@@ -182,3 +182,7 @@
 
 ## Study 2026-12-02 15:15 UTC (20:45 IST), Windsor.ai YouTube: FAILED (3 get_data calls, each timed out after 60 s, no rows)
 - No data this run, so no new evidence and nothing changed. Retry inside the pre-v37 check (first run >= 18:30 UTC 2 Dec); if it works there, record it as today's study.
+
+## User feedback 2026-12-02 (sheet row 20, Video 19 = v33 AAZHI 38 #1 Kanyakumari, read in the 16:09 UTC publish run)
+- User approved v33 but says the videos go too fast to follow. CHANGE for NEW episodes from v37 (Virudhunagar) on: (1) slower pace: fewer shots, hold each idea longer, fewer words per second (~2.3 w/s, about 100-110 words); (2) shorter: target ~45 s (40-50 s; replaces the 45-65 s band for series episodes); (3) map establish FIRST: open with the map/series concept (what AAZHI 38 is, stop N of 38) right after the 1.5 s hook line, explained more clearly; (4) upload time: keep the current time if it performs, otherwise experiment with earlier times (to be judged by the Windsor study; publish-time test of rule E runs until 5 Dec).
+- Finished/uploaded videos (v33-v36) are NOT changed.

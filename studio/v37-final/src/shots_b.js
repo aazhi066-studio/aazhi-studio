@@ -351,7 +351,7 @@ export function buildB(add, cue) {
       ctx.fillStyle = G.ink; ctx.fillRect(90 + 12, 470 + 14, 900, 250);
       ctx.fillStyle = G.cream; ctx.fillRect(90, 470, 900, 250);
       ctx.strokeStyle = HEAD; ctx.lineWidth = 6; ctx.strokeRect(112, 492, 856, 206);
-      P.title('LITTLE JAPAN', 540, 598, 118, HEAD, { shadow: G.ink, track: 6 });
+      P.title('LITTLE JAPAN', 540, 598, 96, HEAD, { shadow: G.ink, track: 2 });
       ctx.restore();
     }
     P.grain(); P.border();

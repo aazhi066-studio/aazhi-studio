@@ -1,3 +1,4 @@
+heartbeat: 2026-12-03T22:17Z (run 22:09 UTC 3 Dec; v39 workers A+B done, C running; lock TAKEN)
 heartbeat: 2026-12-03T22:17Z (run 22:09 UTC 3 Dec; v39 worker B done, A+C running; lock TAKEN)
 heartbeat: 2026-12-03T22:13Z (run 22:09 UTC 3 Dec; v39 shots workers running, music_sim PASS; lock TAKEN)
 heartbeat: 2026-12-03T22:13Z (run 22:09 UTC 3 Dec; v39 shots workers running, voice regenerated (timings identical); lock TAKEN)

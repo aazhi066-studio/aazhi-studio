@@ -1,0 +1,82 @@
+{
+ "duration": 47.88,
+ "lines": [
+  {
+   "text": "Was this buried Tamil town older than we were told?",
+   "caps": "was this *buried | *Tamil town | *older | than we | were *told?",
+   "start": 0.15,
+   "end": 3.181,
+   "i": 0
+  },
+  {
+   "text": "This is Aazhi thirty eight: one story from every district of Tamil Nadu.",
+   "caps": "this is *AAZHI 38 | one story | from *every district | of *Tamil Nadu",
+   "start": 3.681,
+   "end": 8.111,
+   "i": 1
+  },
+  {
+   "text": "Stop seven: Sivaganga.",
+   "caps": "stop *seven | *Sivaganga",
+   "start": 8.511,
+   "end": 10.077,
+   "i": 2
+  },
+  {
+   "text": "In 2015, at Keezhadi near the Vaigai river, diggers found a buried town.",
+   "caps": "in *2015 | at *Keezhadi | near the *Vaigai river | diggers found | a *buried town",
+   "start": 10.577,
+   "end": 14.695,
+   "i": 3
+  },
+  {
+   "text": "Brick houses, drains, wells, and pots scratched with Tamil Brahmi letters.",
+   "caps": "*brick houses | *drains | *wells | and *pots | scratched with | *Tamil Brahmi | letters",
+   "start": 15.145,
+   "end": 19.731,
+   "i": 4
+  },
+  {
+   "text": "In 2019, one charcoal sample was dated to about 580 B C.",
+   "caps": "in *2019 | one *charcoal | sample | was dated | to about | *580 BC",
+   "start": 20.231,
+   "end": 25.003,
+   "i": 5
+  },
+  {
+   "text": "That would make this town far older than many thought.",
+   "caps": "that would make | this town | far *older | than many | *thought",
+   "start": 25.453,
+   "end": 28.059,
+   "i": 6
+  },
+  {
+   "text": "But critics ask: did the letters come from the same layer?",
+   "caps": "but *critics ask | did the *letters | come from | the *same layer?",
+   "start": 28.559,
+   "end": 31.361,
+   "i": 7
+  },
+  {
+   "text": "In 2025, the Archaeological Survey asked for a revised report. The date is still argued.",
+   "caps": "in *2025 | the *Archaeological | *Survey | asked for | a *revised report | the date is | still *argued",
+   "start": 31.861,
+   "end": 37.738,
+   "i": 8
+  },
+  {
+   "text": "Seven districts painted. Thirty one to go. Next stop: Madurai.",
+   "caps": "seven districts | *painted | *31 | to go | next stop | *Madurai",
+   "start": 38.238,
+   "end": 42.446,
+   "i": 9
+  },
+  {
+   "text": "Older, or not? Tell me below. Watch again, and watch the first layer.",
+   "caps": "*older | or *not? | tell me *below | watch *again | and watch | the first *layer",
+   "start": 42.846,
+   "end": 46.98,
+   "i": 10
+  }
+ ]
+}

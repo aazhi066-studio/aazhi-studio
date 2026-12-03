@@ -202,3 +202,7 @@
 - Publish-time test (rule E): Kanyakumari 36 views in its first ~23 h (21:50 IST slot). Windsor gives no per-day breakdown in this pull, so a clean 24 h comparison vs the 19:36 IST slots is not possible yet; judge on 6 Dec as planned.
 - Instagram: Windsor still has NO Instagram account selected (same error). User action unchanged: select @aazhi at https://onboard.windsor.ai?datasource=instagram.
 - Verdict: too little series data; nothing changed. Next: pre-v39 check before AAZHI 38 #7 Sivaganga (first run >= 18:30 UTC 3 Dec).
+
+## v39 log 2026-12-03 (finished 22:23 UTC run 22:09 UTC)
+- No separate pre-v39 Windsor call: v39 was started by the 19:07 UTC run (that run died after the script/voice step); the daily study at 15:12 UTC 3 Dec (too little series data) is the latest data, nothing changed.
+- v39 = AAZHI 38 #7 SIVAGANGA (Keezhadi excavation, dating dispute). Hook 'Was this buried Tamil town older than we were told?' (hook style: QUESTION, 10 words; trowel strikes and the top soil layer splits at 0.0). Topic type: MYSTERY (contested date: one charcoal sample ~580 BCE in the 2019 state report vs critics on layers and the 2025 ASI call for revision). Length 47.9 s, 116 words. Same series look + slower pacing as v37/v38 (rule C). Music gen:dust 51873.

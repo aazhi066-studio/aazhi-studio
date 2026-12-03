@@ -1,3 +1,4 @@
+heartbeat: 2026-12-03T22:13Z (run 22:09 UTC 3 Dec; v39 shots workers running, music_sim PASS; lock TAKEN)
 heartbeat: 2026-12-03T22:13Z (run 22:09 UTC 3 Dec; v39 shots workers running, voice regenerated (timings identical); lock TAKEN)
 heartbeat: 2026-12-03T22:14Z (run 22:09 UTC 3 Dec: lock stale since 20:33Z, taking over; continuing v39 AAZHI 38 #7 Sivaganga shots; lock TAKEN)
 heartbeat: 2026-12-03T20:33Z (run 19:07 UTC 3 Dec; v39 shots in progress; lock TAKEN)

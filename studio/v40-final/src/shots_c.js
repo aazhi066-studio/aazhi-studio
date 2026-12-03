@@ -297,33 +297,38 @@ export function buildC(add, cue) {
   cue(tHang, 'heartbeat', { gain: 0.55 });
 
   // 5 ── close-up: a rope tied round the branch, taut; it snaps and two frayed ends swing apart (LEGEND / FAILED TWICE?) ──
-  S('c_ropefail', t8, { cam: [540, 760], zoom: 0.05, note: 'close-up at dusk: thick hemp rope knotted round the branch, running taut diagonally down to the right edge (no loop, nothing on it), fibres fraying; on "failed" it snaps (burst + flash + shake) and the two frayed ends swing apart and dangle; LEGEND tag, FAILED TWICE? title' }, (lt, d) => {
+  S('c_ropefail', t8, { cam: [540, 760], zoom: 0.05, note: 'close-up at dusk: thick hemp rope knotted taut between two branches (no loop, nothing on it), fibres fraying at the middle; on "failed" it snaps (burst + flash + shake) and the two short frayed ends swing down and apart, each from its own branch; LEGEND tag, FAILED TWICE? title' }, (lt, d) => {
     const tS = tFail - t8, [sx, sy] = P.shk(lt, tS, 22, 0.5);
     ctx.save(); ctx.translate(sx, sy);
     P.bg(lt, { bands: NIGHTDUSK.slice(1).concat(['#7A3A4A']), horizon: 1300, sun: null });
     madurai(1500, lt, { s: 0.7, haze: '#4A2A44', ground: '#3E2630', dark: 0.4 });
-    // branch, big
-    ctx.save(); ctx.fillStyle = '#1A1420'; ctx.beginPath(); ctx.moveTo(-300, 300); ctx.quadraticCurveTo(300, 250 + Math.sin(lt) * 6, 700, 330); ctx.lineTo(700, 400); ctx.quadraticCurveTo(300, 360, -300, 440); ctx.closePath(); ctx.fill(); ctx.restore();
-    const A = [300, 350], B = [1240, 1150], Lr = Math.hypot(B[0] - A[0], B[1] - A[1]), a0 = Math.atan2(B[1] - A[1], B[0] - A[0]);
-    const cut = 0.52;
+    // two branches, big: one from the left edge, one from the right; the rope is tied between them (never a loop)
+    ctx.save(); ctx.fillStyle = '#1A1420';
+    ctx.beginPath(); ctx.moveTo(-300, 330); ctx.quadraticCurveTo(200, 300 + Math.sin(lt) * 6, 480, 380); ctx.lineTo(470, 440); ctx.quadraticCurveTo(200, 400, -300, 470); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(W + 300, 560); ctx.quadraticCurveTo(900, 560 + Math.sin(lt * 0.9 + 1) * 6, 680, 620); ctx.lineTo(690, 676); ctx.quadraticCurveTo(900, 640, W + 300, 690); ctx.closePath(); ctx.fill();
+    ctx.restore();
+    const A = [330, 400], B = [850, 640], Lr = Math.hypot(B[0] - A[0], B[1] - A[1]), a0 = Math.atan2(B[1] - A[1], B[0] - A[0]);
+    const cut = 0.5, TH = 60;
     if (lt < tS) {
       const tense = 0.5 + 0.5 * clamp(lt / tS);
-      rope(ropePts(A, B, 0, 40, Math.sin(lt * 40) * 3 * tense), 64, lt * 0.15, 1 + tense);
+      rope(ropePts(A, B, 0, 30, Math.sin(lt * 40) * 3 * tense), TH, lt * 0.15, 1 + tense);
       const mx = lerp(A[0], B[0], cut), my = lerp(A[1], B[1], cut);
       ctx.save(); ctx.globalAlpha = 0.6 * tense; fray(mx, my, a0 + Math.PI / 2, 40, lt, 0.6); fray(mx, my, a0 - Math.PI / 2, 40, lt, 0.6); ctx.restore();
     } else {
-      const u = lt - tS, damp = Math.exp(-u * 1.6), sw = Math.cos(u * 4.2) * damp;
-      // left piece pivots at the branch, right piece at the off-frame anchor; both swing down and apart
-      const aL = lerp(Math.PI / 2 - 0.15, a0, sw * 0.7 + 0.3 * damp) + Math.sin(lt * 2) * 0.03;
-      const aR = lerp(-Math.PI / 2 + Math.PI + 0.25, a0 + Math.PI, sw * 0.7 + 0.3 * damp);
-      const lenL = Lr * cut - 20, lenR = Lr * (1 - cut) - 20;
-      const eL = [A[0] + Math.cos(aL) * lenL, A[1] + Math.sin(aL) * lenL], eR = [B[0] + Math.cos(aR) * lenR, B[1] + Math.sin(aR) * lenR];
-      rope(ropePts(A, eL, 14 * sw, 30), 64, 0.2, 1.4); fray(eL[0], eL[1], aL, 64, lt, 1.2);
-      rope(ropePts(B, eR, -14 * sw, 24), 64, 0.5, 1.4); fray(eR[0], eR[1], aR, 64, lt, 1.2);
+      const u = lt - tS, damp = Math.exp(-u * 1.4), sw = Math.cos(u * 4.6) * damp;
+      // each half pivots at its own branch: they drop from pointing at each other and swing down and apart
+      const k = sw * 0.75 + 0.25 * damp;
+      const aL = lerp(Math.PI / 2 - 0.12, a0, k), aR = lerp(Math.PI / 2 + 0.12, a0 + Math.PI, k);
+      const len = Lr * cut - 16;
+      const eL = [A[0] + Math.cos(aL) * len, A[1] + Math.sin(aL) * len], eR = [B[0] + Math.cos(aR) * len, B[1] + Math.sin(aR) * len];
+      rope(ropePts(A, eL, 10 * sw, 24), TH, 0.2, 1.4); fray(eL[0], eL[1], aL, TH, lt, 1.2);
+      rope(ropePts(B, eR, -10 * sw, 24), TH, 0.5, 1.4); fray(eR[0], eR[1], aR, TH, lt, 1.2);
     }
-    // the knot wraps round the branch
-    ctx.fillStyle = ROPE; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.ellipse(A[0] - 30 + i * 28, A[1], 18, 52, 0.15, 0, TAU); ctx.fill(); }
-    ctx.strokeStyle = ROPE_DK; ctx.lineWidth = 6; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.ellipse(A[0] - 30 + i * 28, A[1], 18, 52, 0.15, -1.2, 1.2); ctx.stroke(); }
+    // the knots wrap round each branch
+    for (const [kx, ky] of [A, B]) {
+      ctx.fillStyle = ROPE; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.ellipse(kx - 28 + i * 26, ky, 16, 46, 0.15, 0, TAU); ctx.fill(); }
+      ctx.strokeStyle = ROPE_DK; ctx.lineWidth = 6; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.ellipse(kx - 28 + i * 26, ky, 16, 46, 0.15, -1.2, 1.2); ctx.stroke(); }
+    }
     P.burst(lerp(A[0], B[0], cut), lerp(A[1], B[1], cut), lt, tS, { col: G.orange, r: 300 });
     ctx.restore();
     P.flash(lt >= tS ? 0.55 * (1 - clamp((lt - tS) / 0.2)) : 0, G.cream);
@@ -347,7 +352,6 @@ export function buildC(add, cue) {
   ];
   S('c_parts', tBody, { cam: [540, 760], zoom: 0.04, note: 'cream-orange poster map of the south (series district map, finished districts painted, Madurai glowing); four plain cloth bundles travel from Madurai along dashed routes to TRICHY, THANJAVUR, PALAYAMKOTTAI and off the west edge to TRAVANCORE; IN PARTS tag (bundles only, nothing bodily)' }, (lt, d) => {
     P.bg(lt, { bands: ['#F2D29A', '#EEBE7E', '#E9A866'], sun: [880, 1240, 150], sunCol: '#F8DDA0' });
-    ctx.fillStyle = 'rgba(62,140,150,0.18)'; ctx.fillRect(-300, -300, 330 + 160, H + 600);
     if (TNS.TN) drawTNMap(ctx, TNS.TN, { view: VIEW, done: [1, 2, 3, 4, 5, 6, 7, 8], current: 8, paint: 1, t: lt, lw: 2.6,
       theme: { empty: 'rgba(246,236,210,0.7)', outline: 'rgba(28,26,34,0.85)', outlineDim: 'rgba(28,26,34,0.3)', accent: '#FFD15C' } });
     // Madurai dot
@@ -355,10 +359,9 @@ export function buildC(add, cue) {
     ctx.fillStyle = G.crimson; ctx.beginPath(); ctx.arc(MDU[0], MDU[1], 16 + pk * 4, 0, TAU); ctx.fill();
     P.title('MADURAI', MDU[0] + 10, MDU[1] - 52, 40, G.cream, { track: 2 });
     DEST.forEach((D, i) => {
-      const t0 = 0.25 + i * 0.32, k = eio(clamp((lt - t0) / 1.5));
+      const t0 = 0.2 + i * 0.25, k = eio(clamp((lt - t0) / 1.1));
       P.arrow(MDU[0], MDU[1], D.p[0], D.p[1], k, '#7A1620', 10);
-      const ka = clamp((lt - t0 - 1.2) / 0.3);
-      if (ka > 0) P.title(D.name, clamp(D.p[0] + D.lx, 200, 880), D.p[1] + D.ly, 36, G.ink, { a: ka, shadow: null, track: 2 });
+      P.tag(D.name, clamp(D.p[0] + D.lx, 220, 860), D.p[1] + D.ly, lt, t0 + 0.9, { size: 30, bg: G.cream, fg: G.ink, rot: 0 });
       if (lt > t0) bundle(lerp(MDU[0], D.p[0], k), lerp(MDU[1], D.p[1], k) - 34, 0.95, lt + i);
     });
     P.tag('IN PARTS', 540, 1360, lt, tParts - tBody, { size: 70 });
@@ -371,10 +374,10 @@ export function buildC(add, cue) {
   cue(tMap, 'whoosh', { gain: 0.4 }); cue(tMap + 0.6, 'sparkle', { gain: 0.5 }); cue(tMap + 2.0, 'bell', { gain: 0.55 });
 
   // 8 ── the green-sash figure small before Madurai's walls at dusk: HERO? left, TRAITOR? right, arrow to captions ───────
-  S('c_ask', t10, { cam: [540, 900], zoom: 0.04, note: 'plum dusk, Madurai walls; the small faceless white-tunic green-sash figure stands in the centre before the gate; HERO? card slides in from the left, TRAITOR? from the right; cream arrow points down to the captions on "below"' }, (lt, d) => {
+  S('c_ask', t10, { cam: [540, 900], zoom: 0.04, note: 'plum dusk, Madurai walls; the small faceless white-tunic green-sash figure stands in the centre on top of the gate bastion against the low sun; HERO? card slides in from the left, TRAITOR? from the right; cream arrow points down to the captions on "below"' }, (lt, d) => {
     P.bg(lt, { bands: DUSK, horizon: 1200, sun: [540, 980, 170], sunCol: '#E8875A' });
     madurai(1330, lt, { haze: '#6E3A52', ground: '#7A4632' });
-    P.person(540, 1400 - Math.sin(lt * 0.8) * 4, 0.62, { col: TUNIC, hat: 'turban', sash: SASH, hatCol: '#FFFFFF' });
+    P.person(540, 1012, 0.5, { col: TUNIC, hat: 'turban', sash: SASH, hatCol: '#FFFFFF', t: lt });   // on the gate bastion, against the sun
     const kH = P.inn(lt, tHero - t10 + 0.1, 0.5), kT = P.inn(lt, tTrait - t10, 0.5);
     ctx.save(); ctx.translate(-(1 - kH) * 700, 0); P.tag('HERO?', 270, 520, lt, tHero - t10 + 0.1, { size: 88, bg: SASH }); ctx.restore();
     ctx.save(); ctx.translate((1 - kT) * 700, 0); P.tag('TRAITOR?', 790, 720, lt, tTrait - t10, { size: 80, bg: G.crimson, rot: 0.04 }); ctx.restore();

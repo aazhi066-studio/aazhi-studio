@@ -1,3 +1,4 @@
+heartbeat: 2026-12-03T23:13Z (run 23:09 UTC 3 Dec: v40 shot workers running, desc/pinned done; lock TAKEN)
 heartbeat: 2026-12-03T23:40Z (run 23:09 UTC 3 Dec: v40 Madurai script+voice (52.1 s, 122 words) + ART.md done, music_sim PASS; shot workers starting; lock TAKEN)
 heartbeat: 2026-12-03T23:10Z (run 23:09 UTC 3 Dec started: v40 AAZHI 38 #8 Madurai production; lock TAKEN)
 heartbeat: 2026-12-03T22:23Z (run 22:09 UTC 3 Dec finished: v39 AAZHI 38 #7 Sivaganga; lock free)

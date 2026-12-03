@@ -181,6 +181,18 @@ function hookWalls(y, s = 1, off = 0) {
     ctx.fillStyle = '#7C3220'; ctx.fillRect(bx - bw / 2, y - bh, bw * 0.22, bh); ctx.fillRect(bx - 9 * s, y - bh * 0.7, 18 * s, 34 * s);
   }
 }
+// a long flat officer shadow on the floor: feet at (x, y), head pointing along local -y after rotation rot, length Ls
+function shadowMan(x, y, rot, Ls, col, hat = 'cap', lt = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.fillStyle = col; ctx.strokeStyle = col; ctx.lineCap = 'round';
+  const sw = Math.sin(lt * 2.4) * 6;
+  ctx.lineWidth = 38; ctx.beginPath(); ctx.moveTo(-22 + sw, 0); ctx.lineTo(-14, -Ls * 0.46); ctx.moveTo(22 - sw, 0); ctx.lineTo(14, -Ls * 0.46); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-40, -Ls * 0.44); ctx.lineTo(-52, -Ls * 0.8); ctx.quadraticCurveTo(0, -Ls * 0.84, 52, -Ls * 0.8); ctx.lineTo(40, -Ls * 0.44); ctx.closePath(); ctx.fill();
+  ctx.lineWidth = 26; ctx.beginPath(); ctx.moveTo(-50, -Ls * 0.78); ctx.lineTo(-62, -Ls * 0.5); ctx.moveTo(50, -Ls * 0.78); ctx.lineTo(62, -Ls * 0.5); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(0, -Ls * 0.9, 34, 46, 0, 0, TAU); ctx.fill();
+  if (hat === 'tricorn') { ctx.beginPath(); ctx.moveTo(-70, -Ls * 0.92); ctx.lineTo(0, -Ls * 0.99); ctx.lineTo(70, -Ls * 0.92); ctx.lineTo(0, -Ls * 0.88); ctx.closePath(); ctx.fill(); }
+  else { ctx.fillRect(-40, -Ls * 0.96, 80, 26); }
+  ctx.restore();
+}
 // the hook look at frame 0: crimson-orange banded sky + far towers + Madurai walls low in frame. dy/off settle to 0 at the loop point
 function hookScene(lt, dy = 0, off = 0) {
   P.bg(lt, { bands: HOOK_SKY, sun: [300, 520, 120], sunCol: '#FFD9A0', horizon: 1300 });
@@ -243,19 +255,13 @@ export function buildC(add, cue) {
     // mat + kneeling figure (from behind, small)
     const cx = 560, cy = 900;
     ctx.save(); ctx.translate(cx, cy + 10); ctx.transform(1, 0, -0.25, 0.55, 0, 0); ctx.fillStyle = '#9C7A4A'; ctx.fillRect(-120, -110, 240, 200); ctx.fillStyle = '#B8935A'; ctx.fillRect(-100, -90, 200, 160); ctx.restore();
-    // three long shadows (opaque floor-dark, no overlap darkening), sliding in toward the ring
-    const shCol = P.mix(STONE, '#1C1A22', 0.62), angs = [-0.5, 1.75, 3.6];
+    // three long officer shadows (one flat opaque colour, own silhouette so hats stay shadow-coloured), sliding in to a ring
+    const shCol = P.mix(STONE, '#1C1A22', 0.62), angs = [-0.5, 1.75, 3.6], rc = [cx, cy - 60];
     const k = eio(clamp((lt - (tOff - tCourt) + 0.3) / Math.max(0.6, tSeize - tOff + 0.5)));
     angs.forEach((a, i) => {
-      const s = 0.9, stretch = 1.9, Ls = 354 * s * stretch, R = lerp(Ls + 900, Ls + 110, k) + Math.sin(lt * 1.2 + i) * 6;
-      const fx = cx + Math.cos(a) * R, fy = cy - 120 + Math.sin(a) * R;
-      ctx.save(); ctx.translate(fx, fy); ctx.rotate(a - Math.PI / 2); ctx.scale(1, stretch);
-      P.person(0, 0, s, { col: shCol, hat: i === 0 ? 'tricorn' : 'cap', pose: 'stand' });
-      ctx.restore();
+      const Ls = 640, R = lerp(Ls + 1000, Ls + 200, k) + Math.sin(lt * 1.2 + i) * 6;
+      shadowMan(rc[0] + Math.cos(a) * R, rc[1] + Math.sin(a) * R, a - Math.PI / 2, Ls, shCol, i === 0 ? 'tricorn' : 'cap', lt + i);
     });
-    // the ring closing (rope device): a dark band links the shadow heads once they arrive
-    const rk = clamp((lt - (tSeize - tCourt)) / 0.5);
-    if (rk > 0) { ctx.save(); ctx.strokeStyle = shCol; ctx.lineWidth = 22; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(cx, cy - 120, 150 - 10 * rk, -Math.PI / 2, -Math.PI / 2 + TAU * eo(rk)); ctx.stroke(); ctx.restore(); }
     P.person(cx, cy + 40, 0.42, { col: TUNIC, hat: 'turban', sash: SASH, pose: 'kneel', hatCol: '#FFFFFF' });
     P.tag('BETRAYED', 540, 300, lt, tSeize - tCourt, { size: 74 });
     P.tag('AT PRAYER?', 600, 1340, lt, tPray - tCourt, { size: 56, bg: PLUM, rot: 0.03 });

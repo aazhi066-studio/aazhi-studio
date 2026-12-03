@@ -1,0 +1,82 @@
+{
+ "duration": 52.137,
+ "lines": [
+  {
+   "text": "They hanged him. Legend says the rope broke twice.",
+   "caps": "they *hanged him | *legend says | the *rope | broke *twice",
+   "start": 0.15,
+   "end": 3.236,
+   "i": 0
+  },
+  {
+   "text": "This is Aazhi thirty eight: one story from every district of Tamil Nadu.",
+   "caps": "this is *AAZHI 38 | one story | from *every district | of *Tamil Nadu",
+   "start": 3.736,
+   "end": 8.167,
+   "i": 1
+  },
+  {
+   "text": "Stop eight: Madurai.",
+   "caps": "stop *eight | *Madurai",
+   "start": 8.567,
+   "end": 9.817,
+   "i": 2
+  },
+  {
+   "text": "A village boy, Maruthanayagam, became Yusuf Khan, a commander for the British.",
+   "caps": "a *village boy | *Maruthanayagam | became *Yusuf Khan | a *commander | for the *British",
+   "start": 10.317,
+   "end": 15.033,
+   "i": 3
+  },
+  {
+   "text": "By 1759 he ruled Madurai, and records say he repaired its tanks.",
+   "caps": "by *1759 | he *ruled Madurai | and records say | he repaired | its *tanks",
+   "start": 15.483,
+   "end": 20.695,
+   "i": 4
+  },
+  {
+   "text": "In 1763 he broke away. Their armies ringed Madurai's walls for months.",
+   "caps": "in *1763 | he *broke away | their *armies | ringed *Madurai's walls | for *months",
+   "start": 21.195,
+   "end": 26.841,
+   "i": 5
+  },
+  {
+   "text": "Food ran out. Then his own officers seized him, accounts say at prayer.",
+   "caps": "*food | ran out | then his *own officers | *seized him | accounts say | at *prayer",
+   "start": 27.291,
+   "end": 31.759,
+   "i": 6
+  },
+  {
+   "text": "On 15 October 1764, he was hanged near Madurai.",
+   "caps": "on *15 October | *1764 | he was *hanged | near *Madurai",
+   "start": 32.259,
+   "end": 36.511,
+   "i": 7
+  },
+  {
+   "text": "Legend says the rope failed twice. His body was cut and sent away in parts.",
+   "caps": "*legend says | the rope | failed *twice | his body | was *cut | and sent away | in *parts",
+   "start": 36.961,
+   "end": 41.99,
+   "i": 8
+  },
+  {
+   "text": "Eight districts painted. Thirty to go. Next stop: Theni.",
+   "caps": "eight districts | *painted | *30 | to go | next stop | *Theni",
+   "start": 42.49,
+   "end": 45.984,
+   "i": 9
+  },
+  {
+   "text": "Hero of the south, or traitor? Tell me below. Watch again, and watch the rope.",
+   "caps": "*hero | of the south | or *traitor? | tell me *below | watch *again | and watch | the *rope",
+   "start": 46.384,
+   "end": 51.237,
+   "i": 10
+  }
+ ]
+}

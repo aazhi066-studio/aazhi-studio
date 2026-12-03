@@ -1,0 +1,26 @@
+Was this buried Tamil town older than we were told?
+
+AAZHI 38 | The Tamil Nadu Journey, stop 7 of 38: Sivaganga district. At Keezhadi (Keeladi), a village near the Vaigai river, about 12 km from Madurai, excavations from 2015 uncovered a buried settlement among coconut groves: brick structures, drains, terracotta ring wells, and potsherds scratched with Tamil-Brahmi letters. In 2019 a Tamil Nadu State Department of Archaeology report said one charcoal sample from the site was dated to about 580 BCE, which, if it holds, would make urban life and writing here older than many had thought. Critics asked whether the inscribed sherds and the dated charcoal came from the same layer. In 2025 the Archaeological Survey of India asked for the report on the first two phases to be revised, suggesting the earliest dating was too early (reports say "pre-300 BCE" at most). The date is still argued. Older, or not? Next stop: Madurai.
+
+SOURCES AND PROOF
+1. Keezhadi excavation site (Wikipedia) https://en.wikipedia.org/wiki/Keezhadi_excavation_site
+   Supports: the site's location near the Vaigai in Sivaganga district, the excavation phases from 2015, the finds (brick structures, drains, ring wells, Tamil-Brahmi inscribed potsherds) and the dating debate.
+2. "Tamil Nadu: Artefacts dated to 580 BCE hint at script continuity..." (Scroll.in, Sept 2019) https://scroll.in/latest/937821/scroll_in
+   Supports: the 2019 Tamil Nadu State Department of Archaeology report, the charcoal sample dated to about 580 BCE (Beta Analytic, Florida), and the claim of 6th century BCE urbanisation on the Vaigai plains.
+3. Archaeology magazine news, 20 Sept 2019 https://archaeology.org/news/2019/09/20/190920-india-sangam-era/
+   Supports: the 2019 report's dating of the settlement to the 6th century BCE.
+4. "ASI seeks revised report on TN excavations" (Hindustan Times, May 2025) https://www.magzter.com/en/stories/newspaper/Hindustan-Times-Noida/ASI-SEEKS-REVISED-REPORT-ON-TN-EXCAVATIONS
+   Supports: the Archaeological Survey of India's 2025 request to revise the report on the first two phases, its experts' view that the earliest dating was "very early" (at most pre-300 BCE).
+5. "The Keezhadi Connection" (Open magazine) https://openthemagazine.com/feature/the-keezhadi-connection
+   Supports: the question whether the inscribed sherds and the dated charcoal came from the same layer.
+
+WHAT IS ILLUSTRATION
+Everything on screen is a gouache travel-poster illustration. The diggers and the two critics are generic faceless figures, not real people. The soil layers, brick walls, drains, ring wells and pots are simplified drawings, not the real trenches or plans. The marks on the pots are abstract strokes, not real Tamil-Brahmi letters or any real inscription. The charcoal vial, lab card and report sheets are symbols with no real writing. The building for the Archaeological Survey is a plain drawing, not its real office. No quotes are invented. The Tamil Nadu district map is drawn from real boundary data (district boundaries: Survey of India derived, soi-geojson); it is not for legal or administrative use.
+
+WHAT IS UNCERTAIN
+- The 580 BCE figure comes from ONE charcoal sample in the 2019 state report; other samples gave later dates, and the report itself gave a range of about 6th century BCE to 1st century CE.
+- Whether the Tamil-Brahmi inscribed sherds belong to the same layer and date as that charcoal is questioned by some experts.
+- The Archaeological Survey of India's 2025 call for revisions and the state's position differ; the dating is disputed between experts and institutions, and no final peer-reviewed verdict is settled.
+- "Town" / "city" is how the site is often described; how urban it was is also discussed.
+
+#shorts #aazhi38 #tamilnadu38 #sivaganga #keezhadi #keeladi #vaigai #tamilbrahmi #tamilhistory #archaeology #aazhi

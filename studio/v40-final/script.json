@@ -1,0 +1,66 @@
+{
+ "title": "They Hanged Him. Legend Says the Rope Broke Twice | Madurai | AAZHI 38 #8 #shorts",
+ "voice": "af_heart",
+ "speed": 0.9,
+ "lead": 0.15,
+ "outro": 0.6,
+ "music": "gen:ember",
+ "music_seed": 64917,
+ "lines": [
+  {
+   "text": "They hanged him. Legend says the rope broke twice.",
+   "caps": "they *hanged him | *legend says | the *rope | broke *twice",
+   "gap": 0.5
+  },
+  {
+   "text": "This is Aazhi thirty eight: one story from every district of Tamil Nadu.",
+   "caps": "this is *AAZHI 38 | one story | from *every district | of *Tamil Nadu",
+   "gap": 0.4
+  },
+  {
+   "text": "Stop eight: Madurai.",
+   "caps": "stop *eight | *Madurai",
+   "gap": 0.5
+  },
+  {
+   "text": "A village boy, Maruthanayagam, became Yusuf Khan, a commander for the British.",
+   "caps": "a *village boy | *Maruthanayagam | became *Yusuf Khan | a *commander | for the *British",
+   "gap": 0.45
+  },
+  {
+   "text": "By 1759 he ruled Madurai, and records say he repaired its tanks.",
+   "caps": "by *1759 | he *ruled Madurai | and records say | he repaired | its *tanks",
+   "gap": 0.5
+  },
+  {
+   "text": "In 1763 he broke away. Their armies ringed Madurai's walls for months.",
+   "caps": "in *1763 | he *broke away | their *armies | ringed *Madurai's walls | for *months",
+   "gap": 0.45
+  },
+  {
+   "text": "Food ran out. Then his own officers seized him, accounts say at prayer.",
+   "caps": "*food | ran out | then his *own officers | *seized him | accounts say | at *prayer",
+   "gap": 0.5
+  },
+  {
+   "text": "On 15 October 1764, he was hanged near Madurai.",
+   "caps": "on *15 October | *1764 | he was *hanged | near *Madurai",
+   "gap": 0.45
+  },
+  {
+   "text": "Legend says the rope failed twice. His body was cut and sent away in parts.",
+   "caps": "*legend says | the rope | failed *twice | his body | was *cut | and sent away | in *parts",
+   "gap": 0.5
+  },
+  {
+   "text": "Eight districts painted. Thirty to go. Next stop: Theni.",
+   "caps": "eight districts | *painted | *30 | to go | next stop | *Theni",
+   "gap": 0.4
+  },
+  {
+   "text": "Hero of the south, or traitor? Tell me below. Watch again, and watch the rope.",
+   "caps": "*hero | of the south | or *traitor? | tell me *below | watch *again | and watch | the *rope",
+   "gap": 0.3
+  }
+ ]
+}

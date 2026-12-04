@@ -379,7 +379,7 @@ export function buildC(add, cue) {
   const tPon = Wd('theni', 8) - 0.15;
   S('c_canal', tCanal, { cam: [540, 900], zoom: 0.04, note: 'looking west at the far blue Ghats: a teal canal races TOWARD camera through dry cracked ochre fields, the fields turn paddy green on both sides as the water passes (TURNED EAST)' }, (lt) => {
     const te = tEast - tCanal, HZ = 760, VX = 540;
-    const f = eio(clamp((lt - te + 0.45) / 1.0));         // water front 0 = horizon, 1 = past camera
+    const f = eio(clamp((lt - te + 0.7) / 1.1));         // water front 0 = horizon, 1 = past camera
     P.bg(lt, { bands: ['#F6E6B4', '#F4D592', '#EFC072', '#E8AE5E'], sun: [820, 380, 120], sunCol: '#FFF4D6', horizon: HZ });
     P.hills(HZ - 10, '#7E98B0', 0.7, 90); P.hills(HZ, '#6B87A0', 2.9, 50);
     ctx.fillStyle = DRY; ctx.fillRect(-300, HZ, W + 600, H);
@@ -417,7 +417,7 @@ export function buildC(add, cue) {
       if (zf < 1.15) { // foaming front
         ctx.fillStyle = FOAM; const w1 = cw(z1);
         for (let i = 0; i < 12; i++) { ctx.beginPath(); ctx.arc(VX - w1 + (i / 11) * w1 * 2, y1 - Math.sin(i * 1.7 + lt * 12) * 8 * z1, (6 + rnd(i) * 10) * (0.4 + z1), 0, TAU); ctx.fill(); }
-        spray(VX, y1, lt, te - 0.45 + f * 1.0 - 0.3, { n: 14, w: w1 * 1.6, s: 0.3 * z1, dur: 0.5 });
+        spray(VX, y1, lt, te - 0.7 + f * 1.1 - 0.3, { n: 14, w: w1 * 1.6, s: 0.3 * z1, dur: 0.5 });
       }
     }
     P.tag('TURNED EAST', 540, 300, lt, te, { size: 80, bg: TEAL_DK });

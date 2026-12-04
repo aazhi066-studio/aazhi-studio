@@ -299,7 +299,7 @@ export function buildB(add, cue) {
   cue(t5 + yFl, 'slam', { gain: 0.9 });
   cue(t5 + yWa, 'rumble', { gain: 0.8, dur: 1.4 });
   const WX = 330, WW = 320, GY = 1250, CH = 64, WL = 1185; // wall left x, width, base y, course height, river level behind
-  const bankY = (x) => (x < 700 ? GY : GY - (x - 700) * 0.78);
+  const bankY = (x) => (x < 700 ? GY : GY - (x - 700) * 1.1);
   add({ id: 'b5-surge-again', at: t5, cam: [540, 1050], zoom: 0.03, note: 'side view in heavy rain, Ghats peaks behind: the river on the left behind a grey rubble-stone wall with scaffold poles; rust/ochre faceless workers with round baskets of stones on their heads build it up course by course; they run up the right bank, then a brown-teal surge rises from the left and slams the wall down (cream spray burst, shake, stones and poles fly) AGAIN; time-lapse rebuild with sun/rain flicker, they come back and run again, a second surge knocks it down at WALLS (AND AGAIN, SWEPT AWAY); no person is ever touched by water', draw: (lt, d) => {
     // wall height (courses)
     let h;
@@ -315,8 +315,8 @@ export function buildB(add, cue) {
     mistBand(820, lt, 0.4);
     peaks(1060, '#3F6F5C', 47, 280, 140);
     // ground + right bank
-    poly([[WX + WW - 20, GY + 2], [700, GY + 2], [1380, GY - 680 * 0.78], [1380, GY + 2]], '#4F6B3E');
-    poly([[700, GY], [1380, GY - 530], [1380, GY - 500], [720, GY + 20]], '#3E5A31');
+    poly([[WX + WW - 20, GY + 2], [700, GY + 2], [1380, GY - 680 * 1.1], [1380, GY + 2]], '#4F6B3E');
+    poly([[700, GY], [1380, GY - 748], [1380, GY - 718], [720, GY + 20]], '#3E5A31');
     ctx.fillStyle = '#5B4A36'; ctx.fillRect(-300, GY, W + 600, H);
     ctx.fillStyle = '#4A3B2B'; for (let i = 0; i < 9; i++) ctx.fillRect(rnd(i + 70) * W, GY + 60 + rnd(i + 80) * 200, 80 + rnd(i) * 60, 8);
     // river behind (left of) the wall
@@ -342,7 +342,7 @@ export function buildB(add, cue) {
     }
     // workers: at the wall carrying stones, run up the bank before each surge, return during the rebuild
     for (let i = 0; i < 5; i++) {
-      const home = 760 + i * 62 + Math.sin(lt * 3 + i) * 12, safe = 960 + i * 60;
+      const home = 690 + i * 40 + Math.sin(lt * 3 + i) * 10, safe = 850 + i * 38;
       const away = Math.max(seg(lt, yFl - 0.5 + i * 0.03, yFl - 0.15) * (1 - seg(lt, yFl + 0.7, yFl + 0.95)), seg(lt, yWa - 0.5 + i * 0.03, yWa - 0.15));
       const x = lerp(home, safe, eio(away)), y = bankY(x);
       const running = away > 0.02 && away < 0.98;

@@ -1,3 +1,4 @@
+FB Page video 1710772357501325 (Video 17) 16:09Z. IG try 1 'still processing' (180); retry 2 after ~200 s.
 YT PUBLIC Video 17 Kalabhras iAPOKWMgRXc (PUT 200) 16:09Z 4 Dec. Next: Instagram, Facebook, sheet, WhatsApp.
 heartbeat: 2026-12-04T16:09Z (run 16:08 UTC 4 Dec: publishing Video 17; lock TAKEN)
 heartbeat: 2026-12-04T16:08Z (run 16:08 UTC 4 Dec started: publish (Rule E 21:30 IST slot); lock TAKEN)

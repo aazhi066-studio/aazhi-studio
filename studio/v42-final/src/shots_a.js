@@ -112,12 +112,12 @@ function oldMan(x, y, s, lt, wind = 1) {
   ctx.fillStyle = SHAWL; ctx.beginPath(); ctx.moveTo(-44, -112); ctx.lineTo(-10, -124); ctx.lineTo(44, -10); ctx.lineTo(14, 4); ctx.closePath(); ctx.fill();
   ctx.fillStyle = SHAWL_DK; ctx.beginPath(); ctx.moveTo(-40, -110); ctx.lineTo(-20, -116); ctx.lineTo(-30, -20); ctx.lineTo(-46, -30); ctx.closePath(); ctx.fill();
   const w1 = Math.sin(lt * 6.5) * 18 * wind, w2 = Math.sin(lt * 8 + 1) * 24 * wind;
-  ctx.fillStyle = SHAWL; ctx.beginPath(); ctx.moveTo(-40, -112); ctx.quadraticCurveTo(-110, -128 + w1, -170 * wind - 20, -100 + w2);
-  ctx.lineTo(-160 * wind - 24, -70 + w2 * 0.8); ctx.quadraticCurveTo(-100, -84 + w1, -44, -80); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = SHAWL; ctx.beginPath(); ctx.moveTo(-40, -112); ctx.quadraticCurveTo(-90, -130 + w1, -125 * wind - 10, -96 + w2);
+  ctx.lineTo(-112 * wind - 14, -84 + w2 * 0.8); ctx.quadraticCurveTo(-80, -92 + w1 * 0.5, -44, -78); ctx.closePath(); ctx.fill();
   // head from behind, forward and low: skin, white hair, knot at the back
-  ctx.fillStyle = SKIN; ctx.beginPath(); ctx.arc(14, -146, 33, 0, TAU); ctx.fill();
-  ctx.fillStyle = HAIR; ctx.beginPath(); ctx.arc(14, -148, 33, Math.PI * 0.95, Math.PI * 2.05); ctx.quadraticCurveTo(14, -132, -18, -142); ctx.fill();
-  ctx.fillStyle = KNOT; ctx.beginPath(); ctx.arc(8, -138, 13, 0, TAU); ctx.fill();
+  ctx.fillStyle = SKIN; ctx.fillRect(2, -126, 24, 16); ctx.beginPath(); ctx.arc(14, -146, 33, 0, TAU); ctx.fill();
+  ctx.fillStyle = HAIR; ctx.beginPath(); ctx.arc(14, -148, 32, Math.PI * 0.85, Math.PI * 2.15); ctx.quadraticCurveTo(30, -122, 14, -122); ctx.quadraticCurveTo(-2, -122, -15, -136); ctx.fill();
+  ctx.fillStyle = KNOT; ctx.strokeStyle = VESHTI_DK; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(12, -126, 12, 0, TAU); ctx.fill(); ctx.stroke();
   ctx.restore();
   ctx.restore();
 }
@@ -176,7 +176,7 @@ export function buildA(add, cue) {
     ctx.save(); ctx.translate(sx, sy);
     duskRoad(lt, 1.4);
     // dust trail behind him (already rolling at frame 0)
-    const k = eio(clamp(lt / 0.62)), rs = lerp(0.95, 1.9, k), ry = lerp(1180, 1560, k);
+    const k = eio(clamp(lt / 0.62)), rs = lerp(0.95, 1.6, k), ry = lerp(1200, 1640, k);
     for (let i = 0; i < 12; i++) { const ph = (rnd(i + 3) + lt * 1.2) % 1; dustPuff(VX + (rnd(i + 8) - 0.5) * 300 * rs, ry - 120 * rs - ph * 260 * rs, (30 + 60 * ph) * rs, i % 2 ? DUST : DUST_LT, 0.75 * (1 - ph)); }
     riderFront(VX + Math.sin(lt * 3) * 14, ry, rs, lt);
     // the dust burst at the hit: big puffs rolling across the lower frame
@@ -189,7 +189,7 @@ export function buildA(add, cue) {
     }
     P.burst(VX, 1420, lt, HIT, { col: BLOOD, r: 640, n: 16 });
     P.burst(VX, 1420, lt, HIT + 0.04, { col: DUST_LT, r: 360, n: 12 });
-    P.tag('HANG?', 540, 360, lt, t.hang, { size: 150, bg: BLOOD, fg: G.cream, rot: -0.05 });
+    P.tag('HANG?', 540, 255, lt, t.hang, { size: 130, bg: BLOOD, fg: G.cream, rot: -0.05 });
     ctx.restore();
     P.flash(0.6 * (u < 0 ? 0 : 1 - clamp(u / 0.28)), BLOOD);
     P.vignette(0.45); P.grain(); P.border();
@@ -263,7 +263,8 @@ export function buildA(add, cue) {
   add({ id: 'a3b-mini', at: aMini, cam: [540, 900], zoom: 0.03, note: 'drawMini series card (Dindigul 10 / 38) over the long dusk road', draw: (lt, d) => {
     wideRoad(lt + (aMini - a3), (aMini - a3) + d, 1);
     P.flash(0.35, '#1A1020');
-    drawMini(ctx, TNS.TN, { ep: 10, lt, d: d + 0.1, w: 660, h: 840, y: 820 });
+    // card starts 0.25 s into its own clock so the paint completes (10 / 38) inside this short slot
+    drawMini(ctx, TNS.TN, { ep: 10, lt: lt + 0.25, d: d + 0.35, w: 660, h: 840, y: 820 });
     P.grain(); P.border();
   } });
   cue(aMini + 0.05, 'sparkle', { gain: 0.5 });

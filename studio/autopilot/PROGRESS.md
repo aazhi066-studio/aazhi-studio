@@ -1,3 +1,4 @@
+YT UPLOADED v36 AAZHI 38 #4 Thoothukudi unlisted wyVA_b95Ivg 19:09:02 UTC 4 Dec (Video 22). Upload IST 5 Dec 1/1. Next: sheet row 23 + WhatsApp.
 heartbeat: 2026-12-04T19:08Z (run 19:08 UTC 4 Dec started: upload v36 + v41 AAZHI 38 #9 Theni; lock TAKEN)
 heartbeat: 2026-12-04T18:11Z (run 18:08 UTC 4 Dec finished: idle; lock free)
 Run 18:08 UTC 4 Dec (23:38 IST 4 Dec): idle by plan (IST 4 Dec upload 1/1 (v35), production 2/2 (v39, v40), publish 1/1 (Video 17) all done). Zapier calls: 0. UPLOAD QUEUE (series first): v36, v37, v38, v39, v40, then v19-v32. Next: upload v36 + start v41 = AAZHI 38 #9 THENI at first run >= 18:30 UTC 4 Dec; publish at first run >= 16:00 UTC 5 Dec (Rule E 21:30 IST slot, last test day). Memory /areas/aazhi-channel.md still not reachable.

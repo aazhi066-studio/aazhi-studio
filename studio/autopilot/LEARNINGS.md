@@ -210,3 +210,13 @@
 ## v40 log 2026-12-03 (run 23:09 UTC)
 - Pre-v40 Windsor check (1 call, YouTube last_30dT, 19 rows): no new signal; the series episode rows are still near zero in this pull (Kanyakumari row shows 1 view, likely a lag/aggregation issue vs 36 views on 3 Dec), Mangammal 90 views 77%, Kuyili 33 / 91%, Aditya Karikalan 33 / 71%, Vatapi 78 / 50%, Muziris 30 / 32%. Too little series data: nothing changed.
 - v40 = AAZHI 38 #8 MADURAI (Muhammad Yusuf Khan, born Maruthanayagam). Hook 'They hanged him. Legend says the rope broke twice.' (hook style: SHOCKING FACT, 9 words; taut rope snaps at 0.35 s, already moving at frame 0). Topic type: KING STORY (one named ruler's rise, betrayal and execution; legend labelled). Length 52.1 s, 122 words (slightly longer than v37-v39's 116). Same series look + slower pacing (rule C). Music gen:ember 64917.
+
+## Study 2026-12-04 15:10 UTC (20:40 IST), Windsor.ai YouTube (1 get_fields + 1 get_data, last_30dT per-video, lifetime video_view_count added; worked) + Instagram (skipped: still no IG account selected in Windsor)
+- Rows: 22. Lifetime views (video_view_count) / 30-day avg % viewed where the data has it:
+  - Series: AAZHI 38 #1 Kanyakumari (public 2 Dec ~21:50 IST) 45 lifetime views, 1 like (was 36 on 3 Dec; the per-period 'views' row still shows 1, analytics lag); #2 Tirunelveli + #3 Tenkasi 0 (unlisted). Only 1 episode public.
+  - Retention-rule era: Mangammal 91 / 76.2% (avg 67 s); Aditya Karikalan 55 / 71.0%; Kuyili 35 / 90.7% (+1 sub); Nandi Kalambakam (public 3 Dec ~21:44 IST) 20 lifetime views in ~17 h (retention lagging); Vatapi 89 / 49.8%; Muziris 34 / 32.3%.
+  - Older: Video 1 Rajaraja 936 / 35.0% (+11 subs); Lake Nyos 430 / 45.9%; Kallanai 195 / 54.0%; Buckingham 185; Srivijaya 143 / 40.2%; Korkai 136 / 61.7%; Video 2 Gangaikonda 94 / 68.3%. Unlisted ones 0-2 views (owner checks), ignored.
+- Total ~2,550 lifetime views. Comments still ~0 on every new video (only older Video 1, 2, Lake Nyos, Srivijaya have any).
+- Signal (unchanged): one named person's act / disputed death (Mangammal 76%, Kuyili 91%, Aditya Karikalan 71%) keeps well above place / trade overviews (Muziris 32%). Keep the 1 Dec note.
+- Publish-time test (rule E, 21:30 IST slot 1-5 Dec): Aditya Karikalan 55 (3 days), Kanyakumari 45 (~41 h), Nandi Kalambakam 20 (~17 h) vs 19:36 IST slot videos Mangammal 91, Vatapi 89, Kuyili 35, Muziris 34 (several days each). No per-day breakdown, so not a clean 24 h comparison yet; judge on 6 Dec as planned.
+- Verdict: still 1 public series episode = too little data; nothing changed. Next: publish at first run >= 16:00 UTC 4 Dec; pre-v41 check before AAZHI 38 #9 Theni.

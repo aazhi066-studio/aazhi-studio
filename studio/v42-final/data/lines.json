@@ -1,0 +1,82 @@
+{
+ "duration": 57.18,
+ "lines": [
+  {
+   "text": "Why hang a 73 year old rebel before the order came?",
+   "caps": "why *hang | a *73 | year old *rebel | *before | the *order came?",
+   "start": 0.15,
+   "end": 3.474,
+   "i": 0
+  },
+  {
+   "text": "This is Aazhi thirty eight: one story from every district of Tamil Nadu.",
+   "caps": "this is *AAZHI 38 | one story | from *every district | of *Tamil Nadu",
+   "start": 3.974,
+   "end": 8.405,
+   "i": 1
+  },
+  {
+   "text": "Stop ten: Dindigul.",
+   "caps": "stop *ten | *Dindigul",
+   "start": 8.805,
+   "end": 9.992,
+   "i": 2
+  },
+  {
+   "text": "In the hills near Palani stood Virupachi, the small fort of Gopala Nayak.",
+   "caps": "in the *hills | near *Palani | stood *Virupachi | the small *fort | of *Gopala Nayak",
+   "start": 10.492,
+   "end": 14.924,
+   "i": 3
+  },
+  {
+   "text": "Writers say he once hid a fugitive queen, Velu Nachiyar, there for years.",
+   "caps": "writers say | he once *hid | a fugitive *queen | *Velu Nachiyar | there for *years",
+   "start": 15.374,
+   "end": 19.973,
+   "i": 4
+  },
+  {
+   "text": "By 1800 he was an old man. Yet he joined chiefs from many hills into one secret alliance: the Dindigul League.",
+   "caps": "by *1800 | he was | an *old man | yet he joined | *chiefs | from many hills | into one *secret alliance | the *Dindigul League",
+   "start": 20.473,
+   "end": 28.308,
+   "i": 5
+  },
+  {
+   "text": "In 1801, British troops took his fort, and he was captured.",
+   "caps": "in *1801 | British troops | took his *fort | and he was *captured",
+   "start": 28.758,
+   "end": 32.491,
+   "i": 6
+  },
+  {
+   "text": "Historian K. Rajayyan writes that he was executed before the Madras government confirmed the sentence. He calls the trial irregular.",
+   "caps": "historian | *K. Rajayyan writes | he was *executed | *before | the *Madras government | *confirmed | the sentence | he calls the trial | *irregular",
+   "start": 32.941,
+   "end": 41.594,
+   "i": 7
+  },
+  {
+   "text": "Even his death date is unclear. Seventy three, and almost forgotten.",
+   "caps": "even his | *death date | is *unclear | *73 | and almost | *forgotten",
+   "start": 42.094,
+   "end": 46.425,
+   "i": 8
+  },
+  {
+   "text": "Ten districts painted. Twenty eight to go. Next stop: Pudukottai.",
+   "caps": "ten districts | *painted | *28 | to go | next stop | *Pudukkottai",
+   "start": 46.875,
+   "end": 51.015,
+   "i": 9
+  },
+  {
+   "text": "Old rebel, or a diplomat they feared? Tell me below. And watch the rider again.",
+   "caps": "old *rebel | or a *diplomat | they *feared? | tell me *below | and watch | the *rider | *again",
+   "start": 51.415,
+   "end": 56.28,
+   "i": 10
+  }
+ ]
+}

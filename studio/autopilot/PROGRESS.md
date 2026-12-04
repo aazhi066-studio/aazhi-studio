@@ -1,3 +1,4 @@
+heartbeat: 2026-12-04T20:40Z (run 20:08 UTC 4 Dec: v42 workers A+B done, C running; lock TAKEN)
 heartbeat: 2026-12-04T20:35Z (run 20:08 UTC 4 Dec: v42 worker B done, A+C running; lock TAKEN)
 heartbeat: 2026-12-04T20:26Z (run 20:08 UTC 4 Dec: v42 desc/pinned/LEARNINGS done, 3 shot workers running; lock TAKEN)
 heartbeat: 2026-12-04T20:22Z (run 20:08 UTC 4 Dec: v42 ART.md done, shot workers starting; lock TAKEN)

@@ -1,4 +1,4 @@
-// AAZHI 38 #9 · THENI · MULLAPERIYAR / PENNYCUICK ("Gouache Travel Poster", series look)
+// AAZHI 38 #10 · DINDIGUL · GOPALA NAYAK OF VIRUPACHI ("Gouache Travel Poster", series look)
 import { buildA } from './shots_a.js';
 import { buildB } from './shots_b.js';
 import { buildC } from './shots_c.js';

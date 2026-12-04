@@ -99,9 +99,9 @@ function oldMan(x, y, s, lt, o = {}) {
   P.person(x, y, s, { col: CLOTH, pose: o.pose || 'stand', t: lt, flip: o.flip });
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
   // stooped head forward/down: nape + white hair + knot at the back (we see the back of the head only)
-  ctx.fillStyle = NAPE; ctx.beginPath(); ctx.arc(0, -314, 36, 0, TAU); ctx.fill();
-  ctx.fillStyle = HAIR; ctx.beginPath(); ctx.arc(0, -322, 34, Math.PI * 0.92, Math.PI * 2.08); ctx.fill();
-  ctx.beginPath(); ctx.arc(0, -330, 17, 0, TAU); ctx.fill();
+  ctx.fillStyle = NAPE; ctx.fillRect(-16, -296, 32, 26);
+  ctx.fillStyle = '#D6CFC2'; ctx.beginPath(); ctx.arc(0, -320, 37, 0, TAU); ctx.fill();
+  ctx.fillStyle = HAIR; ctx.beginPath(); ctx.ellipse(-6, -356, 18, 14, -0.3, 0, TAU); ctx.fill();
   // shawl across the back from the left shoulder
   ctx.fillStyle = SHAWL; ctx.beginPath(); ctx.moveTo(-42, -276); ctx.quadraticCurveTo(0, -288, 24, -272); ctx.lineTo(44, -196); ctx.lineTo(10, -176); ctx.lineTo(-46, -150); ctx.closePath(); ctx.fill();
   // veshti fold line
@@ -141,7 +141,8 @@ function riderFront(x, y, s, lt) {
   // neck + head pointing at us (foreshortened), mane, ears, reins
   ctx.fillStyle = HORSE; ctx.beginPath(); ctx.ellipse(0, -300, 40, 96, 0, 0, TAU); ctx.fill();
   ctx.fillStyle = '#5A3826'; ctx.beginPath(); ctx.ellipse(0, -232, 30, 30, 0, 0, TAU); ctx.fill();
-  ctx.fillStyle = HORSE_DK; ctx.fillRect(-10, -400, 20, 70);
+  ctx.fillStyle = HORSE_DK; ctx.fillRect(-10, -400, 20, 40);
+  ctx.fillStyle = '#E8DCC4'; ctx.beginPath(); ctx.moveTo(-8, -360); ctx.lineTo(8, -360); ctx.lineTo(12, -250); ctx.lineTo(-12, -250); ctx.closePath(); ctx.fill();
   ctx.fillStyle = HORSE; for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(sd * 18, -380); ctx.lineTo(sd * 34, -428); ctx.lineTo(sd * 36, -372); ctx.closePath(); ctx.fill(); }
   ctx.strokeStyle = G.ink; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-40, -330); ctx.lineTo(-30, -250); ctx.moveTo(40, -330); ctx.lineTo(30, -250); ctx.stroke();
   ctx.restore();
@@ -219,7 +220,7 @@ export function buildC(add, cue) {
     P.bg(lt, { bands: DAYGOLD, sun: [200, 360, 120], horizon: 900 });
     ctx.save();
     const gx = 700, gy = 820;    // gate in world coords
-    ctx.translate(gx, gy); ctx.scale(1 + z * 1.4, 1 + z * 1.4); ctx.translate(-gx + z * 160, -gy + z * 160);
+    ctx.translate(lerp(gx, 560, z), lerp(gy, 980, z)); ctx.scale(1 + z * 1.4, 1 + z * 1.4); ctx.translate(-gx, -gy);
     P.hills(760, HILL_B, 1.4, 120); P.hills(840, HILL_A, 3.3, 80);
     // the slope: diagonal from lower-left to the fort (upper right)
     ctx.fillStyle = SCRUB; ctx.beginPath(); ctx.moveTo(-300, 1500); ctx.lineTo(380, 980); ctx.lineTo(700, 860); ctx.lineTo(1400, 800); ctx.lineTo(1400, H + 300); ctx.lineTo(-300, H + 300); ctx.closePath(); ctx.fill();
@@ -230,9 +231,8 @@ export function buildC(add, cue) {
     // the path the troops climb
     ctx.strokeStyle = 'rgba(232,206,160,0.6)'; ctx.lineWidth = 30; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-120, 1640); ctx.quadraticCurveTo(300, 1280, gx, gy + 14); ctx.stroke();
     // marching line along the path (those that reach the gate have gone in)
-    const prog = lt * 0.16;
-    for (let i = 0; i < 10; i++) {
-      const k = prog + 0.22 - i * 0.085; if (k < 0 || k > 0.98) continue;
+    for (let i = 0; i < 6; i++) {
+      const k = 0.35 + lt * 0.6 - i * 0.08; if (k < 0 || k > 0.96) continue;
       const u = 1 - k, px = u * u * -120 + 2 * u * k * 300 + k * k * gx, py = u * u * 1640 + 2 * u * k * 1280 + k * k * (gy + 14);
       const sc = lerp(0.62, 0.22, k);
       redcoat(px, py, sc, lt + i * 0.13, { pose: 'march', gun: true, flip: false });
@@ -260,7 +260,7 @@ export function buildC(add, cue) {
     const sx = Math.sin(lt * 0.4) * 10;
     redcoat(230 + sx, 1390, 1.05, lt, { col: P.mix(RED, '#3A1E24', 0.45), belt: '#C9BFAE' });
     redcoat(850 - sx, 1390, 1.05, lt, { col: P.mix(RED, '#3A1E24', 0.45), belt: '#C9BFAE', flip: true });
-    oldMan(540, 1420, 1.25, lt, { staff: 'ground', wind: 0.35 + 0.2 * Math.sin(lt), stoop: 0.12 });
+    oldMan(540, 1420, 1.25, lt, { staff: 'ground', wind: 0.05 + 0.05 * Math.sin(lt), stoop: 0.14 });
     dustTrail(-50, 1440, lt, 500, -20, 8, 1.2, DUST, 0.35);
     P.tag('CAPTURED', 540, 300, lt, tc, { size: 72, bg: RED });
     P.grain(); P.border();
@@ -312,8 +312,8 @@ export function buildC(add, cue) {
     const te = Wd('executed', 7) - tExec, tb = tBef - tExec;
     const pan = eio(clamp((lt - tb + 0.35) / 0.9)) * 980;
     P.bg(lt, { bands: BLOOD, sun: [700 - pan * 0.15, 900, 160], sunCol: '#F4A35A', horizon: 1000 });
-    ctx.save(); ctx.translate(-pan * 0.3, 0); P.hills(900, P.mix(HILL_B, '#7E2E3A', 0.35), 1.7, 140); ctx.restore();
-    ctx.save(); ctx.translate(-pan * 0.6, 0); P.hills(980, P.mix(HILL_A, '#3A1E30', 0.4), 4.4, 90); ctx.restore();
+    ctx.save(); ctx.translate(-pan * 0.14, 0); P.hills(900, P.mix(HILL_B, '#7E2E3A', 0.35), 1.7, 140); ctx.restore();
+    ctx.save(); ctx.translate(-pan * 0.26, 0); P.hills(980, P.mix(HILL_A, '#3A1E30', 0.4), 4.4, 90); ctx.restore();
     ctx.save(); ctx.translate(-pan, 0);
     // the fort's hill (left), plain below, long road running right
     ctx.fillStyle = '#5E3A3A'; ctx.beginPath(); ctx.moveTo(-200, 1100); ctx.quadraticCurveTo(140, 760, 520, 1100); ctx.closePath(); ctx.fill();
@@ -354,6 +354,8 @@ export function buildC(add, cue) {
     // red coat flank + belt filling the lower-left (no face)
     ctx.fillStyle = RED; ctx.beginPath(); ctx.moveTo(-300, 900); ctx.quadraticCurveTo(200, 860, 420, 980); ctx.lineTo(470, 1500); ctx.lineTo(-300, 1500); ctx.closePath(); ctx.fill();
     ctx.strokeStyle = '#F1EBDD'; ctx.lineWidth = 34; ctx.beginPath(); ctx.moveTo(-100, 880); ctx.lineTo(420, 1250); ctx.stroke();
+    ctx.fillStyle = HORSE; ctx.beginPath(); ctx.moveTo(-300, 1250); ctx.quadraticCurveTo(300, 1230, 620, 1330); ctx.lineTo(700, 1600); ctx.lineTo(-300, 1600); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = HORSE_DK; ctx.lineWidth = 12; ctx.beginPath(); for (let i = 0; i < 6; i++) { const mx = 380 + i * 40; ctx.moveTo(mx, 1290 + i * 10); ctx.quadraticCurveTo(mx - 60, 1250 + Math.sin(lt * 14 + i) * 16, mx - 130, 1270 + i * 8); } ctx.stroke();
     ctx.fillStyle = '#2A2230'; ctx.fillRect(-300, 1180, 790, 80);
     ctx.fillStyle = '#C9A24A'; ctx.fillRect(330, 1186, 64, 68); ctx.fillStyle = '#2A2230'; ctx.fillRect(346, 1200, 32, 40);
     // the letter tucked in the belt, fluttering hard (blank)
@@ -363,7 +365,7 @@ export function buildC(add, cue) {
     ctx.fillStyle = LETTER; ctx.beginPath(); ctx.moveTo(0, -170); ctx.lineTo(300, -170 + fl); ctx.lineTo(300, 10 + fl * 0.6); ctx.lineTo(0, 20); ctx.closePath(); ctx.fill();
     ctx.strokeStyle = 'rgba(140,110,70,0.45)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(0, -76); ctx.lineTo(300, -76 + fl * 0.8); ctx.stroke();
     ctx.restore(); ctx.restore();
-    dustTrail(520, 1380, lt, -700, 0, 12, 1.4, DUST, 0.45);
+    dustTrail(900, 1440, lt, 300, -60, 10, 1.2, DUST, 0.4);
     P.tag('NOT CONFIRMED', 540, 300, lt, Wd('confirmed', 7) - tConf + 0.1, { size: 66, bg: SHAWL });
     P.grain(); P.border();
   });

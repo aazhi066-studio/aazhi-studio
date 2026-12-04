@@ -1,0 +1,82 @@
+{
+ "duration": 54.484,
+ "lines": [
+  {
+   "text": "Floods kept eating his dam. Legend says he sold everything.",
+   "caps": "*floods | kept eating | his *dam | *legend says | he sold | *everything",
+   "start": 0.15,
+   "end": 3.827,
+   "i": 0
+  },
+  {
+   "text": "This is Aazhi thirty eight: one story from every district of Tamil Nadu.",
+   "caps": "this is *AAZHI 38 | one story | from *every district | of *Tamil Nadu",
+   "start": 4.327,
+   "end": 8.758,
+   "i": 1
+  },
+  {
+   "text": "Stop nine: Theni.",
+   "caps": "stop *nine | *Theni",
+   "start": 9.158,
+   "end": 10.326,
+   "i": 2
+  },
+  {
+   "text": "In 1887, British engineer John Pennycuick began a dam high in the hills.",
+   "caps": "in *1887 | British engineer | *John Pennycuick | began a *dam | high in | the *hills",
+   "start": 10.826,
+   "end": 16.126,
+   "i": 3
+  },
+  {
+   "text": "His plan: turn the Periyar river east, to the dry plains of Theni.",
+   "caps": "his plan | turn the *Periyar | river *east | to the *dry plains | of *Theni",
+   "start": 16.576,
+   "end": 20.562,
+   "i": 4
+  },
+  {
+   "text": "Again and again, floods swept away the walls holding the river back.",
+   "caps": "again | and *again | *floods | swept away | the *walls | holding the river back",
+   "start": 21.062,
+   "end": 24.856,
+   "i": 5
+  },
+  {
+   "text": "Hundreds of workers died of cholera and malaria. Some writers say thousands.",
+   "caps": "*hundreds | of workers | *died | of *cholera | and *malaria | some writers say | *thousands",
+   "start": 25.306,
+   "end": 30.188,
+   "i": 6
+  },
+  {
+   "text": "Legend says he sold his property in England to finish it. Researchers found no proof.",
+   "caps": "*legend says | he *sold | his property | in *England | to finish it | researchers found | *no proof",
+   "start": 30.688,
+   "end": 36.083,
+   "i": 7
+  },
+  {
+   "text": "In 1895 the water finally turned east. Farmers in Theni still hold a Pongal in his name.",
+   "caps": "in *1895 | the water | finally turned *east | farmers in *Theni | still hold | a *Pongal | in his name",
+   "start": 36.583,
+   "end": 43.432,
+   "i": 8
+  },
+  {
+   "text": "Nine districts painted. Twenty nine to go. Next stop: Dindigul.",
+   "caps": "nine districts | *painted | *29 | to go | next stop | *Dindigul",
+   "start": 43.882,
+   "end": 48.047,
+   "i": 9
+  },
+  {
+   "text": "Hero, or a legend that hid the workers? Tell me below. And watch the flood again.",
+   "caps": "*hero | or a *legend | that hid | the *workers? | tell me *below | and watch | the *flood | *again",
+   "start": 48.447,
+   "end": 53.584,
+   "i": 10
+  }
+ ]
+}

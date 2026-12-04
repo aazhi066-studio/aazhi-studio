@@ -1,3 +1,4 @@
+heartbeat: 2026-12-04T19:12Z (run 19:08 UTC 4 Dec: v41 Theni script + voice done (54.5 s, 134 words); lock TAKEN)
 SHEET row 23 (Video 22, Pending, IG Yes) + WhatsApp uploaded sent ~19:12 UTC 4 Dec. Next: pre-v41 Windsor check + v41 AAZHI 38 #9 Theni.
 heartbeat: 2026-12-04T19:09Z (run 19:08 UTC 4 Dec; v41 starting; lock TAKEN)
 YT UPLOADED v36 AAZHI 38 #4 Thoothukudi unlisted wyVA_b95Ivg 19:09:02 UTC 4 Dec (Video 22). Upload IST 5 Dec 1/1. Next: sheet row 23 + WhatsApp.

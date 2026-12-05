@@ -1,3 +1,4 @@
+heartbeat: 2026-12-05T20:15Z (run 20:08 UTC 5 Dec; v44 shot workers A/B/C running (earlier 20:31Z line was a clock slip); lock TAKEN)
 heartbeat: 2026-12-05T20:31Z (run 20:08 UTC 5 Dec; v44 Thanjavur script + voice (58.4 s) + ART.md done, music_sim PASS, shot workers starting; lock TAKEN)
 heartbeat: 2026-12-05T20:09Z (run 20:08 UTC 5 Dec started: v44 AAZHI 38 #12 Thanjavur; lock TAKEN)
 heartbeat: 2026-12-05T19:25Z (run 19:08 UTC 5 Dec finished: v37 uploaded + v43 finished; lock free)

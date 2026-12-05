@@ -76,15 +76,13 @@ function palmyra(x, y, s, lt, col = '#2F3A26') {
   const sw = Math.sin(lt * 1.1 + x * 0.01) * 0.04;
   ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(-12, 0); ctx.lineTo(-7, -460); ctx.lineTo(7, -460); ctx.lineTo(12, 0); ctx.closePath(); ctx.fill();
   ctx.translate(0, -465); ctx.rotate(sw);
-  for (let i = 0; i < 13; i++) {
-    const a = Math.PI * 1.08 + (i / 12) * Math.PI * 0.84 + Math.sin(lt * 1.4 + i) * 0.04, r = 70 + (i % 3) * 14;
-    ctx.save(); ctx.rotate(a); ctx.translate(r, 0);
-    for (let k = -3; k <= 3; k++) { ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(70, k * 14 - 6); ctx.lineTo(74, k * 14 + 2); ctx.closePath(); ctx.fill(); }
-    ctx.beginPath(); ctx.ellipse(0, 0, 14, 22, 0, 0, TAU); ctx.fill();
-    ctx.restore();
-    ctx.save(); ctx.rotate(a); ctx.fillRect(0, -3, r, 6); ctx.restore();
+  ctx.strokeStyle = col; ctx.lineWidth = 6;
+  for (let i = 0; i < 11; i++) {
+    const a = Math.PI * 0.9 + (i / 10) * Math.PI * 1.2 + Math.sin(lt * 1.4 + i) * 0.04, pl = 46 + (i % 2) * 14;
+    const ex = Math.cos(a) * pl, ey = Math.sin(a) * pl;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(ex, ey); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(ex, ey); ctx.arc(ex, ey, 78, a - 0.62, a + 0.62); ctx.closePath(); ctx.fill();
   }
-  for (let i = 0; i < 4; i++) { ctx.save(); ctx.rotate(0.4 + i * 0.75); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(80, -12); ctx.lineTo(84, 10); ctx.closePath(); ctx.fill(); ctx.restore(); }
   ctx.beginPath(); ctx.arc(0, 0, 26, 0, TAU); ctx.fill();
   ctx.restore();
 }
@@ -152,7 +150,7 @@ function street(lt, off, lit) {
   P.bg(lt, { bands: EVE, sun: [540, 800, 60], sunCol: '#E8D9C4', horizon: 900 });
   // far city blocks at the vanishing point
   ctx.fillStyle = '#56637A'; for (let i = 0; i < 9; i++) { const bx = 372 + i * 38, bh = 50 + rnd(i + 3) * 70; ctx.fillRect(bx, 892 - bh, 34, bh); }
-  const near = 0.45, far = 40;
+  const near = 0.3, far = 40;
   // road + footpaths
   poly([proj(-430, GY, near), proj(430, GY, near), proj(430, GY, far), proj(-430, GY, far)], '#4A4F5C');
   poly([proj(-430, GY, near), proj(-FX, GY, near), proj(-FX, GY, far), proj(-430, GY, far)], '#7E7F86');
@@ -403,13 +401,8 @@ export function buildB(add, cue) {
     const p = eio(seg(lt, 0.15, yMar + 0.2)), rx = lerp(360 + 1.05 * 330, 360 + 1.05 * 115, p);
     // the second hand pinches the ring, then lets go and draws back
     const back = eo(seg(lt, yMar + 0.35, yMar + 1.1));
-    ctx.save(); ctx.translate(rx + 34 + back * 260, ringFy - back * 40);
-    ctx.fillStyle = COAT; ctx.fillRect(130, -80, 600, 160); ctx.fillStyle = SASH; ctx.fillRect(118, -84, 26, 168);
-    ctx.fillStyle = '#EDE6D6'; ctx.beginPath(); ctx.roundRect(10, -78, 150, 156, 56); ctx.fill();
-    ctx.strokeStyle = '#EDE6D6'; ctx.lineCap = 'round'; ctx.lineWidth = 36;
-    ctx.beginPath(); ctx.moveTo(60, -48); ctx.quadraticCurveTo(10, -50, -46, -32); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(60, 46); ctx.quadraticCurveTo(10, 50, -46, 32); ctx.stroke();
-    ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(120,100,80,0.3)'; ctx.beginPath(); ctx.moveTo(40, -20); ctx.lineTo(70, -20); ctx.moveTo(40, 14); ctx.lineTo(70, 14); ctx.stroke();
+    ctx.save(); ctx.translate(rx + 232 + back * 300, fy + 10 - back * 50); ctx.scale(-1, 1);
+    hand(0, 0, 0.82, '#ECE4D3', COAT, SASH);
     ctx.restore();
     const rk = 1 + 0.15 * Math.sin(clamp((lt - yMar - 0.2) / 0.4) * Math.PI);
     ringOnFinger(rx, ringFy, 1.05 * rk);

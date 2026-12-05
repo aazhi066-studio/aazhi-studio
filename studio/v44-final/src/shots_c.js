@@ -237,11 +237,11 @@ function chamber(lt) {
   ctx.fillStyle = '#4A3222'; ctx.fillRect(-300, -300, W + 600, H + 600);
   for (let i = -1; i < 8; i++) { const px = i * 160; ctx.fillStyle = '#563A28'; ctx.fillRect(px + 14, 140, 132, 340); ctx.fillRect(px + 14, 520, 132, 300); ctx.fillStyle = '#3C281A'; ctx.fillRect(px, 100, 12, 900); }
   // high window of grey light
-  ctx.fillStyle = '#C8CED2'; ctx.beginPath(); ctx.moveTo(400, 560); ctx.lineTo(400, 260); ctx.arc(540, 260, 140, Math.PI, 0); ctx.lineTo(680, 560); ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = '#3C281A'; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(540, 120); ctx.lineTo(540, 560); ctx.moveTo(400, 340); ctx.lineTo(680, 340); ctx.moveTo(400, 450); ctx.lineTo(680, 450); ctx.stroke();
+  ctx.fillStyle = '#C8CED2'; ctx.beginPath(); ctx.moveTo(400, 640); ctx.lineTo(400, 380); ctx.arc(540, 380, 140, Math.PI, 0); ctx.lineTo(680, 640); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = '#3C281A'; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(540, 240); ctx.lineTo(540, 640); ctx.moveTo(400, 440); ctx.lineTo(680, 440); ctx.moveTo(400, 540); ctx.lineTo(680, 540); ctx.stroke();
   // light shaft
   ctx.save(); ctx.globalAlpha = 0.16 + 0.03 * Math.sin(lt * 1.5); ctx.fillStyle = '#E4E8EA';
-  ctx.beginPath(); ctx.moveTo(400, 560); ctx.lineTo(680, 560); ctx.lineTo(980, 1400); ctx.lineTo(260, 1400); ctx.closePath(); ctx.fill(); ctx.restore();
+  ctx.beginPath(); ctx.moveTo(400, 640); ctx.lineTo(680, 640); ctx.lineTo(980, 1400); ctx.lineTo(260, 1400); ctx.closePath(); ctx.fill(); ctx.restore();
   // dais floor
   ctx.fillStyle = '#3A2618'; ctx.fillRect(-300, 820, W + 600, H);
 }
@@ -300,11 +300,11 @@ export function buildC(add, cue) {
     const ow = tWon - tCourt, w = eo(clamp((lt - ow) / 0.6));
     madrasHall(lt, w);
     scroll(380, 640, 320, eo(clamp((lt - ow) / 0.5)), { glow: w * (0.7 + 0.1 * Math.sin(lt * 4)) });
-    ctx.fillStyle = 'rgba(0,0,0,0.18)'; ctx.beginPath(); ctx.ellipse(540, 1302, 60, 10, 0, 0, TAU); ctx.fill();
-    queen(540, 1300, 0.95, lt);
+    ctx.fillStyle = 'rgba(0,0,0,0.18)'; ctx.beginPath(); ctx.ellipse(540, 1392, 90, 14, 0, 0, TAU); ctx.fill();
+    queen(540, 1390, 1.35, lt);
     const fa = 1 - clamp((lt - ow) / 0.2);
-    if (fa > 0) { ctx.save(); ctx.globalAlpha = fa; P.tag('COURT', 330, 1040, lt, 0.1, { size: 74, bg: BLUE }); P.tag('MADRAS', 760, 1130, lt, Wd('madras', 6) - tCourt, { size: 74, bg: '#2E78A0', rot: 0.04 }); ctx.restore(); }
-    P.tag('SHE WON', 540, 1080, lt, ow + 0.05, { size: 110, bg: '#C27A2A' });
+    if (fa > 0) { ctx.save(); ctx.globalAlpha = fa; P.tag('COURT', 300, 960, lt, 0.1, { size: 74, bg: BLUE }); P.tag('MADRAS', 790, 1060, lt, Wd('madras', 6) - tCourt, { size: 74, bg: '#2E78A0', rot: 0.04 }); ctx.restore(); }
+    P.tag('SHE WON', 540, 1000, lt, ow + 0.05, { size: 110, bg: '#C27A2A' });
     P.grain(); P.border();
   });
   cue(tWon + 0.02, 'bell', { gain: 0.6 });
@@ -345,7 +345,7 @@ export function buildC(add, cue) {
     ctx.fillStyle = '#24170E'; ctx.fillRect(-300, 1200, W + 600, H);
     const pa = 1 - clamp((lt - orv) / 0.25);
     const ks = P.pop(lt, 0.1);
-    if (ks > 0) P.title('PRIVY COUNCIL', 540, 240, 100, G.cream, { sc: ks, shadow: G.ink, a: lerp(0.35, 1, pa) });
+    if (ks > 0) P.title('PRIVY COUNCIL', 540, 190, 100, G.cream, { sc: ks, shadow: G.ink, a: lerp(0.35, 1, pa) });
     if (pa > 0) { ctx.save(); ctx.globalAlpha = pa; P.tag('LONDON', 540, 1340, lt, Wd('london', 7) - tPriv, { size: 70, bg: '#55606E' }); ctx.restore(); }
     P.tag('REVERSED', 540, 1340, lt, orv + 0.1, { size: 104, bg: G.crimsonDk });
     P.grain(); P.border();
@@ -354,23 +354,23 @@ export function buildC(add, cue) {
 
   // 7c ── ACT OF STATE drops as heavy stone blocks onto the table, dust puffs ───────────────────────────────────────────
   S('c_act', tTake, { cam: [540, 1000], zoom: 0.04, note: 'closer on the long dark table in grey window light, the rolled-up scroll lying small; three heavy grey stone blocks carved ACT / OF / STATE drop one after another onto the table, dust puffs, shake' }, (lt) => {
-    const words = [['ACT', 300, Wd('act', 7) - tTake, 280], ['OF', 560, Wd('of', 7) - tTake, 180], ['STATE', 790, Wd('state', 7) - tTake, 380]];
+    const words = [['ACT', 250, Wd('act', 7) - tTake, 330], ['OF', 540, Wd('of', 7) - tTake, 210], ['STATE', 820, Wd('state', 7) - tTake, 330]];
     let sx = 0, sy = 0; for (const w of words) { const [a, b] = P.shk(lt, w[2] + 0.16, 16, 0.35); sx += a; sy += b; }
     ctx.save(); ctx.translate(sx, sy);
     chamber(lt);
     ctx.save(); ctx.globalAlpha = 0.5; judges(lt, 760, 0.75); ctx.restore();
-    longTable(880, 520);
-    scroll(150, 1160, 440, 0.06, {});
-    const TY = 1000;
+    longTable(880, 560);
+    scroll(420, 1000, 440, 0.06, {});
+    const TY = 1180;
     for (const [txt, x, t0, bw] of words) {
       const k = clamp((lt - t0) / 0.16), y = lerp(-300, TY, k * k);
       if (lt < t0) continue;
       ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.beginPath(); ctx.ellipse(x + 10, TY + 30, bw / 2 * (0.5 + 0.5 * k), 18, 0, 0, TAU); ctx.fill();
-      ctx.fillStyle = '#8E8C88'; ctx.fillRect(x - bw / 2, y - 170, bw, 200);
-      ctx.fillStyle = '#A8A6A0'; ctx.fillRect(x - bw / 2, y - 170, bw, 22);
-      ctx.fillStyle = '#6E6C68'; ctx.fillRect(x + bw / 2 - 16, y - 170, 16, 200);
-      ctx.save(); ctx.font = "700 112px Caladea, Georgia, serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillStyle = '#5C5A56'; ctx.fillText(txt, x - 6, y - 64); ctx.fillStyle = '#D6D2C8'; ctx.globalAlpha = 0.35; ctx.fillText(txt, x - 9, y - 68); ctx.restore();
+      ctx.fillStyle = '#B8B4AA'; ctx.fillRect(x - bw / 2, y - 230, bw, 260);
+      ctx.fillStyle = '#D2CEC4'; ctx.fillRect(x - bw / 2, y - 230, bw, 24);
+      ctx.fillStyle = '#8A867E'; ctx.fillRect(x + bw / 2 - 18, y - 230, 18, 260);
+      ctx.save(); ctx.font = `700 ${txt.length > 3 ? 104 : 150}px Caladea, Georgia, serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#EDEAE2'; ctx.fillText(txt, x - 6, y - 96); ctx.fillStyle = '#3A3834'; ctx.fillText(txt, x - 9, y - 100); ctx.restore();
       // dust puff on landing
       const u = lt - t0 - 0.16;
       if (u > 0 && u < 0.9) { const e = eo(clamp(u / 0.8)); for (let i = 0; i < 10; i++) { const dir = i % 2 ? 1 : -1; ctx.fillStyle = `rgba(214,206,190,${0.55 * (1 - e)})`; ctx.beginPath(); ctx.arc(x + dir * (bw / 2 + 120 * e * (0.5 + rnd(i))), TY + 20 - 70 * e * rnd(i + 3), 18 + 40 * e, 0, TAU); ctx.fill(); } }

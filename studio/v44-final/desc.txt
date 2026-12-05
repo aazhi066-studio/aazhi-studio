@@ -1,0 +1,24 @@
+Could having daughters really cost a family its kingdom?
+
+AAZHI 38 | The Tamil Nadu Journey: one story from every district of Tamil Nadu, south to north. Stop 12 of 38: Thanjavur district. Shivaji, the last Maratha Raja of Thanjavur (ruled 1832-1855), died on 29 October 1855 at Thanjavur fort. He left two daughters but no son, and the British did not recognise an adopted heir. Under the Doctrine of Lapse, a ruler without a recognised male heir lost his state, and the East India Company annexed the kingdom (dated 1855 by most accounts, 1856 by some). Records say the Company took possession of all his property, including his private property. His senior widow, Kamakshi Bai (written Kamachee Boye in the law reports), filed a suit in the Supreme Court at Madras and won a decree that the seizure of the private property was wrong. In 1859 the Privy Council in London reversed that decree: the seizure was an act of state, and no ordinary court had the power to judge it. In 1862 the government ordered the private property handed over to the senior Rani; later courts described this as a grant of grace and favour, not a right she had won. Justice, or a kingdom taken by paperwork? Next stop: Tiruvarur.
+
+SOURCES AND PROOF
+1. Shivaji of Thanjavur (Wikipedia) https://en.wikipedia.org/wiki/Shivaji_of_Thanjavur
+   Supports: his reign 1832-1855, death on 29 October 1855, two daughters and no son, the refusal to recognise an adopted heir, the annexation under the Doctrine of Lapse.
+2. Vijaya Mohana Muktamba Bai (Wikipedia) https://en.wikipedia.org/wiki/Vijaya_Mohana_Muktamba_Bai
+   Supports: the daughters of Shivaji and Kamakshi Bai and the merely titular position left to the family after 1855.
+3. Secretary of State in Council of India v Kamachee Boye Sahaba (Privy Council, 1859; reported (1859) 7 Moo IA 476 / 13 Moo PC 22), summary: https://swarb.co.uk/secretary-of-state-in-council-of-india-v-kamachee-boye-sahaba-1859
+   Supports: the seizure of the Raja's property after his death without a male heir, the senior widow's suit and decree in the Supreme Court at Madras, and the Privy Council's reversal on the ground that the seizure was an act of state beyond the courts.
+4. Later Indian judgments discussing the case and the 1862 order handing the private property to the senior Rani as a grant (Indian Kanoon) https://indiankanoon.org/doc/739956/
+   Supports: the act of state reasoning and the later return of the property as a matter of grace.
+
+WHAT IS ILLUSTRATION
+Everything on screen is a gouache travel-poster illustration. The Raja, Kamakshi Bai, the daughters, Company officials and the Privy Council judges are faceless figures in simple colours; no portrait or likeness is used. The palace, the Madras court and the London chamber are simplified drawings, not exact places. The iron key and the treasury door are symbols linking the scenes, not real objects. Ledgers, decrees and papers are blank; no document is reproduced and no quote is invented. The family-tree diagram is a simple symbol. The Tamil Nadu district map is drawn from real boundary data (district boundaries: Survey of India derived, soi-geojson); it is not for legal or administrative use.
+
+WHAT IS UNCERTAIN
+- Sources date the annexation to 1855 or 1856.
+- Exactly what was taken (jewels, palace contents, lands) and what was later returned is described differently by different writers; the law reports speak of the Raja's public and private property.
+- The dates of the Madras decree and of the Privy Council judgment (July 1859) vary slightly between reports.
+- "Taken by paperwork" is a question for viewers, not a claim: historians weigh the Doctrine of Lapse, Company law and the treaties with Thanjavur differently.
+
+#shorts #aazhi38 #tamilnadu38 #thanjavur #tanjore #maratha #doctrineoflapse #tamilhistory #britishraj #privycouncil #aazhi

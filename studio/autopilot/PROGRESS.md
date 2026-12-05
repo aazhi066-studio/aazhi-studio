@@ -1,3 +1,4 @@
+heartbeat: 2026-12-05T16:09Z (run 16:08 UTC 5 Dec started: publish run (Rule E 21:30 IST slot); lock TAKEN)
 heartbeat: 2026-12-05T15:08Z (run 15:08 UTC 5 Dec finished: analytics study; lock free)
 Run 15:08 UTC 5 Dec (20:38 IST 5 Dec): daily analytics study done (Windsor YouTube 1 call, 23 rows; LEARNINGS.md): Kanyakumari first retention 48.4% (50 views); Kalabhras 79 views in ~23 h (best 21:30 IST slot start); still 1 public series episode = too little series data, nothing big changed. Zapier calls: 0. UPLOAD QUEUE (series first): v37, v38, v39, v40, v41, v42, then v19-v32. Next: publish at first run >= 16:00 UTC 5 Dec (Rule E 21:30 IST slot, last test day); upload v37 + start v43 = AAZHI 38 #11 PUDUKKOTTAI at first run >= 18:30 UTC 5 Dec. Memory /areas/aazhi-channel.md still not reachable.
 heartbeat: 2026-12-05T15:08Z (run 15:08 UTC 5 Dec started: daily analytics study; lock TAKEN)

@@ -1,4 +1,4 @@
-heartbeat: 2026-12-05T19:13Z (run 19:08 UTC 5 Dec; v43 script+voice done, shots in progress; lock TAKEN)
+heartbeat: 2026-12-05T19:14Z (run 19:08 UTC 5 Dec; v43 shots in progress (3 workers); lock TAKEN)
 heartbeat: 2026-12-05T19:10Z (run 19:08 UTC 5 Dec; v43 starting; lock TAKEN)
 Sheet row 24 (Video 23, Pending, IG Yes) + WhatsApp 'uploaded' sent for v37 fkMdx5nuebw. Next: pre-v43 Windsor check + v43 AAZHI 38 #11 Pudukkottai.
 YT UPLOADED v37 AAZHI 38 #5 Virudhunagar unlisted fkMdx5nuebw 19:09:20 UTC 5 Dec (Video 23). Upload IST 6 Dec 1/1. Next: sheet row 24 + WhatsApp.

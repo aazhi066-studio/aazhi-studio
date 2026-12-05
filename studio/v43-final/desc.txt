@@ -1,24 +1,26 @@
-Why would the British hang a 73-year-old chief before the order to do it arrived?
+Would you give up a throne for love?
 
-AAZHI 38 | The Tamil Nadu Journey, stop 10 of 38: Dindigul district. In the Palani hills stood Virupachi (Virupakshi), the small fort of the poligar (local chief) Gopala Nayak. Writers say that when Velu Nachiyar, the queen of Sivaganga, fled after 1772, she lived for years under his protection near Dindigul. By 1800 he was an old man, yet rebel chiefs met in his fort and he led what is called the Dindigul League, an alliance of hill chiefs against the East India Company, linked with the wider South Indian rebellion of 1800-1801. In 1801 British forces took Virupachi and he was captured. Historian K. Rajayyan writes that the 73-year-old was executed with other Dindigul leaders before the Madras government had confirmed the sentences, and he describes the process as irregular. Even the exact date of his death is hard to pin down. Next stop: Pudukkottai.
+AAZHI 38 | The Tamil Nadu Journey: one story from every district of Tamil Nadu, south to north. Stop 11 of 38: Pudukkottai district. In 1886 a boy of about eleven, Martanda Bhairava Tondaiman, was crowned Raja of the princely state of Pudukkottai, with a regency at first. In August 1915, in Melbourne, he married an Australian woman, Molly Fink. The British authorities refused to recognise her as his rani, and writers say officials would not even let him buy her a house in Ootacamund (Ooty). In 1916 he left India with her. Their son, Martanda Sydney Tondaiman, was born in 1916, but the Secretary of State for India ruled that the boy would not be recognised as heir to the throne. The Raja spent his last years in France and died there on 28 May 1928. Molly wanted his body taken to Pudukkottai and cremated with state honours; the Government of India refused permission, and he was cremated in London (Golders Green) with Hindu rites. A young relative, Rajagopala Tondaiman, became the next Raja. A king who chose love, or one who was pushed out? Next stop: Thanjavur.
 
 SOURCES AND PROOF
-1. Polygar Wars (Wikipedia) https://en.wikipedia.org/wiki/Polygar_War
-   Supports: the 1800-1801 rebellion, Gopala Nayak of Virupachi and the Dindigul League with other hill chiefs, the fall of the rebels in 1801, and K. Rajayyan's account that Gopala Nayak, aged 73, and other Dindigul leaders were executed without waiting for confirmation from the Madras government.
-2. Velu Nachiyar (Wikipedia) https://en.wikipedia.org/wiki/Velu_Nachiyar
-   Supports: Velu Nachiyar escaping after 1772 and living under the protection of Gopala Nayaker at Virupachi near Dindigul.
-3. Scroll.in, on the South Indian rebellion of 1800-1801, citing K. Rajayyan, "South Indian Rebellion: The First War of Independence 1800-1801" https://scroll.in/magazine/851114/scroll_in
-   Supports: the "seventy-three-year-old rebel diplomat" Gopala Nayak executed with other Dindigul leaders before the Madras government confirmed the sentences, and Rajayyan's view that the process was irregular.
-4. Lok Sabha petition on a memorial for Gopal Naicker (eparlib.sansad.in) https://eparlib.sansad.in/bitstream/123456789/730587/1/8202.pdf
-   Supports: Virupakshi falling to the British in October 1801 and one stated date of his hanging (24 October 1801); used only to show that a date is claimed, not as a scholarly source.
+1. Martanda Bhairava Tondaiman (Wikipedia) https://en.wikipedia.org/wiki/Martanda_Bhairava_Tondaiman
+   Supports: born 1875, crowned 1886 as a boy with a regency, the 1915 marriage to Molly Fink in Melbourne, British refusal to recognise her, the son not recognised as heir, death in France in May 1928, succession by Rajagopala Tondaiman.
+2. Molly Fink (Wikipedia) https://en.wikipedia.org/wiki/Molly_Fink and Martanda Sydney Tondaiman (Wikipedia) https://en.wikipedia.org/wiki/Martanda_Sydney_Tondaiman
+   Supports: the marriage, the refused house in Ootacamund, leaving India in 1916, the son born 1916, Molly's wish for a state cremation in Pudukkottai, the Government of India's refusal, and the cremation at Golders Green, London.
+3. Madras Musings, "The Rani from down under" https://madrasmusings.com/vol-29-no-11/the-rani-from-down-under/
+   Supports: the story of Molly and the Raja, British hostility to the marriage and the question of the son's succession.
+4. LiveHistoryIndia, "India's Australian 'Queens': Bride and Prejudice" https://livehistoryindia.com/story/people/indias-australian-queens
+   Supports: the British refusal to treat Molly as rani and the couple's life abroad.
+5. Contemporary newspaper reports (Papers Past, New Zealand): "Rajah of Pudukota" (29 May 1928) https://paperspast.natlib.govt.nz/newspapers/EP19280529.2.46.3 and "White woman's son loses a throne" (21 Dec 1928) https://paperspast.natlib.govt.nz/newspapers/DOM19281221.2.146
+   Supports: the death reported in Paris in May 1928 and the son being passed over for the throne.
 
 WHAT IS ILLUSTRATION
-Everything on screen is a gouache travel-poster illustration. Gopala Nayak, Velu Nachiyar, the chiefs, the soldiers and the rider are faceless silhouettes; no portrait or likeness is used. The fort, the hut, the secret meeting and the map of the league are simplified drawings, not exact views. The galloping rider with a letter is a symbol for the confirmation that had not arrived; it is not a recorded event. All papers and letters are blank. No quotes are invented. No execution is shown. The Tamil Nadu district map is drawn from real boundary data (district boundaries: Survey of India derived, soi-geojson); it is not for legal or administrative use.
+Everything on screen is a gouache travel-poster illustration. The Raja, Molly, their son and the officials are faceless figures in simple colours; no portrait or likeness is used. The palace, Melbourne, Ooty, Paris and London are simplified drawings, not exact places. The gold ring is a symbol linking the scenes, not a real object. Cards and papers are blank; no documents are reproduced and no quotes are invented. No funeral or cremation is shown. The Tamil Nadu district map is drawn from real boundary data (district boundaries: Survey of India derived, soi-geojson); it is not for legal or administrative use.
 
 WHAT IS UNCERTAIN
-- The exact date and place of Gopala Nayak's death are not settled in the sources we found; one petition gives 24 October 1801.
-- How long Velu Nachiyar stayed at Virupachi differs between accounts (often given as about eight years).
-- Who exactly belonged to the Dindigul League, and how closely it worked with the Maruthu brothers and other rebels, is described differently by different historians.
-- Spellings vary: Virupachi / Virupakshi / Virupatchi, Gopala Nayak / Gopal Naicker / Gopala Nayakkar.
+- Accounts differ on whether the Raja formally gave up his claim to the throne (some say in 1921) or remained Raja until his death in 1928.
+- Sources differ on where he died (Paris or Cannes) and on his age at death.
+- The refused house in Ooty and the exact reasons for the British objections come from later writers; the official reasons were not clearly stated.
+- "Pushed out" is a question for viewers, not a claim: historians weigh British pressure, his long absences and his own choices differently.
 
-#shorts #aazhi38 #tamilnadu38 #dindigul #palani #virupachi #gopalanayak #tamilhistory #polygarwars #velunachiyar #aazhi
+#shorts #aazhi38 #tamilnadu38 #pudukkottai #tondaiman #mollyfink #princelystate #tamilhistory #lovestory #britishraj #aazhi

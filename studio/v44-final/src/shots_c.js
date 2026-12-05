@@ -1,5 +1,6 @@
 // v44 part C: lines 6-10 (L(6) -> end). Thanjavur 1855: Kamakshi Bai's case, Madras win, Privy Council reversal, the grudging
-// hand-back, continuity 12 / 38, the rampart question and the LOOP back to A s1's palace-key lock close-up.
+// hand-back, continuity 12 / 38, the rampart question and the LOOP back to A s1's palace-key lock close-up
+// (the loop's door / bolt / light / key drawing is a local copy of worker A's s1 code, so the two frames match).
 // Content rules: no faces (all figures from behind / far / hands only), no flags, crests, seals or emblems, no deity or temple
 // icon (the Big Temple vimana only as a far soft silhouette), papers and scrolls blank cream, no weapons, no body.
 import * as P from './poster.js';
@@ -17,8 +18,7 @@ const DUSK = [PLUM, '#5A2E4A', '#8A4650', '#C2744A', AMBER];
 const AMBERDAY = ['#F2CF86', '#EDB86A', '#E3A04A'];
 const LONDON = ['#9AA2AA', '#AAB1B7', '#BAC0C4'];
 const CREAM_P = '#EADBBE', TERRA = '#B5603C', TERRA_DK = '#8A4428';
-const TEAK = '#6A3F22', TEAK2 = '#5C361C', TEAK_DK = '#3E2412', BRASS = '#C4953E', BRASS_HI = '#EBC877';
-const IRON = '#2C2B30', IRON2 = '#3E3C44', IRON_HI = '#8C8590';
+const IRON2 = '#3E3C44';
 const PAPER = '#F4EAD2', MARBLE = '#EEE8DA', MARBLE_DK = '#D8D0BE';
 const PADDY = '#5E9A3E', PADDY2 = '#4E8A34', PADDY_GOLD = '#C9B04A';
 
@@ -155,57 +155,81 @@ function keySide(x, y, s, rot = 0, tint = 0) {
   ctx.beginPath(); ctx.moveTo(-60, -10); ctx.lineTo(160, -10); ctx.stroke();
   ctx.restore();
 }
-// THE LOCK close-up (same device as A s1): teak + brass treasury door, heavy plain dark-iron lock plate, plum -> amber light.
-// key: { k: 0 (not there) .. 1 (seated), ang: turn angle } ; keyhole centre KX, KY
-const KX = 540, KY = 900;
-function lockScene(lt, key) {
-  P.bg(lt, { bands: DUSK, sun: null, horizon: 1700 });
-  // teak planks
-  for (let i = -2; i < 9; i++) {
-    const px = i * 150 - 20; ctx.fillStyle = i % 2 ? TEAK : TEAK2; ctx.fillRect(px, -300, 150, H + 600);
-    ctx.fillStyle = TEAK_DK; ctx.fillRect(px, -300, 6, H + 600);
-    ctx.strokeStyle = 'rgba(40,20,8,0.35)'; ctx.lineWidth = 3;
-    for (let g = 0; g < 3; g++) { ctx.beginPath(); ctx.moveTo(px + 30 + g * 40, -300); for (let yy = -300; yy < H + 300; yy += 120) ctx.lineTo(px + 30 + g * 40 + Math.sin(yy * 0.01 + i + g) * 10, yy); ctx.stroke(); }
-  }
-  // brass straps with studs
-  for (const sy of [300, 1520]) {
-    ctx.fillStyle = BRASS; ctx.fillRect(-300, sy - 46, W + 600, 92);
-    ctx.fillStyle = BRASS_HI; ctx.fillRect(-300, sy - 46, W + 600, 10);
-    for (let sx = -40; sx < W + 100; sx += 110) { ctx.fillStyle = '#8A6526'; ctx.beginPath(); ctx.arc(sx + 4, sy + 4, 18, 0, TAU); ctx.fill(); ctx.fillStyle = BRASS_HI; ctx.beginPath(); ctx.arc(sx, sy, 16, 0, TAU); ctx.fill(); }
-  }
-  // iron lock plate
-  ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.beginPath(); ctx.roundRect(KX - 270 + 18, 560 + 22, 540, 760, 40); ctx.fill();
-  ctx.fillStyle = IRON2; ctx.beginPath(); ctx.roundRect(KX - 270, 560, 540, 760, 40); ctx.fill();
-  ctx.fillStyle = IRON; ctx.beginPath(); ctx.roundRect(KX - 240, 590, 480, 700, 30); ctx.fill();
-  for (const [rx, ry] of [[-215, 615], [215, 615], [-215, 1265], [215, 1265]]) { ctx.fillStyle = '#18171B'; ctx.beginPath(); ctx.arc(KX + rx, ry, 20, 0, TAU); ctx.fill(); ctx.fillStyle = 'rgba(227,160,74,0.55)'; ctx.beginPath(); ctx.arc(KX + rx - 5, ry - 6, 7, 0, TAU); ctx.fill(); }
-  // heavy plain bolt housing at the bottom
-  ctx.fillStyle = IRON2; ctx.fillRect(KX - 180, 1160, 360, 56); ctx.fillStyle = '#18171B'; ctx.fillRect(KX - 180, 1208, 360, 8);
-  // keyhole + escutcheon
-  ctx.fillStyle = IRON2; ctx.beginPath(); ctx.arc(KX, KY + 30, 110, 0, TAU); ctx.fill();
-  ctx.fillStyle = '#09080A'; ctx.beginPath(); ctx.arc(KX, KY, 40, 0, TAU); ctx.moveTo(KX - 22, KY + 20); ctx.lineTo(KX - 34, KY + 110); ctx.lineTo(KX + 34, KY + 110); ctx.lineTo(KX + 22, KY + 20); ctx.fill();
-  // warm amber light raking from the right, plum shadow at the left
-  const g = ctx.createLinearGradient(W, 200, 0, 1500);
-  g.addColorStop(0, `rgba(227,160,74,${0.38 + 0.05 * Math.sin(lt * 3)})`); g.addColorStop(0.5, 'rgba(227,160,74,0.05)'); g.addColorStop(1, 'rgba(59,35,64,0.55)');
-  ctx.fillStyle = g; ctx.fillRect(-300, -300, W + 600, H + 600);
-  // edge highlight on the plate (amber rim)
-  ctx.strokeStyle = 'rgba(240,180,96,0.6)'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(KX + 240, 600); ctx.lineTo(KX + 240, 1290); ctx.stroke();
-  // dust motes in the light
-  for (let i = 0; i < 26; i++) { const x = (rnd(i) * 1200 + lt * (14 + rnd(i + 4) * 20)) % 1200 - 60, y = 200 + rnd(i + 9) * 1300 + Math.sin(lt + i) * 20; ctx.fillStyle = `rgba(250,214,150,${0.25 + 0.25 * rnd(i + 2)})`; ctx.beginPath(); ctx.arc(x, y, 2 + rnd(i + 5) * 3, 0, TAU); ctx.fill(); }
-  // the key (front view, in the door plane), bow up, turning about the keyhole
-  if (key && key.k > 0) {
-    const k = key.k, sc = lerp(2.6, 1, k), oy = lerp(-520, 0, k);
-    ctx.save(); ctx.translate(KX, KY + oy); ctx.rotate(key.ang || 0); ctx.scale(sc, sc); ctx.globalAlpha *= clamp(k * 3);
-    ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.beginPath(); ctx.arc(10, 14, 38, 0, TAU); ctx.fill();
-    ctx.fillStyle = IRON2; ctx.beginPath(); ctx.arc(0, 0, 36, 0, TAU); ctx.fill();
-    ctx.fillStyle = IRON2; ctx.fillRect(-20, -150, 40, 150); ctx.fillRect(-36, -70, 72, 22); ctx.fillRect(-30, -120, 60, 16);
-    ctx.strokeStyle = IRON2; ctx.lineWidth = 30; ctx.beginPath(); ctx.arc(0, -240, 86, 0, TAU); ctx.stroke();
-    ctx.lineWidth = 20; for (const a of [-Math.PI / 2, -Math.PI / 2 - 1.15, -Math.PI / 2 + 1.15]) { ctx.beginPath(); ctx.arc(Math.cos(a) * 112, -240 + Math.sin(a) * 112, 30, 0, TAU); ctx.stroke(); }
-    ctx.strokeStyle = 'rgba(240,180,96,0.75)'; ctx.lineWidth = 7; ctx.beginPath(); ctx.arc(0, -240, 100, -0.9, 0.5); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(18, -150); ctx.lineTo(18, -10); ctx.stroke();
-    ctx.restore();
-    if (k < 1) { ctx.save(); ctx.globalAlpha = 0.3 * k; ctx.strokeStyle = '#F2C27A'; ctx.lineWidth = 8; for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.moveTo(KX + i * 60, KY + oy - 500); ctx.lineTo(KX + i * 60, KY + oy - 900); ctx.stroke(); } ctx.restore(); }
-  }
+// ---------- LOOP lock close-up: a local copy of worker A's s1 door / bolt / light / key (kept identical so the loop matches) ----------
+const A_PLUM_DKK = '#160C1A', A_AMBER_L = '#F4CB82', A_CRIMSON = '#8E1A2A';
+const A_TEAK = '#7A4526', A_TEAK_DK = '#5A311A', A_TEAK_LT = '#94592F', A_BRASS = '#C9A04A', A_BRASS_L = '#EBCB7A';
+const A_IRON = '#2B2729', A_IRON_DK = '#151214', A_IRON_L = '#5C5458';
+const HOLE = [470, 900], HIT = 0.12;
+function aKey(x, y, s, rot, out = 0, a = 1) {
+  const dx = 0.62, dy = 0.42, len = (60 + out * 520) * s, sc = s * (1 + out * 1.3);
+  const bx = x + dx * len, by = y + dy * len;
+  ctx.save(); ctx.globalAlpha *= a; ctx.lineCap = 'round';
+  // shaft (only the visible stub) + collar
+  ctx.strokeStyle = A_IRON_DK; ctx.lineWidth = 34 * sc; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(bx, by); ctx.stroke();
+  ctx.strokeStyle = A_IRON_L; ctx.lineWidth = 7 * sc; ctx.beginPath(); ctx.moveTo(x - 8 * sc, y - 10 * sc); ctx.lineTo(bx - 8 * sc, by - 12 * sc); ctx.stroke();
+  ctx.translate(bx, by); ctx.rotate(rot); ctx.scale(sc, sc);
+  // collar rings
+  ctx.fillStyle = A_IRON; ctx.beginPath(); ctx.ellipse(0, 70, 36, 18, 0, 0, TAU); ctx.fill();
+  ctx.fillStyle = A_IRON_L; ctx.beginPath(); ctx.ellipse(0, 64, 30, 9, 0, 0, TAU); ctx.fill();
+  // bow: a quatrefoil of four lobes round a ring, plain (no letters)
+  ctx.translate(0, -60);
+  const lobes = [[0, -64], [64, 0], [0, 64], [-64, 0]];
+  ctx.fillStyle = A_IRON_DK; for (const [lx, ly] of lobes) { ctx.beginPath(); ctx.arc(lx + 6, ly + 8, 56, 0, TAU); ctx.fill(); }
+  ctx.fillStyle = A_IRON; for (const [lx, ly] of lobes) { ctx.beginPath(); ctx.arc(lx, ly, 56, 0, TAU); ctx.fill(); }
+  ctx.beginPath(); ctx.arc(0, 0, 70, 0, TAU); ctx.fill();
+  // amber rim light on the upper-left of each lobe
+  ctx.strokeStyle = A_AMBER_L; ctx.lineWidth = 6;
+  for (const [lx, ly] of lobes) { ctx.beginPath(); ctx.arc(lx, ly, 52, Math.PI * 1.05 - rot, Math.PI * 1.55 - rot); ctx.stroke(); }
+  // pierced holes (deep shadow)
+  ctx.fillStyle = A_PLUM_DKK; for (const [lx, ly] of lobes) { ctx.beginPath(); ctx.arc(lx * 1.05, ly * 1.05, 22, 0, TAU); ctx.fill(); }
+  ctx.beginPath(); ctx.arc(0, 0, 26, 0, TAU); ctx.fill();
+  ctx.strokeStyle = A_IRON_L; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(0, 0, 44, 0, TAU); ctx.stroke();
+  ctx.restore();
 }
+function aDoor(lt) {
+  ctx.fillStyle = A_TEAK; ctx.fillRect(-300, -300, W + 600, H + 600);
+  // vertical teak planks with grain
+  for (let i = -3; i < 12; i++) {
+    const x = i * 150; ctx.fillStyle = i % 2 ? A_TEAK : A_TEAK_LT; ctx.fillRect(x, -300, 146, H + 600);
+    ctx.fillStyle = A_TEAK_DK; ctx.fillRect(x + 146, -300, 6, H + 600);
+    ctx.strokeStyle = 'rgba(40,20,10,0.25)'; ctx.lineWidth = 3;
+    for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.moveTo(x + 30 + k * 40, -300); ctx.bezierCurveTo(x + 50 + k * 40, 500, x + 10 + k * 40, 1200, x + 40 + k * 40, H + 300); ctx.stroke(); }
+  }
+  // brass bands + studs
+  for (const by of [300, 1500]) {
+    ctx.fillStyle = A_BRASS; ctx.fillRect(-300, by - 40, W + 600, 80); ctx.fillStyle = A_BRASS_L; ctx.fillRect(-300, by - 40, W + 600, 10);
+    for (let i = 0; i < 12; i++) { ctx.fillStyle = '#8A6A2A'; ctx.beginPath(); ctx.arc(i * 110 + 20 + 4, by + 4, 22, 0, TAU); ctx.fill(); ctx.fillStyle = A_BRASS_L; ctx.beginPath(); ctx.arc(i * 110 + 20, by, 20, 0, TAU); ctx.fill(); }
+  }
+  // iron lock plate: scalloped tall plate with rivets + keyhole
+  const [hx, hy] = HOLE, pw = 300, ph = 460;
+  ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.beginPath(); ctx.roundRect(hx - pw / 2 + 18, hy - ph / 2 + 22, pw, ph, 60); ctx.fill();
+  ctx.fillStyle = A_IRON; ctx.beginPath(); ctx.roundRect(hx - pw / 2, hy - ph / 2, pw, ph, 60); ctx.fill();
+  for (const [sx, sy] of [[0, -ph / 2], [0, ph / 2], [-pw / 2, 0], [pw / 2, 0]]) { ctx.beginPath(); ctx.arc(hx + sx, hy + sy, 56, 0, TAU); ctx.fill(); }
+  ctx.strokeStyle = A_IRON_L; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(hx - pw / 2 + 22, hy - ph / 2 + 22, pw - 44, ph - 44, 44); ctx.stroke();
+  for (const [rx, ry] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { ctx.fillStyle = A_IRON_DK; ctx.beginPath(); ctx.arc(hx + rx * 100, hy + ry * 180, 16, 0, TAU); ctx.fill(); ctx.fillStyle = A_IRON_L; ctx.beginPath(); ctx.arc(hx + rx * 100 - 4, hy + ry * 180 - 4, 7, 0, TAU); ctx.fill(); }
+  ctx.fillStyle = '#060406'; ctx.beginPath(); ctx.arc(hx, hy - 20, 34, 0, TAU); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(hx - 18, hy); ctx.lineTo(hx + 18, hy); ctx.lineTo(hx + 28, hy + 90); ctx.lineTo(hx - 28, hy + 90); ctx.closePath(); ctx.fill();
+}
+function aBolt(p) {
+  // heavy iron bolt sliding from the plate's right side into a keeper on the door frame
+  const x0 = HOLE[0] + 170, y = HOLE[1] + 160, len = 160 + 230 * p;
+  ctx.fillStyle = A_IRON_DK; ctx.fillRect(x0, y - 40, len + 8, 90);
+  ctx.fillStyle = A_IRON; ctx.fillRect(x0, y - 44, len, 80); ctx.fillStyle = A_IRON_L; ctx.fillRect(x0, y - 44, len, 12);
+  // keeper
+  ctx.fillStyle = A_IRON; ctx.fillRect(x0 + 330, y - 80, 60, 160); ctx.fillRect(x0 + 300, y - 80, 120, 30); ctx.fillRect(x0 + 300, y + 50, 120, 30);
+  ctx.fillStyle = A_IRON_L; ctx.fillRect(x0 + 300, y - 80, 120, 8);
+}
+function aLight(lt) {
+  // plum dusk shade + a raking amber shaft across the door
+  ctx.save();
+  const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, 'rgba(36,20,42,0.15)'); g.addColorStop(1, 'rgba(22,12,26,0.75)');
+  ctx.fillStyle = g; ctx.fillRect(-300, -300, W + 600, H + 600);
+  ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.22 + 0.03 * Math.sin(lt * 3);
+  const sx = 120 + lt * 40;
+  ctx.fillStyle = '#E3A04A'; ctx.beginPath(); ctx.moveTo(sx - 300, -300); ctx.lineTo(sx + 260, -300); ctx.lineTo(sx + 900, H + 300); ctx.lineTo(sx + 200, H + 300); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+
 // Madras court hall: white colonnade, blue sea between the columns, high empty bench. warm 0..1 floods light from the sea side
 function madrasHall(lt, warm = 0, dim = 0) {
   P.bg(lt, { bands: ['#BFE3EE', '#A9D8E6', '#EAF2E8'], sun: [180, 520, 70], sunCol: '#FFF4D2', horizon: 760 });
@@ -303,8 +327,8 @@ export function buildC(add, cue) {
     ctx.fillStyle = 'rgba(0,0,0,0.18)'; ctx.beginPath(); ctx.ellipse(540, 1392, 90, 14, 0, 0, TAU); ctx.fill();
     queen(540, 1390, 1.35, lt);
     const fa = 1 - clamp((lt - ow) / 0.2);
-    if (fa > 0) { ctx.save(); ctx.globalAlpha = fa; P.tag('COURT', 300, 960, lt, 0.1, { size: 74, bg: BLUE }); P.tag('MADRAS', 790, 1060, lt, Wd('madras', 6) - tCourt, { size: 74, bg: '#2E78A0', rot: 0.04 }); ctx.restore(); }
-    P.tag('SHE WON', 540, 1000, lt, ow + 0.05, { size: 110, bg: '#C27A2A' });
+    if (fa > 0) { ctx.save(); ctx.globalAlpha = fa; P.tag('COURT', 250, 960, lt, 0.1, { size: 70, bg: BLUE }); P.tag('MADRAS', 830, 1060, lt, Wd('madras', 6) - tCourt, { size: 70, bg: '#2E78A0', rot: 0.04 }); ctx.restore(); }
+    P.tag('SHE WON', 540, 380, lt, ow + 0.05, { size: 110, bg: '#C27A2A' });
     P.grain(); P.border();
   });
   cue(tWon + 0.02, 'bell', { gain: 0.6 });
@@ -422,6 +446,7 @@ export function buildC(add, cue) {
     // table top (perspective trapezoid)
     ctx.fillStyle = '#5A341C'; ctx.beginPath(); ctx.moveTo(-300, 760); ctx.lineTo(W + 300, 760); ctx.lineTo(W + 300, H); ctx.lineTo(-300, H); ctx.closePath(); ctx.fill();
     ctx.strokeStyle = 'rgba(30,16,6,0.35)'; ctx.lineWidth = 3; for (let i = 0; i < 9; i++) { ctx.beginPath(); ctx.moveTo(-300, 800 + i * i * 9 + i * 40); ctx.lineTo(W + 300, 800 + i * i * 9 + i * 40 + Math.sin(i) * 10); ctx.stroke(); }
+    ctx.save(); ctx.translate(540, 1060); ctx.scale(1.45, 1.45); ctx.translate(-540, -1120);
     // slide: from right to left
     const sk = eio(clamp((lt - 0.2) / 1.5)), cx = lerp(800, 400, sk), cy = 1120;
     // Company sleeve from the right (pushing, then withdrawing)
@@ -443,6 +468,7 @@ export function buildC(add, cue) {
     ctx.fillStyle = GOLD; for (const tx of [-170, 170]) { ctx.beginPath(); ctx.arc(cx + tx, cy, 10, 0, TAU); ctx.fill(); }
     glow(cx, cy - 30, 200, (0.5 + 0.1 * Math.sin(lt * 3)) * (1 - cool * 0.85), '255,206,120');
     keySide(cx - 10, cy - 34, 0.85, -0.04, cool);
+    ctx.restore();
     if (cool > 0) { ctx.fillStyle = `rgba(90,110,140,${0.28 * cool})`; ctx.fillRect(-300, -300, W + 600, H + 600); }
     const hb = 1 - 0.55 * clamp((lt - o('favour')) / 0.3);
     ctx.save(); ctx.globalAlpha = hb; P.tag('HANDED BACK', 540, 300, lt, 0.15, { size: 84, bg: '#3E6A5A' }); ctx.restore();
@@ -493,20 +519,28 @@ export function buildC(add, cue) {
   cue(t10 + 0.05, 'swell', { gain: 0.3 });
 
   // 11 ── LOOP: A s1's lock close-up: the key slams in and turns on 'key', red flash + shake -> back to frame 0 ─────────
-  S('c_loop', tAnd, { cam: [540, 900], zoom: 0.08, note: "LOOP (same device as A s1): extreme close on the heavy plain dark-iron lock on the tall teak-and-brass treasury door in plum -> amber light; the large plain iron key slams into the keyhole on 'key', turns hard, deep red flash + shake" }, (lt) => {
-    const hit = tKey - tAnd, u = lt - hit;
-    const k = u >= 0 ? 1 : clamp(1 + u / 0.22) ** 2;
-    const ang = u < 0 ? 0 : -Math.PI / 2 * eob(clamp(u / 0.14));
-    const [sx, sy] = P.shk(lt, hit + 0.1, 30, 0.5);
+  S('c_loop', tAnd, { cam: [HOLE[0], HOLE[1]], zoom: 0.1, note: "LOOP (same door / lock / key / light code as A s1): extreme close on the heavy plain dark-iron lock on the tall teak-and-brass treasury door in plum -> amber raking light; the large plain iron key flies in from the camera, slams home on 'key', TURNS hard, the bolt shoots across, deep red flash + shake" }, (lt) => {
+    const la = lt - (tKey - tAnd) + 0.08;            // A s1's clock: key seated at 0.08, turn + flash at HIT
+    const [sx, sy] = P.shk(la, HIT, 34, 0.5);
     ctx.save(); ctx.translate(sx, sy);
-    lockScene(lt, { k: lt < hit - 0.22 ? 0 : k, ang });
-    P.burst(KX, KY, lt, hit + 0.1, { col: '#B3202F', r: 640, n: 16 });
-    P.burst(KX, KY, lt, hit + 0.13, { col: AMBER, r: 260, n: 10 });
+    aDoor(lt);
+    const out = la < 0.08 ? lerp(2.2, 0, eio(clamp((la + 0.22) / 0.3))) : 0, ka = clamp((la + 0.22) / 0.06);
+    const rot = la < HIT ? 0 : eob(clamp((la - HIT) / 0.14)) * Math.PI / 2;
+    aBolt(la < HIT ? 0 : eo(clamp((la - HIT) / 0.1)));
+    aLight(lt);
+    if (la > -0.22 && la < 0.1) {
+      ctx.save(); ctx.globalAlpha = 0.6 * clamp((0.1 - la) / 0.1) * ka; ctx.strokeStyle = A_AMBER_L; ctx.lineWidth = 8; ctx.lineCap = 'round';
+      for (let i = -3; i <= 3; i++) { const ox = HOLE[0] + 0.62 * 400 + i * 60, oy = HOLE[1] + 0.42 * 400 - i * 40; ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox + 260, oy + 180); ctx.stroke(); }
+      ctx.restore();
+    }
+    P.burst(HOLE[0], HOLE[1], la, HIT, { col: A_CRIMSON, r: 600, n: 16 });
+    P.burst(HOLE[0], HOLE[1], la, HIT + 0.03, { col: A_AMBER_L, r: 240, n: 10 });
+    if (ka > 0) aKey(HOLE[0], HOLE[1], 1, rot, out, ka);
     ctx.restore();
-    P.flash(0.6 * (u < 0.1 ? 0 : 1 - clamp((u - 0.1) / 0.35)), '#8A1020');
+    P.flash(0.6 * (la < HIT ? 0 : 1 - clamp((la - HIT) / 0.3)), A_CRIMSON);
     P.vignette(0.5); P.grain(); P.border();
   });
   cue(tAnd + 0.05, 'whoosh', { gain: 0.25 });
   cue(tKey, 'thud', { gain: 0.85 });
-  cue(tKey + 0.1, 'chisel', { gain: 0.6 });
+  cue(tKey + 0.01, 'chisel', { gain: 0.6 });
 }

@@ -1,3 +1,4 @@
+heartbeat: 2026-12-05T20:21Z (run 20:08 UTC 5 Dec; v44 rendering; lock TAKEN)
 heartbeat: 2026-12-05T20:21Z (run 20:08 UTC 5 Dec; v44 shots merged, CHECK OK, mix + render; lock TAKEN)
 heartbeat: 2026-12-05T20:18Z (run 20:08 UTC 5 Dec; v44 workers A+B done, C running; lock TAKEN)
 heartbeat: 2026-12-05T20:18Z (run 20:08 UTC 5 Dec; v44 worker A done, B+C running; lock TAKEN)

@@ -1,0 +1,82 @@
+{
+ "duration": 58.351,
+ "lines": [
+  {
+   "text": "What if having daughters cost your family a kingdom?",
+   "caps": "what if | having *daughters | cost your family | a *kingdom?",
+   "start": 0.15,
+   "end": 2.734,
+   "i": 0
+  },
+  {
+   "text": "This is Aazhi thirty eight: one story from every district of Tamil Nadu.",
+   "caps": "this is *AAZHI 38 | one story | from *every district | of *Tamil Nadu",
+   "start": 3.234,
+   "end": 7.665,
+   "i": 1
+  },
+  {
+   "text": "Stop twelve: Thanjavur.",
+   "caps": "stop *twelve | *Thanjavur",
+   "start": 8.065,
+   "end": 9.47,
+   "i": 2
+  },
+  {
+   "text": "In 1855, Shivaji, the last Maratha Raja of Thanjavur, died. He left two daughters, but no son.",
+   "caps": "in *1855 | *Shivaji | the last *Maratha Raja | of *Thanjavur | *died | he left | two *daughters | but *no son",
+   "start": 9.97,
+   "end": 17.304,
+   "i": 3
+  },
+  {
+   "text": "Under a British rule called the Doctrine of Lapse, no son meant no heir. The Company took the kingdom.",
+   "caps": "under a *British rule | the *Doctrine of Lapse | *no son | meant *no heir | the *Company | *took the kingdom",
+   "start": 17.754,
+   "end": 23.707,
+   "i": 4
+  },
+  {
+   "text": "Records say it seized even the family's private property.",
+   "caps": "records say | it *seized | even the family's | *private property",
+   "start": 24.157,
+   "end": 27.505,
+   "i": 5
+  },
+  {
+   "text": "His senior queen, Kamakshi Bai, went to court in Madras. And she won.",
+   "caps": "his senior *queen | *Kamakshi Bai | went to *court | in *Madras | and she *won",
+   "start": 27.955,
+   "end": 32.475,
+   "i": 6
+  },
+  {
+   "text": "Then in 1859, the Privy Council in London reversed it. Taking a kingdom was an act of state, it said. No court could judge it.",
+   "caps": "then in *1859 | the *Privy Council | in *London | *reversed it | taking a kingdom | was an *act of state | it said | *no court | could *judge it",
+   "start": 32.925,
+   "end": 41.898,
+   "i": 7
+  },
+  {
+   "text": "Years later, the property was handed back, as a favour, not a right.",
+   "caps": "years later | the property | was *handed back | as a *favour | *not a right",
+   "start": 42.348,
+   "end": 46.431,
+   "i": 8
+  },
+  {
+   "text": "Twelve districts painted. Twenty six to go. Next stop: Tiruvarur.",
+   "caps": "twelve districts | *painted | *26 | to go | next stop | *Tiruvarur",
+   "start": 46.931,
+   "end": 51.377,
+   "i": 9
+  },
+  {
+   "text": "Justice, or a kingdom taken by paperwork? Tell me below. And watch the key turn again.",
+   "caps": "*justice | or a kingdom | taken by *paperwork? | tell me *below | and watch | the *key | turn *again",
+   "start": 51.777,
+   "end": 57.451,
+   "i": 10
+  }
+ ]
+}

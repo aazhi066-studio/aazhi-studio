@@ -1,3 +1,4 @@
+FB Page video 1867854728720385 Video 18 ~16:15 UTC; IG try 1 still processing (180), retry after 200 s.
 YT PUBLIC Video 18 Maruthu ztQ3fwxt-wg (PUT 200) ~16:14 UTC 5 Dec. Next: FB, IG, sheet note, WhatsApp.
 heartbeat: 2026-12-05T16:09Z (run 16:08 UTC 5 Dec started: publish run (Rule E 21:30 IST slot); lock TAKEN)
 heartbeat: 2026-12-05T15:08Z (run 15:08 UTC 5 Dec finished: analytics study; lock free)

@@ -244,3 +244,9 @@
 ## v44 log 2026-12-05 (run 20:08 UTC)
 - Pre-v44 Windsor check (1 call) FAILED: Windsor's daily YouTube API quota used up (resets midnight Pacific); not retried; nothing changed.
 - v44 = AAZHI 38 #12 THANJAVUR (1855 lapse of the Thanjavur Maratha kingdom: last Raja Shivaji left two daughters and no son; Company annexed under the Doctrine of Lapse and took even private property; senior queen Kamakshi Bai won in the Madras court; Privy Council 1859 reversed it as an act of state; property later handed back as a favour). Hook 'What if having daughters cost your family a kingdom?' (hook style: QUESTION, 9 words; iron key slams into a treasury lock and turns, red flash at 0.12 s). Topic type: HIDDEN COST (the price of a rule, not one battle). Length ~58.4 s, 147 words. Same series look + pacing (rule C). Music gen:abyss 48271 (music_sim PASS vs all 7 older abyss tracks).
+
+## Publish-slot decision (rule E) 2026-12-06 14:10 UTC (19:40 IST), Windsor.ai YouTube (1 get_data: date x video_title x views, 20 Nov - 6 Dec; daily rows only reach 3 Dec, ~3 day lag)
+- Views on the first reporting day after going public (Windsor day, roughly the first 16-20 h), next day in brackets:
+  - 19:36 IST slot: Vatapi (28 Nov) 27 (+23); Mangammal (29 Nov) 49 (+23); Muziris (30 Nov) 17 (+10). Mean 31, median 27 (n=3). (Kuyili left out: published 11:20 IST catch-up.)
+  - 21:30 IST slot: Aditya Karikalan (1 Dec) 32 (+17); Kanyakumari (2 Dec) 35 (+9); Nandi Kalambakam (3 Dec) 19; Kalabhras (4 Dec) ~79 lifetime at ~23 h (from the 5 Dec lifetime pull, no daily row yet). Mean ~41, median ~34 (n=4).
+- Verdict: 21:30 IST is slightly ahead (mean 41 vs 31, median 34 vs 27) but samples are tiny and topic matters more than the hour; no reason to move back. DECISION: keep publishing in the first run at or after 21:30 IST (first run >= 16:00 UTC). Re-check after ~7 more publishes.

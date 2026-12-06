@@ -1,24 +1,25 @@
-// Part B: lines 3-5 (L(3) .. L(6)).  AAZHI 38 #13 Tiruvarur, the bell of justice (LEGEND).
-// b1 warm saffron day: a flat terracotta-and-cream Chola palace gateway with an empty teak beam across its opening;
-//    the faceless king (tiger-orange veshti, gold band crown) seen from behind in the foreground; slow pan (LEGEND SAYS).
-// b2 closer on the gateway: two workers on teak stands lift the big plain bronze bell up onto the beam hook; it settles,
-//    the jute bell-rope unfurls down (BELL OF JUSTICE title, soft bell cue).
-// b3 wide gate with the bell hung: a slow line of small faceless ordinary people (farmer with a hoe, an old woman with a
-//    stick, a potter with a pot) walk past; the farmer stops under the rope and lifts a hand to it, rope sways (ANYONE WRONGED).
-// b4 side view on the wide temple street: the prince (turquoise, gold sash) in the small teak two-wheeled chariot behind a
-//    dark horse, racing; parallax house fronts, far gopuram silhouette, near palms, dust (THE PRINCE, drum gallop).
-// b5 perspective down the same street just after: the chariot already tiny in its dust far up the road; the cream cow stands
-//    ALONE mid-street, head low (A CALF); light turns to dusk and she walks slowly toward the far palace gate (THE MOTHER).
-//    (The calf is never shown, hit or lying.)
-// b6 dusk close at the gate: the cow's horned head takes the jute rope and pulls it down, the bell swings hard and gouache
-//    sound rings pulse across the frame (bell cue); the rings dissolve into night: the king from behind on a dark teal
-//    terrace, faint rings still passing, he slowly lowers his head (heartbeat cue).
-// b7 extreme low on the temple street in deep teal shadow: the SAME big spoked chariot wheel starts to roll toward camera,
-//    slow and heavy (THE SAME WHEELS, rumble); far up the street the king stands in a single shaft of light at the gate and
-//    turns his back (HIS OWN SON); hard cut to near-black teal with one big gouache sound ring (low thud). Nothing else.
+// Part B: lines 2-7 (L(2) .. L(8)).  AAZHI 38 #13 Tiruvarur, the bell of justice (LEGEND).
+// b1 warm saffron day: the flat terracotta-and-cream Chola palace gateway; the faceless king (tiger-orange veshti, gold band
+//    crown) from behind; two workers on teak stands lift the plain bronze bell onto the teak beam, the jute rope unfurls
+//    (LEGEND SAYS small tag, BELL OF JUSTICE title, soft bell).
+// b2 wide gate with the bell hung: a slow line of small faceless ordinary people (farmer with a hoe, old woman with a stick,
+//    potter with a pot) pass and the farmer lifts a hand to the rope (ANYONE WRONGED); a cream cow wanders into the line and
+//    stops under the bell looking up (EVEN AN ANIMAL).
+// b3 one take down the wide temple street: the prince (turquoise, gold sash) races his small teak chariot behind a dark horse
+//    away up the road, palms rushing past, dust (THE PRINCE, drum); the dust thins: the chariot is far away and the cow stands
+//    ALONE mid-street, head low (A CALF; the calf is never shown); the light turns to dusk and she walks slowly toward the
+//    far palace gate (THE MOTHER).
+// b4 dusk close at the gate: the cow's horned head pulls the jute rope down, the bell swings hard, burst + gouache sound rings
+//    across the frame (bell); dissolve to night: the king from behind on a dark teal terrace, faint rings still passing, he
+//    lowers his head (JUSTICE tag, heartbeat).
+// b5 night courtyard: slow push toward the prince's EMPTY teak chariot parked, unhitched, pole on the ground, dust settling in
+//    a pool of lamplight (HIS OWN SON); calm hold through the pause.
+// b6 extreme low on the temple street in deep teal shadow: the SAME big spoked wheel starts to roll toward camera, slow and
+//    heavy (THE SAME WHEELS, low rumble); far up the street the king in a shaft of light turns his back; then near-black teal
+//    with one big gouache sound ring (low thud) until L(8). Nothing else.
 import * as P from './poster.js';
 import { ctx, W, H, clamp, lerp, seg, eo, eio, rnd, TAU } from './core/lib.js';
-import { L, Wd } from './core/timing.js';
+import { L, Le, Wd } from './core/timing.js';
 const { G } = P;
 
 // ---------- episode colour code ----------
@@ -175,15 +176,17 @@ function horse(x, y, s, lt) {
   ctx.restore();
 }
 // small Chola war chariot (dark teak, two big spoked wheels), side view facing right, with the prince standing in it.
-function chariot(x, y, s, lt, spin) {
+function chariot(x, y, s, lt, spin, o = {}) {
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
   wheel(-30, -130, 128, spin * 0.9, { sx: 1, wood: TEAK_DK, dark: '#24170C' });
-  ctx.strokeStyle = TEAK; ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(80, -150); ctx.quadraticCurveTo(220, -170, 330, -215); ctx.stroke();
-  P.person(-20, -150, 0.66, { col: PRINCE, sash: CROWN, pose: 'stand' });
-  poly([[-150, -140], [110, -140], [128, -215], [86, -262], [-40, -250], [-150, -225]], TEAK);
-  ctx.fillStyle = TEAK_DK; ctx.fillRect(-150, -160, 262, 18);
-  ctx.fillStyle = CROWN; ctx.fillRect(-60, -238, 150, 8);
-  wheel(-10, -130, 130, spin, {});
+  ctx.strokeStyle = o.wood || TEAK; ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(80, -150);
+  if (o.parked) { ctx.quadraticCurveTo(220, -110, 340, -10); } else ctx.quadraticCurveTo(220, -170, 330, -215);
+  ctx.stroke();
+  if (!o.empty) P.person(-20, -150, 0.66, { col: PRINCE, sash: CROWN, pose: 'stand' });
+  poly([[-150, -140], [110, -140], [128, -215], [86, -262], [-40, -250], [-150, -225]], o.wood || TEAK);
+  ctx.fillStyle = o.dark || TEAK_DK; ctx.fillRect(-150, -160, 262, 18);
+  ctx.fillStyle = o.gold || CROWN; ctx.fillRect(-60, -238, 150, 8);
+  wheel(-10, -130, 130, spin, o.wood ? { wood: o.wood, dark: o.dark } : {});
   ctx.restore();
 }
 // flat cream Indian cow with a hump and short horns, side view facing right (flip = facing left). y = ground. Faceless.
@@ -261,136 +264,115 @@ function shaft(x0, w0, x1, w1, y1, a, rgb = '255,224,160') {
 
 export function buildB(add, cue) {
   // ---- shot starts (all on the narration clock) ----
-  const b1 = L(3) - 0.05;
-  const b2 = Wd('hung', 3) - 0.15;
-  const b3 = Wd('anyone', 3) - 0.1;
-  const b4 = L(4) - 0.05;
-  const b5 = Wd('over', 4) - 0.1;
-  const b6 = Wd('pulled', 4) - 0.15;
-  const b7 = Wd('same', 5) - 0.1;
+  const b1 = L(2) - 0.05;
+  const b2 = L(3) - 0.1;
+  const b3 = L(4) - 0.25;
+  const b4 = Wd('pulled', 5) - 0.15;
+  const b5 = Wd('guilty', 6) - 0.1;
+  const b6 = L(7) - 0.1;
 
-  // ---- b1: palace gate, warm saffron day, king from behind ----
-  cue(b1 + 0.05, 'swell', { gain: 0.25 });
-  add({ id: 'b1-palace-gate', at: b1, cam: [540, 900], zoom: 0.04, note: 'warm saffron day: flat terracotta-and-cream Chola palace gateway with an empty teak beam (iron hook) across its dark opening, palace wall with crenels, far palms; the faceless king (tiger-orange veshti, gold band crown, bare bronze shoulders) from behind in the foreground; slow lateral pan (LEGEND SAYS small tag)', draw: (lt, d) => {
-    const pan = lt * 14;
-    P.bg(lt, { bands: DAY_S, sun: [800, 470, 130], sunCol: '#FCE6A8', horizon: 1180 });
-    ctx.save(); ctx.translate(-pan * 0.25, 0);
-    P.hills(1150, '#C7A955', 2, 30);
-    for (let i = 0; i < 6; i++) P.palm(-80 + i * 260, 1160, 0.55 + rnd(i) * 0.15, lt + i, '#8C8A44');
-    ctx.restore();
-    ctx.fillStyle = '#D9A56A'; ctx.fillRect(-300, 1290, W + 600, H);
-    ctx.fillStyle = '#C8925A'; for (let i = 0; i < 18; i++) ctx.fillRect(rnd(i + 3) * W - pan * 0.6, 1340 + rnd(i + 7) * 260, 70, 6);
-    ctx.save(); ctx.translate(-pan * 0.5, 0); gate(560, 1300, 0.95); ctx.restore();
-    ctx.save(); ctx.translate(pan * 0.3, 0); king(300, 1450, 1.08, {}); ctx.restore();
-    P.tag('LEGEND SAYS', 540, 220, lt, 0.25, { bg: TERRA_DK, size: 40 });
-    P.grain(); P.border();
-  } });
-
-  // ---- b2: workers raise the bell onto the beam ----
-  const tHung = Wd('hung', 3) - b2, tBell = Wd('bell', 3) - b2;
-  cue(Wd('bell', 3), 'bell', { gain: 0.3 });
-  add({ id: 'b2-bell-raised', at: b2, cam: [540, 880], zoom: 0.04, note: 'closer on the gateway: two faceless workers on teak stands lift the big plain bronze bell up to the beam hook; it settles with a small swing and the long jute bell-rope unfurls down; king small from behind lower left (BELL OF JUSTICE title)', draw: (lt, d) => {
-    P.bg(lt, { bands: DAY_S, sun: [880, 300, 100], sunCol: '#FCE6A8', horizon: 1200 });
+  // ---- b1: palace gate, workers raise the bell, king from behind ----
+  const tHung = Wd('hung', 2) - b1, tBell = Wd('bell', 2) - b1;
+  cue(Wd('bell', 2), 'bell', { gain: 0.3 });
+  add({ id: 'b1-bell-raised', at: b1, cam: [540, 900], zoom: 0.035, note: 'warm saffron day: flat terracotta-and-cream Chola palace gateway, teak beam across its dark opening; the faceless king (tiger-orange veshti, gold band crown, bare bronze shoulders) from behind in the foreground; two faceless workers on teak stands lift the big plain bronze bell onto the beam hook, it settles and the long jute rope unfurls (LEGEND SAYS small tag, BELL OF JUSTICE title)', draw: (lt, d) => {
+    const pan = lt * 8;
+    P.bg(lt, { bands: DAY_S, sun: [880, 330, 100], sunCol: '#FCE6A8', horizon: 1200 });
+    ctx.save(); ctx.translate(-pan * 0.3, 0); for (let i = 0; i < 6; i++) P.palm(-80 + i * 260, 1240, 0.5 + rnd(i) * 0.15, lt + i, '#8C8A44'); ctx.restore();
     ctx.fillStyle = '#D9A56A'; ctx.fillRect(-300, 1560, W + 600, H);
+    ctx.save(); ctx.translate(-pan * 0.5, 0);
     const [hx, hy] = gate(540, 1580, 1.3);
-    const up = eo(seg(lt, 0, tHung + 0.45)), settled = lt > tHung + 0.45;
+    const up = eo(seg(lt, tHung - 0.6, tHung + 0.45)), settled = lt > tHung + 0.45;
     const by = hy + (1 - up) * 230;
     const sw = settled ? 0.07 * Math.sin((lt - tHung - 0.45) * 3.2) * Math.exp(-(lt - tHung - 0.45) * 0.5) + 0.015 * Math.sin(lt * 1.7) : 0;
-    // stands + workers
     [-1, 1].forEach((sd) => {
       const sx = 540 + sd * 170;
       ctx.fillStyle = TEAK_DK; ctx.fillRect(sx - 60, 1300, 120, 300); ctx.fillStyle = TEAK; ctx.fillRect(sx - 66, 1290, 132, 22);
-      const lift = !settled || lt < tHung + 0.8;
+      const lift = lt < tHung + 0.8;
       P.person(sx, 1292, 0.72, { col: sd < 0 ? '#5E4A36' : '#4E5A48', pose: lift ? 'raise' : 'stand', flip: sd > 0, hat: 'turban', hatCol: '#E9DDBF', t: lt });
     });
     const rl = eo(seg(lt, tHung + 0.45, tHung + 1.1));
     const [tx, ty] = bellTip(hx, by, 0.9, sw);
     if (rl > 0) rope(tx, ty, tx + Math.sin(lt * 1.6) * 14 * rl, ty + 420 * rl, Math.sin(lt * 1.3) * 18, 13, rl > 0.95);
     bell(hx, by, 0.9, sw);
-    if (lt > tHung + 0.4 && lt < tHung + 0.9) rings(hx, hy + 140, lt, tHung + 0.45, { n: 1, life: 0.6, R: 260, a: 0.5, w: 12 });
-    king(170, 1520, 0.8, {});
+    if (lt > tHung + 0.4 && lt < tHung + 1.0) rings(hx, hy + 140, lt, tHung + 0.45, { n: 1, life: 0.6, R: 260, a: 0.5, w: 12 });
+    ctx.restore();
+    ctx.save(); ctx.translate(pan * 0.3, 0); king(190, 1500, 0.95, {}); ctx.restore();
+    P.tag('LEGEND SAYS', 540, 380, lt, 0.2, { bg: TERRA_DK, size: 38 });
     const k = P.pop(lt, tBell - 0.05, 0.5);
-    if (k > 0) P.title('BELL OF JUSTICE', 540, 200, 92, G.cream, { sc: k, a: clamp(k * 1.5), shadow: TERRA_DK, track: 3 });
+    if (k > 0) P.title('BELL OF JUSTICE', 540, 210, 92, G.cream, { sc: k, a: clamp(k * 1.5), shadow: TERRA_DK, track: 3 });
     P.grain(); P.border();
   } });
 
-  // ---- b3: ordinary people pass, look up at the bell rope ----
-  const tAny = Wd('anyone', 3) - b3;
-  cue(b3 + 0.1, 'whoosh', { gain: 0.15 });
-  add({ id: 'b3-anyone-wronged', at: b3, cam: [540, 1000], zoom: 0.04, note: 'wide palace gateway with the bronze bell hung on the beam, long jute rope to the ground; a slow line of small faceless ordinary people walks past (farmer with a hoe, an old woman with a stick, a potter with a clay pot coming the other way); the farmer stops under the rope and lifts a hand to it, rope sways (ANYONE WRONGED tag)', draw: (lt, d) => {
+  // ---- b2: ordinary people pass and look up; a cow joins them ----
+  const tAny = Wd('anyone', 3) - b2, tEven = Wd('even', 3) - b2;
+  cue(Wd('even', 3), 'plop', { gain: 0.2 });
+  add({ id: 'b2-anyone-animal', at: b2, cam: [540, 1000], zoom: 0.035, note: 'wide palace gateway with the bronze bell hung on the beam, long jute rope to the ground; a slow line of small faceless ordinary people (farmer with a hoe, old woman with a stick, potter with a clay pot) pass; the farmer lifts a hand to the rope (ANYONE WRONGED); a cream cow wanders into the line and stops under the bell, head raised toward the rope (EVEN AN ANIMAL)', draw: (lt, d) => {
     P.bg(lt, { bands: DAY_S, sun: [180, 420, 110], sunCol: '#FCE6A8', horizon: 1180 });
     ctx.save(); ctx.translate(-lt * 6, 0); for (let i = 0; i < 6; i++) P.palm(-60 + i * 250, 1170, 0.5 + rnd(i + 4) * 0.15, lt + i, '#8C8A44'); ctx.restore();
     ctx.fillStyle = '#D9A56A'; ctx.fillRect(-300, 1310, W + 600, H);
     ctx.fillStyle = '#C8925A'; for (let i = 0; i < 16; i++) ctx.fillRect(rnd(i + 11) * W, 1350 + rnd(i + 2) * 240, 70, 6);
     const [hx, hy] = gate(540, 1320, 0.9);
-    const fx = lerp(150, 498, eio(seg(lt, 0, 1.5)));
-    const reach = seg(lt, 1.5, 1.8) > 0;
-    const sw = 0.02 * Math.sin(lt * 1.5) + (reach ? 0.03 * Math.sin((lt - 1.5) * 3) : 0);
+    // farmer reaches the rope, then steps on; the cow arrives under the rope
+    const fx = lt < 1.6 ? lerp(140, 470, eio(seg(lt, 0, 1.2))) : lerp(470, 760, eio(seg(lt, 1.6, d)));
+    const reach = lt > 1.0 && lt < 1.6;
+    const cw = eio(seg(lt, tEven - 0.9, tEven + 0.3));
+    const sw = 0.02 * Math.sin(lt * 1.5) + (lt > 1.0 ? 0.03 * Math.sin((lt - 1.0) * 3) * Math.exp(-(lt - 1.0) * 0.8) : 0);
     const [tx, ty] = bellTip(hx, hy, 0.6, sw);
-    rope(tx, ty, tx + Math.sin(lt * 1.4) * 10 + (reach ? Math.sin((lt - 1.5) * 3) * 12 : 0), 1330, Math.sin(lt * 1.2) * 16, 10);
+    rope(tx, ty, tx + Math.sin(lt * 1.4) * 10, 1330, Math.sin(lt * 1.2) * 16, 10);
     bell(hx, hy, 0.6, sw);
-    commoner(lerp(-40, 330, lt / d), 1440, 0.6, 'old', lt * 0.7, {});
-    commoner(fx, 1440, 0.64, 'farmer', lt, { walk: lt < 1.5, pose: reach ? 'raise' : undefined });
-    commoner(lerp(1060, 790, lt / d), 1440, 0.62, 'potter', lt + 0.4, { flip: true });
+    commoner(lerp(-60, 300, lt / d), 1440, 0.6, 'old', lt * 0.7, {});
+    commoner(lerp(1080, 820, lt / d), 1440, 0.62, 'potter', lt + 0.4, { flip: true });
+    if (cw > 0) cow(lerp(-260, 400, cw), 1450, 0.62, { head: lerp(0.1, -0.45, seg(lt, tEven, tEven + 0.5)), t: lt, walk: cw < 1 ? 1 : 0 });
+    commoner(fx, 1440, 0.64, 'farmer', lt, { walk: !reach, pose: reach ? 'raise' : undefined });
     P.tag('ANYONE WRONGED', 540, 230, lt, tAny + 0.05, { bg: TERRA_DK, size: 48 });
+    if (lt > tEven - 0.05) P.tag('EVEN AN ANIMAL', 540, 380, lt, tEven + 0.05, { bg: '#7A6A52', size: 48, rot: 0.03 });
     P.grain(); P.border();
   } });
 
-  // ---- b4: the prince's chariot races down the temple street ----
-  cue(b4 + 0.02, 'drum', { gain: 0.5 });
-  add({ id: 'b4-prince-chariot', at: b4, cam: [540, 1000], zoom: 0.04, note: 'side view on the wide temple street, saffron day: the faceless prince (pale turquoise, gold sash) stands in the small dark-teak two-wheeled chariot behind a dark galloping horse; parallax: far gopuram silhouette, cream/terracotta house fronts, near palms rushing past, dust puffs behind the wheel (THE PRINCE tag)', draw: (lt, d) => {
-    P.bg(lt, { bands: DAY_S, sun: [840, 380, 110], sunCol: '#FCE6A8', horizon: 1100 });
-    gopuram(260 - lt * 10, 1060, 0.9, '#C98A55', 0.45);
-    ctx.save(); ctx.translate(-((lt * 60) % 400), 0); P.hills(1080, '#B9A056', 6, 24); ctx.restore();
-    const hs = lt * 330;
-    for (let i = 0; i < 8; i++) { const x = ((i * 250 - hs) % 2000 + 2000) % 2000 - 300; house(x, 1150, 210, 190 + (i % 3) * 30, i % 2 ? GCREAM : '#EAD2A8', TERRA, TERRA_DK); }
-    ctx.fillStyle = '#D6A065'; ctx.fillRect(-300, 1150, W + 600, H);
-    ctx.fillStyle = '#C38B52'; for (let i = 0; i < 20; i++) { const x = ((i * 113 - lt * 700) % 1400 + 1400) % 1400 - 200; ctx.fillRect(x, 1200 + (i % 5) * 50, 80, 7); }
-    const cx = 420 + Math.sin(lt * 1.2) * 20, cy = 1400 + Math.sin(lt * 14) * 3;
-    for (let i = 0; i < 6; i++) { const k = ((lt * 1.6 + i / 6) % 1); dust(cx - 150 - k * 420, cy - 40 - k * 60, 30 + k * 60, (1 - k) * 0.55); }
-    horse(cx + 430, cy, 0.85, lt);
-    chariot(cx, cy, 0.95, lt, lt * 9);
-    const ns = lt * 900;
-    for (let i = 0; i < 3; i++) { const x = ((i * 700 - ns) % 2100 + 2100) % 2100 - 400; P.palm(x, 1700, 1.5, lt + i, '#2F5A36'); }
-    P.tag('THE PRINCE', 540, 240, lt, 0.3, { bg: PRINCE, fg: G.cream, size: 52 });
-    P.grain(); P.border();
-  } });
-
-  // ---- b5: after: chariot far in dust, the cow alone, then walks toward the gate ----
-  const tCalf = Wd('calf', 4) - b5, tMom = Wd('mother', 4) - b5;
-  cue(b5 + 0.05, 'whoosh', { gain: 0.22 });
-  add({ id: 'b5-cow-alone', at: b5, cam: [540, 1050], zoom: 0.03, note: 'perspective down the empty temple street just after: the chariot already a tiny shape far up the road in a settling dust cloud, the far palace gate small at the end; the cream cow stands ALONE in the middle of the street with her head low (A CALF tag; the calf is never shown); light turns to dusk and she lifts her head and walks slowly toward the far gate (THE MOTHER tag)', draw: (lt, d) => {
-    const dk = eio(seg(lt, tMom - 0.4, tMom + 0.9));
+  // ---- b3: one take down the street: chariot races away, cow left alone, walks to the gate at dusk ----
+  const tSon = Wd('son', 4) - b3, tCalf = Wd('calf', 4) - b3, tMom = Wd('mother', 5) - b3, tL5 = L(5) - b3;
+  cue(b3 + 0.05, 'drum', { gain: 0.5 });
+  add({ id: 'b3-chariot-cow-alone', at: b3, cam: [540, 1050], zoom: 0.035, note: 'one take down the wide temple street (saffron day, palm rows in perspective, far gopuram silhouette, the palace gate small at the far end): the faceless prince (turquoise, gold sash) races his small dark-teak chariot behind a dark horse away up the road in dust (THE PRINCE); the dust thins: the chariot is a speck far away and the cream cow stands ALONE mid-street, head low (A CALF; calf never shown); the light turns to dusk and she lifts her head and walks slowly toward the far gate (THE MOTHER)', draw: (lt, d) => {
+    const dk = eio(seg(lt, tL5 - 0.3, tL5 + 0.9));
     P.bg(lt, { bands: bandsMix(DAY_S, DUSK_S, dk), sun: [760, lerp(560, 760, dk), 110], sunCol: P.mix('#FCE6A8', '#F6A15E', dk), horizon: 900 });
     const vx = 540, vy = 880;
     gopuram(820, 880, 0.55, P.mix('#C98A55', '#6A4A44', dk), 0.45);
     ctx.fillStyle = P.mix('#8FA058', '#4E5A3E', dk); ctx.fillRect(-300, vy, W + 600, H);
     poly([[vx - 40, vy], [vx + 40, vy], [W + 500, H + 100], [-500, H + 100]], P.mix('#D6A065', '#9E6A48', dk));
     gate(vx, vy + 4, 0.14, { tint: '#6A4038', k: dk * 0.6 });
-    for (let i = 6; i >= 0; i--) {
-      const f = 0.12 + i * 0.16, y = vy + 620 * f, sp = 70 + 820 * f;
+    const fly = (lt * 0.5) % 0.16;
+    for (let i = 7; i >= 0; i--) {
+      const f = 0.12 + i * 0.16 + (lt < tCalf ? fly : 0), y = vy + 620 * f, sp = 70 + 820 * f;
       P.palm(vx - sp - 40 * f, y, 0.9 * f + 0.1, lt + i, P.mix('#3E6A40', '#24382C', dk));
       P.palm(vx + sp, y, 0.9 * f + 0.1, lt + i + 2, P.mix('#3E6A40', '#24382C', dk));
     }
-    const ck = clamp(lt / 1.2);
-    chariot(vx + 10, vy + 30 - ck * 14, lerp(0.09, 0.05, ck), lt, lt * 6);
-    for (let i = 0; i < 5; i++) dust(vx - 30 + i * 18, vy + 20 - i * 4, 22 + i * 6, (0.6 - ck * 0.3) * (1 - i * 0.12));
-    for (let i = 0; i < 4; i++) dust(200 + i * 220 - lt * 30, 1240 + (i % 2) * 40, 60, 0.18 * (1 - ck * 0.6));
-    const wk = seg(lt, tMom + 0.1, d), cs = lerp(1.05, 0.88, eio(wk));
-    cow(lerp(470, 560, eio(wk)), lerp(1380, 1300, eio(wk)), cs, { head: lerp(0.95, 0.35, eo(seg(lt, tMom, tMom + 0.5))), t: lt, walk: wk > 0 ? 1 : 0, col: P.mix(COW, '#F2C79A', dk * 0.6), shade: P.mix(COW_SH, '#C8946A', dk * 0.6) });
-    P.tag('A CALF', 540, 240, lt, tCalf, { bg: '#7A6A52', size: 52 });
-    if (lt > tMom - 0.05) P.tag('THE MOTHER', 540, 390, lt, tMom, { bg: DUSK_O, size: 52, rot: 0.03 });
+    // chariot racing away: big in the foreground, shrinking up the road toward the vanishing point
+    const ck = eio(clamp(lt / (tCalf + 0.4)));
+    const cs = lerp(0.95, 0.05, ck), cxp = lerp(300, vx, ck), cyp = lerp(1430, vy + 24, ck);
+    for (let i = 0; i < 6; i++) { const k = (lt * 1.4 + i / 6) % 1; dust(cxp - 120 * cs - k * 300 * cs, cyp - 30 * cs + k * 40, (40 + k * 90) * cs + 8, (1 - k) * 0.5 * (1 - seg(lt, tCalf, tCalf + 1.2))); }
+    horse(cxp + 430 * cs, cyp, 0.85 * cs, lt);
+    chariot(cxp, cyp, cs, lt, lt * 9);
+    // a big dust veil between, thinning to reveal the cow
+    const veil = 1 - seg(lt, tCalf - 0.5, tCalf + 0.2);
+    for (let i = 0; i < 7; i++) dust(120 + i * 150 + Math.sin(lt + i) * 20, 1280 + (i % 2) * 60, 90, 0.55 * veil * seg(lt, 0.5, 1.0));
+    if (lt > tCalf - 0.6) {
+      const wk = seg(lt, tMom, d), s2 = lerp(1.05, 0.86, eio(wk));
+      cow(lerp(470, 570, eio(wk)), lerp(1380, 1290, eio(wk)), s2, { head: lerp(0.95, 0.35, eo(seg(lt, tMom - 0.2, tMom + 0.4))), t: lt, walk: wk > 0 ? 1 : 0, col: P.mix(COW, '#F2C79A', dk * 0.6), shade: P.mix(COW_SH, '#C8946A', dk * 0.6) });
+    }
+    for (let i = 0; i < 4; i++) dust(200 + i * 220 - lt * 30, 1240 + (i % 2) * 40, 60, 0.15 * veil);
+    if (lt < tCalf - 0.1) P.tag('THE PRINCE', 540, 240, lt, tSon, { bg: PRINCE, size: 52 });
+    else if (lt < tL5 - 0.1) P.tag('A CALF', 540, 240, lt, tCalf, { bg: '#7A6A52', size: 52 });
+    else P.tag('THE MOTHER', 540, 240, lt, tL5, { bg: DUSK_O, size: 52, rot: 0.03 });
     P.grain(); P.border();
   } });
 
-  // ---- b6: the cow pulls the bell; rings carry into the night to the king ----
-  const tPull = Wd('pulled', 4) - b6, tL5 = L(5) - b6;
-  cue(Wd('pulled', 4), 'bell', { gain: 0.8 });
-  cue(L(5) + 0.1, 'heartbeat', { gain: 0.4 });
-  add({ id: 'b6-cow-pulls-bell', at: b6, cam: [540, 760], zoom: 0.04, note: 'dusk close at the gate: the cream cow\'s horned head (faceless) takes the jute bell-rope and pulls it down; the big bronze bell swings hard on its teak beam, burnt-orange burst and shake, gouache sound rings pulse across the whole frame; the rings dissolve into night: the faceless king from behind on a dark teal terrace, faint rings still passing from the far gate, he slowly lowers his head', draw: (lt, d) => {
+  // ---- b4: the cow pulls the bell; rings carry into the night to the king (JUSTICE) ----
+  const tPull = Wd('pulled', 5) - b4, tL6 = L(6) - b4, tJus = Wd('justice', 6) - b4;
+  cue(Wd('pulled', 5), 'bell', { gain: 0.8 });
+  cue(L(6) + 0.1, 'heartbeat', { gain: 0.4 });
+  add({ id: 'b4-pull-justice', at: b4, cam: [540, 760], zoom: 0.035, note: 'dusk close at the gate: the cream cow\'s horned head (faceless) takes the jute bell-rope and pulls it down; the big bronze bell swings hard on its teak beam, burnt-orange burst and shake, gouache sound rings pulse across the whole frame; dissolve to night: the faceless king from behind on a dark teal terrace, faint rings still passing from the far gate, he slowly lowers his head (JUSTICE tag)', draw: (lt, d) => {
     const [sx, sy] = P.shk(lt, tPull + 0.12, 14, 0.5);
     ctx.save(); ctx.translate(sx, sy);
-    // --- dusk close ---
     P.bg(lt, { bands: DUSK_S, sun: null, horizon: 600 });
     ctx.fillStyle = P.mix(GCREAM, DUSK_O, 0.45); ctx.fillRect(-300, 300, 360, H); ctx.fillRect(W - 60, 300, 400, H);
     ctx.fillStyle = P.mix(TERRA, '#5A2A1A', 0.3); for (let q = 0; q < 6; q++) { ctx.fillRect(-300, 420 + q * 190, 360, 16); ctx.fillRect(W - 60, 420 + q * 190, 400, 16); }
@@ -411,8 +393,7 @@ export function buildB(add, cue) {
     rings(bx, by + 300, lt, tPull + 0.12, { n: 4, gap: 0.28, life: 1.3, R: 1150, col: '#F6C27A', w: 26 });
     P.flash(0.35 * (1 - seg(lt, tPull + 0.12, tPull + 0.4)) * (lt > tPull + 0.12 ? 1 : 0), '#FBE3B0');
     ctx.restore();
-    // --- dissolve to the night terrace ---
-    const nk = eio(seg(lt, tL5 - 0.3, tL5 + 0.2));
+    const nk = eio(seg(lt, tL6 - 0.35, tL6 + 0.15));
     if (nk > 0) {
       ctx.save(); ctx.globalAlpha = nk;
       P.bg(lt, { bands: NIGHT_S, sun: [820, 380, 60], sunCol: '#DDE3CF', horizon: 1000 });
@@ -420,26 +401,46 @@ export function buildB(add, cue) {
       ctx.fillStyle = '#0E2329'; ctx.fillRect(-300, 1000, W + 600, 400);
       for (let i = 0; i < 7; i++) ctx.fillRect(-60 + i * 180, 930 - (i % 3) * 30, 140, 120);
       gate(200, 1010, 0.16, { tint: '#0E2329', k: 0.75, door: '#C9823E' });
-      rings(200, 925, lt, tL5 - 0.4, { n: 4, gap: 0.45, life: 1.8, R: 1000, col: '#C9A06A', w: 14, a: 0.45 });
+      rings(200, 925, lt, tL6 - 0.45, { n: 4, gap: 0.5, life: 1.9, R: 1000, col: '#C9A06A', w: 14, a: 0.45 });
       ctx.fillStyle = '#0A1A1F'; ctx.fillRect(-300, 1250, W + 600, H);
       ctx.fillStyle = '#122A31'; ctx.fillRect(-300, 1180, W + 600, 30);
       for (let i = 0; i < 14; i++) ctx.fillRect(-20 + i * 85, 1205, 30, 60);
       ctx.fillRect(-300, 1260, W + 600, 20);
-      const bow = eio(seg(lt, tL5 + 0.3, tL5 + 1.2));
+      const bow = eio(seg(lt, tJus + 0.2, tJus + 1.0));
       king(600, 1450, 1.55, { bow, col: P.mix(KING, NIGHT_T, 0.45), skin: P.mix(SKIN, NIGHT_T, 0.4), crown: P.mix(CROWN, NIGHT_T, 0.35) });
       ctx.restore();
+      P.tag('JUSTICE', 540, 240, lt, tJus, { bg: KING, size: 58 });
     }
     P.grain(); P.border();
   } });
 
-  // ---- b7: the same wheel starts to roll; the king turns his back; cut to dark, one ring ----
-  const tSame = Wd('same', 5) - b7, tOwn = Wd('own', 5) - b7, tCut = Wd('son', 5) + 0.3 - b7;
-  cue(b7 + 0.05, 'rumble', { gain: 0.55 });
-  cue(Wd('son', 5) + 0.3, 'thud', { gain: 0.6 });
-  add({ id: 'b7-same-wheels', at: b7, cam: [540, 900], zoom: 0.035, note: 'extreme low on the empty temple street in deep teal shadow: the SAME big spoked chariot wheel (iron rim catching a thin orange rim light) starts to roll toward camera, slow and heavy (THE SAME WHEELS tag); far up the street the faceless king stands in a single shaft of light at the palace gate and turns his back (HIS OWN SON tag); hard CUT to near-black teal with one big gouache sound ring. Nothing else shown.', draw: (lt, d) => {
+  // ---- b5: the prince's empty chariot parked in the courtyard ----
+  const tOwn = Wd('own', 6) - b5;
+  cue(b5 + 0.1, 'swell', { gain: 0.2 });
+  add({ id: 'b5-empty-chariot', at: b5, cam: [520, 1180], zoom: 0.04, note: 'night palace courtyard, teal-dark with one warm pool of lamplight on the paving: slow push toward the prince\'s EMPTY dark-teak two-wheeled chariot parked, unhitched, its pole resting on the ground, last dust settling around the wheels; nobody in it (HIS OWN SON tag); calm hold through the pause', draw: (lt, d) => {
+    P.bg(lt, { bands: NIGHT_S, sun: null, horizon: 900 });
+    for (let i = 0; i < 24; i++) { ctx.fillStyle = `rgba(246,236,210,${0.25 + 0.25 * Math.sin(lt * 2 + i)})`; ctx.fillRect(rnd(i + 5) * W, rnd(i + 17) * 500 + 120, 4, 4); }
+    // courtyard walls with a dark arcade
+    ctx.fillStyle = '#1A3038'; ctx.fillRect(-300, 640, W + 600, 420);
+    ctx.fillStyle = '#21404A'; ctx.fillRect(-300, 610, W + 600, 34);
+    ctx.fillStyle = '#0D1E24'; for (let i = 0; i < 7; i++) { const ax = -40 + i * 180; ctx.fillRect(ax, 760, 110, 300); ctx.beginPath(); ctx.arc(ax + 55, 760, 55, Math.PI, 0); ctx.fill(); }
+    ctx.fillStyle = '#16282E'; ctx.fillRect(-300, 1060, W + 600, H);
+    ctx.fillStyle = '#1C3238'; for (let r = 0; r < 6; r++) ctx.fillRect(-300, 1100 + r * r * 14 + r * 20, W + 600, 4);
+    glow(560, 1330, 520, '233,170,100', 0.35 + 0.03 * Math.sin(lt * 3));
+    chariot(500, 1400, 1.25, lt, 0.4, { empty: true, parked: true, wood: '#4A3020', dark: '#2A1A10', gold: '#9A7A40' });
+    for (let i = 0; i < 6; i++) { const k = clamp(lt / d); dust(300 + i * 90, 1395 - k * 20 - (i % 2) * 14, 30 + i * 4, 0.2 * (1 - k * 0.8), '#C9A074'); }
+    if (lt > tOwn - 0.05) P.tag('HIS OWN SON', 540, 260, lt, tOwn, { bg: KING, size: 56 });
+    P.grain(); P.border();
+  } });
+
+  // ---- b6: the same wheel starts to roll; the king turns his back; near-black, one ring ----
+  const tSame = Wd('same', 7) - b6, tTurn = Le(7) - 0.2 - b6, tCut = Le(7) + 0.15 - b6;
+  cue(b6 + 0.05, 'rumble', { gain: 0.45 });
+  cue(Le(7) + 0.15, 'thud', { gain: 0.6 });
+  add({ id: 'b6-same-wheels', at: b6, cam: [540, 900], zoom: 0.035, note: 'extreme low on the empty temple street in deep teal shadow: the SAME big spoked chariot wheel (iron rim catching a thin orange rim light) starts to roll toward camera, slow and heavy (THE SAME WHEELS tag); far up the street the faceless king stands in a single shaft of light at the palace gate and turns his back; then near-black teal with one big gouache sound ring until L(8). Nothing else shown.', draw: (lt, d) => {
     if (lt >= tCut) {
       P.bg(lt, { bands: ['#081419', '#0A181E', '#0C1C22'], sun: null });
-      const k = seg(lt, tCut, tCut + 1.1);
+      const k = seg(lt, tCut, d);
       ring(540, 800, lerp(70, 560, eo(k)), 0.9 * (1 - k * 0.6), '#C9923E', 30 * (1 - k * 0.4));
       P.grain(); P.border();
       return;
@@ -456,18 +457,15 @@ export function buildB(add, cue) {
     gate(gx, gy, 0.2, { tint: '#0D2026', k: 0.8, door: '#D99A52' });
     shaft(gx + 40, 40, gx, 70, gy, 0.35);
     glow(gx, gy - 40, 140, '240,190,120', 0.35);
-    const tk = eio(seg(lt, tOwn, tOwn + 0.55));
-    const away = eio(seg(lt, tOwn + 0.55, d));
-    king(gx, gy + 2 - away * 6, 0.22 * (1 - away * 0.12), { turn: Math.cos(Math.PI * tk), col: '#5A3424', skin: '#2A1E1C', crown: '#8A6A3A' });
-    // the big wheel, rolling toward camera
-    const roll = eio(seg(lt, 0.15, d));
-    const wr = lerp(430, 500, roll), wx = lerp(800, 740, roll), wy = lerp(1080, 1110, roll);
+    const tk = eio(seg(lt, tTurn, tTurn + 0.35));
+    king(gx, gy + 2, 0.22, { turn: Math.cos(Math.PI * tk), col: '#5A3424', skin: '#2A1E1C', crown: '#8A6A3A' });
+    const roll = eio(seg(lt, 0.15, tCut + 0.3));
+    const wr = lerp(430, 490, roll), wx = lerp(800, 745, roll), wy = lerp(1080, 1105, roll);
     ctx.save(); ctx.globalAlpha = 0.5; ctx.fillStyle = '#081418'; ctx.beginPath(); ctx.ellipse(wx - 40, wy + wr * 0.98, wr * 0.42, 34, 0, 0, TAU); ctx.fill(); ctx.restore();
     poly([[W + 300, wy - wr * 0.5], [wx + 30, wy - wr * 0.45], [wx + 60, wy - wr * 0.25], [W + 300, wy - wr * 0.2]], '#20150E');
-    wheel(wx, wy, wr, -roll * 1.6, { sx: 0.55, wood: '#3A2A1E', dark: '#1E140C', rim: '#121416', rimLight: 0.8 });
+    wheel(wx, wy, wr, -roll * 1.4, { sx: 0.55, wood: '#3A2A1E', dark: '#1E140C', rim: '#121416', rimLight: 0.8 });
     for (let i = 0; i < 4; i++) dust(wx - wr * 0.3 - i * 40, wy + wr * 0.9 - i * 6, 26 + i * 8, 0.12 * roll, '#3E5A5E');
     P.tag('THE SAME WHEELS', 540, 230, lt, tSame, { bg: '#2F5A62', size: 50 });
-    if (lt > tOwn - 0.05) P.tag('HIS OWN SON', 540, 380, lt, tOwn, { bg: KING, size: 52, rot: 0.03 });
     P.grain(); P.border();
   } });
 }

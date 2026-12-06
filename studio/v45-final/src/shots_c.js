@@ -1,14 +1,14 @@
-// v45 part C: lines 6-10 (L(6) -> end). Tiruvarur: the temple's stone chariot + MANU NEEDHI CHOLA, the unreadable inscription
-// wall, the strait to Sri Lanka + the blank Mahavamsa book, two bells on one beam, Elara's Lanka, two kings across the strait,
-// NO PROOF, continuity 13 / 38, the dusk question and the LOOP back to A s1's extreme low bell close-up.
+// v45 part C: lines 8-13 (L(8) -> end). Tiruvarur: the temple's stone chariot + MANU NEEDHI CHOLA, the strait to Sri Lanka +
+// a blank chronicle + two bells on one beam (SAME STORY), Elara's Lanka, two kings across the strait (WHOSE LEGEND? NO RECORD),
+// continuity 13 / 38, the dusk question and the LOOP back to A s1's extreme low bell close-up.
 // Content rules: all figures faceless, no calf / prince / wheel accident, no body, no blood, no deity / icon / religious symbol
-// (gopuram + Lankan dome only as far soft silhouettes), no real script (inscription = blurred grooves), books + pages blank,
+// (gopuram + Lankan dome only as far soft silhouettes), no real script, books + pages blank,
 // the bell has no writing, rope only for the bell.
 import * as P from './poster.js';
 import { TNS } from './tnstate.js';
 import { drawContinuity } from './tn_map.js';
 import { ctx, setCtx, W, H, clamp, lerp, eo, eio, eob, rnd, TAU } from './core/lib.js';
-import { L, Wd } from './core/timing.js';
+import { L, Le, Wd } from './core/timing.js';
 const { G } = P;
 
 // ---------- colour code (ART.md) ----------
@@ -16,7 +16,6 @@ const KING = '#C8642A', KGOLD = '#D9A94A', BRONZE = '#B9822E', TEAK = '#5A3A22',
 const ELARA = '#2F6F7A', LANKA = '#2F7F6E', PALEGOLD = '#E6D28A', TEALBELL = '#3E9A8E';
 const NIGHT = '#14303A', BURNT = '#E07A3A';
 const STONE = '#A8957A', STONE_DK = '#7E6E58', STONE_LT = '#C8B898', STONE_D2 = '#6A5C4A';
-const GRANITE = '#8C8272', GRANITE_DK = '#5E5648';
 const PAPER = '#F4EAD2';
 const MORNING = ['#F6D58E', '#F1BE6E', '#E9A85A'];
 
@@ -137,25 +136,6 @@ function stoneChariot(x, y, s) {
   // wheels
   stoneWheel(-210, -156, 156); stoneWheel(230, -156, 156);
   ctx.restore();
-}
-// granite course wall with blurred unreadable grooves (NOT letters: soft dents and arcs at random)
-function grooves(x0, y0, w, h, seed, col, hiCol) {
-  ctx.save(); ctx.filter = 'blur(2.2px)'; ctx.lineCap = 'round';
-  for (let row = 0, y = y0; y < y0 + h; row++, y += 56) {
-    let x = x0 + rnd(row + seed) * 30;
-    for (let i = 0; x < x0 + w; i++) {
-      const id = row * 97 + i * 13 + seed, ww = 16 + rnd(id) * 28, kind = Math.floor(rnd(id + 3) * 3);
-      for (const [c, dx, dy] of [[hiCol, 3, 3], [col, 0, 0]]) {
-        ctx.strokeStyle = c; ctx.lineWidth = 6; ctx.beginPath();
-        if (kind === 0) ctx.arc(x + ww / 2 + dx, y + dy, ww / 2, Math.PI * (0.2 + rnd(id + 5) * 0.5), Math.PI * (1.2 + rnd(id + 6) * 0.6));
-        else if (kind === 1) { ctx.moveTo(x + dx, y - 12 + dy + rnd(id + 7) * 10); ctx.quadraticCurveTo(x + ww / 2 + dx, y + 14 + dy, x + ww + dx, y - 6 + dy); }
-        else { ctx.moveTo(x + dx, y + dy); ctx.lineTo(x + ww * 0.5 + dx, y + dy + (rnd(id + 8) - 0.5) * 20); }
-        ctx.stroke();
-      }
-      x += ww + 10 + rnd(id + 9) * 18;
-    }
-  }
-  ctx.filter = 'none'; ctx.restore();
 }
 // plain blank cream book lying open-ish; open 0..1 flips the cover from right to left around the spine
 function book(x, y, s, open) {
@@ -329,127 +309,70 @@ function aBellClose(lt, angF) {
 export function buildC(add, cue) {
   const S = (id, at, o, draw) => add({ id, at, ...o, draw });
 
-  // 6a ── line 6: the temple's stone chariot beside the temple wall in golden morning light (MANU NEEDHI CHOLA) ─────────
-  const t6 = L(6), tManu = Wd('manu', 6), tInsc = Wd('inscription', 6), tRet = Wd('retells', 6);
-  S('c_stone', t6, { cam: [480, 820], zoom: 0.05, note: "golden morning in Tiruvarur: the carved grey-ochre STONE chariot with big stone wheels beside the long granite temple wall, far soft gopuram silhouette, palms; slow push in (TAMIL TRADITION), MANU NEEDHI CHOLA title on 'manu'" }, (lt) => {
+  // 8 ── line 8: the temple's stone chariot beside the temple wall in golden morning light (MANU NEEDHI CHOLA); holds through the pause
+  const t8 = L(8), tManu = Wd('manu', 8);
+  S('c_stone', t8, { cam: [480, 820], zoom: 0.04, note: "golden morning in Tiruvarur: the carved grey-ochre STONE chariot with big stone wheels beside the long granite temple wall, far soft gopuram silhouette, palms, light shafts; slow push in, MANU NEEDHI CHOLA title on 'manu', then holds quietly through the pause" }, (lt) => {
     P.bg(lt, { bands: MORNING, sun: [880, 380, 130], sunCol: '#FFF0C0', horizon: 900 });
     gopuram(800, 800, 1.25, '#D8A070', 0.6);
     P.palm(1010, 900, 0.7, lt, '#7A8A50');
-    // temple wall
     ctx.fillStyle = '#C2AE8A'; ctx.fillRect(-300, 780, W + 600, 520);
     ctx.fillStyle = '#D6C4A0'; ctx.fillRect(-300, 764, W + 600, 26);
     ctx.strokeStyle = 'rgba(110,90,60,0.35)'; ctx.lineWidth = 3;
     for (let r = 0; r < 6; r++) { const y = 840 + r * 76; ctx.beginPath(); ctx.moveTo(-300, y); ctx.lineTo(W + 300, y); ctx.stroke(); for (let x = (r % 2) * 90 - 300; x < W + 300; x += 180) { ctx.beginPath(); ctx.moveTo(x, y - 76); ctx.lineTo(x, y); ctx.stroke(); } }
-    // paving
     ctx.fillStyle = '#DDBF86'; ctx.fillRect(-300, 1300, W + 600, H);
     ctx.fillStyle = '#C9A870'; for (let i = 0; i < 8; i++) ctx.fillRect(-300, 1330 + i * i * 6, W + 600, 4);
-    // light shafts
     ctx.save(); ctx.globalAlpha = 0.16 + 0.04 * Math.sin(lt * 1.5); ctx.fillStyle = '#FFF2C8';
     for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(900 - i * 160, 300); ctx.lineTo(980 - i * 160, 300); ctx.lineTo(500 - i * 220, 1400); ctx.lineTo(380 - i * 220, 1400); ctx.closePath(); ctx.fill(); }
     ctx.restore();
     stoneChariot(480 - lt * 6, 1320, 0.95);
     P.palm(-40, 1340, 0.85, lt, '#3E5A34');
-    P.tag('TAMIL TRADITION', 330, 1420, lt, 0.25, { size: 44, bg: '#7A5A3A' });
-    const k = P.pop(lt, tManu - t6, 0.45);
+    const k = P.pop(lt, tManu - t8, 0.45);
     if (k > 0) { P.title('MANU NEEDHI', 540, 230, 112, G.cream, { sc: 0.6 + 0.4 * k, a: clamp(k) }); P.title('CHOLA', 540, 350, 124, KGOLD, { sc: 0.6 + 0.4 * k, a: clamp(k) }); }
     P.grain(); P.border();
   });
   cue(tManu, 'swell', { gain: 0.35 });
 
-  // 6b ── close slow pan along the granite temple wall: unreadable grooves in raking light; on 'retells' they glow + a bell vignette
-  S('c_wall', tInsc, { cam: [540, 820], zoom: 0.04, note: "close slow pan along a tall granite temple wall covered in soft blurred unreadable grooves (not letters) in raking light (INSCRIPTION, TEMPLE WALL); on 'retells' the grooves glow faint orange and a small gouache vignette of the bell on its beam is painted over them (RETELLS)" }, (lt) => {
-    const r0 = tRet - tInsc, gk = clamp((lt - r0) / 0.6);
-    P.bg(lt, { bands: [GRANITE, GRANITE, GRANITE], sun: null });
-    ctx.save(); ctx.translate(-lt * 34, 0);
-    // stone courses
-    for (let r = 0; r < 7; r++) {
-      const y = 130 + r * 196;
-      for (let x = (r % 2) * 160 - 200; x < W + 400; x += 320) { ctx.fillStyle = P.mix(GRANITE, rnd(r * 7 + x) > 0.5 ? '#9A9080' : '#7E7464', 0.6); ctx.fillRect(x + 3, y + 3, 314, 190); }
-    }
-    grooves(-160, 170, W + 520, 1260, 11, GRANITE_DK, 'rgba(210,200,180,0.55)');
-    if (gk > 0) { ctx.save(); ctx.globalAlpha = 0.5 * gk; grooves(-160, 170, W + 520, 1260, 11, '#F08A3C', 'rgba(255,190,110,0.4)'); ctx.restore(); }
-    ctx.restore();
-    // raking light from the left
-    const g = ctx.createLinearGradient(0, 0, W, 0); g.addColorStop(0, 'rgba(255,214,150,0.35)'); g.addColorStop(0.5, 'rgba(255,214,150,0.05)'); g.addColorStop(1, 'rgba(20,16,12,0.45)');
-    ctx.fillStyle = g; ctx.fillRect(-300, -300, W + 600, H + 600);
-    // painted vignette of the bell (brush-reveal circle)
-    const vk = eo(clamp((lt - r0 - 0.15) / 0.6));
-    if (vk > 0) {
-      ctx.save(); ctx.beginPath(); for (let k = 0; k <= 40; k++) { const a = (k / 40) * TAU, rr = 250 * vk * (1 + 0.07 * Math.sin(a * 7)); const px = 540 + Math.cos(a) * rr, py = 820 + Math.sin(a) * rr; k ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.closePath();
-      ctx.fillStyle = 'rgba(244,224,180,0.92)'; ctx.fill(); ctx.clip();
-      ctx.fillStyle = '#E9A85A'; ctx.fillRect(280, 560, 520, 220);
-      beam(380, 700, 640, 26); ctx.fillStyle = '#6A4426'; ctx.fillRect(390, 640, 22, 320); ctx.fillRect(668, 640, 22, 320);
-      const rp = bell(540, 666, 0.48, Math.sin(lt * 2.4) * 0.12); rope(rp[0], rp[1], 548, 960, 6);
-      ctx.fillStyle = '#C9A870'; ctx.fillRect(280, 960, 520, 140);
-      ctx.restore();
-      rings(540, 760, lt, r0 + 0.5, { n: 2, per: 0.4, r0: 120, r1: 340, w: 10, col: '240,138,60', a: 0.7 });
-    }
-    const fa = 1 - clamp((lt - r0) / 0.3) * 0.7;
-    ctx.save(); ctx.globalAlpha = fa;
-    P.tag('INSCRIPTION', 340, 290, lt, 0.25, { size: 76, bg: '#4E4A44' });
-    P.tag('TEMPLE WALL', 720, 1360, lt, 0.85, { size: 60, bg: '#7A5A3A', rot: 0.03 });
-    ctx.restore();
-    P.tag('RETELLS', 540, 470, lt, r0 + 0.2, { size: 80, bg: KING });
-    P.grain(); P.border();
-  });
-  cue(tInsc, 'chisel', { gain: 0.3 });
-
-  // 7a ── strait map glide south-east to Sri Lanka, then a blank cream book opens in teal light (MAHAVAMSA) ─────────────
-  const t7 = L(7), tMaha = Wd('mahavamsa', 7), tSame = Wd('same', 7), tBells = tSame - 0.35, tElara = Wd('elara', 7), tTwo = Wd('two', 7);
-  S('c_strait', t7, { cam: [540, 900], zoom: 0.03, note: "flat gouache map poster of the sea strait: Tamil Nadu green land, sandy island chain, teal sea, Sri Lanka in teal-green; camera glides south-east, a dashed route arrow runs from a tiny bronze bell at Tiruvarur across the strait (SRI LANKA); on 'mahavamsa' the map dims and a plain blank cream book rises and opens with teal light (MAHAVAMSA)" }, (lt) => {
-    const m0 = tMaha - t7, gk = eio(clamp(lt / 2.6));
+  // 9 ── the TURN: map glide south-east to Sri Lanka; a blank book opens on Lanka (CHRONICLE); on 'same' two bells drop on one
+  //      long beam over the strait (bronze over Tamil Nadu, teal over Lanka) and swing in the same rhythm (SAME STORY)
+  const t9 = L(9), tChron = Wd('chronicle', 9), tSri = Wd('sri', 9), tSame = Wd('same', 9);
+  S('c_strait', t9, { cam: [540, 860], zoom: 0.03, note: "flat gouache map poster of the sea strait (Tamil Nadu green, sandy island chain, teal sea, Sri Lanka teal-green); camera glides south-east; a plain blank cream book opens over Lanka in teal light (CHRONICLE); SRI LANKA map label; on 'same' a long wooden beam drops across the strait with a bronze bell over the Tamil coast and a teal bell over Lanka, swinging in the same rhythm, rings pulse together (SAME STORY)" }, (lt) => {
+    const c0 = tChron - t9 + 0.15, s0 = tSri - t9, m0 = tSame - t9, gk = eio(clamp(lt / 2.2));
     P.bg(lt, { bands: ['#2F7F7E', '#2F7F7E'], sun: null });
-    const cx = lerp(640, 900, gk), cy = lerp(820, 1220, gk);
+    const cx = lerp(640, 880, gk), cy = lerp(820, 1160, gk);
     ctx.save(); ctx.translate(540 - cx, 860 - cy);
     straitMap(lt);
     ctx.fillStyle = G.cream; ctx.beginPath(); ctx.arc(TVR[0], TVR[1], 14, 0, TAU); ctx.fill();
-    bell(TVR[0] - 40, TVR[1] - 120, 0.22, Math.sin(lt * 3) * 0.15);
-    P.arrow(TVR[0] + 20, TVR[1] + 30, ANU[0], ANU[1], eio(clamp((lt - 0.3) / 1.0)), G.cream, 12);
-    ctx.fillStyle = G.cream; ctx.beginPath(); ctx.arc(ANU[0], ANU[1] + 30, 12, 0, TAU); ctx.fill();
+    P.arrow(TVR[0] + 20, TVR[1] + 30, ANU[0], ANU[1], eio(clamp((lt - 0.2) / 1.2)), G.cream, 12);
+    // blank chronicle opening on Lanka
+    const bk = eo(clamp((lt - c0) / 0.4)), ok = eio(clamp((lt - c0 - 0.3) / 0.7));
+    if (bk > 0) { glow(ANU[0], ANU[1] + 120, 380, ok, '90,200,190'); ctx.save(); ctx.globalAlpha = bk; book(ANU[0], ANU[1] + 140, 0.5 * bk, ok); ctx.restore(); }
     ctx.restore();
-    P.title('TAMIL NADU', 290, 400, 54, G.cream, { a: 1 - gk * 0.8 });
-    const bk = clamp((lt - m0) / 0.4);
-    ctx.save(); ctx.globalAlpha = 1 - bk * 0.7; P.tag('SRI LANKA', 700, 1300, lt, 0.6, { size: 78, bg: LANKA }); ctx.restore();
-    if (bk > 0) {
-      ctx.fillStyle = `rgba(10,30,34,${0.6 * bk})`; ctx.fillRect(-300, -300, W + 600, H + 600);
-      const ok = eio(clamp((lt - m0 - 0.3) / 0.7));
-      glow(540, 920, 620, ok, '90,200,190');
-      book(540, lerp(1500, 920, eo(bk)), 1.1, ok);
-      P.title('MAHAVAMSA', 540, 420, 110, G.cream, { a: bk, sc: 0.8 + 0.2 * eo(bk) });
+    P.title('TAMIL NADU', 290, 420, 54, G.cream, { a: 1 - gk * 0.8 });
+    // two bells on one long beam over the strait
+    const dk = eob(clamp((lt - m0 + 0.15) / 0.5));
+    if (dk > 0) {
+      const by = lerp(-200, 330, dk), sw = Math.sin((lt - m0) * 3.4) * 0.24 * clamp((lt - m0 + 0.1) / 0.3);
+      beam(60, 1020, by, 44, '#6A4426');
+      const r1 = bell(300, by + 44, 0.8, sw, { col: BRONZE, clap: -sw * 70 }), r2 = bell(780, by + 44, 0.8, sw, { col: TEALBELL, clap: -sw * 70 });
+      rope(r1[0], r1[1], 290, by + 640, 8); rope(r2[0], r2[1], 790, by + 640, -8);
+      const per = Math.PI / 3.4;
+      for (let k = 0; k < 4; k++) { const tk = m0 + per / 2 + k * per; rings(300, by + 230, lt, tk, { n: 1, r0: 100, r1: 380, w: 12, col: '240,170,90', life: 0.9 }); rings(780, by + 230, lt, tk, { n: 1, r0: 100, r1: 380, w: 12, col: '130,210,200', life: 0.9 }); }
     }
+    ctx.save(); ctx.globalAlpha = 1 - 0.75 * clamp((lt - m0) / 0.3); P.tag('CHRONICLE', 330, 1000, lt, c0 + 0.1, { size: 72, bg: LANKA, rot: -0.05 }); P.tag('SRI LANKA', 720, 1400, lt, s0, { size: 72, bg: '#3E7A64', rot: 0.03 }); ctx.restore();
+    P.tag('SAME STORY', 540, 1180, lt, m0 + 0.1, { size: 92, bg: NIGHT });
     P.grain(); P.border();
   });
-  cue(t7 + 0.05, 'whoosh', { gain: 0.35 });
+  cue(t9 + 0.05, 'whoosh', { gain: 0.35 });
+  cue(tSame + 0.1, 'bell', { gain: 0.5 });
 
-  // 7b ── two bells on one long beam over the strait: bronze left (Tamil coast), teal right (Lanka), same rhythm ───────
-  S('c_bells', tBells, { cam: [540, 760], zoom: 0.04, note: "one long wooden beam across the sea strait on two posts (warm Tamil shore left, teal Lankan shore right); a bronze bell left and a teal bell right swing in the SAME rhythm, rings pulse together (SAME STORY)" }, (lt) => {
-    const s0 = tSame - tBells;
-    P.bg(lt, { bands: ['#1E4A52', '#2F6E6A', '#C9875A', '#E8A868'], sun: [540, 1060, 110], sunCol: '#F6D29A', horizon: 1080 });
-    P.sea(1080, lt, { cols: ['#2E7C7C', '#226468', '#164A52'], amp: 10, gap: 120 });
-    ctx.fillStyle = '#B4743E'; ctx.beginPath(); ctx.moveTo(-300, 1060); ctx.lineTo(260, 1080); ctx.lineTo(360, 1300); ctx.lineTo(200, H); ctx.lineTo(-300, H); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = '#3E7A64'; ctx.beginPath(); ctx.moveTo(W + 300, 1060); ctx.lineTo(820, 1080); ctx.lineTo(720, 1300); ctx.lineTo(880, H); ctx.lineTo(W + 300, H); ctx.closePath(); ctx.fill();
-    P.palm(60, 1120, 0.5, lt, '#5A3A22'); P.palm(1000, 1120, 0.5, lt, '#1E4A3A');
-    ctx.fillStyle = '#5A3A22'; ctx.fillRect(130, 380, 36, 760); ctx.fillStyle = '#2E4A40'; ctx.fillRect(914, 380, 36, 760);
-    beam(90, 990, 360, 46, '#6A4426');
-    const sw = Math.sin(lt * 3.0) * 0.26;
-    const r1 = bell(330, 406, 0.95, sw, { col: BRONZE, clap: -Math.sin(lt * 3.0) * 18 });
-    const r2 = bell(750, 406, 0.95, sw, { col: TEALBELL, clap: -Math.sin(lt * 3.0) * 18 });
-    rope(r1[0], r1[1], 300, 1080, 10); rope(r2[0], r2[1], 780, 1080, -10);
-    const per = Math.PI / 3.0; // a ring at each swing peak
-    for (let k = 0; k < 4; k++) { const tk = per / 2 + k * per; rings(330, 620, lt, tk, { n: 1, r0: 120, r1: 420, w: 12, col: '240,170,90', life: 0.9 }); rings(750, 620, lt, tk, { n: 1, r0: 120, r1: 420, w: 12, col: '130,210,200', life: 0.9 }); }
-    P.tag('SAME STORY', 540, 1260, lt, s0, { size: 92, bg: NIGHT });
-    P.grain(); P.border();
-  });
-  cue(tSame, 'bell', { gain: 0.5 });
-
-  // 7c ── Elara's Lanka: palm-fringed tank, far white dome silhouette, elephants far off, Elara from behind at a gate with a bell
-  S('c_elara', tElara, { cam: [600, 900], zoom: 0.04, note: "cool teal-green Lanka: palace gate frame with a teal bell + rope, through it a palm-fringed tank, a far soft white round dome silhouette, two elephants far off; faceless Elara (deep teal, plain crown, pale gold sash) from behind (ELARA); on 'two' the colours age to sepia (2,000+ YEARS)" }, (lt) => {
-    const a0 = tTwo - tElara;
+  // 10 ── Elara's Lanka: palm-fringed tank, far white dome silhouette, elephants far off, Elara from behind at a gate with a teal bell
+  const t10 = L(10), tElara = Wd('elara', 10);
+  S('c_elara', t10, { cam: [600, 900], zoom: 0.04, note: "cool teal-green Lanka: palace gate frame with a teal bell + rope, through it a palm-fringed tank, a far soft white round dome silhouette, two elephants far off; faceless Elara (deep teal, plain crown, pale gold sash) from behind (ELARA title on 'elara')" }, (lt) => {
+    const e0 = tElara - t10;
     P.bg(lt, { bands: ['#7FBBA8', '#9FCFC0', '#D6E2B8'], sun: [260, 560, 90], sunCol: '#F4E6B0', horizon: 1000 });
     ctx.save(); ctx.filter = 'blur(3px)'; ctx.globalAlpha = 0.7; ctx.fillStyle = '#F2EEE2';
     ctx.fillRect(700, 930, 260, 40); ctx.beginPath(); ctx.arc(830, 930, 120, Math.PI, 0); ctx.fill(); ctx.fillRect(808, 790, 44, 26); ctx.restore();
     P.hills(1000, '#5E9A84', 2.2, 30);
-    // tank
     ctx.fillStyle = '#4FA0A0'; ctx.fillRect(-300, 1010, W + 600, 260);
     ctx.fillStyle = 'rgba(240,236,210,0.5)'; for (let i = 0; i < 7; i++) { const x = ((rnd(i) * 1200 + lt * 30) % 1300) - 100; ctx.fillRect(x, 1040 + rnd(i + 4) * 200, 70, 4); }
     ctx.save(); ctx.globalAlpha = 0.25; ctx.translate(0, 2020); ctx.scale(1, -1); ctx.fillStyle = '#F2EEE2'; ctx.beginPath(); ctx.arc(830, 1000, 110, Math.PI, 0); ctx.fill(); ctx.restore();
@@ -457,106 +380,85 @@ export function buildC(add, cue) {
     for (let i = 0; i < 6; i++) P.palm(-40 + i * 230 + rnd(i) * 40, 1012, 0.32 + rnd(i + 2) * 0.12, lt, '#2E5A4A');
     ctx.fillStyle = '#C8B07A'; ctx.fillRect(-300, 1270, W + 600, H);
     ctx.fillStyle = '#B49A64'; for (let i = 0; i < 4; i++) ctx.fillRect(-300, 1290 + i * 34, W + 600, 6);
-    // gate frame
     ctx.fillStyle = '#E8DEC4'; ctx.fillRect(60, 360, 80, 1100); ctx.fillRect(940, 360, 80, 1100);
     ctx.fillStyle = LANKA; ctx.fillRect(40, 340, 120, 34); ctx.fillRect(920, 340, 120, 34);
     beam(40, 1040, 300, 60, '#5A4630');
     const rp = bell(460, 360, 0.75, Math.sin(lt * 1.6) * 0.06, { col: TEALBELL }); rope(rp[0], rp[1], 470, 1300, 8);
     P.person(680, 1440, 1.1, { col: ELARA, hat: 'crown', sash: PALEGOLD, t: lt });
-    P.title('ELARA', 540, 220, 120, G.cream, { a: P.inn(lt, 0.1), sc: 0.9 + 0.1 * P.pop(lt, 0.1) });
-    sepia(clamp((lt - a0) / 0.9));
-    P.tag('2,000+ YEARS', 600, 860, lt, a0 + 0.1, { size: 84, bg: '#7A5A3A' });
+    const k = P.pop(lt, e0, 0.45);
+    if (k > 0) P.title('ELARA', 540, 220, 130, G.cream, { a: clamp(k), sc: 0.7 + 0.3 * k });
     P.grain(); P.border();
   });
-  cue(tTwo, 'swell', { gain: 0.22 });
+  cue(tElara, 'swell', { gain: 0.25 });
 
-  // 8a ── two kings far apart across a dark water strait, one bell in the sky between them; on 'neither' both fade to outlines
-  const t8 = L(8), tNeither = Wd('neither', 8), tNo = Wd('no', 8);
-  S('c_kings', t8, { cam: [540, 900], zoom: 0.04, note: "night: the orange king (left shore) and teal Elara (right shore), tiny and far apart, face each other across a dark water strait, a single glowing bronze bell floats in the sky between them (WHICH KING?); on 'neither' both silhouettes fade to cream outlines (NEITHER?)" }, (lt) => {
-    const n0 = tNeither - t8, ok = clamp((lt - n0) / 0.5);
+  // 11 ── two kings far apart across a dark strait, one bell in the sky between them (WHOSE LEGEND?); on 'no' both fade to
+  //       outlines and a blank cream record page slides in and stays empty (NO RECORD)
+  const t11 = L(11), tNo = Wd('no', 11);
+  S('c_kings', t11, { cam: [540, 900], zoom: 0.04, note: "night: the orange king (left shore) and teal Elara (right shore), small and far apart, face each other across a dark water strait, one glowing bronze bell floats in the sky between them (WHOSE LEGEND?); on 'no' both fade to cream outlines and a blank cream record page slides in over the water and stays empty (NO RECORD)" }, (lt) => {
+    const n0 = tNo - t11, ok = clamp((lt - n0) / 0.5);
     P.bg(lt, { bands: ['#0B1A22', NIGHT, '#1C3C44'], sun: null, horizon: 1040 });
     for (let i = 0; i < 50; i++) { ctx.fillStyle = `rgba(246,236,210,${0.3 + 0.3 * Math.sin(lt * 2 + i)})`; ctx.fillRect(rnd(i + 40) * W, rnd(i + 140) * 900, 3, 3); }
     P.sea(1040, lt, { cols: ['#163A44', '#102E36', '#0A222A'], amp: 8, gap: 120 });
     ctx.fillStyle = '#3A2A1E'; ctx.beginPath(); ctx.moveTo(-300, 1250); ctx.lineTo(340, 1250); ctx.lineTo(430, H); ctx.lineTo(-300, H); ctx.closePath(); ctx.fill();
     ctx.fillStyle = '#163A36'; ctx.beginPath(); ctx.moveTo(W + 300, 1250); ctx.lineTo(740, 1250); ctx.lineTo(650, H); ctx.lineTo(W + 300, H); ctx.closePath(); ctx.fill();
-    const by = 600 + Math.sin(lt * 1.4) * 10;
-    glow(540, by + 120, 340, 0.6 + 0.1 * Math.sin(lt * 2), '233,178,90');
-    bell(540, by, 0.62, Math.sin(lt * 1.8) * 0.1);
+    const by = 560 + Math.sin(lt * 1.4) * 10;
+    glow(540, by + 120, 340, (0.6 + 0.1 * Math.sin(lt * 2)) * (1 - 0.5 * ok), '233,178,90');
+    bell(540, by, 0.6, Math.sin(lt * 1.8) * 0.1);
     rings(540, by + 140, lt, 0.2, { n: 2, per: 0.7, r0: 120, r1: 460, w: 8, col: '233,178,90', a: 0.5, life: 1.6 });
     const k1 = () => P.person(190, 1260, 0.85, { col: KING, hat: 'crown', sash: KGOLD, t: lt });
     const k2 = () => P.person(890, 1260, 0.85, { col: ELARA, hat: 'crown', sash: PALEGOLD, t: lt, flip: true });
     ctx.save(); ctx.globalAlpha = 1 - ok; k1(); k2(); ctx.restore();
     outlined(() => { k1(); k2(); }, '#F6ECD2', 4, ok);
-    const wa = 1 - 0.5 * ok;
-    ctx.save(); ctx.globalAlpha = wa; P.tag('WHICH KING?', 540, 300, lt, 0.1, { size: 92, bg: KING }); ctx.restore();
-    P.tag('NEITHER?', 540, 1000, lt, n0 + 0.05, { size: 84, bg: ELARA, rot: 0.04 });
+    // blank record page
+    const pk = eob(clamp((lt - n0 - 0.15) / 0.6));
+    if (pk > 0) {
+      const x = lerp(1500, 540, pk), r = lerp(0.35, -0.04, pk) + Math.sin(lt * 1.2) * 0.005;
+      ctx.save(); ctx.translate(x, 1050); ctx.rotate(r);
+      ctx.fillStyle = 'rgba(0,0,0,0.4)'; ctx.fillRect(-180, -230, 380, 500);
+      ctx.fillStyle = PAPER; ctx.fillRect(-200, -250, 380, 500); ctx.fillStyle = '#E4D6B6'; ctx.fillRect(-200, 226, 380, 24);
+      ctx.restore();
+    }
+    ctx.save(); ctx.globalAlpha = 1 - 0.6 * ok; P.tag('WHOSE LEGEND?', 540, 290, lt, 0.15, { size: 88, bg: KING }); ctx.restore();
+    P.tag('NO RECORD', 540, 1400, lt, n0 + 0.5, { size: 88, bg: '#3C3A44', rot: 0.03 });
     P.grain(); P.border();
   });
-  cue(t8 + 0.1, 'heartbeat', { gain: 0.3 });
+  cue(t11 + 0.1, 'heartbeat', { gain: 0.3 });
+  cue(tNo + 0.5, 'tock', { gain: 0.5 });
 
-  // 8b ── a blank cream record page slides onto a dark desk and stays empty (NO PROOF) ──────────────────────────────────
-  S('c_noproof', tNo, { cam: [540, 900], zoom: 0.04, note: 'dark teal-teak desk in a soft warm pool of light: a blank cream record page slides in from the right, settles and stays empty (NO PROOF)' }, (lt) => {
-    P.bg(lt, { bands: ['#10262E', '#163038', '#1C3A42'], sun: null, horizon: 900 });
-    ctx.fillStyle = '#3A281C'; ctx.fillRect(-300, 760, W + 600, H);
-    ctx.strokeStyle = 'rgba(20,10,4,0.35)'; ctx.lineWidth = 3; for (let i = 0; i < 9; i++) { ctx.beginPath(); ctx.moveTo(-300, 800 + i * i * 9 + i * 40); ctx.lineTo(W + 300, 806 + i * i * 9 + i * 40); ctx.stroke(); }
-    glow(540, 980, 620, 0.5 + 0.05 * Math.sin(lt * 2), '255,206,140');
-    ctx.save(); ctx.globalAlpha = 0.18; rings(540, 520, lt, 0, { n: 1, life: 3, r0: 200, r1: 260, w: 10 }); ctx.restore();
-    const k = eob(clamp((lt - 0.1) / 0.6)), x = lerp(1500, 540, k), r = lerp(0.35, -0.04, k) + Math.sin(lt * 1.2) * 0.005;
-    ctx.save(); ctx.translate(x, 1000); ctx.rotate(r);
-    ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(-250, -320, 520, 680);
-    ctx.fillStyle = PAPER; ctx.fillRect(-270, -340, 520, 680);
-    ctx.fillStyle = '#E4D6B6'; ctx.fillRect(-270, 310, 520, 30);
-    ctx.restore();
-    P.tag('NO PROOF', 540, 470, lt, 0.45, { size: 100, bg: '#3C3A44' });
-    P.vignette(0.35); P.grain(); P.border();
-  });
-  cue(tNo + 0.45, 'tock', { gain: 0.5 });
-
-  // 9 ── continuity map 13 / 38, next stop Nagapattinam (no captions) ──────────────────────────────────────────────────
-  S('c_map', L(9) - 0.05, { nocap: true, zoom: 0.02, note: 'continuity: TN district map, Tiruvarur paints in, 13 / 38, next stop Nagapattinam (captions off)' }, (lt, d) => {
+  // 12 ── continuity map 13 / 38, next stop Nagapattinam (no captions) ─────────────────────────────────────────────────
+  const tMap = Le(11) + 0.25;
+  S('c_map', tMap, { nocap: true, zoom: 0.02, note: 'continuity: TN district map, Tiruvarur paints in, 13 / 38, next stop Nagapattinam (captions off)' }, (lt, d) => {
     drawContinuity(ctx, TNS.TN, { ep: 13, lt, d });
   });
-  cue(L(9) + 0.4, 'sparkle', { gain: 0.45 });
+  cue(tMap + 0.4, 'sparkle', { gain: 0.45 });
 
-  // 10a ── burnt-orange dusk: the cow and the king far apart on the empty temple street, the bell between them (JUSTICE? CRUELTY?)
-  const t10 = L(10), tAnd = Wd('and', 10), tBell = Wd('bell', 10);
-  S('c_dusk', t10, { cam: [540, 900], zoom: 0.04, note: "burnt-orange dusk on the wide empty temple street, far soft gopuram silhouette: the cream cow (head low) far left and the king's dark tiger-orange silhouette far right, the bell on its beam between them, long shadows (JUSTICE? / CRUELTY?), arrow down to the captions on 'below'" }, (lt) => {
-    const o = (w) => Wd(w, 10) - t10;
+  // 13a ── burnt-orange dusk: the cow and the king far apart on the empty temple street, the bell between them (JUSTICE? CRUELTY?)
+  const t13 = L(13), tTell = Wd('tell', 13), tBelow = Wd('below', 13);
+  S('c_dusk', t13, { cam: [540, 900], zoom: 0.04, note: "burnt-orange dusk on the wide empty temple street, far soft gopuram silhouette: the cream cow (head low) far left and the king's dark tiger-orange silhouette far right, the bell on its beam between them, long shadows (JUSTICE? / CRUELTY?)" }, (lt) => {
+    const o = (w) => Wd(w, 13) - t13;
     P.bg(lt, { bands: ['#1E3A44', '#5A4048', '#A85A3C', BURNT, '#F0A060'], sun: [540, 1000, 110], sunCol: '#F8C890', horizon: 1010 });
     gopuram(540, 1010, 1.1, '#7A4A3E', 0.75);
-    // street in perspective + low houses
     ctx.fillStyle = '#8A5A3A'; ctx.beginPath(); ctx.moveTo(470, 1010); ctx.lineTo(610, 1010); ctx.lineTo(W + 300, H); ctx.lineTo(-300, H); ctx.closePath(); ctx.fill();
     ctx.fillStyle = '#6A3E2E'; ctx.beginPath(); ctx.moveTo(-300, 900); ctx.lineTo(470, 1000); ctx.lineTo(470, 1012); ctx.lineTo(-300, 1500); ctx.closePath(); ctx.fill();
     ctx.beginPath(); ctx.moveTo(W + 300, 900); ctx.lineTo(610, 1000); ctx.lineTo(610, 1012); ctx.lineTo(W + 300, 1500); ctx.closePath(); ctx.fill();
     ctx.fillStyle = '#4E2C22'; for (let i = 0; i < 6; i++) { const f = i / 6, xl = lerp(-200, 440, f), xr = lerp(1280, 640, f), y0 = lerp(950, 1003, f), y1 = lerp(1400, 1012, f); ctx.fillRect(xl, y0, 12 * (1 - f) + 2, y1 - y0); ctx.fillRect(xr, y0, 12 * (1 - f) + 2, y1 - y0); }
-    // long shadows
     ctx.fillStyle = 'rgba(40,20,20,0.35)'; ctx.beginPath(); ctx.ellipse(250, 1290, 200, 16, 0, 0, TAU); ctx.ellipse(840, 1290, 120, 14, 0, 0, TAU); ctx.fill();
-    // bell gate in the middle distance
     ctx.fillStyle = '#4A2E20'; ctx.fillRect(420, 640, 18, 470); ctx.fillRect(642, 640, 18, 470);
     beam(400, 680, 630, 22, '#5A3826');
     const rp = bell(540, 652, 0.42, Math.sin(lt * 1.3) * 0.08); rope(rp[0], rp[1], 546, 1100, 4);
     const sw = Math.sin(lt * 0.7) * 4;
     cow(230 + sw, 1290, 0.72, lt, { low: 0.9, col: P.mix(COW, '#E8B080', 0.25) });
     P.person(860 - sw, 1300, 0.8, { col: P.mix(KING, '#2A1A16', 0.45), hat: 'crown', sash: P.mix(KGOLD, '#2A1A16', 0.3), t: lt });
-    const fade = 1 - clamp((lt - o('below') + 0.2) / 0.3) * 0.5;
-    ctx.save(); ctx.globalAlpha = fade;
     P.tag('JUSTICE?', 300, 340, lt, o('justice') + 0.05, { size: 96, bg: BRONZE });
     P.tag('CRUELTY?', 760, 520, lt, o('cruelty'), { size: 96, bg: G.crimsonDk, rot: 0.04 });
-    ctx.restore();
-    const ap = eo(clamp((lt - o('below')) / 0.4));
-    if (ap > 0) P.arrow(540, 1150, 540, 1430, ap, G.cream, 20);
     P.grain(); P.border();
   });
-  cue(t10 + 0.05, 'swell', { gain: 0.3 });
+  cue(t13 + 0.05, 'swell', { gain: 0.3 });
 
-  // 10b ── LOOP: the same extreme low bell close as A s1; the bell swings in and strikes on 'bell' -> burst -> back to frame 0
-  S('c_loop', tAnd, { cam: [540, 700], zoom: 0.1, note: "LOOP (local copy of A s1's bell close): extreme low close on the plain bronze bell under its wooden beam, teal-night sky to burnt orange, the cream horned cow head tugging the jute rope from below; the bell swings out, comes back toward camera and strikes on 'bell' (burnt-orange star burst + flash + shake, sound rings) -> frame 0" }, (lt) => {
-    const la = lt - (tBell - tAnd) + A_HIT, h0 = tBell - tAnd - A_HIT;   // A s1's clock: strike at A_HIT
-    const angF = (x) => {
-      if (x >= 0) return aBellAng0(x);
-      if (x < -0.3) return lerp(0.25, -0.65, eio(clamp((x + h0) / Math.max(0.1, h0 - 0.3))));
-      const k = (x + 0.3) / 0.3; return lerp(-0.65, -0.5, k * k);
-    };
+  // 13b ── LOOP: local copy of A s1's bell close; the bell swings out, comes back and strikes on 'below' -> back to frame 0
+  S('c_loop', tTell, { cam: [540, 700], zoom: 0.1, note: "LOOP (local copy of A s1's bell close): extreme low close on the plain bronze bell under its wooden beam, teal-night sky to burnt orange, the cream horned cow head tugging the jute rope from below; the bell swings out, comes back toward camera and strikes on 'below' (burnt-orange star burst + flash + shake, sound rings) -> frame 0" }, (lt) => {
+    const h0 = tBelow - tTell - A_HIT, la = lt - h0;   // A s1's clock: strike at A_HIT
+    const angF = (x) => (x >= 0 ? aBellAng0(x) : lerp(0.3, -0.5, eio(clamp((x + h0) / Math.max(0.05, h0)))));
     const [sx, sy] = P.shk(la, A_HIT, 32, 0.45);
     ctx.save(); ctx.translate(sx, sy);
     aBellClose(la, angF);
@@ -564,7 +466,7 @@ export function buildC(add, cue) {
     P.flash(0.55 * (la < A_HIT ? 0 : 1 - clamp((la - A_HIT) / 0.25)), '#FFD9A0');
     P.vignette(0.5); P.grain(); P.border();
   });
-  cue(tAnd + 0.05, 'whoosh', { gain: 0.25 });
-  cue(tBell, 'bell', { gain: 0.8 });
-  cue(tBell + 0.01, 'thud', { gain: 0.7 });
+  cue(tTell + 0.05, 'whoosh', { gain: 0.25 });
+  cue(tBelow, 'bell', { gain: 0.8 });
+  cue(tBelow + 0.01, 'thud', { gain: 0.7 });
 }

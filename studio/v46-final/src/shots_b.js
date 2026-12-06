@@ -1,471 +1,488 @@
-// Part B: lines 2-7 (L(2) .. L(8)).  AAZHI 38 #13 Tiruvarur, the bell of justice (LEGEND).
-// b1 warm saffron day: the flat terracotta-and-cream Chola palace gateway; the faceless king (tiger-orange veshti, gold band
-//    crown) from behind; two workers on teak stands lift the plain bronze bell onto the teak beam, the jute rope unfurls
-//    (LEGEND SAYS small tag, BELL OF JUSTICE title, soft bell).
-// b2 wide gate with the bell hung: a slow line of small faceless ordinary people (farmer with a hoe, old woman with a stick,
-//    potter with a pot) pass and the farmer lifts a hand to the rope (ANYONE WRONGED); a cream cow wanders into the line and
-//    stops under the bell looking up (EVEN AN ANIMAL).
-// b3 one take down the wide temple street: the prince (turquoise, gold sash) races his small teak chariot behind a dark horse
-//    away up the road, palms rushing past, dust (THE PRINCE, drum); the dust thins: the chariot is far away and the cow stands
-//    ALONE mid-street, head low (A CALF; the calf is never shown); the light turns to dusk and she walks slowly toward the
-//    far palace gate (THE MOTHER).
-// b4 dusk close at the gate: the cow's horned head pulls the jute rope down, the bell swings hard, burst + gouache sound rings
-//    across the frame (bell); dissolve to night: the king from behind on a dark teal terrace, faint rings still passing, he
-//    lowers his head (JUSTICE tag, heartbeat).
-// b5 night courtyard: slow push toward the prince's EMPTY teak chariot parked, unhitched, pole on the ground, dust settling in
-//    a pool of lamplight (HIS OWN SON); calm hold through the pause.
-// b6 extreme low on the temple street in deep teal shadow: the SAME big spoked wheel starts to roll toward camera, slow and
-//    heavy (THE SAME WHEELS, low rumble); far up the street the king in a shaft of light turns his back; then near-black teal
-//    with one big gouache sound ring (low thud) until L(8). Nothing else.
+// Part B: lines 2-6 (L(2) .. L(7)).  AAZHI 38 #14 Nagapattinam, the Chudamani Vihara and the brick tower.
+// b1 saffron-gold sea: a big Srivijayan ship (long upswept teak hull, outrigger, two slanted rectangular ochre woven tanja
+//    sails, no emblem) glides in from the left toward the palm-lined port (c. 1006, FROM SUMATRA).
+// b2 shore at golden hour: the faceless indigo king (gold sash, plain gold band crown) stands small on the sand, head tilted
+//    up at an empty sandy rise; a faint dashed outline of a plain shrine hall draws itself upward on the rise (A SHRINE, swell).
+// b3 low wide: a tall crimson-and-gold Chola palace gateway, tiny faceless guard silhouettes on the wall, the indigo king
+//    small before the closed doors, waiting; slow tilt up (CHOLA LAND, thud).
+// b4 faceless Rajaraja in crimson from behind on a palace terrace, his arm slowly opens toward a wide green paddy village
+//    below (tank, huts, palms) (RAJARAJA CHOLA title).
+// b5 the village: ox carts of rice sacks roll along a raised bund through the paddies toward the port where the shrine
+//    rises in pale brick behind scaffold poles (A WHOLE VILLAGE, soft drum).
+// b6 dark warm workshop close: a hammer taps a thick copper plate on an anvil, sparks; then the stacked plates swing on
+//    one big plain copper ring and glint; grooves are soft blurred lines (COPPER PLATES, chisel then soft bell).
+// b7 time-lapse over the shore: suns arc, skies flicker, palms grow, the shrine outline fades and the BRICK TOWER rises whole
+//    on its rise (THE TOWER); a European square-rigger passes far out; slow push while a faint dashed line links the tower
+//    back to a ghost shrine outline (MANY LINK IT, swell).
 import * as P from './poster.js';
 import { ctx, W, H, clamp, lerp, seg, eo, eio, rnd, TAU } from './core/lib.js';
 import { L, Le, Wd } from './core/timing.js';
 const { G } = P;
 
 // ---------- episode colour code ----------
-const KING = '#C8642A', CROWN = '#D9A94A', SKIN = '#6B3A24';
-const PRINCE = '#4FA3A0';
-const COW = '#EDE4D3', COW_SH = '#D3C6AE', COW_DK = '#B8A98E', HORN = '#8C7A5E';
-const BELL = '#B9822E', BELL_DK = '#87591C', BELL_HI = '#E2B566';
-const TEAK = '#5A3A22', TEAK_DK = '#3C2614', IRON = '#2A292D';
-const JUTE = '#C9A86A', JUTE_DK = '#9C7E48';
-const TERRA = '#B85A34', TERRA_DK = '#843D20', GCREAM = '#F0E0BF', WALL = '#DDBB88';
-const HORSE = '#3A2A20';
-const NIGHT_T = '#14303A', DUSK_O = '#E07A3A';
-const DAY_S = ['#F8DF98', '#F4C96C', '#EFB04E', '#E99A40'];
-const DUSK_S = ['#2C4A52', '#7A5A4C', '#C8703A', '#E07A3A'];
-const NIGHT_S = ['#0B1C23', '#122932', '#173640', '#1F4450'];
-const SHADOW_S = ['#0C1D24', '#122A33', '#18343C', '#1F3D44'];
+const BRICK = '#A4472E', BRICK_DK = '#7A3322', MORTAR = '#D9B79A';
+const INDIGO = '#3B3F8C', INDIGO_DK = '#2A2D66', GOLD = '#D9A94A', SKIN = '#6B3A24';
+const RAJA = '#9E2B2B', RAJA_DK = '#6E1C1C';
+const SAIL = '#C9A15A', SAIL_DK = '#9E7A3C', TEAK = '#4A2E1C', TEAK_DK = '#2E1C10';
+const COPPER = '#C0703A', COPPER_HI = '#E8A066', COPPER_DK = '#8A4A22';
+const SAND = '#E6C48E', SAND_DK = '#C9A26A';
+const PADDY = '#7FA64A', PADDY_DK = '#5E8738', PADDY_LT = '#A3C063', WATER = '#5E9AA6';
+const SAFF = ['#F8DF98', '#F4C96C', '#EFB04E', '#E99A40'];
+const SAFF_SEA = ['#3E8C8A', '#2F7472', '#225C5C'];
+const NIGHT_B = ['#1A2A3A', '#24364A', '#33465A', '#3F5266'];
+const LATE = ['#E9D3A0', '#E6B97A', '#DE9A5E', '#D9733A'];
 
 // ---------- local helpers ----------
 function poly(pts, col) { ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); }
 function disc(x, y, r, col) { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fillStyle = col; ctx.fill(); }
+const bandsMix = (a, b, k) => a.map((c, i) => P.mix(c, b[i], k));
 function glow(x, y, r, rgb, a = 1) {
   if (a <= 0) return;
   const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${rgb},1)`); g.addColorStop(1, `rgba(${rgb},0)`);
   ctx.save(); ctx.globalAlpha *= clamp(a); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); ctx.restore();
 }
-const bandsMix = (a, b, k) => a.map((c, i) => P.mix(c, b[i], k));
-// one wobbly gouache sound ring
-function ring(x, y, r, a, col = '#F3C27A', w = 22) {
-  if (a <= 0 || r <= 0) return;
-  ctx.save(); ctx.globalAlpha *= clamp(a); ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineJoin = 'round';
-  ctx.beginPath();
-  for (let i = 0; i <= 90; i++) {
-    const an = (i / 90) * TAU, rr = r + Math.sin(an * 5 + r * 0.013) * w * 0.3 + Math.sin(an * 11) * w * 0.12;
-    const px = x + Math.cos(an) * rr, py = y + Math.sin(an) * rr; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
-  }
-  ctx.closePath(); ctx.stroke();
-  ctx.globalAlpha *= 0.4; ctx.lineWidth = w * 0.35; ctx.beginPath(); ctx.arc(x, y, r + w * 1.3, 0, TAU); ctx.stroke();
-  ctx.restore();
-}
-// rings pulsing out from t0
-function rings(x, y, lt, t0, o = {}) {
-  const n = o.n ?? 3, gap = o.gap ?? 0.3, life = o.life ?? 1.4, R = o.R ?? 1100, r0 = o.r0 ?? 60;
-  for (let i = 0; i < n; i++) {
-    const k = (lt - t0 - i * gap) / life; if (k < 0 || k > 1) continue;
-    ring(x, y, r0 + R * eo(k), (1 - k) * (o.a ?? 1), o.col, (o.w ?? 24) * (1 - k * 0.5));
-  }
+// sandy rise: low flat mound, y = top of the mound
+function rise(x, y, w, col = SAND, dk = SAND_DK) {
+  ctx.beginPath(); ctx.moveTo(x - w, H + 300); ctx.lineTo(x - w, y + 160);
+  ctx.quadraticCurveTo(x - w * 0.55, y + 10, x - w * 0.25, y); ctx.lineTo(x + w * 0.25, y); ctx.quadraticCurveTo(x + w * 0.55, y + 10, x + w, y + 160);
+  ctx.lineTo(x + w, H + 300); ctx.closePath(); ctx.fillStyle = col; ctx.fill();
+  ctx.fillStyle = dk; for (let i = 0; i < 10; i++) ctx.fillRect(x - w * 0.6 + rnd(i + 31) * w * 1.2, y + 50 + rnd(i + 7) * 200, 50, 5);
 }
 
 // ---------- local shapes ----------
-// The bell of justice: large plain bronze bell (no writing, no symbol). Pivot (x,y) = top hanger. Height ~290*s.
-function bell(x, y, s, ang = 0, o = {}) {
-  ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(s, s);
-  ctx.strokeStyle = IRON; ctx.lineWidth = 11; ctx.beginPath(); ctx.arc(0, 12, 16, 0, TAU); ctx.stroke();
-  const ca = o.clap ?? -ang * 0.6;
-  ctx.save(); ctx.translate(0, 70); ctx.rotate(ca); ctx.strokeStyle = IRON; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 205); ctx.stroke(); ctx.restore();
-  ctx.beginPath(); ctx.moveTo(-44, 28); ctx.quadraticCurveTo(-78, 32, -80, 120); ctx.quadraticCurveTo(-82, 200, -124, 250); ctx.lineTo(-128, 268);
-  ctx.lineTo(128, 268); ctx.lineTo(124, 250); ctx.quadraticCurveTo(82, 200, 80, 120); ctx.quadraticCurveTo(78, 32, 44, 28); ctx.closePath();
-  ctx.fillStyle = BELL; ctx.fill();
-  ctx.save(); ctx.clip();
-  ctx.globalAlpha = 0.55; ctx.fillStyle = BELL_HI; ctx.fillRect(-66, 20, 26, 260); ctx.fillRect(-30, 20, 9, 260);
-  ctx.globalAlpha = 0.5; ctx.fillStyle = BELL_DK; ctx.fillRect(48, 20, 90, 260);
-  ctx.globalAlpha = 1; ctx.fillStyle = BELL_DK; ctx.fillRect(-140, 78, 280, 9); ctx.fillRect(-140, 222, 280, 11);
-  ctx.restore();
-  ctx.fillStyle = BELL_DK; ctx.fillRect(-128, 252, 256, 16);
-  ctx.beginPath(); ctx.ellipse(0, 29, 45, 9, 0, 0, TAU); ctx.fill();
-  ctx.save(); ctx.translate(0, 70); ctx.rotate(ca); disc(0, 212, 19, IRON); ctx.restore();
+// THE TOWER: tall tapering square brick tower, three stepped storeys, flat top, dark window slits. y = base, height ~1000*s.
+function tower(x, y, s, o = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  const st = [[150, 0, 380], [124, -380, 330], [98, -710, 290]]; // half width, base y, height
+  st.forEach(([hw, by, h], i) => {
+    const tw = hw - 16; // taper
+    poly([[-hw, by], [hw, by], [tw, by - h], [-tw, by - h]], BRICK);
+    // shaded right face
+    ctx.save(); ctx.globalAlpha = 0.28; poly([[hw * 0.35, by], [hw, by], [tw, by - h], [tw * 0.35, by - h]], BRICK_DK); ctx.restore();
+    // brick courses + mortar
+    ctx.save(); ctx.beginPath(); ctx.moveTo(-hw, by); ctx.lineTo(hw, by); ctx.lineTo(tw, by - h); ctx.lineTo(-tw, by - h); ctx.closePath(); ctx.clip();
+    for (let yy = by - 14, r = 0; yy > by - h; yy -= 14, r++) {
+      ctx.fillStyle = MORTAR; ctx.globalAlpha = 0.45; ctx.fillRect(-hw, yy, hw * 2, 2);
+      if (r % 5 === 2) { ctx.globalAlpha = 0.5; ctx.fillStyle = BRICK_DK; ctx.fillRect(-hw, yy - 12, hw * 2, 10); }
+      ctx.globalAlpha = 0.3; ctx.fillStyle = MORTAR;
+      for (let xx = -hw + (r % 2) * 22; xx < hw; xx += 44) ctx.fillRect(xx, yy - 12, 2, 12);
+    }
+    ctx.globalAlpha = 1; ctx.restore();
+    // ledge
+    ctx.fillStyle = BRICK_DK; ctx.fillRect(-tw - 12, by - h - 14, (tw + 12) * 2, 18);
+    // window slits
+    ctx.fillStyle = '#2A140C';
+    const sy = by - h * 0.55; ctx.fillRect(-12, sy - 50, 24, 80);
+    if (i < 2) { ctx.fillRect(-hw * 0.6 - 8, sy - 30, 16, 56); ctx.fillRect(hw * 0.6 - 8, sy - 30, 16, 56); }
+  });
+  // plain flat top course
+  ctx.fillStyle = BRICK; ctx.fillRect(-90, -1000 - 24, 180, 24); ctx.fillStyle = BRICK_DK; ctx.fillRect(-90, -1000 - 4, 180, 6);
   ctx.restore();
 }
-// world position of the clapper ball (where the bell-rope ties on)
-function bellTip(x, y, s, ang) { const ca = -ang * 0.6, a2 = ang + ca; return [x - Math.sin(ang) * 70 * s - Math.sin(a2) * 212 * s, y + Math.cos(ang) * 70 * s + Math.cos(a2) * 212 * s]; }
-// plain jute bell-rope from (x0,y0) to (x1,y1) with a sag/sway; ends in a short frayed tassel
-function rope(x0, y0, x1, y1, sway = 0, w = 12, tassel = true) {
-  const mx = (x0 + x1) / 2 + sway, my = (y0 + y1) / 2;
-  ctx.save(); ctx.lineCap = 'round';
-  ctx.strokeStyle = JUTE; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(mx, my, x1, y1); ctx.stroke();
-  ctx.strokeStyle = JUTE_DK; ctx.lineWidth = w * 0.35; ctx.setLineDash([w * 0.9, w * 0.9]); ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(mx, my, x1, y1); ctx.stroke(); ctx.setLineDash([]);
-  if (tassel) {
-    const a = Math.atan2(y1 - my, x1 - mx);
-    ctx.strokeStyle = JUTE; ctx.lineWidth = w * 0.4;
-    for (let i = -2; i <= 2; i++) { const aa = a + i * 0.13; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 + Math.cos(aa) * w * 3, y1 + Math.sin(aa) * w * 3); ctx.stroke(); }
-    ctx.fillStyle = JUTE_DK; ctx.beginPath(); ctx.arc(x1, y1, w * 0.75, 0, TAU); ctx.fill();
+// THE SRIVIJAYAN SHIP: long teak hull with upswept prow and stern, outrigger, two slanted rectangular woven sails. y = waterline.
+function sriShip(x, y, s, lt) {
+  ctx.save(); ctx.translate(x, y + Math.sin(lt * 1.6) * 8); ctx.rotate(Math.sin(lt * 1.2) * 0.02); ctx.scale(s, s);
+  // outrigger
+  ctx.strokeStyle = TEAK_DK; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(-160, -50); ctx.lineTo(-200, 20); ctx.moveTo(140, -50); ctx.lineTo(180, 20); ctx.stroke();
+  ctx.fillStyle = TEAK_DK; ctx.beginPath(); ctx.roundRect(-260, 14, 520, 18, 9); ctx.fill();
+  // hull
+  ctx.beginPath(); ctx.moveTo(-360, -150); ctx.quadraticCurveTo(-300, -40, -200, -10); ctx.lineTo(220, -10); ctx.quadraticCurveTo(320, -40, 380, -170);
+  ctx.lineTo(340, -160); ctx.quadraticCurveTo(290, -80, 220, -70); ctx.lineTo(-200, -70); ctx.quadraticCurveTo(-290, -80, -320, -140); ctx.closePath();
+  ctx.fillStyle = TEAK; ctx.fill();
+  ctx.fillStyle = '#6B4428'; ctx.fillRect(-200, -62, 420, 10); ctx.fillStyle = TEAK_DK; ctx.fillRect(-200, -30, 420, 8);
+  // two masts + slanted rectangular sails
+  for (const [mx, top, w, h, sk] of [[-90, -560, 230, 390, 0.16], [120, -500, 200, 330, 0.16]]) {
+    ctx.fillStyle = TEAK_DK; ctx.save(); ctx.translate(mx, -70); ctx.rotate(0.06); ctx.fillRect(-5, top + 70, 10, -top - 60); ctx.restore();
+    ctx.save(); ctx.translate(mx, top + h / 2); ctx.rotate(sk + Math.sin(lt * 1.4 + mx) * 0.015);
+    const sw = Math.sin(lt * 1.8 + mx) * 6;
+    ctx.beginPath(); ctx.moveTo(-w / 2, -h / 2); ctx.lineTo(w / 2, -h / 2); ctx.quadraticCurveTo(w / 2 + 14 + sw, 0, w / 2, h / 2); ctx.lineTo(-w / 2, h / 2); ctx.quadraticCurveTo(-w / 2 + 10 + sw, 0, -w / 2, -h / 2); ctx.closePath();
+    ctx.fillStyle = SAIL; ctx.fill(); ctx.save(); ctx.clip();
+    ctx.globalAlpha = 0.35; ctx.strokeStyle = SAIL_DK; ctx.lineWidth = 4;
+    for (let k = -w; k < w; k += 22) { ctx.beginPath(); ctx.moveTo(k, -h / 2); ctx.lineTo(k + h * 0.5, h / 2); ctx.stroke(); ctx.beginPath(); ctx.moveTo(k + h * 0.5, -h / 2); ctx.lineTo(k, h / 2); ctx.stroke(); }
+    ctx.globalAlpha = 0.6; ctx.fillStyle = SAIL_DK; for (let q = -h / 2 + 60; q < h / 2; q += 80) ctx.fillRect(-w, q, w * 2, 6);
+    ctx.restore();
+    ctx.fillStyle = TEAK_DK; ctx.fillRect(-w / 2 - 14, -h / 2 - 8, w + 28, 12); ctx.fillRect(-w / 2 - 14, h / 2 - 4, w + 28, 12);
+    ctx.restore();
   }
   ctx.restore();
 }
-// flat terracotta-and-cream Chola palace gateway, teak beam across the opening. y = ground. Returns the bell hook point.
-function gate(x, y, s, o = {}) {
-  const tint = o.tint || null, k = o.k ?? 0, c = (col) => (tint ? P.mix(col, tint, k) : col);
+// distant European square-rigger silhouette (no flags). y = waterline.
+function squareRigger(x, y, s, lt, col = '#4A4A52') {
+  ctx.save(); ctx.translate(x, y + Math.sin(lt * 1.5) * 3); ctx.scale(s, s); ctx.fillStyle = col;
+  poly([[-120, -40], [130, -46], [100, 0], [-100, 0]], col);
+  for (const mx of [-60, 10, 80]) {
+    ctx.fillRect(mx - 3, -230, 6, 190);
+    ctx.globalAlpha = 0.85; ctx.fillStyle = '#EDE4D0';
+    ctx.fillRect(mx - 34, -210, 68, 44); ctx.fillRect(mx - 30, -160, 60, 40); ctx.fillRect(mx - 24, -114, 48, 34);
+    ctx.globalAlpha = 1; ctx.fillStyle = col;
+  }
+  ctx.restore();
+}
+// faceless standing royal figure: long flat robe, plain gold band crown. y = feet, height ~360*s.
+// o.arm = angle of the right arm from straight down (0) to out (1.4); o.look = head tilt up; o.back = seen from behind.
+function royal(x, y, s, o = {}) {
+  const col = o.col || INDIGO, dk = o.dk || INDIGO_DK, arm = o.arm ?? 0.15, look = o.look ?? 0;
+  ctx.save(); ctx.translate(x, y); ctx.scale(o.flip ? -s : s, s);
+  poly([[-58, 0], [58, 0], [44, -230], [-44, -230]], col);
+  ctx.save(); ctx.globalAlpha = 0.35; poly([[14, 0], [58, 0], [44, -230], [10, -230]], dk); ctx.restore();
+  // shoulders / upper body
+  poly([[-46, -228], [46, -228], [52, -290], [-52, -290]], o.back ? col : SKIN);
+  if (o.sash) { ctx.strokeStyle = o.sash; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(-44, -290); ctx.lineTo(46, -190); ctx.stroke(); }
+  ctx.fillStyle = GOLD; ctx.fillRect(-58, -18, 116, 10);
+  // left arm hanging
+  ctx.strokeStyle = SKIN; ctx.lineCap = 'round'; ctx.lineWidth = 20;
+  ctx.beginPath(); ctx.moveTo(-50, -280); ctx.lineTo(-62, -170); ctx.stroke();
+  // right arm
+  ctx.beginPath(); ctx.moveTo(50, -280); ctx.lineTo(50 + Math.sin(arm) * 120, -280 + Math.cos(arm) * 110); ctx.stroke();
+  // head (faceless) + gold band crown
+  ctx.save(); ctx.translate(0, -300); ctx.rotate(-look);
+  disc(0, -30, 34, SKIN); ctx.fillStyle = '#2A1810'; if (o.back) { ctx.beginPath(); ctx.arc(0, -30, 34, Math.PI * 0.05, Math.PI * 0.95); ctx.fill(); }
+  ctx.fillStyle = GOLD; ctx.fillRect(-36, -66, 72, 20);
+  ctx.restore();
+  ctx.restore();
+}
+// plain shrine hall outline (no dome, no symbol): platform, pillared hall, two flat roof tiers. y = base. p = draw progress.
+function shrinePath(s) {
+  const P2 = [];
+  P2.push([[-260, 0], [260, 0], [260, -50], [-260, -50], [-260, 0]]);
+  P2.push([[-220, -50], [-220, -230], [220, -230], [220, -50]]);
+  for (let i = -3; i <= 3; i++) P2.push([[i * 60, -60], [i * 60, -220]]);
+  P2.push([[-250, -230], [-180, -310], [180, -310], [250, -230]]);
+  P2.push([[-150, -310], [-150, -380], [150, -380], [150, -310]]);
+  P2.push([[-170, -380], [-110, -430], [110, -430], [170, -380]]);
+  return P2.map((pl) => pl.map(([a, b]) => [a * s, b * s]));
+}
+function dashedShrine(x, y, s, p, col = '#FFF4D8', a = 1, w = 8) {
+  if (p <= 0 || a <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.globalAlpha *= clamp(a);
+  ctx.beginPath(); ctx.rect(-400 * s, 20, 800 * s, -(470 * s + 20) * clamp(p)); ctx.clip();
+  ctx.strokeStyle = col; ctx.lineWidth = w; ctx.setLineDash([w * 2.4, w * 1.6]); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (const pl of shrinePath(s)) { ctx.beginPath(); pl.forEach(([a2, b], i) => (i ? ctx.lineTo(a2, b) : ctx.moveTo(a2, b))); ctx.stroke(); }
+  ctx.setLineDash([]); ctx.restore();
+}
+// solid pale brick shrine hall, built up to p, with scaffold poles
+function buildingShrine(x, y, s, p, lt) {
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
-  ctx.fillStyle = c(WALL); ctx.fillRect(-1100, -380, 2200, 380);
-  ctx.fillStyle = c(TERRA); ctx.fillRect(-1100, -404, 2200, 28);
-  for (let i = 0; i < 26; i++) { const cx = -1100 + i * 90; if (Math.abs(cx + 25) < 400) continue; ctx.fillRect(cx, -440, 50, 40); }
-  ctx.fillStyle = c(TERRA_DK); ctx.fillRect(-1100, -40, 2200, 40);
-  ctx.fillStyle = o.door || c('#4A2618'); ctx.fillRect(-190, -560, 380, 560);
+  ctx.save(); ctx.beginPath(); ctx.rect(-300, 10, 600, -470 * clamp(p) - 10); ctx.clip();
+  const pale = '#D79A72', paleDk = '#B97A55';
+  ctx.fillStyle = pale; ctx.fillRect(-260, -50, 520, 50); ctx.fillRect(-220, -230, 440, 180);
+  ctx.fillStyle = paleDk; for (let i = -3; i <= 3; i++) ctx.fillRect(i * 60 - 8, -220, 16, 160);
+  poly([[-250, -230], [-180, -310], [180, -310], [250, -230]], paleDk); ctx.fillStyle = pale; ctx.fillRect(-150, -380, 300, 70);
+  poly([[-170, -380], [-110, -430], [110, -430], [170, -380]], paleDk);
+  ctx.restore();
+  // scaffold
+  ctx.strokeStyle = '#6B4A2C'; ctx.lineWidth = 7;
+  const top = -470 * clamp(p) - 40;
+  for (const sx of [-280, -120, 120, 280]) { ctx.beginPath(); ctx.moveTo(sx, 0); ctx.lineTo(sx, top); ctx.stroke(); }
+  for (let yy = -80; yy > top; yy -= 110) { ctx.beginPath(); ctx.moveTo(-290, yy); ctx.lineTo(290, yy); ctx.stroke(); }
+  ctx.restore();
+}
+// crimson-and-gold palace gateway (flat tiered top, no icons). y = ground, height ~1100*s.
+function palaceGate(x, y, s, lt, open = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  // side walls
+  ctx.fillStyle = RAJA_DK; ctx.fillRect(-1200, -420, 2400, 420);
+  ctx.fillStyle = GOLD; ctx.fillRect(-1200, -440, 2400, 22);
+  ctx.fillStyle = RAJA; for (let i = -1200; i < 1200; i += 80) if (Math.abs(i + 25) > 380) ctx.fillRect(i, -480, 50, 42);
+  // towers either side
   [-1, 1].forEach((sd) => {
-    const px = sd * 270; ctx.fillStyle = c(GCREAM); ctx.fillRect(px - 80, -700, 160, 700);
-    ctx.fillStyle = c(TERRA); for (let q = 0; q < 5; q++) ctx.fillRect(px - 88, -150 - q * 125, 176, 16);
-    ctx.fillStyle = c(TERRA_DK); ctx.fillRect(px - 80, -24, 160, 24); ctx.fillRect(px + sd * 50 - 8, -690, 16, 650);
+    const px = sd * 300; ctx.fillStyle = RAJA; ctx.fillRect(px - 110, -900, 220, 900);
+    ctx.fillStyle = GOLD; for (let q = 0; q < 6; q++) ctx.fillRect(px - 118, -140 - q * 140, 236, 14);
+    ctx.fillStyle = RAJA_DK; ctx.fillRect(px + sd * 60 - 10, -880, 20, 860);
   });
-  ctx.fillStyle = c(TERRA); ctx.fillRect(-370, -780, 740, 90); ctx.fillStyle = c(TERRA_DK); ctx.fillRect(-370, -702, 740, 14);
-  ctx.fillStyle = c(GCREAM); ctx.fillRect(-330, -860, 660, 80);
-  ctx.fillStyle = c(TERRA); ctx.fillRect(-290, -900, 580, 40); ctx.fillRect(-190, -940, 380, 40); ctx.fillRect(-90, -975, 180, 35);
-  ctx.fillStyle = c(TEAK_DK); ctx.fillRect(-310, -592, 620, 44); ctx.fillStyle = c(TEAK); ctx.fillRect(-310, -600, 620, 38);
-  ctx.fillStyle = IRON; ctx.fillRect(-7, -564, 14, 28);
-  ctx.restore();
-  return [x, y - 534 * s];
-}
-// the faceless king: tiger-orange silk veshti with a gold border, bare dark-bronze shoulders, plain gold band crown.
-// y = feet, height ~380*s. bow 0..1 lowers the head; turn 1..-1 squeezes through 0 (turning round).
-function king(x, y, s, o = {}) {
-  const bow = o.bow || 0, turn = o.turn ?? 1, sk = o.skin || SKIN, ve = o.col || KING, cr = o.crown || CROWN;
-  ctx.save(); ctx.translate(x, y); ctx.scale(s * (Math.abs(turn) < 0.04 ? 0.04 : turn), s);
-  ctx.fillStyle = sk; ctx.fillRect(-42, -14, 30, 14); ctx.fillRect(12, -14, 30, 14);
-  poly([[-54, -212], [54, -212], [64, -12], [-64, -12]], ve);
-  ctx.fillStyle = cr; ctx.fillRect(-64, -38, 128, 12);
-  ctx.strokeStyle = P.mix(ve, '#000000', 0.25); ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(10, -200); ctx.lineTo(16, -40); ctx.stroke();
-  poly([[-48, -205], [48, -205], [60, -288], [-60, -288]], sk);
-  disc(-56, -280, 17, sk); disc(56, -280, 17, sk);
-  ctx.strokeStyle = sk; ctx.lineCap = 'round'; ctx.lineWidth = 22;
-  ctx.beginPath(); ctx.moveTo(-62, -278); ctx.lineTo(-70, -168); ctx.stroke(); ctx.beginPath(); ctx.moveTo(62, -278); ctx.lineTo(70, -168); ctx.stroke();
-  poly([[-66, -292], [-32, -292], [42, -205], [8, -205]], ve);
-  ctx.fillStyle = cr; ctx.fillRect(-54, -218, 108, 13);
-  const hx = bow * 8, hy = -334 + bow * 26;
-  ctx.fillStyle = sk; ctx.fillRect(-14, -310, 28, 26); disc(hx, hy, 36, sk);
-  ctx.fillStyle = cr; ctx.fillRect(hx - 37, hy - 42, 74, 20); disc(hx - 22, hy - 44, 7, cr); disc(hx, hy - 47, 8, cr); disc(hx + 22, hy - 44, 7, cr);
+  // lintel tiers
+  ctx.fillStyle = RAJA; ctx.fillRect(-420, -1000, 840, 110); ctx.fillStyle = GOLD; ctx.fillRect(-420, -905, 840, 16); ctx.fillRect(-420, -1010, 840, 14);
+  ctx.fillStyle = RAJA_DK; ctx.fillRect(-360, -1080, 720, 70); ctx.fillStyle = GOLD; ctx.fillRect(-360, -1090, 720, 12);
+  ctx.fillStyle = RAJA; ctx.fillRect(-260, -1140, 520, 50); ctx.fillStyle = GOLD; ctx.fillRect(-260, -1150, 520, 12);
+  // doorway + doors
+  ctx.fillStyle = '#2A1410'; ctx.fillRect(-190, -720, 380, 720); ctx.beginPath(); ctx.arc(0, -720, 190, Math.PI, 0); ctx.fill();
+  const dw = 190 * (1 - open * 0.35);
+  ctx.fillStyle = '#5A2A1A'; ctx.fillRect(-190, -720, dw, 720); ctx.fillRect(190 - dw, -720, dw, 720);
+  ctx.fillStyle = GOLD; for (let r = 0; r < 6; r++) for (let c = 0; c < 3; c++) { disc(-150 + c * 55, -640 + r * 110, 8, GOLD); disc(150 - c * 55, -640 + r * 110, 8, GOLD); }
   ctx.restore();
 }
-// spoked wooden chariot wheel with an iron rim. sx < 1 = seen at an angle.
-function wheel(x, y, r, rot = 0, o = {}) {
-  const wood = o.wood || TEAK, dk = o.dark || TEAK_DK, rim = o.rim || IRON;
-  ctx.save(); ctx.translate(x, y); ctx.scale(o.sx ?? 1, 1); ctx.rotate(rot);
-  ctx.lineWidth = r * 0.06; ctx.strokeStyle = wood; ctx.lineCap = 'round';
-  for (let i = 0; i < 10; i++) { const a = (i / 10) * TAU; ctx.beginPath(); ctx.moveTo(Math.cos(a) * r * 0.16, Math.sin(a) * r * 0.16); ctx.lineTo(Math.cos(a) * r * 0.86, Math.sin(a) * r * 0.86); ctx.stroke(); }
-  ctx.lineWidth = r * 0.14; ctx.strokeStyle = wood; ctx.beginPath(); ctx.arc(0, 0, r * 0.88, 0, TAU); ctx.stroke();
-  ctx.lineWidth = r * 0.03; ctx.strokeStyle = dk; ctx.beginPath(); ctx.arc(0, 0, r * 0.84, 0, TAU); ctx.stroke();
-  ctx.lineWidth = r * 0.07; ctx.strokeStyle = rim; ctx.beginPath(); ctx.arc(0, 0, r * 0.97, 0, TAU); ctx.stroke();
-  if (o.rimLight) { ctx.globalAlpha = o.rimLight; ctx.strokeStyle = '#E8A35A'; ctx.lineWidth = r * 0.02; ctx.beginPath(); ctx.arc(0, 0, r * 1.0, -2.6 - rot, -1.2 - rot); ctx.stroke(); ctx.globalAlpha = 1; }
-  disc(0, 0, r * 0.2, dk); disc(0, 0, r * 0.1, rim);
+// tiny faceless guard silhouette (staff held upright)
+function guard(x, y, s, lt, col = '#2A1414') {
+  ctx.save(); ctx.translate(x, y + Math.sin(lt * 2 + x) * 1.5); ctx.scale(s, s); ctx.fillStyle = col;
+  poly([[-16, 0], [16, 0], [12, -70], [-12, -70]], col); disc(0, -84, 13, col);
+  ctx.fillRect(18, -120, 5, 120);
   ctx.restore();
 }
-// flat dark horse silhouette galloping right. y = ground.
-function horse(x, y, s, lt) {
-  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.fillStyle = HORSE; ctx.strokeStyle = HORSE; ctx.lineCap = 'round';
-  const bob = Math.sin(lt * 14) * 6;
-  ctx.translate(0, bob);
-  ctx.lineWidth = 16;
-  [[-80, 0], [-55, 1.6], [70, 0.8], [95, 2.4]].forEach(([lx, ph]) => {
-    const a = Math.sin(lt * 14 + ph) * 0.6; ctx.beginPath(); ctx.moveTo(lx, -170); const kx = lx + Math.sin(a) * 60, ky = -95; ctx.lineTo(kx, ky); ctx.lineTo(kx + Math.sin(a * 1.4) * 40, -16 - bob); ctx.stroke();
-  });
-  ctx.beginPath(); ctx.ellipse(0, -190, 125, 52, 0, 0, TAU); ctx.fill();
-  poly([[80, -220], [120, -205], [175, -305], [140, -320]], HORSE);
-  poly([[140, -322], [225, -282], [215, -258], [150, -278]], HORSE);
-  poly([[130, -318], [145, -345], [155, -318]], HORSE);
-  ctx.lineWidth = 14; ctx.beginPath(); ctx.moveTo(-120, -205); ctx.quadraticCurveTo(-175, -190 + Math.sin(lt * 9) * 15, -190, -130); ctx.stroke();
-  ctx.restore();
-}
-// small Chola war chariot (dark teak, two big spoked wheels), side view facing right, with the prince standing in it.
-function chariot(x, y, s, lt, spin, o = {}) {
+// thatched hut
+function hut(x, y, s, col = '#E9D6AE') {
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
-  wheel(-30, -130, 128, spin * 0.9, { sx: 1, wood: TEAK_DK, dark: '#24170C' });
-  ctx.strokeStyle = o.wood || TEAK; ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(80, -150);
-  if (o.parked) { ctx.quadraticCurveTo(220, -110, 340, -10); } else ctx.quadraticCurveTo(220, -170, 330, -215);
-  ctx.stroke();
-  if (!o.empty) P.person(-20, -150, 0.66, { col: PRINCE, sash: CROWN, pose: 'stand' });
-  poly([[-150, -140], [110, -140], [128, -215], [86, -262], [-40, -250], [-150, -225]], o.wood || TEAK);
-  ctx.fillStyle = o.dark || TEAK_DK; ctx.fillRect(-150, -160, 262, 18);
-  ctx.fillStyle = o.gold || CROWN; ctx.fillRect(-60, -238, 150, 8);
-  wheel(-10, -130, 130, spin, o.wood ? { wood: o.wood, dark: o.dark } : {});
+  ctx.fillStyle = col; ctx.fillRect(-50, -60, 100, 60); ctx.fillStyle = '#4A2E1C'; ctx.fillRect(-12, -40, 24, 40);
+  poly([[-70, -56], [0, -120], [70, -56]], '#8A6A3A'); ctx.fillStyle = '#6E522C'; ctx.fillRect(-70, -60, 140, 8);
   ctx.restore();
 }
-// flat cream Indian cow with a hump and short horns, side view facing right (flip = facing left). y = ground. Faceless.
-// head 0 = level, 1 = low. walk = walking phase speed (0 = standing). Returns the world muzzle point.
-function cow(x, y, s, o = {}) {
-  const hl = o.head ?? 0, t = o.t || 0, wk = o.walk || 0, f = o.flip ? -1 : 1, col = o.col || COW, sh = o.shade || COW_SH;
-  ctx.save(); ctx.translate(x, y); ctx.scale(s * f, s);
-  ctx.strokeStyle = sh; ctx.lineCap = 'round'; ctx.lineWidth = 26;
-  [[-95, 0.0, sh], [80, 1.6, sh], [-70, 3.1, col], [105, 4.7, col]].forEach(([lx, ph, c]) => {
-    const a = wk ? Math.sin(t * 5.5 + ph) * 0.28 : 0; ctx.strokeStyle = c; ctx.beginPath(); ctx.moveTo(lx, -120); ctx.lineTo(lx + Math.sin(a) * 60, -8); ctx.stroke();
-    ctx.fillStyle = COW_DK; ctx.fillRect(lx + Math.sin(a) * 60 - 14, -14, 28, 14);
-  });
-  ctx.fillStyle = col; ctx.beginPath(); ctx.roundRect(-140, -225, 270, 120, 55); ctx.fill();
-  ctx.beginPath(); ctx.ellipse(70, -222, 46, 34, -0.2, 0, TAU); ctx.fill();
-  ctx.fillStyle = sh; ctx.beginPath(); ctx.ellipse(-30, -112, 90, 14, 0, 0, TAU); ctx.fill();
-  ctx.strokeStyle = col; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(-136, -205); ctx.quadraticCurveTo(-160 + Math.sin(t * 2) * 8, -150, -150, -80); ctx.stroke();
-  ctx.fillStyle = COW_DK; ctx.beginPath(); ctx.ellipse(-150, -72, 9, 18, 0, 0, TAU); ctx.fill();
-  const hx = 190, hy = lerp(-210, -95, hl), ha = lerp(0.35, 1.15, hl);
-  poly([[100, -215], [128, -128], [hx - 10, hy + 28], [hx + 4, hy - 30]], col);
-  poly([[96, -150], [140, -110], [hx - 20, hy + 40], [118, -140]], sh);
-  ctx.save(); ctx.translate(hx, hy); ctx.rotate(ha);
-  ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(28, 0, 60, 32, 0, 0, TAU); ctx.fill();
-  ctx.fillStyle = sh; ctx.beginPath(); ctx.ellipse(74, 2, 22, 26, 0, 0, TAU); ctx.fill();
-  ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(-8, -30, 24, 10, -0.9, 0, TAU); ctx.fill();
-  ctx.strokeStyle = HORN; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(4, -24); ctx.quadraticCurveTo(-4, -52, 14, -64); ctx.stroke();
+// ox cart with rice sacks + faceless driver; y = ground; moving right
+function cart(x, y, s, lt) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  const step = Math.sin(lt * 7 + x * 0.01);
+  // ox
+  ctx.fillStyle = '#E8E0D0'; ctx.beginPath(); ctx.ellipse(150, -70, 62, 32, 0, 0, TAU); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(214, -84, 22, 16, 0.3, 0, TAU); ctx.fill();
+  ctx.fillStyle = '#5A4A3A'; ctx.fillRect(210, -110, 6, 14); ctx.fillRect(222, -108, 6, 14);
+  ctx.strokeStyle = '#D3C6AE'; ctx.lineWidth = 11; ctx.lineCap = 'round';
+  for (const [lx, ph] of [[110, 0], [130, 1], [175, 1], [195, 0]]) { ctx.beginPath(); ctx.moveTo(lx, -50); ctx.lineTo(lx + (ph ? step : -step) * 10, 0); ctx.stroke(); }
+  // pole
+  ctx.strokeStyle = TEAK; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(30, -60); ctx.lineTo(180, -95); ctx.stroke();
+  // bed + sacks
+  ctx.fillStyle = TEAK; ctx.fillRect(-90, -78, 130, 18);
+  for (const [sx, sy] of [[-70, -100], [-30, -100], [10, -100], [-50, -130], [-10, -130]]) { ctx.fillStyle = '#F1E6C8'; ctx.beginPath(); ctx.ellipse(sx, sy, 24, 18, 0, 0, TAU); ctx.fill(); }
+  // driver
+  disc(30, -150, 12, SKIN); poly([[18, -80], [42, -80], [38, -138], [22, -138]], '#E6DCC4');
+  // wheel
+  ctx.save(); ctx.translate(-25, -40); ctx.rotate(lt * 2.4 + x * 0.02);
+  ctx.strokeStyle = TEAK_DK; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(0, 0, 40, 0, TAU); ctx.stroke();
+  ctx.lineWidth = 5; for (let i = 0; i < 4; i++) { const a = i * Math.PI / 4; ctx.beginPath(); ctx.moveTo(Math.cos(a) * 40, Math.sin(a) * 40); ctx.lineTo(-Math.cos(a) * 40, -Math.sin(a) * 40); ctx.stroke(); }
   ctx.restore();
   ctx.restore();
-  const mx = hx + Math.cos(ha) * 90, my = hy + Math.sin(ha) * 90;
-  return [x + mx * s * f, y + my * s];
 }
-// far soft gopuram silhouette only (no deity, no flag)
-function gopuram(x, y, s, col, a = 0.5) {
-  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.globalAlpha *= a; ctx.fillStyle = col;
-  ctx.fillRect(-170, -120, 340, 120);
-  for (let i = 0; i < 9; i++) { const w = 150 - i * 11; ctx.fillRect(-w, -120 - (i + 1) * 40, w * 2, 42); }
-  ctx.beginPath(); ctx.roundRect(-70, -520, 140, 50, 24); ctx.fill();
+// one thick copper plate with soft unreadable grooves (never letters); centre (x,y), size w x h
+function plate(x, y, w, h, rot = 0, glint = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+  ctx.fillStyle = COPPER_DK; ctx.beginPath(); ctx.roundRect(-w / 2 + 6, -h / 2 + 10, w, h, 18); ctx.fill();
+  ctx.fillStyle = COPPER; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, 18); ctx.fill();
+  ctx.fillStyle = COPPER_HI; ctx.fillRect(-w / 2 + 10, -h / 2 + 4, w - 20, 6);
+  ctx.save(); ctx.filter = 'blur(3px)'; ctx.globalAlpha = 0.35; ctx.fillStyle = COPPER_DK;
+  for (let q = 0; q < 5; q++) { const yy = -h / 2 + h * (0.2 + q * 0.15); ctx.fillRect(-w / 2 + w * 0.2, yy, w * (0.62 - rnd(q + w) * 0.12), 5); }
   ctx.restore();
-}
-// flat temple-street house front
-function house(x, y, w, h, col, roof, dk) {
-  ctx.fillStyle = col; ctx.fillRect(x, y - h, w, h);
-  ctx.fillStyle = roof; ctx.fillRect(x - 10, y - h - 22, w + 20, 26);
-  ctx.fillStyle = dk; ctx.fillRect(x + w * 0.38, y - h * 0.55, w * 0.24, h * 0.55);
-  for (let i = 0; i < 4; i++) ctx.fillRect(x + 8 + i * (w - 24) / 3, y - h + 30, 8, h - 30);
-}
-// people in the gate line
-function commoner(x, y, s, kind, lt, o = {}) {
-  const walk = o.walk ?? true, flip = !!o.flip, pose = o.pose || (walk ? 'march' : 'stand');
-  const col = { farmer: '#6F5E3E', old: '#7E4656', potter: '#45627A' }[kind];
-  const sy = kind === 'old' ? 0.92 : 1;
-  ctx.save(); ctx.translate(x, y); ctx.scale(1, sy);
-  P.person(0, 0, s, { col, pose, t: lt, hat: kind === 'farmer' ? 'turban' : 'none', hatCol: '#E9DDBF', flip });
-  ctx.scale(flip ? -s : s, s); ctx.lineCap = 'round';
-  if (kind === 'farmer') {
-    ctx.strokeStyle = '#6A4A2A'; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(-50, -330); ctx.lineTo(-30, -150); ctx.stroke();
-    poly([[-58, -340], [-90, -350], [-90, -322], [-56, -322]], '#4A4A4E');
-  }
-  if (kind === 'old') {
-    ctx.fillStyle = '#A8697A'; ctx.beginPath(); ctx.ellipse(0, -326, 46, 44, 0, Math.PI * 1.05, Math.PI * 1.95); ctx.fill();
-    poly([[-46, -330], [-56, -200], [-40, -200], [-30, -320]], '#A8697A');
-    ctx.strokeStyle = '#6A4A2A'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(60, -170); ctx.lineTo(80, 0); ctx.stroke();
-  }
-  if (kind === 'potter') {
-    ctx.fillStyle = TERRA; ctx.beginPath(); ctx.ellipse(0, -390, 48, 40, 0, 0, TAU); ctx.fill();
-    ctx.fillStyle = TERRA_DK; ctx.fillRect(-20, -434, 40, 12);
-  }
+  // ring hole
+  ctx.fillStyle = '#1E120C'; ctx.beginPath(); ctx.arc(-w / 2 + 34, 0, 13, 0, TAU); ctx.fill();
+  if (glint > 0) { ctx.save(); ctx.globalAlpha = clamp(glint) * 0.8; ctx.fillStyle = '#FFE6C0'; ctx.beginPath(); ctx.moveTo(-w / 2 + w * 0.3, -h / 2); ctx.lineTo(-w / 2 + w * 0.42, -h / 2); ctx.lineTo(-w / 2 + w * 0.22, h / 2); ctx.lineTo(-w / 2 + w * 0.1, h / 2); ctx.closePath(); ctx.fill(); ctx.restore(); }
   ctx.restore();
-}
-function dust(x, y, r, a, col = '#E9CFA0') { if (a <= 0) return; ctx.save(); ctx.globalAlpha *= clamp(a); disc(x, y, r, col); disc(x + r * 0.7, y + r * 0.2, r * 0.7, col); disc(x - r * 0.6, y + r * 0.3, r * 0.6, col); ctx.restore(); }
-function shaft(x0, w0, x1, w1, y1, a, rgb = '255,224,160') {
-  if (a <= 0) return;
-  const g = ctx.createLinearGradient(0, 0, 0, y1); g.addColorStop(0, `rgba(${rgb},0)`); g.addColorStop(1, `rgba(${rgb},${a})`);
-  ctx.fillStyle = g; poly([[x0 - w0, -100], [x0 + w0, -100], [x1 + w1, y1], [x1 - w1, y1]], g);
 }
 
 export function buildB(add, cue) {
-  // ---- shot starts (all on the narration clock) ----
-  const b1 = L(2) - 0.05;
-  const b2 = L(3) - 0.1;
-  const b3 = L(4) - 0.25;
-  const b4 = Wd('pulled', 5) - 0.15;
-  const b5 = Wd('guilty', 6) - 0.1;
-  const b6 = L(7) - 0.1;
-
-  // ---- b1: palace gate, workers raise the bell, king from behind ----
-  const tHung = Wd('hung', 2) - b1, tBell = Wd('bell', 2) - b1;
-  cue(Wd('bell', 2), 'bell', { gain: 0.3 });
-  add({ id: 'b1-bell-raised', at: b1, cam: [540, 900], zoom: 0.035, note: 'warm saffron day: flat terracotta-and-cream Chola palace gateway, teak beam across its dark opening; the faceless king (tiger-orange veshti, gold band crown, bare bronze shoulders) from behind in the foreground; two faceless workers on teak stands lift the big plain bronze bell onto the beam hook, it settles and the long jute rope unfurls (LEGEND SAYS small tag, BELL OF JUSTICE title)', draw: (lt, d) => {
-    const pan = lt * 8;
-    P.bg(lt, { bands: DAY_S, sun: [880, 330, 100], sunCol: '#FCE6A8', horizon: 1200 });
-    ctx.save(); ctx.translate(-pan * 0.3, 0); for (let i = 0; i < 6; i++) P.palm(-80 + i * 260, 1240, 0.5 + rnd(i) * 0.15, lt + i, '#8C8A44'); ctx.restore();
-    ctx.fillStyle = '#D9A56A'; ctx.fillRect(-300, 1560, W + 600, H);
-    ctx.save(); ctx.translate(-pan * 0.5, 0);
-    const [hx, hy] = gate(540, 1580, 1.3);
-    const up = eo(seg(lt, tHung - 0.6, tHung + 0.45)), settled = lt > tHung + 0.45;
-    const by = hy + (1 - up) * 230;
-    const sw = settled ? 0.07 * Math.sin((lt - tHung - 0.45) * 3.2) * Math.exp(-(lt - tHung - 0.45) * 0.5) + 0.015 * Math.sin(lt * 1.7) : 0;
-    [-1, 1].forEach((sd) => {
-      const sx = 540 + sd * 170;
-      ctx.fillStyle = TEAK_DK; ctx.fillRect(sx - 60, 1300, 120, 300); ctx.fillStyle = TEAK; ctx.fillRect(sx - 66, 1290, 132, 22);
-      const lift = lt < tHung + 0.8;
-      P.person(sx, 1292, 0.72, { col: sd < 0 ? '#5E4A36' : '#4E5A48', pose: lift ? 'raise' : 'stand', flip: sd > 0, hat: 'turban', hatCol: '#E9DDBF', t: lt });
-    });
-    const rl = eo(seg(lt, tHung + 0.45, tHung + 1.1));
-    const [tx, ty] = bellTip(hx, by, 0.9, sw);
-    if (rl > 0) rope(tx, ty, tx + Math.sin(lt * 1.6) * 14 * rl, ty + 420 * rl, Math.sin(lt * 1.3) * 18, 13, rl > 0.95);
-    bell(hx, by, 0.9, sw);
-    if (lt > tHung + 0.4 && lt < tHung + 1.0) rings(hx, hy + 140, lt, tHung + 0.45, { n: 1, life: 0.6, R: 260, a: 0.5, w: 12 });
+  // ===== b1: the Srivijayan ship arrives =====
+  const b1 = L(2), b2 = Wd('wanted', 2) - 0.2;
+  cue(b1 + 0.05, 'whoosh', { gain: 0.35 });
+  add({ id: 'b1-srivijaya-ship', at: b1, cam: [540, 950], zoom: 0.035, note: 'saffron-gold sea and banded sky with a big sun: a big Srivijayan ship (long upswept teak hull, outrigger, two slanted rectangular ochre woven tanja sails, no emblem) glides in from the left toward a palm-lined port shore on the right (c. 1006 tag, FROM SUMATRA tag)', draw: (lt, d) => {
+    P.bg(lt, { bands: SAFF, sun: [300, 640, 170], sunCol: '#FCEBB4', horizon: 1000 });
+    P.hills(960, '#D99A55', 3, 40);
+    // port shore right
+    ctx.fillStyle = SAND; ctx.beginPath(); ctx.moveTo(700, 1010); ctx.quadraticCurveTo(880, 960, 1400, 950); ctx.lineTo(1400, 1100); ctx.lineTo(700, 1100); ctx.fill();
+    for (let i = 0; i < 4; i++) P.palm(790 + i * 95, 1000 - i * 6, 0.42 + rnd(i) * 0.12, lt, '#3E5A3A');
+    for (let i = 0; i < 3; i++) hut(830 + i * 110, 1000, 0.45, '#EAD6A8');
+    P.sea(1000, lt, { cols: SAFF_SEA, amp: 10, gap: 110 });
+    // sun glitter
+    ctx.save(); ctx.globalAlpha = 0.5; ctx.fillStyle = '#FCEBB4';
+    for (let i = 0; i < 14; i++) { const yy = 1030 + i * 30, ww = 120 - i * 5; ctx.fillRect(300 - ww / 2 + Math.sin(lt * 2 + i) * 30, yy, ww, 6); }
     ctx.restore();
-    ctx.save(); ctx.translate(pan * 0.3, 0); king(190, 1500, 0.95, {}); ctx.restore();
-    P.tag('LEGEND SAYS', 540, 380, lt, 0.2, { bg: TERRA_DK, size: 38 });
-    const k = P.pop(lt, tBell - 0.05, 0.5);
-    if (k > 0) P.title('BELL OF JUSTICE', 540, 210, 92, G.cream, { sc: k, a: clamp(k * 1.5), shadow: TERRA_DK, track: 3 });
-    P.grain(); P.border();
-  } });
-
-  // ---- b2: ordinary people pass and look up; a cow joins them ----
-  const tAny = Wd('anyone', 3) - b2, tEven = Wd('even', 3) - b2;
-  cue(Wd('even', 3), 'plop', { gain: 0.2 });
-  add({ id: 'b2-anyone-animal', at: b2, cam: [540, 1000], zoom: 0.035, note: 'wide palace gateway with the bronze bell hung on the beam, long jute rope to the ground; a slow line of small faceless ordinary people (farmer with a hoe, old woman with a stick, potter with a clay pot) pass; the farmer lifts a hand to the rope (ANYONE WRONGED); a cream cow wanders into the line and stops under the bell, head raised toward the rope (EVEN AN ANIMAL)', draw: (lt, d) => {
-    P.bg(lt, { bands: DAY_S, sun: [180, 420, 110], sunCol: '#FCE6A8', horizon: 1180 });
-    ctx.save(); ctx.translate(-lt * 6, 0); for (let i = 0; i < 6; i++) P.palm(-60 + i * 250, 1170, 0.5 + rnd(i + 4) * 0.15, lt + i, '#8C8A44'); ctx.restore();
-    ctx.fillStyle = '#D9A56A'; ctx.fillRect(-300, 1310, W + 600, H);
-    ctx.fillStyle = '#C8925A'; for (let i = 0; i < 16; i++) ctx.fillRect(rnd(i + 11) * W, 1350 + rnd(i + 2) * 240, 70, 6);
-    const [hx, hy] = gate(540, 1320, 0.9);
-    // farmer reaches the rope, then steps on; the cow arrives under the rope
-    const fx = lt < 1.6 ? lerp(140, 470, eio(seg(lt, 0, 1.2))) : lerp(470, 760, eio(seg(lt, 1.6, d)));
-    const reach = lt > 1.0 && lt < 1.6;
-    const cw = eio(seg(lt, tEven - 0.9, tEven + 0.3));
-    const sw = 0.02 * Math.sin(lt * 1.5) + (lt > 1.0 ? 0.03 * Math.sin((lt - 1.0) * 3) * Math.exp(-(lt - 1.0) * 0.8) : 0);
-    const [tx, ty] = bellTip(hx, hy, 0.6, sw);
-    rope(tx, ty, tx + Math.sin(lt * 1.4) * 10, 1330, Math.sin(lt * 1.2) * 16, 10);
-    bell(hx, hy, 0.6, sw);
-    commoner(lerp(-60, 300, lt / d), 1440, 0.6, 'old', lt * 0.7, {});
-    commoner(lerp(1080, 820, lt / d), 1440, 0.62, 'potter', lt + 0.4, { flip: true });
-    if (cw > 0) cow(lerp(-260, 400, cw), 1450, 0.62, { head: lerp(0.1, -0.45, seg(lt, tEven, tEven + 0.5)), t: lt, walk: cw < 1 ? 1 : 0 });
-    commoner(fx, 1440, 0.64, 'farmer', lt, { walk: !reach, pose: reach ? 'raise' : undefined });
-    P.tag('ANYONE WRONGED', 540, 230, lt, tAny + 0.05, { bg: TERRA_DK, size: 48 });
-    if (lt > tEven - 0.05) P.tag('EVEN AN ANIMAL', 540, 380, lt, tEven + 0.05, { bg: '#7A6A52', size: 48, rot: 0.03 });
-    P.grain(); P.border();
-  } });
-
-  // ---- b3: one take down the street: chariot races away, cow left alone, walks to the gate at dusk ----
-  const tSon = Wd('son', 4) - b3, tCalf = Wd('calf', 4) - b3, tMom = Wd('mother', 5) - b3, tL5 = L(5) - b3;
-  cue(b3 + 0.05, 'drum', { gain: 0.5 });
-  add({ id: 'b3-chariot-cow-alone', at: b3, cam: [540, 1050], zoom: 0.035, note: 'one take down the wide temple street (saffron day, palm rows in perspective, far gopuram silhouette, the palace gate small at the far end): the faceless prince (turquoise, gold sash) races his small dark-teak chariot behind a dark horse away up the road in dust (THE PRINCE); the dust thins: the chariot is a speck far away and the cream cow stands ALONE mid-street, head low (A CALF; calf never shown); the light turns to dusk and she lifts her head and walks slowly toward the far gate (THE MOTHER)', draw: (lt, d) => {
-    const dk = eio(seg(lt, tL5 - 0.3, tL5 + 0.9));
-    P.bg(lt, { bands: bandsMix(DAY_S, DUSK_S, dk), sun: [760, lerp(560, 760, dk), 110], sunCol: P.mix('#FCE6A8', '#F6A15E', dk), horizon: 900 });
-    const vx = 540, vy = 880;
-    gopuram(820, 880, 0.55, P.mix('#C98A55', '#6A4A44', dk), 0.45);
-    ctx.fillStyle = P.mix('#8FA058', '#4E5A3E', dk); ctx.fillRect(-300, vy, W + 600, H);
-    poly([[vx - 40, vy], [vx + 40, vy], [W + 500, H + 100], [-500, H + 100]], P.mix('#D6A065', '#9E6A48', dk));
-    gate(vx, vy + 4, 0.14, { tint: '#6A4038', k: dk * 0.6 });
-    const fly = (lt * 0.5) % 0.16;
-    for (let i = 7; i >= 0; i--) {
-      const f = 0.12 + i * 0.16 + (lt < tCalf ? fly : 0), y = vy + 620 * f, sp = 70 + 820 * f;
-      P.palm(vx - sp - 40 * f, y, 0.9 * f + 0.1, lt + i, P.mix('#3E6A40', '#24382C', dk));
-      P.palm(vx + sp, y, 0.9 * f + 0.1, lt + i + 2, P.mix('#3E6A40', '#24382C', dk));
-    }
-    // chariot racing away: big in the foreground, shrinking up the road toward the vanishing point
-    const ck = eio(clamp(lt / (tCalf + 0.4)));
-    const cs = lerp(0.95, 0.05, ck), cxp = lerp(300, vx, ck), cyp = lerp(1430, vy + 24, ck);
-    for (let i = 0; i < 6; i++) { const k = (lt * 1.4 + i / 6) % 1; dust(cxp - 120 * cs - k * 300 * cs, cyp - 30 * cs + k * 40, (40 + k * 90) * cs + 8, (1 - k) * 0.5 * (1 - seg(lt, tCalf, tCalf + 1.2))); }
-    horse(cxp + 430 * cs, cyp, 0.85 * cs, lt);
-    chariot(cxp, cyp, cs, lt, lt * 9);
-    // a big dust veil between, thinning to reveal the cow
-    const veil = 1 - seg(lt, tCalf - 0.5, tCalf + 0.2);
-    for (let i = 0; i < 7; i++) dust(120 + i * 150 + Math.sin(lt + i) * 20, 1280 + (i % 2) * 60, 90, 0.55 * veil * seg(lt, 0.5, 1.0));
-    if (lt > tCalf - 0.6) {
-      const wk = seg(lt, tMom, d), s2 = lerp(1.05, 0.86, eio(wk));
-      cow(lerp(470, 570, eio(wk)), lerp(1380, 1290, eio(wk)), s2, { head: lerp(0.95, 0.35, eo(seg(lt, tMom - 0.2, tMom + 0.4))), t: lt, walk: wk > 0 ? 1 : 0, col: P.mix(COW, '#F2C79A', dk * 0.6), shade: P.mix(COW_SH, '#C8946A', dk * 0.6) });
-    }
-    for (let i = 0; i < 4; i++) dust(200 + i * 220 - lt * 30, 1240 + (i % 2) * 40, 60, 0.15 * veil);
-    if (lt < tCalf - 0.1) P.tag('THE PRINCE', 540, 240, lt, tSon, { bg: PRINCE, size: 52 });
-    else if (lt < tL5 - 0.1) P.tag('A CALF', 540, 240, lt, tCalf, { bg: '#7A6A52', size: 52 });
-    else P.tag('THE MOTHER', 540, 240, lt, tL5, { bg: DUSK_O, size: 52, rot: 0.03 });
-    P.grain(); P.border();
-  } });
-
-  // ---- b4: the cow pulls the bell; rings carry into the night to the king (JUSTICE) ----
-  const tPull = Wd('pulled', 5) - b4, tL6 = L(6) - b4, tJus = Wd('justice', 6) - b4;
-  cue(Wd('pulled', 5), 'bell', { gain: 0.8 });
-  cue(L(6) + 0.1, 'heartbeat', { gain: 0.4 });
-  add({ id: 'b4-pull-justice', at: b4, cam: [540, 760], zoom: 0.035, note: 'dusk close at the gate: the cream cow\'s horned head (faceless) takes the jute bell-rope and pulls it down; the big bronze bell swings hard on its teak beam, burnt-orange burst and shake, gouache sound rings pulse across the whole frame; dissolve to night: the faceless king from behind on a dark teal terrace, faint rings still passing from the far gate, he slowly lowers his head (JUSTICE tag)', draw: (lt, d) => {
-    const [sx, sy] = P.shk(lt, tPull + 0.12, 14, 0.5);
-    ctx.save(); ctx.translate(sx, sy);
-    P.bg(lt, { bands: DUSK_S, sun: null, horizon: 600 });
-    ctx.fillStyle = P.mix(GCREAM, DUSK_O, 0.45); ctx.fillRect(-300, 300, 360, H); ctx.fillRect(W - 60, 300, 400, H);
-    ctx.fillStyle = P.mix(TERRA, '#5A2A1A', 0.3); for (let q = 0; q < 6; q++) { ctx.fillRect(-300, 420 + q * 190, 360, 16); ctx.fillRect(W - 60, 420 + q * 190, 400, 16); }
-    ctx.fillStyle = '#3A1E14'; ctx.fillRect(60, 300, W - 120, 1200);
-    glow(540, 700, 520, '224,122,58', 0.25);
-    ctx.fillStyle = '#5A3016'; ctx.fillRect(-300, 1450, W + 600, H);
-    ctx.fillStyle = TEAK_DK; ctx.fillRect(-300, 262, W + 600, 70); ctx.fillStyle = TEAK; ctx.fillRect(-300, 250, W + 600, 62);
-    ctx.fillStyle = IRON; ctx.fillRect(532, 310, 16, 34);
-    const pull = lt < tPull ? 0 : lt < tPull + 0.25 ? eo((lt - tPull) / 0.25) : 1 - 0.7 * eio(seg(lt, tPull + 0.25, tPull + 1.4));
-    const st = lt - tPull - 0.12;
-    const ang = st < 0 ? 0.03 * Math.sin(lt * 1.5) : 0.42 * Math.sin(st * 6.2) * Math.exp(-st * 0.7);
-    const bx = 540, by = 340, bs = 1.45;
-    const [mx, my] = cow(1180, 1640, 2.3, { head: lerp(0.15, 0.75, pull), t: lt, flip: true, col: P.mix(COW, '#F4C090', 0.4), shade: P.mix(COW_SH, '#C08860', 0.4) });
-    const [tx, ty] = bellTip(bx, by, bs, ang);
-    rope(tx, ty, mx, my, (1 - pull) * 30 + Math.sin(lt * 1.5) * 8, 16, false);
-    bell(bx, by, bs, ang);
-    P.burst(bx, by + 330, lt, tPull + 0.12, { col: DUSK_O, r: 300, n: 16 });
-    rings(bx, by + 300, lt, tPull + 0.12, { n: 4, gap: 0.28, life: 1.3, R: 1150, col: '#F6C27A', w: 26 });
-    P.flash(0.35 * (1 - seg(lt, tPull + 0.12, tPull + 0.4)) * (lt > tPull + 0.12 ? 1 : 0), '#FBE3B0');
+    const sx = lerp(-60, 480, eo(clamp(lt / (d + 0.6))));
+    sriShip(sx, 1250, 1.15, lt);
+    // bow wake
+    ctx.save(); ctx.globalAlpha = 0.7; ctx.strokeStyle = G.foam; ctx.lineWidth = 8; ctx.lineCap = 'round';
+    for (let k = 0; k < 3; k++) { const ph = (lt * 1.5 + k / 3) % 1; ctx.globalAlpha = 0.7 * (1 - ph); ctx.beginPath(); ctx.moveTo(sx + 420 - ph * 160, 1240 + ph * 20); ctx.lineTo(sx + 300 - ph * 260, 1260 + ph * 30); ctx.stroke(); }
     ctx.restore();
-    const nk = eio(seg(lt, tL6 - 0.35, tL6 + 0.15));
-    if (nk > 0) {
-      ctx.save(); ctx.globalAlpha = nk;
-      P.bg(lt, { bands: NIGHT_S, sun: [820, 380, 60], sunCol: '#DDE3CF', horizon: 1000 });
-      for (let i = 0; i < 30; i++) { ctx.fillStyle = `rgba(246,236,210,${0.3 + 0.3 * Math.sin(lt * 3 + i)})`; ctx.fillRect(rnd(i + 40) * W, rnd(i + 70) * 700 + 120, 4, 4); }
-      ctx.fillStyle = '#0E2329'; ctx.fillRect(-300, 1000, W + 600, 400);
-      for (let i = 0; i < 7; i++) ctx.fillRect(-60 + i * 180, 930 - (i % 3) * 30, 140, 120);
-      gate(200, 1010, 0.16, { tint: '#0E2329', k: 0.75, door: '#C9823E' });
-      rings(200, 925, lt, tL6 - 0.45, { n: 4, gap: 0.5, life: 1.9, R: 1000, col: '#C9A06A', w: 14, a: 0.45 });
-      ctx.fillStyle = '#0A1A1F'; ctx.fillRect(-300, 1250, W + 600, H);
-      ctx.fillStyle = '#122A31'; ctx.fillRect(-300, 1180, W + 600, 30);
-      for (let i = 0; i < 14; i++) ctx.fillRect(-20 + i * 85, 1205, 30, 60);
-      ctx.fillRect(-300, 1260, W + 600, 20);
-      const bow = eio(seg(lt, tJus + 0.2, tJus + 1.0));
-      king(600, 1450, 1.55, { bow, col: P.mix(KING, NIGHT_T, 0.45), skin: P.mix(SKIN, NIGHT_T, 0.4), crown: P.mix(CROWN, NIGHT_T, 0.35) });
+    P.tag('c. 1006', 300, 260, lt, Wd('1006', 2) - b1, { bg: '#B9682E', size: 60 });
+    P.tag('FROM SUMATRA', 640, 420, lt, Wd('sumatran', 2) - b1, { bg: INDIGO, size: 52, rot: 0.03 });
+    P.grain(); P.border();
+  } });
+
+  // ===== b2: the king and the empty rise, shrine outline =====
+  const b3 = L(3);
+  cue(b2 + 0.1, 'swell', { gain: 0.3 });
+  add({ id: 'b2-king-shrine-outline', at: b2, cam: [600, 900], zoom: 0.035, note: 'golden-hour shore: the faceless indigo king (gold sash, plain gold band crown) small on the sand at left, head tilted up at an empty sandy rise on the right; a faint cream dashed outline of a plain shrine hall (platform, pillars, two flat roof tiers, no dome, no symbol) draws itself upward on the rise; the ship moored behind (A SHRINE tag)', draw: (lt, d) => {
+    P.bg(lt, { bands: SAFF, sun: [880, 520, 130], sunCol: '#FCEBB4', horizon: 950 });
+    P.sea(900, lt, { cols: SAFF_SEA, amp: 8, gap: 70 });
+    sriShip(220, 1010, 0.45, lt);
+    rise(700, 1050, 520);
+    P.palm(1020, 1180, 0.8, lt, '#3E5A3A'); P.palm(80, 1230, 0.7, lt, '#3E5A3A');
+    ctx.fillStyle = SAND; ctx.fillRect(-300, 1260, W + 600, 900);
+    P.foam(1265, lt);
+    ctx.fillStyle = SAND_DK; ctx.fillRect(-300, 1380, W + 600, 900);
+    const tS = Wd('shrine', 2) - b2;
+    const p = clamp((lt - 0.15) / Math.max(0.6, tS + 0.3));
+    glow(700, 900, 380, '255,240,200', 0.35 * p);
+    dashedShrine(700, 1050, 1.2, eio(p), '#FFF4D8', 0.6 + 0.3 * Math.sin(lt * 4));
+    royal(260, 1440, 0.95, { sash: GOLD, look: 0.18 + 0.05 * eio(clamp(lt / d)), arm: 0.2 + 0.25 * eio(clamp(lt / 1.2)), flip: false });
+    P.tag('A SHRINE', 700, 300, lt, Math.max(0.25, tS - 0.05), { bg: '#B9682E', size: 60 });
+    P.grain(); P.border();
+  } });
+
+  // ===== b3: Chola land, the gateway =====
+  const b4 = L(4);
+  cue(b3 + 0.05, 'thud', { gain: 0.5 });
+  add({ id: 'b3-chola-gate', at: b3, cam: [540, 800], zoom: 0.04, note: 'low wide: a tall crimson-and-gold Chola palace gateway with flat gold-banded tiers, closed doors with gold studs, tiny faceless guard silhouettes on the wall top; the indigo king small before the doors, waiting; slow tilt up (CHOLA LAND tag)', draw: (lt, d) => {
+    const ty = 40 * eio(clamp(lt / d));
+    P.bg(lt, { bands: ['#F6D88E', '#F0BC66', '#E99E4A', '#E08A3E'], sun: null, horizon: 1300 });
+    ctx.save(); ctx.translate(0, ty);
+    P.palm(60, 1300, 0.9, lt, '#3E3A2A'); P.palm(980, 1300, 0.85, lt, '#3E3A2A');
+    palaceGate(540, 1320, 0.9, lt);
+    for (let i = 0; i < 5; i++) { guard(80 + i * 60, 888, 0.9, lt); guard(1000 - i * 60, 888, 0.9, lt); }
+    ctx.fillStyle = '#C9945A'; ctx.fillRect(-300, 1320, W + 600, 900);
+    ctx.fillStyle = '#B07E48'; for (let i = 0; i < 8; i++) ctx.fillRect(rnd(i + 3) * W, 1360 + rnd(i + 8) * 200, 80, 6);
+    // long shadow of the king
+    ctx.save(); ctx.globalAlpha = 0.25; ctx.fillStyle = '#3A1A10'; ctx.beginPath(); ctx.ellipse(560, 1420, 90, 14, 0, 0, TAU); ctx.fill(); ctx.restore();
+    royal(540, 1420, 0.55, { sash: GOLD, look: 0.12, back: true, arm: 0.1 + 0.04 * Math.sin(lt * 2) });
+    ctx.restore();
+    P.tag('CHOLA LAND', 540, 230, lt, 0.3, { bg: RAJA, size: 64 });
+    P.grain(); P.border();
+  } });
+
+  // ===== b4: Rajaraja on the terrace =====
+  const b5 = Wd('village', 4) - 0.2;
+  cue(b4 + 0.1, 'swell', { gain: 0.2 });
+  add({ id: 'b4-rajaraja-terrace', at: b4, cam: [540, 1000], zoom: 0.035, note: 'faceless Rajaraja Chola in deep crimson with a gold band crown seen from behind on a palace terrace (crimson balustrade with gold capping), his right arm slowly opens toward a wide green paddy village below (tank, huts, palms, a far sea line) (RAJARAJA CHOLA title)', draw: (lt, d) => {
+    P.bg(lt, { bands: SAFF, sun: [820, 420, 120], sunCol: '#FCEBB4', horizon: 700 });
+    P.hills(690, '#A9A35A', 2, 30);
+    ctx.fillStyle = PADDY; ctx.fillRect(-300, 680, W + 600, 900);
+    // paddy plots in perspective
+    for (let r = 0; r < 7; r++) {
+      const y0 = 690 + r * r * 14 + r * 30, y1 = 690 + (r + 1) * (r + 1) * 14 + (r + 1) * 30;
+      for (let c = -6; c < 7; c++) {
+        const k = (r + c) % 3; ctx.fillStyle = k === 0 ? PADDY_DK : k === 1 ? PADDY_LT : PADDY;
+        const x0a = 540 + c * (60 + r * 30), x0b = 540 + (c + 1) * (60 + r * 30), x1a = 540 + c * (60 + (r + 1) * 30), x1b = 540 + (c + 1) * (60 + (r + 1) * 30);
+        poly([[x0a + 4, y0 + 3], [x0b - 4, y0 + 3], [x1b - 4, y1 - 3], [x1a + 4, y1 - 3]], ctx.fillStyle);
+      }
+    }
+    // shimmer on paddies
+    ctx.save(); ctx.globalAlpha = 0.15; ctx.fillStyle = '#FFF4C8';
+    for (let i = 0; i < 6; i++) ctx.fillRect(((lt * 60 + i * 230) % (W + 400)) - 200, 760 + i * 70, 160, 6);
+    ctx.restore();
+    // tank + huts + palms
+    ctx.fillStyle = WATER; ctx.beginPath(); ctx.ellipse(260, 800, 150, 36, 0, 0, TAU); ctx.fill();
+    ctx.save(); ctx.globalAlpha = 0.5; ctx.fillStyle = '#CFE6E6'; ctx.fillRect(200 + Math.sin(lt * 2) * 20, 796, 80, 4); ctx.restore();
+    for (let i = 0; i < 6; i++) hut(560 + i * 70, 790 + (i % 2) * 14, 0.42);
+    for (let i = 0; i < 7; i++) P.palm(120 + i * 140, 800 + (i % 3) * 20, 0.28, lt, '#2E5A3A');
+    // terrace
+    ctx.fillStyle = RAJA_DK; ctx.fillRect(-300, 1260, W + 600, 900);
+    ctx.fillStyle = RAJA; for (let i = -1; i < 13; i++) ctx.fillRect(i * 90, 1150, 40, 110);
+    ctx.fillStyle = GOLD; ctx.fillRect(-300, 1130, W + 600, 26); ctx.fillRect(-300, 1256, W + 600, 10);
+    ctx.fillStyle = '#B98A52'; ctx.fillRect(-300, 1270, W + 600, 900);
+    const arm = 0.15 + 1.05 * eio(clamp((lt - 0.2) / 1.2));
+    royal(470, 1460, 1.25, { col: RAJA, dk: RAJA_DK, back: true, arm, look: -0.04 });
+    const k = P.pop(lt, 0.25, 0.4);
+    if (k > 0) P.title('RAJARAJA CHOLA', 540, 260, 88, G.cream, { sc: k, a: clamp(k * 1.5), shadow: RAJA_DK, track: 3 });
+    P.grain(); P.border();
+  } });
+
+  // ===== b5: the village feeds the shrine =====
+  const b6 = L(5);
+  cue(b5 + 0.1, 'drum', { gain: 0.25 });
+  add({ id: 'b5-village-carts', at: b5, cam: [540, 950], zoom: 0.035, note: 'wide paddy village in saffron light: ox carts loaded with cream rice sacks roll along a raised bund through the green paddies toward the port, where the shrine hall rises in pale brick behind scaffold poles by the sea; huts, tank, palms (A WHOLE VILLAGE tag)', draw: (lt, d) => {
+    P.bg(lt, { bands: SAFF, sun: [200, 420, 110], sunCol: '#FCEBB4', horizon: 760 });
+    P.sea(740, lt, { cols: SAFF_SEA, amp: 5, gap: 30 });
+    ctx.fillStyle = SAND; ctx.fillRect(-300, 790, W + 600, 60);
+    buildingShrine(820, 830, 0.55, 0.62 + 0.1 * eio(clamp(lt / d)), lt);
+    P.palm(650, 830, 0.35, lt, '#2E5A3A'); P.palm(980, 830, 0.32, lt, '#2E5A3A');
+    ctx.fillStyle = PADDY; ctx.fillRect(-300, 840, W + 600, 900);
+    for (let i = 0; i < 9; i++) { ctx.fillStyle = i % 2 ? PADDY_DK : PADDY_LT; poly([[-300, 860 + i * 70], [W + 300, 830 + i * 62], [W + 300, 860 + i * 62], [-300, 900 + i * 70]], ctx.fillStyle); }
+    ctx.fillStyle = WATER; ctx.beginPath(); ctx.ellipse(220, 950, 170, 40, 0, 0, TAU); ctx.fill();
+    for (let i = 0; i < 4; i++) hut(120 + i * 90, 900 + (i % 2) * 10, 0.5);
+    // the bund: diagonal raised path from bottom-left to the port
+    ctx.fillStyle = '#C9A26A'; poly([[-300, 1420], [-300, 1330], [780, 850], [860, 860]], '#C9A26A');
+    ctx.fillStyle = '#A9824E'; poly([[-300, 1440], [-300, 1420], [860, 860], [870, 868]], '#A9824E');
+    // carts rolling along the bund, scale with depth
+    for (let i = 0; i < 4; i++) {
+      const u = clamp(0.08 + i * 0.24 + lt * 0.06);
+      const x = lerp(30, 800, u), y = lerp(1300, 858, u), s = lerp(1.0, 0.22, u);
+      if (u < 0.98) cart(x, y, s, lt + i);
+    }
+    // dust behind lead cart
+    ctx.save(); ctx.fillStyle = '#E8CFA0';
+    for (let i = 0; i < 5; i++) { const ph = (lt * 0.8 + i / 5) % 1; ctx.globalAlpha = 0.4 * (1 - ph); disc(80 - ph * 120, 1270 + Math.sin(i) * 20 - ph * 30, 20 + ph * 30, '#E8CFA0'); }
+    ctx.restore();
+    for (let i = 0; i < 5; i++) P.palm(-40 + i * 260, 1500, 0.55 + (i % 2) * 0.1, lt, '#24452E');
+    P.tag('A WHOLE VILLAGE', 540, 280, lt, Wd('village', 4) - b5, { bg: '#5E8738', size: 58 });
+    P.grain(); P.border();
+  } });
+
+  // ===== b6: the gift cut into copper plates =====
+  const b7 = L(6);
+  const tRing = Wd('plates', 5) - b6;
+  cue(b6 + 0.05, 'chisel', { gain: 0.4 });
+  cue(Wd('plates', 5) + 0.05, 'bell', { gain: 0.2 });
+  add({ id: 'b6-copper-plates', at: b6, cam: [540, 820], zoom: 0.04, note: 'dark warm workshop close: a faceless smith arm brings a hammer down three times on a thick copper plate on a dark anvil, orange sparks at each tap; then the stacked thick copper plates swing on one big plain copper ring (plain round knob) and glint; grooves are soft blurred lines, never letters (COPPER PLATES tag)', draw: (lt, d) => {
+    P.bg(lt, { bands: ['#2A1A14', '#36221A', '#43291C', '#4E301E'], sun: null, horizon: 1400 });
+    glow(540, 800, 620, '233,150,80', 0.35 + 0.05 * Math.sin(lt * 7));
+    const sw = clamp((lt - tRing + 0.1) / 0.3); // 0 = anvil, 1 = ring
+    if (sw < 1) {
+      ctx.save(); ctx.globalAlpha = 1 - sw;
+      // anvil
+      poly([[300, 1080], [780, 1080], [720, 1140], [360, 1140]], '#26201E'); ctx.fillStyle = '#1A1514'; ctx.fillRect(420, 1140, 240, 260);
+      plate(540, 1040, 420, 110, -0.02, 0.4 + 0.3 * Math.sin(lt * 5));
+      // hammer: three taps
+      const per = Math.max(0.35, tRing / 3), ph = (lt % per) / per, hit = ph < 0.2 ? ph / 0.2 : 1 - (ph - 0.2) / 0.8;
+      const ang = -0.9 + 0.9 * eio(clamp(hit));
+      ctx.save(); ctx.translate(820, 760); ctx.rotate(-ang * 0.6);
+      ctx.strokeStyle = SKIN; ctx.lineWidth = 44; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(300, -80); ctx.lineTo(80, 60); ctx.stroke();
+      ctx.save(); ctx.translate(80, 60); ctx.rotate(0.6 + ang * 0.8);
+      ctx.fillStyle = TEAK; ctx.fillRect(-10, -10, 22, 200); ctx.fillStyle = '#3A3A40'; ctx.fillRect(-50, 180, 100, 60);
+      ctx.restore(); ctx.restore();
+      // sparks on each tap
+      const nTap = Math.floor(lt / per), tk = lt - nTap * per;
+      if (tk < 0.3) for (let i = 0; i < 12; i++) {
+        const a = -Math.PI * (0.1 + 0.8 * rnd(i + nTap * 13)), v = 300 + rnd(i + 5) * 400;
+        ctx.fillStyle = i % 2 ? '#FFD15C' : '#FF9A3C'; ctx.fillRect(560 + Math.cos(a) * v * tk, 1000 + Math.sin(a) * v * tk + 600 * tk * tk, 10, 10);
+      }
       ctx.restore();
-      P.tag('JUSTICE', 540, 240, lt, tJus, { bg: KING, size: 58 });
     }
+    if (sw > 0) {
+      ctx.save(); ctx.globalAlpha = sw;
+      const swing = Math.sin((lt - tRing) * 3.2) * 0.14 * Math.exp(-Math.max(0, lt - tRing) * 0.6) + 0.02 * Math.sin(lt * 1.3);
+      ctx.translate(540, 520); ctx.rotate(swing);
+      // ring through the plates' holes
+      const rx = -126, ry = 260; // ring centre at (rx, ry-160): its lower rim passes through the plates' holes
+      for (let i = 4; i >= 0; i--) plate(70 + i * 6, 330 + i * 22 - 40, 460, 130, 0.02 * i, i === 0 ? 0.5 + 0.5 * Math.sin((lt - tRing) * 4) : 0);
+      ctx.strokeStyle = COPPER_DK; ctx.lineWidth = 34; ctx.beginPath(); ctx.arc(rx + 6, ry - 160 + 8, 190, 0, TAU); ctx.stroke();
+      ctx.strokeStyle = COPPER; ctx.lineWidth = 28; ctx.beginPath(); ctx.arc(rx, ry - 160, 190, 0, TAU); ctx.stroke();
+      ctx.strokeStyle = COPPER_HI; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(rx, ry - 160, 196, -2.6, -1.4); ctx.stroke();
+      disc(rx, ry - 370, 44, COPPER); disc(rx - 12, ry - 382, 14, COPPER_HI); // plain round knob
+      // glint star
+      const g = clamp(Math.sin((lt - tRing) * 3) * 1.2);
+      if (g > 0) { ctx.globalAlpha = sw * g; ctx.fillStyle = '#FFF0D0'; ctx.beginPath(); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU, r = i % 2 ? 10 : 50; ctx.lineTo(rx + 140 + Math.cos(a) * r, ry - 280 + Math.sin(a) * r); } ctx.closePath(); ctx.fill(); }
+      ctx.restore();
+    }
+    P.vignette(0.45);
+    P.tag('COPPER PLATES', 540, 240, lt, Wd('copper', 5) - b6, { bg: COPPER_DK, size: 60 });
     P.grain(); P.border();
   } });
 
-  // ---- b5: the prince's empty chariot parked in the courtyard ----
-  const tOwn = Wd('own', 6) - b5;
-  cue(b5 + 0.1, 'swell', { gain: 0.2 });
-  add({ id: 'b5-empty-chariot', at: b5, cam: [520, 1180], zoom: 0.04, note: 'night palace courtyard, teal-dark with one warm pool of lamplight on the paving: slow push toward the prince\'s EMPTY dark-teak two-wheeled chariot parked, unhitched, its pole resting on the ground, last dust settling around the wheels; nobody in it (HIS OWN SON tag); calm hold through the pause', draw: (lt, d) => {
-    P.bg(lt, { bands: NIGHT_S, sun: null, horizon: 900 });
-    for (let i = 0; i < 24; i++) { ctx.fillStyle = `rgba(246,236,210,${0.25 + 0.25 * Math.sin(lt * 2 + i)})`; ctx.fillRect(rnd(i + 5) * W, rnd(i + 17) * 500 + 120, 4, 4); }
-    // courtyard walls with a dark arcade
-    ctx.fillStyle = '#1A3038'; ctx.fillRect(-300, 640, W + 600, 420);
-    ctx.fillStyle = '#21404A'; ctx.fillRect(-300, 610, W + 600, 34);
-    ctx.fillStyle = '#0D1E24'; for (let i = 0; i < 7; i++) { const ax = -40 + i * 180; ctx.fillRect(ax, 760, 110, 300); ctx.beginPath(); ctx.arc(ax + 55, 760, 55, Math.PI, 0); ctx.fill(); }
-    ctx.fillStyle = '#16282E'; ctx.fillRect(-300, 1060, W + 600, H);
-    ctx.fillStyle = '#1C3238'; for (let r = 0; r < 6; r++) ctx.fillRect(-300, 1100 + r * r * 14 + r * 20, W + 600, 4);
-    glow(560, 1330, 520, '233,170,100', 0.35 + 0.03 * Math.sin(lt * 3));
-    chariot(500, 1400, 1.25, lt, 0.4, { empty: true, parked: true, wood: '#4A3020', dark: '#2A1A10', gold: '#9A7A40' });
-    for (let i = 0; i < 6; i++) { const k = clamp(lt / d); dust(300 + i * 90, 1395 - k * 20 - (i % 2) * 14, 30 + i * 4, 0.2 * (1 - k * 0.8), '#C9A074'); }
-    if (lt > tOwn - 0.05) P.tag('HIS OWN SON', 540, 260, lt, tOwn, { bg: KING, size: 56 });
-    P.grain(); P.border();
-  } });
-
-  // ---- b6: the same wheel starts to roll; the king turns his back; near-black, one ring ----
-  const tSame = Wd('same', 7) - b6, tTurn = Le(7) - 0.2 - b6, tCut = Le(7) + 0.15 - b6;
-  cue(b6 + 0.05, 'rumble', { gain: 0.45 });
-  cue(Le(7) + 0.15, 'thud', { gain: 0.6 });
-  add({ id: 'b6-same-wheels', at: b6, cam: [540, 900], zoom: 0.035, note: 'extreme low on the empty temple street in deep teal shadow: the SAME big spoked chariot wheel (iron rim catching a thin orange rim light) starts to roll toward camera, slow and heavy (THE SAME WHEELS tag); far up the street the faceless king stands in a single shaft of light at the palace gate and turns his back; then near-black teal with one big gouache sound ring until L(8). Nothing else shown.', draw: (lt, d) => {
-    if (lt >= tCut) {
-      P.bg(lt, { bands: ['#081419', '#0A181E', '#0C1C22'], sun: null });
-      const k = seg(lt, tCut, d);
-      ring(540, 800, lerp(70, 560, eo(k)), 0.9 * (1 - k * 0.6), '#C9923E', 30 * (1 - k * 0.4));
-      P.grain(); P.border();
-      return;
+  // ===== b7: centuries pass, the brick tower stands =====
+  const tB = Wd('brick', 6) - b7, tM = Wd('many', 6) - b7;
+  cue(b7 + 0.05, 'whoosh', { gain: 0.3 });
+  cue(Wd('many', 6) + 0.05, 'swell', { gain: 0.3 });
+  add({ id: 'b7-centuries-tower', at: b7, cam: [600, 900], zoom: 0.03, note: 'time-lapse over the shore: suns arc fast across a flickering sky, palms grow, the old shrine outline fades; the BRICK TOWER (three stepped tapering storeys, flat top, window slits, weathered brick red) rises whole on its sandy rise by the sea (THE TOWER tag); a European square-rigged ship passes far out; slow push on the tower while a faint dashed line links it back to a ghost dashed shrine outline (MANY LINK IT tag)', draw: (lt, d) => {
+    const lap = clamp(lt / tB), cyc = lt < tB ? (lt / tB) * 3 : 3 + (lt - tB) * 0.05;
+    const fr = cyc % 1, day = Math.sin(Math.PI * fr);
+    const bands = lt < tB ? bandsMix(NIGHT_B, SAFF, day) : bandsMix(SAFF, LATE, eio(clamp((lt - tB) / 1.2)));
+    const sunX = lt < tB ? lerp(-100, 1180, fr) : 860, sunY = lt < tB ? 900 - day * 620 : 560;
+    P.bg(lt, { bands, sun: [sunX, sunY, 110], sunCol: '#FCEBB4', horizon: 960 });
+    // push after "many"
+    const push = 1 + 0.07 * eio(clamp((lt - tM) / Math.max(0.5, d - tM)));
+    ctx.save(); ctx.translate(640, 1000); ctx.scale(push, push); ctx.translate(-640, -1000);
+    P.sea(950, lt, { cols: SAFF_SEA.map((c) => P.mix(c, '#14202A', lt < tB ? (1 - day) * 0.5 : 0)), amp: 8, gap: 80 });
+    // far square-rigger after the tower stands
+    if (lt > tB - 0.2) squareRigger(lerp(-120, 420, clamp((lt - tB + 0.2) / (d - tB + 0.2))), 975, 0.45, lt);
+    rise(640, 1160, 560);
+    // ghost of the shrine on the rise, fading through the lapse
+    dashedShrine(640, 1160, 1.1, 1, '#FFF4D8', 0.6 * (1 - lap));
+    // tower rises during the lapse
+    const tp = eo(clamp((lt - tB * 0.35) / (tB * 0.65)));
+    ctx.save(); ctx.beginPath(); ctx.rect(300, 1170, 700, -1100 * tp - 10); ctx.clip();
+    tower(640, 1170, 0.95);
+    ctx.restore();
+    if (tp > 0.98 && lt < tB + 0.5) { ctx.save(); ctx.globalAlpha = 0.6 * (1 - (lt - tB) / 0.5); ctx.fillStyle = '#FFF0D0'; ctx.fillRect(470, 200, 340, 6); ctx.restore(); }
+    // palms grow
+    const ps = lerp(0.25, 1, eo(lap));
+    P.palm(250, 1300, 0.85 * ps, lt, '#3E5A3A'); P.palm(990, 1290, 0.9 * ps, lt, '#3E5A3A'); P.palm(120, 1340, 0.6 * ps, lt, '#2E4A30');
+    ctx.fillStyle = SAND; ctx.fillRect(-300, 1330, W + 600, 900); P.foam(1335, lt);
+    ctx.fillStyle = SAND_DK; ctx.fillRect(-300, 1440, W + 600, 900);
+    ctx.restore();
+    // the link back: ghost shrine outline in the sky + dashed arc from the tower top
+    const lk = clamp((lt - tM) / 0.9);
+    if (lk > 0) {
+      dashedShrine(270, 640, 0.55, 1, '#FFF4D8', 0.75 * lk, 6);
+      ctx.save(); ctx.strokeStyle = '#FFF4D8'; ctx.globalAlpha = 0.8; ctx.lineWidth = 7; ctx.setLineDash([16, 12]); ctx.lineDashOffset = -lt * 30; ctx.lineCap = 'round';
+      ctx.beginPath(); const n = 40;
+      for (let i = 0; i <= n * eio(lk); i++) { const u = i / n, x = lerp(560, 330, u), y = lerp(250, 520, u) - Math.sin(Math.PI * u) * 120; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+      ctx.stroke(); ctx.restore();
     }
-    P.bg(lt, { bands: SHADOW_S, sun: null, horizon: 860 });
-    const vx = 540, vy = 860;
-    ctx.fillStyle = '#10262D'; ctx.fillRect(-300, vy, W + 600, H);
-    poly([[vx - 30, vy], [vx + 30, vy], [W + 500, H + 100], [-500, H + 100]], '#1A343A');
-    for (let i = 5; i >= 0; i--) {
-      const f = 0.15 + i * 0.2, y = vy + 600 * f, sp = 60 + 700 * f, h = 380 * f;
-      ctx.fillStyle = '#0D2026'; ctx.fillRect(vx - sp - 260 * f, y - h, 220 * f, h); ctx.fillRect(vx + sp + 40 * f, y - h, 220 * f, h);
-    }
-    const gx = vx, gy = vy + 10;
-    gate(gx, gy, 0.2, { tint: '#0D2026', k: 0.8, door: '#D99A52' });
-    shaft(gx + 40, 40, gx, 70, gy, 0.35);
-    glow(gx, gy - 40, 140, '240,190,120', 0.35);
-    const tk = eio(seg(lt, tTurn, tTurn + 0.35));
-    king(gx, gy + 2, 0.22, { turn: Math.cos(Math.PI * tk), col: '#5A3424', skin: '#2A1E1C', crown: '#8A6A3A' });
-    const roll = eio(seg(lt, 0.15, tCut + 0.3));
-    const wr = lerp(430, 490, roll), wx = lerp(800, 745, roll), wy = lerp(1080, 1105, roll);
-    ctx.save(); ctx.globalAlpha = 0.5; ctx.fillStyle = '#081418'; ctx.beginPath(); ctx.ellipse(wx - 40, wy + wr * 0.98, wr * 0.42, 34, 0, 0, TAU); ctx.fill(); ctx.restore();
-    poly([[W + 300, wy - wr * 0.5], [wx + 30, wy - wr * 0.45], [wx + 60, wy - wr * 0.25], [W + 300, wy - wr * 0.2]], '#20150E');
-    wheel(wx, wy, wr, -roll * 1.4, { sx: 0.55, wood: '#3A2A1E', dark: '#1E140C', rim: '#121416', rimLight: 0.8 });
-    for (let i = 0; i < 4; i++) dust(wx - wr * 0.3 - i * 40, wy + wr * 0.9 - i * 6, 26 + i * 8, 0.12 * roll, '#3E5A5E');
-    P.tag('THE SAME WHEELS', 540, 230, lt, tSame, { bg: '#2F5A62', size: 50 });
+    if (lt < tM - 0.05) P.tag('THE TOWER', 800, 330, lt, tB + 0.05, { bg: BRICK, size: 58, rot: 0.03 });
+    else P.tag('MANY LINK IT', 540, 1320, lt, tM + 0.05, { bg: BRICK_DK, size: 58 });
     P.grain(); P.border();
   } });
 }

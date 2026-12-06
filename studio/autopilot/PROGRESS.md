@@ -1,3 +1,4 @@
+heartbeat: 2026-12-06T16:20Z (run 16:08 UTC 6 Dec: publishing Video 12; YT public, FB done; lock TAKEN)
 heartbeat: 2026-12-06T16:10Z (run 16:08 UTC 6 Dec started: daily publish; lock TAKEN)
 heartbeat: 2026-12-06T15:12Z (run 15:06 UTC 6 Dec finished: daily analytics study; lock free)
 Run 15:06 UTC 6 Dec (20:36 IST 6 Dec): DAILY ANALYTICS STUDY done (Windsor YouTube 1 call, 24 rows, LEARNINGS.md): total ~2,717 lifetime views; Kalabhras 91, Mangammal 98 / 74.7%, Maruthu 38 in ~41 h, Nandi 63.7%, Kanyakumari 51 / 46.5%; still 1 public series episode = too little data, nothing big changed. Zapier calls: 0. IST 6 Dec upload 1/1 (v37), production 2/2 (v43, v44). UPLOAD QUEUE (series first): v38, v39, v40, v41, v42, v43, v44, then v19-v32. Next: publish at first run >= 16:00 UTC 6 Dec; next upload (v38) + start v45 = AAZHI 38 #13 TIRUVARUR at first run >= 18:30 UTC 6 Dec. Memory /areas/aazhi-channel.md still not reachable.

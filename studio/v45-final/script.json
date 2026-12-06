@@ -1,66 +1,88 @@
 {
  "title": "Would a King Crush His Own Son for a Calf? | Tiruvarur | AAZHI 38 #13 #shorts",
  "voice": "af_heart",
- "speed": 0.9,
+ "speed": 0.85,
  "lead": 0.15,
  "outro": 0.6,
  "music": "gen:frost",
  "music_seed": 71539,
  "lines": [
   {
-   "text": "Would a king crush his own son for a calf?",
-   "caps": "would a *king | crush his *own son | for a *calf?",
+   "text": "Would a king crush his son for a calf?",
+   "caps": "would a *king | crush his *son | for a *calf?",
+   "gap": 0.6
+  },
+  {
+   "text": "Aazhi thirty eight. Stop thirteen: Tiruvarur.",
+   "caps": "*AAZHI 38 | stop *13 | *Tiruvarur",
    "gap": 0.5
   },
   {
-   "text": "This is Aazhi thirty eight: one story from every district of Tamil Nadu.",
-   "caps": "this is *AAZHI 38 | one story | from *every district | of *Tamil Nadu",
+   "text": "Legend says a Chola king hung a bell at his gate.",
+   "caps": "*legend says | a *Chola king | hung a *bell | at his gate",
    "gap": 0.4
   },
   {
-   "text": "Stop thirteen: Tiruvarur.",
-   "caps": "stop *thirteen | *Tiruvarur",
+   "text": "Anyone wronged could ring it. Even an animal.",
+   "caps": "anyone *wronged | could *ring it | even an *animal",
    "gap": 0.5
   },
   {
-   "text": "The legend says a Chola king here hung a bell of justice at his gate. Anyone wronged could ring it.",
-   "caps": "the *legend says | a *Chola king here | hung a *bell of justice | at his gate | anyone *wronged | could *ring it",
-   "gap": 0.45
-  },
-  {
-   "text": "One day, the prince's chariot ran over a calf. Its mother came and pulled the bell.",
-   "caps": "one day | the *prince's chariot | ran over a *calf | its *mother came | and *pulled the bell",
-   "gap": 0.45
-  },
-  {
-   "text": "The king's answer: the same wheels, over his own son.",
-   "caps": "the king's *answer | the *same wheels | over his *own son",
+   "text": "His son's chariot ran over a calf.",
+   "caps": "his *son's chariot | ran over | a *calf",
    "gap": 0.5
   },
   {
-   "text": "Tamil tradition calls him Manu Needhi Chola. An old inscription on the temple wall here retells the story.",
-   "caps": "Tamil tradition | calls him *Manu Needhi Chola | an old *inscription | on the *temple wall | *retells the story",
-   "gap": 0.45
-  },
-  {
-   "text": "But in Sri Lanka, the Mahavamsa tells almost the same story, about Elara, a Chola king who ruled there over two thousand years ago.",
-   "caps": "but in *Sri Lanka | the *Mahavamsa | tells *almost the same story | about *Elara | a Chola king | who ruled there | over *2,000 years ago",
-   "gap": 0.45
-  },
-  {
-   "text": "Which king was it? Or neither? No record can prove it happened.",
-   "caps": "*which king? | or *neither? | no record | can *prove it",
+   "text": "The calf's mother came and pulled the bell.",
+   "caps": "the calf's *mother came | and *pulled the bell",
    "gap": 0.5
   },
   {
-   "text": "Thirteen districts painted. Twenty five to go. Next stop: Nagapattinam.",
-   "caps": "thirteen districts | *painted | *25 | to go | next stop | *Nagapattinam",
+   "text": "The king wanted justice. The guilty one was his own son.",
+   "caps": "the king wanted *justice | the guilty one | was his *own son",
+   "gap": 0.9
+  },
+  {
+   "text": "He chose the same wheels.",
+   "caps": "he chose | the *same wheels",
+   "gap": 0.6
+  },
+  {
+   "text": "Tamil tradition names him Manu Needhi Chola.",
+   "caps": "Tamil tradition | names him | *Manu Needhi Chola",
+   "gap": 0.9
+  },
+  {
+   "text": "But a chronicle in Sri Lanka tells the same story.",
+   "caps": "but a *chronicle | in *Sri Lanka | tells the *same story",
    "gap": 0.4
   },
   {
-   "text": "Justice, or cruelty? Tell me below. And listen for the bell again.",
-   "caps": "*justice | or *cruelty? | tell me *below | and listen | for the *bell | *again",
+   "text": "About a different Chola king. Elara.",
+   "caps": "about a *different | Chola king | *Elara",
+   "gap": 0.5
+  },
+  {
+   "text": "Whose legend is it? No record proves either.",
+   "caps": "*whose legend | is it? | *no record | proves either",
+   "gap": 0.8
+  },
+  {
+   "text": "Next stop: Nagapattinam.",
+   "caps": "next stop | *Nagapattinam",
+   "gap": 1.4
+  },
+  {
+   "text": "Justice, or cruelty? Tell me below.",
+   "caps": "*justice | or *cruelty? | tell me *below",
    "gap": 0.3
   }
+ ],
+ "music_db": -26,
+ "music_drop": [
+  [
+   22.25,
+   23.3
+  ]
  ]
 }

@@ -205,7 +205,11 @@ if mus and mus != 'none':
     m = music_gen(mus.split(':')[1], int(script.get('music_seed', 7)), N, SR) if mus.startswith('gen:') else music_bed() if mus == 'bed' else music_tension() if mus == 'tension' else music_chola() if mus == 'chola' else None
     if m is None:
         a = load_audio(P / mus)[:N]; m = np.zeros(N); m[:len(a)] = a.mean(1); m /= np.abs(m).max() + 1e-9
-    m = np.stack([m, m], 1) * db(-24 if voice is not None else -20)
+    m = np.stack([m, m], 1) * db(float(script.get('music_db', -24)) if voice is not None else -20)
+    for t0, t1 in script.get('music_drop', []):                                  # near-silence windows (reveal beats), 0.15 s fades
+        g = np.ones(N); i0, i1 = int(t0 * SR), int(t1 * SR); f = int(0.15 * SR)
+        g[i0:i1] = 0.06; g[max(0, i0 - f):i0] = np.linspace(1, 0.06, i0 - max(0, i0 - f)); g[i1:i1 + f] = np.linspace(0.06, 1, len(g[i1:i1 + f]))
+        m *= g[:, None]
     if voice is not None:                                                        # duck under the voice
         lev = np.abs(voice.mean(1)); lev = signal.lfilter([1 - 0.9995], [1, -0.9995], lev); lev /= lev.max() + 1e-9
         m *= (1 - 0.55 * np.clip(lev * 3, 0, 1))[:, None]

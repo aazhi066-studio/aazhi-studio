@@ -1,3 +1,4 @@
+heartbeat: 2026-12-06T20:05Z (run 19:08 UTC 6 Dec: STORY AND PACE RULES arrived mid-run; v45 rewritten (45.6 s, 105 words, speed 0.85), workers reworking shots; lock TAKEN)
 heartbeat: 2026-12-06T19:40Z (run 19:08 UTC 6 Dec: v45 desc/pinned/LEARNINGS done, 3 shot workers running; lock TAKEN)
 heartbeat: 2026-12-06T19:33Z (run 19:08 UTC 6 Dec: v45 ART.md done, music_sim PASS; 3 shot workers starting; lock TAKEN)
 heartbeat: 2026-12-06T19:24Z (run 19:08 UTC 6 Dec: v45 Tiruvarur script + voice done (55.9 s, 148 words); pre-v45 Windsor FAILED (quota); lock TAKEN)

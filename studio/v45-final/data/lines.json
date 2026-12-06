@@ -1,0 +1,82 @@
+{
+ "duration": 55.875,
+ "lines": [
+  {
+   "text": "Would a king crush his own son for a calf?",
+   "caps": "would a *king | crush his *own son | for a *calf?",
+   "start": 0.15,
+   "end": 2.333,
+   "i": 0
+  },
+  {
+   "text": "This is Aazhi thirty eight: one story from every district of Tamil Nadu.",
+   "caps": "this is *AAZHI 38 | one story | from *every district | of *Tamil Nadu",
+   "start": 2.833,
+   "end": 7.264,
+   "i": 1
+  },
+  {
+   "text": "Stop thirteen: Tiruvarur.",
+   "caps": "stop *thirteen | *Tiruvarur",
+   "start": 7.664,
+   "end": 9.216,
+   "i": 2
+  },
+  {
+   "text": "The legend says a Chola king here hung a bell of justice at his gate. Anyone wronged could ring it.",
+   "caps": "the *legend says | a *Chola king here | hung a *bell of justice | at his gate | anyone *wronged | could *ring it",
+   "start": 9.716,
+   "end": 15.766,
+   "i": 3
+  },
+  {
+   "text": "One day, the prince's chariot ran over a calf. Its mother came and pulled the bell.",
+   "caps": "one day | the *prince's chariot | ran over a *calf | its *mother came | and *pulled the bell",
+   "start": 16.216,
+   "end": 20.989,
+   "i": 4
+  },
+  {
+   "text": "The king's answer: the same wheels, over his own son.",
+   "caps": "the king's *answer | the *same wheels | over his *own son",
+   "start": 21.439,
+   "end": 24.396,
+   "i": 5
+  },
+  {
+   "text": "Tamil tradition calls him Manu Needhi Chola. An old inscription on the temple wall here retells the story.",
+   "caps": "Tamil tradition | calls him *Manu Needhi Chola | an old *inscription | on the *temple wall | *retells the story",
+   "start": 24.896,
+   "end": 31.864,
+   "i": 6
+  },
+  {
+   "text": "But in Sri Lanka, the Mahavamsa tells almost the same story, about Elara, a Chola king who ruled there over two thousand years ago.",
+   "caps": "but in *Sri Lanka | the *Mahavamsa | tells *almost the same story | about *Elara | a Chola king | who ruled there | over *2,000 years ago",
+   "start": 32.314,
+   "end": 41.176,
+   "i": 7
+  },
+  {
+   "text": "Which king was it? Or neither? No record can prove it happened.",
+   "caps": "*which king? | or *neither? | no record | can *prove it",
+   "start": 41.626,
+   "end": 45.224,
+   "i": 8
+  },
+  {
+   "text": "Thirteen districts painted. Twenty five to go. Next stop: Nagapattinam.",
+   "caps": "thirteen districts | *painted | *25 | to go | next stop | *Nagapattinam",
+   "start": 45.724,
+   "end": 50.554,
+   "i": 9
+  },
+  {
+   "text": "Justice, or cruelty? Tell me below. And listen for the bell again.",
+   "caps": "*justice | or *cruelty? | tell me *below | and listen | for the *bell | *again",
+   "start": 50.954,
+   "end": 54.975,
+   "i": 10
+  }
+ ]
+}

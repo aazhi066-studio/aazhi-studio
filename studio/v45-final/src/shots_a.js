@@ -1,17 +1,15 @@
-// v45 part A: lines 0-2 (0 .. L(3)). AAZHI 38 #13 Tiruvarur, the legend of the bell of justice. Episode device: THE BELL OF JUSTICE
+// v45 part A: lines 0-1 (0 .. L(2)). AAZHI 38 #13 Tiruvarur, the legend of the bell of justice. Episode device: THE BELL OF JUSTICE
 // (a large plain bronze bell, no writing, no symbol, on a plain wooden beam, with a long plain jute bell-rope).
-// HOOK: s1 extreme low close on the bell in teal-night / burnt-orange light, already swinging toward camera; the clapper strikes at
-// 0.1 s (burnt-orange star burst + flash + shake), gouache sound rings pulse out, a cream horned cow-head silhouette tugs the rope
-// from below. s2 extreme low on a wide temple street at dusk: one huge spoked chariot wheel rolls toward camera, filling the frame,
-// dust lifting; OWN SON?. s3 a tiny cream calf alone in a pool of light on the empty street, the wheel's long shadow sweeps past
-// BESIDE it (never touching), the light snaps to teal; LEGEND + ILLUSTRATION. Mini card over the teal street. Line 1 (calm): cream
-// poster, 38-district map (1-12 painted, Tiruvarur a dashed bronze outline with a tiny bronze bell waiting), AAZHI 38, pulse S -> N,
-// EVERY DISTRICT, a still tank-water band along the foot. Line 2: TIRUVARUR poster (huge square temple tank with steps reflecting a
-// far gopuram silhouette, coconut palms, green paddy, saffron-gold sky) + STOP 13 / 38; a soft ripple across the tank water opens
-// onto the map zoom.
+// HOOK (line 0): s1 extreme low close on the bell in teal-night / burnt-orange light, already swinging toward camera; the clapper
+// strikes at 0.1 s (burnt-orange star burst + flash + shake), gouache sound rings pulse out, a cream horned cow-head silhouette tugs
+// the rope from below. s2 extreme low on a wide temple street at dusk: one huge spoked chariot wheel rolls toward camera, filling the
+// frame, dust lifting; SON?. s3 a tiny cream calf alone in a pool of light on the empty street, the wheel's long shadow sweeps past
+// BESIDE it (never touching), the light snaps to teal; LEGEND + ILLUSTRATION. Line 1 (calm micro-context): mini card over the teal
+// street, then the TIRUVARUR poster (huge square temple tank with steps reflecting a far gopuram silhouette, coconut palms, green
+// paddy, saffron-gold sky) + STOP 13 / 38; a soft ripple across the tank water opens onto the map zoom until L(2).
 import * as P from './poster.js';
 import { TNS } from './tnstate.js';
-import { drawMini, drawZoom, drawTNMap, labelXY } from './tn_map.js';
+import { drawMini, drawZoom } from './tn_map.js';
 import { ctx, W, H, clamp, lerp, eo, eio, eob, rnd, TAU } from './core/lib.js';
 import { L, Le, Wd } from './core/timing.js';
 const { G } = P;
@@ -22,7 +20,6 @@ const BRONZE = '#B9822E', BRONZE_DK = '#7A5220', BRONZE_L = '#E2B465', TEAK = '#
 const JUTE = '#B89A62', JUTE_DK = '#8A7044', COW = '#EDE4D3', COW_DK = '#CDBFA6';
 const SAFF = ['#F7DC97', '#F3C46E', '#EEA752', '#E58E45'], PADDY = '#6F9C3F', PADDY_DK = '#4D7A2D', PADDY_LT = '#8DB650';
 const STONE = '#D2B27E', STONE_DK = '#A88759', WATER = '#3F8A86', WATER_DK = '#2A6668', PALMC = '#2C5A3A';
-const CREAM = ['#F4E8CC', '#F1E2C1', '#EDDCB6'];
 
 // ---------- local shapes ----------
 // plain bronze bell hanging from a pivot (x, y) on the beam. ang = swing, clap = clapper angle relative to the bell.
@@ -266,13 +263,12 @@ function tankPoster(lt) {
 
 export function buildA(add, cue) {
   const t = {
-    crush: Wd('crush', 0), own: Wd('own', 0), calf: Wd('calf', 0),
-    aazhi: Wd('aazhi', 1), every: Wd('every', 1),
-    stop: Wd('stop', 2), tiru: Wd('tiruvarur', 2),
+    crush: Wd('crush', 0), son: Wd('son', 0), calf: Wd('calf', 0),
+    stop: Wd('stop', 1), tiru: Wd('tiruvarur', 1),
   };
   const a2 = t.crush - 0.1, a3 = t.calf - 0.15;
-  const aMini = Math.min(Le(0) + 0.05, L(1) - 0.3);
-  const a4 = L(1), a5 = L(2), zoomAt = t.tiru + 0.2;
+  const aMini = Le(0) + 0.05;
+  const a5 = L(1) + 0.3, zoomAt = t.tiru + 0.1;
   const SNAP = 0.3;
 
   // A1 · 0.0 HOOK: extreme low close, the bell swings in and strikes (burst + flash + shake), rings pulse, the cow tugs the rope
@@ -286,8 +282,8 @@ export function buildA(add, cue) {
   } });
   cue(0, 'bell', { gain: 1, dur: 1.4 }); cue(0, 'thud', { gain: 0.9 });
 
-  // A2 · extreme low on the temple street at dusk: a huge spoked chariot wheel rolls toward camera, dust lifting; OWN SON?
-  add({ id: 'a2-wheel-street', at: a2, cam: [540, 980], zoom: 0.08, note: 'extreme low angle on a wide empty temple street at dusk (lime-washed houses, far soft gopuram silhouette): one huge spoked teak chariot wheel with an iron rim rolls toward camera in 3/4 view until it fills the frame, dust lifting; OWN SON? tag', draw: (lt, d) => {
+  // A2 · extreme low on the temple street at dusk: a huge spoked chariot wheel rolls toward camera, dust lifting; SON?
+  add({ id: 'a2-wheel-street', at: a2, cam: [540, 980], zoom: 0.08, note: 'extreme low angle on a wide empty temple street at dusk (lime-washed houses, far soft gopuram silhouette): one huge spoked teak chariot wheel with an iron rim rolls toward camera in 3/4 view until it fills the frame, dust lifting; SON? tag', draw: (lt, d) => {
     const [sx, sy] = P.shk(lt, d - 0.25, 10, 0.25);
     ctx.save(); ctx.translate(sx, sy);
     street(lt, 0.15);
@@ -301,7 +297,7 @@ export function buildA(add, cue) {
     wheel(cx, cy, r, -lt * 7.5, 0.58);
     dust(cx - r * 0.3, bottom, lt + 0.4, 6, r / 300, '#E8C9A0');
     ctx.restore();
-    P.tag('OWN SON?', 540, 300, lt, t.own - a2, { size: 112, bg: BURNT_DK, fg: G.cream, rot: -0.05 });
+    P.tag('SON?', 540, 300, lt, t.son - a2, { size: 130, bg: BURNT_DK, fg: G.cream, rot: -0.05 });
     P.vignette(0.5); P.grain(); P.border();
   } });
   cue(a2, 'rumble', { gain: 0.9, dur: 1.1 });
@@ -318,71 +314,22 @@ export function buildA(add, cue) {
   cue(a3, 'swell', { gain: 0.75, dur: 1.0 });
 
   // A3b · mini series card over the teal street
-  add({ id: 'a3b-mini', at: aMini, cam: [540, 900], zoom: 0.03, note: 'drawMini series card (Tiruvarur 13 / 38) over the teal street with the calf', draw: (lt, d, tt) => {
+  add({ id: 'a3b-mini', at: aMini, cam: [540, 900], zoom: 0.03, note: 'line 1 micro-context: drawMini series card (Tiruvarur 13 / 38) over the teal street with the calf (Le(0)+0.05 -> L(1)+0.3)', draw: (lt, d, tt) => {
     calfStreet(tt - a3, SNAP);
     P.flash(0.35, TEAL_DK);
-    drawMini(ctx, TNS.TN, { ep: 13, lt: lt + 0.25, d: d + 0.35, w: 660, h: 840, y: 800 });
+    drawMini(ctx, TNS.TN, { ep: 13, lt: lt + 0.1, d: d + 0.1, w: 660, h: 840, y: 800 });
     P.grain(); P.border();
   } });
   cue(aMini + 0.05, 'sparkle', { gain: 0.5 });
 
-  // A4 · line 1, series concept (calm): cream poster, 38-district map (1-12 painted, Tiruvarur dashed bronze + tiny bell), pulse S -> N
-  let ORDER = null;
-  const DONE = Array.from({ length: 12 }, (_, i) => i + 1);
-  add({ id: 'a4-series', at: a4, cam: [540, 860], zoom: 0.03, note: 'cream poster: Tamil Nadu 38-district map (1-12 painted, Tiruvarur a dashed bronze outline with a tiny bronze bell waiting), AAZHI 38 / THE TAMIL NADU JOURNEY, outlines pulse south->north, painted 12 glow, EVERY DISTRICT, a calm tank-water band along the foot', draw: (lt) => {
-    P.bg(lt, { bands: CREAM, sun: [540, 860, 480], sunCol: '#F8E2BE', horizon: 1900 });
-    const TN = TNS.TN;
-    if (!ORDER) ORDER = Array.from({ length: 38 }, (_, i) => i + 1).sort((a, b) => TN.d[b].label[1] - TN.d[a].label[1]);
-    // calm teal tank-water band rising along the foot, with soft ripple strokes
-    const wy = 1470 + (1 - eo(clamp((lt - 0.2) / 0.9))) * 260;
-    ctx.fillStyle = WATER; ctx.fillRect(-300, wy, W + 600, H); ctx.fillStyle = STONE_DK; ctx.fillRect(-300, wy - 16, W + 600, 16); ctx.fillStyle = STONE; ctx.fillRect(-300, wy - 30, W + 600, 14);
-    ctx.strokeStyle = 'rgba(234,242,228,0.45)'; ctx.lineWidth = 5;
-    for (let i = 0; i < 8; i++) { const x = ((i * 170 + lt * 22) % 1300) - 110, y = wy + 40 + (i % 3) * 36; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 110, y); ctx.stroke(); }
-    const rise = eo(clamp(lt / 0.8)), ev = t.every - a4;
-    const th = { outline: 'rgba(28,26,34,0.9)', outlineDim: 'rgba(28,26,34,0.42)', empty: 'rgba(120,90,50,0.10)', accent: BRONZE };
-    ctx.save(); ctx.globalAlpha = rise;
-    const v = drawTNMap(ctx, TN, { box: { x: 110, y: 420 + (1 - rise) * 60, w: 860, h: 920 }, done: DONE, current: null, t: lt, lw: 2.6, theme: th });
-    ctx.save(); ctx.translate(v.ox, v.oy); ctx.scale(v.s, v.s); ctx.lineJoin = 'round';
-    ORDER.forEach((ep, k) => {
-      const u = (lt - ev - k * 0.03) / 0.45; if (u < 0 || u > 1) return;
-      const a = Math.sin(u * Math.PI);
-      ctx.globalAlpha = rise * a * 0.45; ctx.fillStyle = BURNT_L; ctx.fill(TN.d[ep].path);
-      ctx.globalAlpha = rise * a; ctx.strokeStyle = BURNT_DK; ctx.lineWidth = 5 / v.s; ctx.stroke(TN.d[ep].path);
-    });
-    const gl = 0.5 + 0.5 * Math.sin(lt * 4), boost = clamp((lt - ev - 1.0) / 0.4);
-    ctx.globalAlpha = rise; ctx.shadowColor = BRONZE_L; ctx.shadowBlur = 14 + 18 * gl + 10 * boost; ctx.strokeStyle = BRONZE_L; ctx.lineWidth = (3 + 2 * gl) / v.s;
-    for (const ep of DONE) ctx.stroke(TN.d[ep].path);
-    const s13 = clamp((lt - 0.9) / 0.4);
-    if (s13 > 0) {
-      ctx.shadowBlur = 0; ctx.globalAlpha = rise * s13;
-      ctx.strokeStyle = BRONZE_DK; ctx.lineWidth = 6 / v.s; ctx.setLineDash([8 / v.s, 6 / v.s]); ctx.lineDashOffset = -lt * 20 / v.s; ctx.stroke(TN.d[13].path); ctx.setLineDash([]);
-    }
-    ctx.restore();
-    ctx.restore();
-    // a tiny bronze bell waits on Tiruvarur, swinging gently
-    const [gx, gy] = labelXY(TN, v, 13), ga = clamp((lt - 0.9) / 0.4);
-    if (ga > 0) {
-      const s = eob(ga);
-      ctx.save(); ctx.globalAlpha = 0.25 * s; ctx.fillStyle = '#000'; ctx.beginPath(); ctx.ellipse(gx, gy + 4, 22 * s, 5 * s, 0, 0, TAU); ctx.fill(); ctx.restore();
-      ctx.save(); ctx.fillStyle = TEAK; ctx.fillRect(gx - 34 * s, gy - 92 * s, 68 * s, 9 * s); ctx.restore();
-      bell(gx, gy - 84 * s, 0.13 * s, 0.22 * Math.sin(lt * 2.2), -0.1 * Math.sin(lt * 2.2 - 0.6));
-    }
-    const k = P.pop(lt, t.aazhi - a4 - 0.1, 0.45);
-    if (k > 0) P.title('AAZHI 38', 540, 215 + (1 - eo(clamp((lt - (t.aazhi - a4 - 0.1)) / 0.45))) * -80, 150, TEAL_N, { sc: k, track: 8 });
-    P.title('THE TAMIL NADU JOURNEY', 540, 335, 50, G.ink, { shadow: null, a: clamp((lt - (t.aazhi - a4) - 0.3) / 0.4), track: 8 });
-    P.tag('EVERY DISTRICT', 540, 1385, lt, ev, { size: 52, bg: BURNT_DK, rot: -0.03 });
-    P.grain(); P.border();
-  } });
-  cue(a4, 'swell', { gain: 0.4, dur: 1.2 }); cue(t.every, 'sparkle', { gain: 0.7 });
-
-  // A5 · line 2: TIRUVARUR tank poster + STOP 13 / 38; a soft ripple across the tank water opens onto the map zoom
+  // A5 · line 1: TIRUVARUR tank poster + STOP 13 / 38; a soft ripple across the tank water opens onto the map zoom
   const RIP = [540, 1180];
   add({ id: 'a5-stop-zoom', at: a5, cam: [540, 980], zoom: 0.03, note: 'TIRUVARUR poster (huge square temple tank with stone steps reflecting a far soft gopuram silhouette, coconut palms, green paddy, saffron-gold sky), STOP 13/38 ticket, TIRUVARUR title; a soft ripple spreads across the tank water and opens onto drawZoom', draw: (lt, d) => {
     const zt = zoomAt - a5;
     const poster = (pt) => {
       tankPoster(pt);
       ctx.save(); ctx.translate(300, 470); P.ticket(0, 0, pt, t.stop - a5 + 0.05, 13); ctx.restore();
-      const k = P.pop(pt, t.tiru - a5 - 0.05, 0.35);
+      const k = P.pop(pt, 0.2, 0.4);
       if (k > 0) P.title('TIRUVARUR', 540, 215, 128, G.cream, { sc: k, track: 6, shadow: BURNT_DK });
       P.grain(); P.border();
     };
@@ -406,5 +353,5 @@ export function buildA(add, cue) {
     }
     ctx.restore();
   } });
-  cue(a5, 'slide', { gain: 0.4 }); cue(t.stop + 0.4, 'tock', { gain: 0.7 }); cue(zoomAt, 'bubbles', { gain: 0.45, dur: 0.7 }); cue(t.tiru + 1.0, 'bell', { gain: 0.5 });
+  cue(a5, 'slide', { gain: 0.4 }); cue(t.stop + 0.35, 'tock', { gain: 0.7 }); cue(zoomAt, 'bubbles', { gain: 0.45, dur: 0.7 }); cue(t.tiru + 1.0, 'bell', { gain: 0.5 });
 }

@@ -1,12 +1,13 @@
-// v45 part A: lines 0-1 (0 .. L(2)). AAZHI 38 #13 Tiruvarur, the legend of the bell of justice. Episode device: THE BELL OF JUSTICE
-// (a large plain bronze bell, no writing, no symbol, on a plain wooden beam, with a long plain jute bell-rope).
-// HOOK (line 0): s1 extreme low close on the bell in teal-night / burnt-orange light, already swinging toward camera; the clapper
-// strikes at 0.1 s (burnt-orange star burst + flash + shake), gouache sound rings pulse out, a cream horned cow-head silhouette tugs
-// the rope from below. s2 extreme low on a wide temple street at dusk: one huge spoked chariot wheel rolls toward camera, filling the
-// frame, dust lifting; SON?. s3 a tiny cream calf alone in a pool of light on the empty street, the wheel's long shadow sweeps past
-// BESIDE it (never touching), the light snaps to teal; LEGEND + ILLUSTRATION. Line 1 (calm micro-context): mini card over the teal
-// street, then the TIRUVARUR poster (huge square temple tank with steps reflecting a far gopuram silhouette, coconut palms, green
-// paddy, saffron-gold sky) + STOP 13 / 38; a soft ripple across the tank water opens onto the map zoom until L(2).
+// v46 part A: lines 0-1 (0 .. L(2)). AAZHI 38 #14 Nagapattinam: the Chudamani Vihara and the old brick tower pulled down in 1867.
+// Episode device: THE BRICK TOWER COMING DOWN (one tall tapering square brick tower, three stepped storeys, plain flat top,
+// dark window slits, no finial / symbol).
+// HOOK (line 0): s1 low angle up the brick tower against a storm-teal sky, the top course already breaking, bricks tumbling toward
+// camera with dust puffs, brick-dust orange flash + shake at 0.05; TORN DOWN?. s2 wide: the whole tower alone on its sandy rise by a
+// storm-teal sea, palms bending in the wind, wind streaks, slow push. s3 a blank cream paper with a plain red wax blob slaps down on a
+// dark wooden desk in a shaft of grey light; 1867 + ILLUSTRATION. Line 1 (calm): drawMini card over the dimmed storm sea, then the
+// NAGAPATTINAM poster (busy old port, harbour mouth between two sand spits, sailing ships with plain sails, palms, the brick tower small
+// on the shore, saffron sky) + STOP 14 / 38; a sea wave washes up the frame onto the map zoom until L(2).
+// C's final loop shot copies towerLow() look locally (same low angle, same sky).
 import * as P from './poster.js';
 import { TNS } from './tnstate.js';
 import { drawMini, drawZoom } from './tn_map.js';
@@ -15,343 +16,326 @@ import { L, Le, Wd } from './core/timing.js';
 const { G } = P;
 
 // colour code (ART.md)
-const TEAL_N = '#14303A', TEAL_DK = '#0B1C23', TEAL_M = '#2C5A63', BURNT = '#E07A3A', BURNT_L = '#F2A35E', BURNT_DK = '#9C4A22';
-const BRONZE = '#B9822E', BRONZE_DK = '#7A5220', BRONZE_L = '#E2B465', TEAK = '#5A3A22', TEAK_DK = '#38230F', IRON = '#2B2624';
-const JUTE = '#B89A62', JUTE_DK = '#8A7044', COW = '#EDE4D3', COW_DK = '#CDBFA6';
-const SAFF = ['#F7DC97', '#F3C46E', '#EEA752', '#E58E45'], PADDY = '#6F9C3F', PADDY_DK = '#4D7A2D', PADDY_LT = '#8DB650';
-const STONE = '#D2B27E', STONE_DK = '#A88759', WATER = '#3F8A86', WATER_DK = '#2A6668', PALMC = '#2C5A3A';
+const BRICK = '#A4472E', BRICK_DK = '#7A3322', MORTAR = 'rgba(236,214,184,0.5)', BRICK_HI = '#C2603F';
+const TEAL = '#16343C', TEAL_DK = '#0D2228', TEAL_M = '#2A5258', DUSTO = '#D9733A', DUST_L = '#EBB07E';
+const STORM = ['#0D2228', '#16343C', '#22464B', '#4F4D42', '#9A5934', DUSTO];
+const SAFF = ['#F8DE9A', '#F4C76F', '#EFA955', '#E68F45'];
+const WOOD = '#3A2518', WOOD_DK = '#26170E', WOOD_L = '#4E3322', PAPER = '#F3E7CA', WAX = '#A8262A', WAX_DK = '#741A1D';
+const OCHRE = '#C9A15A', HULL = '#4A2E1C', HULL_DK = '#2F1C10', PALMC = '#2C5A3A';
 
 // ---------- local shapes ----------
-// plain bronze bell hanging from a pivot (x, y) on the beam. ang = swing, clap = clapper angle relative to the bell.
-// returns the clapper tip in screen coords (the jute rope hangs from it).
-const BELL_L = 470;
-function bell(x, y, s, ang, clap, col = BRONZE, dk = BRONZE_DK, li = BRONZE_L) {
-  ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(s, s);
-  // iron hanger
-  ctx.fillStyle = IRON; ctx.fillRect(-16, -10, 32, 60); ctx.beginPath(); ctx.arc(0, -6, 26, Math.PI, 0); ctx.lineWidth = 12; ctx.strokeStyle = IRON; ctx.stroke();
-  // open mouth (dark inside) behind the clapper
-  ctx.fillStyle = TEAL_DK; ctx.beginPath(); ctx.ellipse(0, 505, 222, 46, 0, 0, TAU); ctx.fill();
-  // clapper
-  const cx = -Math.sin(clap) * (BELL_L - 60), cy = 80 + Math.cos(clap) * (BELL_L - 60);
-  ctx.strokeStyle = IRON; ctx.lineWidth = 18; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0, 80); ctx.lineTo(cx, cy); ctx.stroke();
-  ctx.fillStyle = IRON; ctx.beginPath(); ctx.arc(-Math.sin(clap) * BELL_L, 80 + Math.cos(clap) * BELL_L, 40, 0, TAU); ctx.fill();
-  // body: crown -> shoulder -> flared lip (drawn as an outer shell so the mouth stays visible below)
-  const body = new Path2D();
-  body.moveTo(-74, 40); body.quadraticCurveTo(-84, 20, -40, 18); body.lineTo(40, 18); body.quadraticCurveTo(84, 20, 74, 40);
-  body.quadraticCurveTo(150, 120, 160, 300); body.quadraticCurveTo(170, 430, 236, 500);
-  body.quadraticCurveTo(0, 470, -236, 500);
-  body.quadraticCurveTo(-170, 430, -160, 300); body.quadraticCurveTo(-150, 120, -74, 40); body.closePath();
-  ctx.fillStyle = col; ctx.fill(body);
-  ctx.save(); ctx.clip(body);
-  ctx.fillStyle = li; ctx.globalAlpha = 0.55; ctx.beginPath(); ctx.ellipse(-90, 260, 38, 230, 0.05, 0, TAU); ctx.fill();
-  ctx.globalAlpha = 1; ctx.fillStyle = dk; ctx.fillRect(-300, 120, 600, 18); ctx.fillRect(-300, 400, 600, 14); ctx.fillRect(-300, 440, 600, 10);
-  ctx.globalAlpha = 0.35; ctx.beginPath(); ctx.ellipse(120, 300, 70, 260, -0.05, 0, TAU); ctx.fill();
-  ctx.restore();
-  // lip band
-  ctx.strokeStyle = dk; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(-236, 500); ctx.quadraticCurveTo(0, 470, 236, 500); ctx.stroke();
-  ctx.restore();
-  // clapper tip in screen space
-  const lx = -Math.sin(clap) * BELL_L * s, ly = (80 + Math.cos(clap) * BELL_L) * s;
-  return [x + lx * Math.cos(ang) - ly * Math.sin(ang), y + lx * Math.sin(ang) + ly * Math.cos(ang)];
-}
-// plain wooden beam
-function beam(y, h = 70, lt = 0) {
-  ctx.fillStyle = TEAK_DK; ctx.fillRect(-300, y + 10, W + 600, h);
-  ctx.fillStyle = TEAK; ctx.fillRect(-300, y, W + 600, h - 10);
-  ctx.fillStyle = 'rgba(255,220,170,0.12)'; ctx.fillRect(-300, y + 6, W + 600, 8);
-}
-// jute bell-rope from (x0,y0) down to (x1,y1), slight sag, twisted texture
-function jute(x0, y0, x1, y1, sag = 30, w = 22) {
-  const mx = (x0 + x1) / 2 + sag, my = (y0 + y1) / 2;
-  ctx.save(); ctx.lineCap = 'round';
-  ctx.strokeStyle = JUTE_DK; ctx.lineWidth = w + 6; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(mx, my, x1, y1); ctx.stroke();
-  ctx.strokeStyle = JUTE; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(mx, my, x1, y1); ctx.stroke();
-  ctx.strokeStyle = JUTE_DK; ctx.lineWidth = 4;
-  for (let i = 1; i < 24; i++) {
-    const u = i / 24, px = (1 - u) * (1 - u) * x0 + 2 * (1 - u) * u * mx + u * u * x1, py = (1 - u) * (1 - u) * y0 + 2 * (1 - u) * u * my + u * u * y1;
-    ctx.beginPath(); ctx.moveTo(px - w * 0.45, py - 6); ctx.lineTo(px + w * 0.45, py + 6); ctx.stroke();
+// tapering square brick tower, 3 stepped storeys, flat top. (cx, base) = ground centre. h = height, wb = base width.
+// o.taper top/base width, o.p perspective exponent (>1 compresses courses toward the top), o.cut = fraction of height broken off
+// the top (jagged), o.rows = number of brick courses, o.slits = draw window slits, o.side = darker side-face fraction.
+function tower(cx, base, h, wb, o = {}) {
+  const taper = o.taper ?? 0.6, p = o.p ?? 1, rows = o.rows ?? 54, cut = o.cut ?? 0, side = o.side ?? 0.22;
+  const ym = (u) => base - h * (1 - Math.pow(1 - u, p)) / (1 - Math.pow(0, p));
+  const wm = (u) => lerp(wb, wb * taper, u);
+  const ST = [0, 0.42, 0.74, 1], inset = 0.07;
+  // outline path (storeys with small steps)
+  const path = new Path2D();
+  const pts = [];
+  for (let i = 0; i < 3; i++) {
+    const u0 = ST[i], u1 = ST[i + 1], k = 1 - inset * i;
+    pts.push([u0, wm(u0) * k / 2], [u1, wm(u1) * k / 2]);
+  }
+  path.moveTo(cx - pts[0][1], ym(pts[0][0]));
+  for (const [u, hw] of pts) path.lineTo(cx - hw, ym(u));
+  for (let i = pts.length - 1; i >= 0; i--) path.lineTo(cx + pts[i][1], ym(pts[i][0]));
+  path.closePath();
+  ctx.save();
+  // jagged break at the top
+  if (cut > 0) {
+    const yc = ym(1 - cut), notch = (ym(1 - cut) - ym(1 - cut + 2 / rows)) || 14, cw = wm(1 - cut) * 0.16;
+    const clip = new Path2D(); clip.moveTo(-400, H + 400); clip.lineTo(-400, yc);
+    for (let x = -400, i = 0; x <= W + 400; x += cw, i++) { const yy = yc + Math.floor(rnd(i * 3.7 + 1) * 3) * notch * 0.5; clip.lineTo(x, yy); clip.lineTo(x + cw, yy); }
+    clip.lineTo(W + 400, H + 400); clip.closePath(); ctx.clip(clip);
+  }
+  ctx.fillStyle = BRICK; ctx.fill(path);
+  ctx.save(); ctx.clip(path);
+  // courses: darker bands, mortar lines, staggered joints
+  for (let r = 0; r < rows; r++) {
+    const u0 = r / rows, u1 = (r + 1) / rows, y0 = ym(u0), y1 = ym(u1), hh = y0 - y1;
+    if (r % 6 === 3 || r % 6 === 4) { ctx.fillStyle = BRICK_DK; ctx.globalAlpha = r % 6 === 3 ? 0.9 : 0.45; ctx.fillRect(cx - wb, y1, wb * 2, hh); ctx.globalAlpha = 1; }
+    else if (rnd(r * 1.3) > 0.7) { ctx.fillStyle = BRICK_HI; ctx.globalAlpha = 0.35; ctx.fillRect(cx - wb, y1, wb * 2, hh); ctx.globalAlpha = 1; }
+    ctx.fillStyle = MORTAR; ctx.fillRect(cx - wb, y1, wb * 2, Math.max(1.5, hh * 0.13));
+    const w = wm(u0), bw = Math.max(10, hh * 2.3), off = r % 2 ? bw / 2 : 0;
+    for (let x = cx - w / 2 - off; x < cx + w / 2; x += bw) ctx.fillRect(x, y1, Math.max(1.2, hh * 0.1), hh);
+  }
+  // side face shade + storey ledges
+  for (let i = 0; i < 3; i++) {
+    const u0 = ST[i], u1 = ST[i + 1], k = 1 - inset * i, a0 = wm(u0) * k / 2, a1 = wm(u1) * k / 2;
+    ctx.fillStyle = 'rgba(50,16,8,0.38)'; ctx.beginPath();
+    ctx.moveTo(cx + a0 * (1 - side * 2), ym(u0)); ctx.lineTo(cx + a1 * (1 - side * 2), ym(u1)); ctx.lineTo(cx + a1, ym(u1)); ctx.lineTo(cx + a0, ym(u0)); ctx.closePath(); ctx.fill();
   }
   ctx.restore();
+  for (let i = 1; i < 3; i++) {
+    const u = ST[i], hw = wm(u) * (1 - inset * (i - 1)) / 2 + 6, y = ym(u), th = Math.max(5, (ym(u - 0.02) - y));
+    ctx.fillStyle = BRICK_DK; ctx.fillRect(cx - hw, y - th * 0.2, hw * 2, th);
+    ctx.fillStyle = 'rgba(236,214,184,0.35)'; ctx.fillRect(cx - hw, y - th * 0.2, hw * 2, Math.max(1.5, th * 0.2));
+  }
+  // plain flat top cap
+  if (cut <= 0) { const hw = wm(1) * (1 - inset * 2) / 2 + 8, y = ym(1), th = Math.max(5, ym(0.98) - y); ctx.fillStyle = BRICK_DK; ctx.fillRect(cx - hw, y - th * 0.6, hw * 2, th); }
+  // small dark window slits
+  if (o.slits !== false) {
+    ctx.fillStyle = '#2A120B';
+    for (const [u, n] of [[0.2, 1], [0.56, 2], [0.86, 1]]) {
+      const w = wm(u), sh = (ym(u - 0.05) - ym(u + 0.05)), sw = Math.max(3, w * 0.05);
+      for (let j = 0; j < n; j++) { const x = cx + (n === 1 ? -w * 0.06 : (j ? w * 0.08 : -w * 0.2)); ctx.fillRect(x, ym(u + 0.05), sw, sh); }
+    }
+  }
+  ctx.restore();
+  return { top: ym(1 - cut), ym, wm };
 }
-// concentric gouache sound rings pulsing out from (x, y)
-function rings(x, y, lt, t0, o = {}) {
-  const n = o.n || 4, sp = o.sp || 1500, col = o.col || BURNT_L, gap = o.gap || 0.12, life = o.life || 0.75;
-  ctx.save(); ctx.strokeStyle = col;
+
+// one brick (local w x h), tumbling
+function brick(x, y, s, rot, shade = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  ctx.fillStyle = P.mix(BRICK, BRICK_DK, shade); ctx.fillRect(-36, -16, 72, 32);
+  ctx.fillStyle = BRICK_DK; ctx.fillRect(-36, 8, 72, 8); ctx.fillRect(22, -16, 14, 32);
+  ctx.fillStyle = 'rgba(236,214,184,0.55)'; ctx.fillRect(-36, -16, 72, 4);
+  ctx.restore();
+}
+// soft dust puffs rising/expanding around (x, y)
+function dust(x, y, lt, o = {}) {
+  const n = o.n || 8, sc = o.sc || 1, col = o.col || DUST_L, rate = o.rate || 1.2;
+  ctx.save(); ctx.fillStyle = col;
   for (let i = 0; i < n; i++) {
-    const k = (lt - t0 - i * gap) / life; if (k < 0 || k > 1) continue;
-    const r = 60 + eo(k) * sp * (o.sc || 1);
-    ctx.globalAlpha = (1 - k) * (o.a ?? 0.85);
-    for (let j = 0; j < 3; j++) { ctx.lineWidth = (30 - j * 9) * (1 - k * 0.6); ctx.beginPath(); ctx.ellipse(x + j * 3, y - j * 2, r + j * 6, r * (o.squash || 1) + j * 4, 0, 0, TAU); ctx.stroke(); }
+    const ph = (lt * rate + rnd(i + 3)) % 1, r = (30 + rnd(i) * 60) * (0.4 + ph * 1.4) * sc;
+    ctx.globalAlpha = (o.a ?? 0.5) * (1 - ph);
+    ctx.beginPath(); ctx.arc(x + (rnd(i + 11) - 0.5) * 260 * sc + (rnd(i + 5) - 0.5) * ph * 260 * sc, y + (o.dy ?? -120) * ph * sc, r, 0, TAU); ctx.fill();
   }
   ctx.restore();
 }
-// cream horned cow head silhouette in profile (no features), muzzle tilted up toward the rope; (x, y) = muzzle tip
-function cowHead(x, y, s, tilt = 0) {
-  ctx.save(); ctx.translate(x, y); ctx.rotate(tilt); ctx.scale(s, s);
-  ctx.fillStyle = P.mix(COW_DK, BURNT_DK, 0.45); // neck + hump behind, in shadow
-  ctx.beginPath(); ctx.moveTo(110, 200); ctx.quadraticCurveTo(70, 420, 20, 700); ctx.lineTo(520, 700); ctx.quadraticCurveTo(500, 420, 430, 330);
-  ctx.quadraticCurveTo(400, 230, 320, 250); ctx.quadraticCurveTo(280, 180, 220, 160); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = COW;
-  ctx.beginPath(); ctx.moveTo(-30, 0); ctx.quadraticCurveTo(-54, 52, -12, 84); ctx.lineTo(110, 192); ctx.quadraticCurveTo(172, 244, 242, 216);
-  ctx.lineTo(254, 138); ctx.quadraticCurveTo(172, 38, 60, -12); ctx.quadraticCurveTo(10, -30, -30, 0); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = COW_DK; ctx.beginPath(); ctx.ellipse(-8, 30, 30, 22, 0.6, 0, TAU); ctx.fill(); // soft muzzle shade (no features)
-  ctx.fillStyle = COW; ctx.beginPath(); ctx.ellipse(262, 196, 46, 20, 0.9, 0, TAU); ctx.fill();
-  ctx.fillStyle = '#D8CBB2';
-  ctx.beginPath(); ctx.moveTo(190, 104); ctx.quadraticCurveTo(170, 20, 214, -40); ctx.quadraticCurveTo(206, 40, 232, 124); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = COW_DK;
-  ctx.beginPath(); ctx.moveTo(228, 130); ctx.quadraticCurveTo(250, 40, 312, 8); ctx.quadraticCurveTo(286, 80, 256, 150); ctx.closePath(); ctx.fill();
-  ctx.restore();
-}
-// spoked wooden wheel with an iron rim, local radius r, rotation rot; sx = horizontal squash (3/4 view)
-function wheel(x, y, r, rot, sx = 1, a = 1) {
-  ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.scale(sx, 1); ctx.rotate(rot);
-  ctx.strokeStyle = IRON; ctx.lineWidth = r * 0.09; ctx.beginPath(); ctx.arc(0, 0, r * 0.955, 0, TAU); ctx.stroke();
-  ctx.strokeStyle = TEAK; ctx.lineWidth = r * 0.12; ctx.beginPath(); ctx.arc(0, 0, r * 0.85, 0, TAU); ctx.stroke();
-  ctx.strokeStyle = TEAK_DK; ctx.lineWidth = r * 0.03; ctx.beginPath(); ctx.arc(0, 0, r * 0.79, 0, TAU); ctx.stroke();
-  ctx.strokeStyle = TEAK; ctx.lineWidth = r * 0.055; ctx.lineCap = 'butt';
-  for (let i = 0; i < 12; i++) { const an = (i / 12) * TAU; ctx.beginPath(); ctx.moveTo(Math.cos(an) * r * 0.16, Math.sin(an) * r * 0.16); ctx.lineTo(Math.cos(an) * r * 0.8, Math.sin(an) * r * 0.8); ctx.stroke(); }
-  ctx.fillStyle = TEAK_DK; ctx.beginPath(); ctx.arc(0, 0, r * 0.18, 0, TAU); ctx.fill();
-  ctx.fillStyle = IRON; ctx.beginPath(); ctx.arc(0, 0, r * 0.08, 0, TAU); ctx.fill();
-  ctx.restore();
-}
-// far temple tower (gopuram) as a soft flat silhouette only: tiered trapezoid with a plain barrel roof, no finials, no figures
-function gopuram(x, base, h, col, a = 1) {
-  ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = col;
-  const wb = h * 0.62, wt = h * 0.26, n = 7;
-  ctx.fillRect(x - wb * 0.55, base - h * 0.16, wb * 1.1, h * 0.16);
+// flat storm clouds drifting
+function clouds(lt, y0, col, n = 5, sp = 40) {
+  ctx.save(); ctx.fillStyle = col;
   for (let i = 0; i < n; i++) {
-    const u0 = i / n, u1 = (i + 1) / n, y0 = base - h * 0.16 - u0 * h * 0.7, y1 = base - h * 0.16 - u1 * h * 0.7;
-    const w0 = lerp(wb, wt, u0), w1 = lerp(wb, wt, u1);
-    ctx.beginPath(); ctx.moveTo(x - w0 / 2 - 6, y0); ctx.lineTo(x - w1 / 2, y1 + 6); ctx.lineTo(x + w1 / 2, y1 + 6); ctx.lineTo(x + w0 / 2 + 6, y0); ctx.closePath(); ctx.fill();
-    ctx.fillRect(x - w1 / 2 - 8, y1 + 2, w1 + 16, 8);
+    const x = ((rnd(i + 2) * 1600 + lt * sp * (0.6 + rnd(i))) % 1700) - 300, y = y0 + rnd(i + 8) * 260, w = 260 + rnd(i + 4) * 260;
+    ctx.beginPath(); ctx.ellipse(x, y, w, 40 + rnd(i) * 26, 0, 0, TAU); ctx.ellipse(x + w * 0.3, y - 30, w * 0.5, 44, 0, 0, TAU); ctx.fill();
   }
-  const yt = base - h * 0.86;
-  ctx.beginPath(); ctx.moveTo(x - wt * 0.62, yt); ctx.quadraticCurveTo(x - wt * 0.62, yt - h * 0.12, x, yt - h * 0.13); ctx.quadraticCurveTo(x + wt * 0.62, yt - h * 0.12, x + wt * 0.62, yt); ctx.closePath(); ctx.fill();
   ctx.restore();
 }
-// tiny cream calf, faceless; (x, y) = feet line, facing right
-function calf(x, y, s, lt) {
+// coconut palm bending in the wind (rotates around its foot)
+function bentPalm(x, y, s, lt, bend, col = TEAL_DK) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(bend + Math.sin(lt * 3.1 + x) * 0.05); P.palm(0, 0, s, lt * 2.5, col); ctx.restore();
+}
+// plain local sailing ship (no flag, no emblem): curved hull, 1-2 masts with rectangular sails. y = waterline.
+function boat(x, y, s, lt, o = {}) {
+  ctx.save(); ctx.translate(x, y + Math.sin(lt * 1.7 + x * 0.01) * 5 * s); ctx.rotate(Math.sin(lt * 1.2 + x) * 0.03); ctx.scale(o.flip ? -s : s, s);
+  ctx.fillStyle = o.hull || HULL; ctx.beginPath(); ctx.moveTo(-200, -60); ctx.quadraticCurveTo(-170, 10, -100, 12); ctx.lineTo(110, 12); ctx.quadraticCurveTo(190, 0, 220, -70); ctx.lineTo(120, -46); ctx.lineTo(-120, -46); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = HULL_DK; ctx.fillRect(-140, -40, 270, 8);
+  const masts = o.masts || [[-10, 330]];
+  for (const [mx, mh] of masts) {
+    ctx.fillStyle = HULL_DK; ctx.fillRect(mx - 4, -46 - mh, 8, mh);
+    const sw = mh * 0.6, top = -46 - mh + 20, sh = mh * 0.72, bil = Math.sin(lt * 1.5 + mx) * 6;
+    ctx.fillStyle = o.sail || OCHRE; ctx.beginPath(); ctx.moveTo(mx - sw / 2, top); ctx.lineTo(mx + sw / 2, top); ctx.quadraticCurveTo(mx + sw / 2 + 14 + bil, top + sh / 2, mx + sw / 2, top + sh); ctx.lineTo(mx - sw / 2, top + sh); ctx.quadraticCurveTo(mx - sw / 2 + 10 + bil, top + sh / 2, mx - sw / 2, top); ctx.fill();
+    ctx.fillStyle = 'rgba(0,0,0,0.12)'; for (let k = 1; k < 4; k++) ctx.fillRect(mx - sw / 2, top + (sh * k) / 4, sw, 4);
+  }
+  ctx.restore();
+}
+// hut with a thatched roof (y = ground)
+function hut(x, y, s, col = '#E9D2A4', roof = '#9C7340') {
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
-  const b = Math.sin(lt * 2.2) * 2;
-  ctx.fillStyle = 'rgba(20,20,20,0.25)'; ctx.beginPath(); ctx.ellipse(0, 4, 90, 12, 0, 0, TAU); ctx.fill();
-  ctx.strokeStyle = COW_DK; ctx.lineWidth = 15; ctx.lineCap = 'round';
-  for (const [lx, ph] of [[-50, 0], [-34, 1], [34, 2], [50, 3]]) { ctx.beginPath(); ctx.moveTo(lx, -80); ctx.lineTo(lx + Math.sin(lt * 1.5 + ph) * 1.5, -2); ctx.stroke(); }
-  ctx.fillStyle = COW; ctx.beginPath(); ctx.roundRect(-74, -128 + b * 0.3, 140, 60, 28); ctx.fill();
-  ctx.beginPath(); ctx.moveTo(44, -124); ctx.lineTo(76, -150 + b); ctx.lineTo(96, -134 + b); ctx.lineTo(66, -92); ctx.closePath(); ctx.fill();
-  ctx.save(); ctx.translate(96, -146 + b); ctx.rotate(0.55); ctx.beginPath(); ctx.roundRect(-16, -18, 58, 34, 15); ctx.fill(); ctx.restore();
-  ctx.fillStyle = COW_DK; ctx.beginPath(); ctx.ellipse(82, -166 + b, 18, 7, -0.2, 0, TAU); ctx.fill();
-  ctx.strokeStyle = COW; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(-70, -116); ctx.quadraticCurveTo(-90, -100 + Math.sin(lt * 4) * 6, -86, -72); ctx.stroke();
+  ctx.fillStyle = col; ctx.fillRect(-60, -70, 120, 70);
+  ctx.fillStyle = roof; ctx.beginPath(); ctx.moveTo(-84, -64); ctx.lineTo(0, -130); ctx.lineTo(84, -64); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = 'rgba(40,20,10,0.55)'; ctx.fillRect(-14, -44, 28, 44);
   ctx.restore();
 }
 
 // ---------- scenes ----------
-const HIT = 0.1;
-function bellAng(lt) {
-  if (lt < HIT) return lerp(-0.5, 0.3, Math.pow(lt / HIT, 1.25));
-  const u = lt - HIT; return 0.3 * Math.cos(u * 7.5) * Math.exp(-u * 1.6);
-}
-// s1: the extreme low bell close (the look C's final shot mirrors)
-function bellClose(lt) {
-  P.bg(lt, { bands: [TEAL_DK, TEAL_N, '#2A4A4C', '#7A5240', BURNT_DK, BURNT], sun: [540, 980, 330], sunCol: BURNT_L, horizon: 1500 });
-  // warm glow behind the bell
-  const gl = ctx.createRadialGradient(540, 720, 60, 540, 720, 760); gl.addColorStop(0, 'rgba(242,163,94,0.55)'); gl.addColorStop(1, 'rgba(242,163,94,0)');
+// s1 look (C copies it for the loop): low angle up the brick tower, storm teal -> brick-dust orange
+const FLASH = 0.05;
+function towerLow(lt, cut) {
+  P.bg(lt, { bands: STORM, sun: null, horizon: 1900 });
+  const gl = ctx.createRadialGradient(540, 1500, 80, 540, 1500, 900); gl.addColorStop(0, 'rgba(235,150,90,0.45)'); gl.addColorStop(1, 'rgba(235,150,90,0)');
   ctx.fillStyle = gl; ctx.fillRect(-300, -300, W + 600, H + 600);
-  const ang = bellAng(lt), sc = 1.42 + 0.16 * Math.exp(-Math.pow((lt - HIT) / 0.14, 2));
-  const clap = Math.max(-0.42, -ang * 1.25);
-  const tip = bell(540, 215, sc, ang, clap);
-  // the cow's head tugs the rope from below
-  const tug = Math.max(0, Math.sin(lt * 9 + 0.6)) * 34;
-  const hx = 560, hy = 1100 + tug;
-  jute(tip[0], tip[1], hx - 4, hy + 14, (tip[0] - hx) * -0.15, 22);
-  rings(tip[0], tip[1] - 220 * sc, lt, HIT, { n: 4, sp: 1300, col: BURNT_L, gap: 0.09, life: 0.6 });
-  P.burst(tip[0] - 40, tip[1] - 40, lt, HIT, { col: BURNT, r: 560, n: 16 });
-  P.burst(tip[0] - 40, tip[1] - 40, lt, HIT + 0.03, { col: '#FFD9A0', r: 230, n: 10 });
-  cowHead(hx, hy, 1.0, 0.62 + tug * 0.002);
-  beam(150, 90, lt);
+  clouds(lt, 120, 'rgba(8,24,28,0.55)', 6, 120);
+  const sway = Math.sin(lt * 1.1) * 6;
+  const tw = tower(540 + sway, 2150, 1760, 1180, { taper: 0.3, p: 1.9, rows: 46, cut, side: 0.2 });
+  // palms framing the bottom corners, thrashing
+  bentPalm(-40, 2000, 1.9, lt, 0.35, '#0A1A1E'); bentPalm(1130, 2050, 1.7, lt + 1, -0.25, '#0A1A1E');
+  return tw;
 }
-
-// wide temple street at dusk, extreme low eye. k = 0 warm dusk .. 1 teal night
-function street(lt, k, HZ = 980) {
-  const m = (a, b) => P.mix(a, b, k);
-  P.bg(lt, { bands: [m(TEAL_N, TEAL_DK), m('#35505A', TEAL_N), m('#9A6248', '#244650'), m(BURNT, '#2F5A60')], sun: [540, HZ - 70, 96], sunCol: m(BURNT_L, '#9CC6C0'), horizon: HZ });
-  gopuram(540, HZ, 330, m('#6A4A48', '#1A3A42'), 0.85);
-  // side houses: lime-washed walls with verandah pillars receding to the vanishing point
-  const VX = 540;
-  for (const side of [-1, 1]) {
-    const xn = VX + side * 60, xf = side < 0 ? -300 : W + 300;
-    const wall = side < 0 ? m(P.mix(G.cream, TEAL_N, 0.5), P.mix(G.cream, TEAL_DK, 0.8)) : m(P.mix(G.cream, BURNT, 0.35), P.mix(G.cream, TEAL_N, 0.7));
-    ctx.fillStyle = wall; ctx.beginPath(); ctx.moveTo(xn, HZ); ctx.lineTo(xn, HZ - 50); ctx.lineTo(xf, HZ - 760); ctx.lineTo(xf, HZ + 230); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = m(TEAK_DK, '#0E1A1E'); ctx.beginPath(); ctx.moveTo(xn, HZ - 50); ctx.lineTo(xn, HZ - 60); ctx.lineTo(xf, HZ - 820); ctx.lineTo(xf, HZ - 700); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = m('rgba(40,24,20,0.5)', 'rgba(5,15,20,0.6)');
-    for (let i = 0; i < 9; i++) {
-      const u = Math.pow((i + 0.5) / 9, 2.1), x = lerp(xn, xf, u), top = lerp(HZ - 50, HZ - 700, u) + 30, bot = lerp(HZ, HZ + 230, u);
-      ctx.fillRect(x - (4 + u * 26) / 2, top, 4 + u * 26, bot - top);
-    }
-  }
-  // the street: dusty flagstones in perspective
-  ctx.fillStyle = m('#B98A5C', '#2A4A4E'); ctx.beginPath(); ctx.moveTo(VX - 60, HZ); ctx.lineTo(VX + 60, HZ); ctx.lineTo(W + 300, HZ + 230); ctx.lineTo(W + 300, H + 300); ctx.lineTo(-300, H + 300); ctx.lineTo(-300, HZ + 230); ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = m('rgba(90,50,30,0.3)', 'rgba(5,20,25,0.4)'); ctx.lineWidth = 3;
-  for (let i = -12; i <= 12; i++) { ctx.beginPath(); ctx.moveTo(VX + i * 10, HZ); ctx.lineTo(VX + i * 150, H + 300); ctx.stroke(); }
-  for (let j = 1; j < 12; j++) { const y = HZ + Math.pow(j / 11, 2.2) * (H + 300 - HZ); ctx.beginPath(); ctx.moveTo(-300, y); ctx.lineTo(W + 300, y); ctx.stroke(); }
-}
-function dust(x, y, lt, n = 9, sc = 1, col = '#E8C9A0') {
-  ctx.save(); ctx.fillStyle = col;
+// bricks peeling off the top course and tumbling toward camera
+function falling(lt, top, n = 9) {
+  const list = [];
   for (let i = 0; i < n; i++) {
-    const ph = (lt * 1.6 + rnd(i + 3)) % 1, r = (40 + rnd(i) * 70) * (0.5 + ph) * sc;
-    ctx.globalAlpha = 0.5 * (1 - ph);
-    ctx.beginPath(); ctx.arc(x + (rnd(i + 11) - 0.5) * 360 * sc + (rnd(i + 5) - 0.5) * ph * 200 * sc, y - ph * 160 * sc, r, 0, TAU); ctx.fill();
+    const t0 = -0.55 + i * 0.13 + rnd(i) * 0.08, u = lt - t0; if (u < 0 || u > 1.4) continue;
+    list.push([u, i]);
   }
-  ctx.restore();
+  list.sort((a, b) => a[0] - b[0]);
+  for (const [u, i] of list) {
+    const dir = (rnd(i + 7) - 0.5) * 2, x0 = 540 + dir * 120, y0 = top + 20;
+    const x = x0 + dir * (220 * u + 520 * u * u), y = y0 + 180 * u + 1150 * u * u, s = 1.1 + 2.2 * u + 4.2 * u * u;
+    brick(x, y, s, rnd(i + 2) * 3 + u * (3 + rnd(i) * 5) * (dir > 0 ? 1 : -1), rnd(i + 4) * 0.4);
+    if (u < 0.5) dust(x0, y0, u, { n: 3, sc: 0.8, a: 0.55 * (1 - u * 2) });
+  }
 }
-
-// s3 street with the calf in a pool of light and the wheel's shadow sweeping past beside it
-function calfStreet(lt, snapT) {
-  const k = lt < snapT ? 0 : 0.85 + 0.15 * eo(clamp((lt - snapT) / 0.3));
-  street(lt, k, 900);
-  const CX = 400, CY = 1250;
-  // pool of light
-  const pool = ctx.createRadialGradient(CX, CY - 20, 20, CX, CY - 20, 360);
-  const pc = k > 0 ? '159,214,206' : '255,214,150';
-  pool.addColorStop(0, `rgba(${pc},0.7)`); pool.addColorStop(0.6, `rgba(${pc},0.25)`); pool.addColorStop(1, `rgba(${pc},0)`);
-  ctx.save(); ctx.translate(CX, CY - 20); ctx.scale(1, 0.38); ctx.translate(-CX, -(CY - 20)); ctx.fillStyle = pool; ctx.fillRect(CX - 400, CY - 420, 800, 800); ctx.restore();
-  // the long wheel shadow sweeping down the street to the RIGHT of the calf (never touching it)
-  const u = eio(clamp(lt / 0.62)), sx = lerp(1060, 800, u), sy = lerp(960, 1560, u);
-  ctx.save(); ctx.translate(sx, sy); ctx.rotate(-0.35); ctx.scale(0.36, 1);
-  ctx.globalAlpha = 0.55; ctx.strokeStyle = '#0A161B'; ctx.fillStyle = '#0A161B';
-  ctx.lineWidth = 46; ctx.beginPath(); ctx.arc(0, 0, 420, 0, TAU); ctx.stroke();
-  ctx.lineWidth = 22; for (let i = 0; i < 12; i++) { const an = (i / 12) * TAU + lt * 3; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(an) * 400, Math.sin(an) * 400); ctx.stroke(); }
-  ctx.beginPath(); ctx.arc(0, 0, 70, 0, TAU); ctx.fill();
-  ctx.restore();
-  calf(CX, CY, 1.15, lt);
+// wide storm shore with the tower alone on its sandy rise
+const HZ2 = 1040;
+function stormShore(lt) {
+  P.bg(lt, { bands: STORM, sun: [760, HZ2 - 40, 120], sunCol: '#E79A5E', horizon: HZ2 });
+  clouds(lt, 160, 'rgba(10,30,34,0.6)', 7, 90);
+  P.sea(HZ2, lt * 1.6, { cols: [TEAL_M, TEAL, TEAL_DK], amp: 16, gap: 110 });
+  // whitecaps
+  ctx.fillStyle = 'rgba(234,242,228,0.6)';
+  for (let i = 0; i < 16; i++) { const x = ((rnd(i) * 1300 - lt * 160 * (0.6 + rnd(i + 1))) % 1400 + 1400) % 1400 - 160, y = HZ2 + 40 + rnd(i + 3) * 420; ctx.fillRect(x, y, 50 + rnd(i + 5) * 70, 6); }
+  // sandy rise
+  ctx.fillStyle = G.sandDk; ctx.beginPath(); ctx.moveTo(-300, 1520); ctx.quadraticCurveTo(180, 1180, 540, 1150); ctx.quadraticCurveTo(900, 1170, W + 300, 1460); ctx.lineTo(W + 300, H + 300); ctx.lineTo(-300, H + 300); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = G.sand; ctx.beginPath(); ctx.moveTo(-300, 1600); ctx.quadraticCurveTo(200, 1260, 540, 1200); ctx.quadraticCurveTo(880, 1230, W + 300, 1540); ctx.lineTo(W + 300, H + 300); ctx.lineTo(-300, H + 300); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = 'rgba(160,110,60,0.35)'; for (let i = 0; i < 12; i++) ctx.fillRect(rnd(i + 9) * W, 1320 + rnd(i + 2) * 400, 70, 6);
+  tower(540, 1205, 700, 230, { taper: 0.62, rows: 40, side: 0.22 });
+  bentPalm(120, 1330, 0.95, lt, 0.3, TEAL_DK); bentPalm(20, 1420, 1.15, lt + 0.7, 0.38, TEAL_DK);
+  bentPalm(820, 1290, 0.8, lt + 1.3, 0.26, TEAL_DK); bentPalm(950, 1420, 1.2, lt + 2, 0.34, TEAL_DK);
+  // wind streaks
+  ctx.strokeStyle = 'rgba(234,242,228,0.35)'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+  for (let i = 0; i < 14; i++) { const x = ((rnd(i + 20) * 1400 + lt * 900) % 1600) - 300, y = 300 + rnd(i + 30) * 1100; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 120, y + 18); ctx.stroke(); }
 }
-
-// TIRUVARUR poster: square temple tank with steps reflecting a far gopuram silhouette, coconut palms, green paddy, saffron-gold sky
-const HZ5 = 800;
-function tankPoster(lt) {
-  P.bg(lt, { bands: SAFF, sun: [640, 560, 170], sunCol: '#FCE7B0', horizon: HZ5 });
-  gopuram(640, HZ5 - 20, 470, '#C98A55', 0.9);
-  // paddy band behind the tank
-  ctx.fillStyle = PADDY; ctx.fillRect(-300, HZ5 - 30, W + 600, 120);
-  ctx.fillStyle = PADDY_LT; for (let i = 0; i < 14; i++) ctx.fillRect(-60 + i * 90 + Math.sin(lt * 1.4 + i) * 3, HZ5 - 10, 64, 20);
-  ctx.fillStyle = PADDY_DK; ctx.fillRect(-300, HZ5 + 40, W + 600, 10);
-  // the tank: concentric stepped trapezoids down to the water
-  const top = HZ5 + 60, bot = 1700, n = 7;
-  const ring = (u) => { const y0 = lerp(top, top + 120, u), y1 = lerp(bot, bot - 200, u), w0 = lerp(900, 560, u), w1 = lerp(1900, 1080, u); return [y0, y1, w0, w1]; };
-  for (let i = 0; i < n; i++) {
-    const [y0, y1, w0, w1] = ring(i / n);
-    ctx.fillStyle = i % 2 ? STONE_DK : STONE; ctx.beginPath(); ctx.moveTo(540 - w0 / 2, y0); ctx.lineTo(540 + w0 / 2, y0); ctx.lineTo(540 + w1 / 2, y1); ctx.lineTo(540 - w1 / 2, y1); ctx.closePath(); ctx.fill();
+// s3 desk: dark wooden desk in a shaft of grey light, blank paper with a plain red wax blob slaps down
+const SLAP = 0.13;
+function desk(lt) {
+  P.bg(lt, { bands: [WOOD_DK, WOOD, WOOD_DK], sun: null, horizon: H });
+  for (let i = 0; i < 9; i++) {
+    ctx.fillStyle = i % 2 ? WOOD : WOOD_L; ctx.fillRect(-300, -100 + i * 260, W + 600, 250);
+    ctx.fillStyle = WOOD_DK; ctx.fillRect(-300, 150 + i * 260, W + 600, 10);
+    ctx.strokeStyle = 'rgba(20,10,4,0.3)'; ctx.lineWidth = 3;
+    for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.moveTo(-300, -40 + i * 260 + k * 50); for (let x = -300; x <= W + 300; x += 60) ctx.lineTo(x, -40 + i * 260 + k * 50 + Math.sin(x * 0.01 + i + k) * 8); ctx.stroke(); }
   }
-  const [wy0, wy1, ww0, ww1] = ring(1);
-  const water = new Path2D(); water.moveTo(540 - ww0 / 2, wy0); water.lineTo(540 + ww0 / 2, wy0); water.lineTo(540 + ww1 / 2, wy1); water.lineTo(540 - ww1 / 2, wy1); water.closePath();
-  ctx.save(); ctx.clip(water);
-  const wg = ctx.createLinearGradient(0, wy0, 0, wy1); wg.addColorStop(0, '#E9B46A'); wg.addColorStop(0.35, WATER); wg.addColorStop(1, WATER_DK);
-  ctx.fillStyle = wg; ctx.fillRect(-300, wy0, W + 600, wy1 - wy0);
-  // reflected gopuram + sun, wobbling in slices
-  for (let y = wy0; y < wy1; y += 14) {
-    const off = Math.sin(y * 0.05 + lt * 2.4) * 6;
-    ctx.save(); ctx.beginPath(); ctx.rect(-300, y, W + 600, 14); ctx.clip(); ctx.translate(off, 0);
-    ctx.translate(0, 2 * wy0); ctx.scale(1, -1); gopuram(640, wy0 - 4, 470 * 0.95, '#B07C50', 0.45);
-    ctx.restore();
-  }
-  ctx.fillStyle = 'rgba(252,231,176,0.5)'; for (let i = 0; i < 6; i++) { const yy = wy0 + 40 + i * 26; ctx.fillRect(640 - 90 + i * 8 + Math.sin(lt * 2 + i) * 10, yy, 180 - i * 16, 6); }
+  // the paper
+  const k = clamp(lt / SLAP), drop = lt < SLAP ? Math.pow(k, 2) : 1;
+  const sc = lerp(1.45, 1, drop) * (1 + (lt > SLAP ? 0.01 * Math.sin((lt - SLAP) * 30) * Math.exp(-(lt - SLAP) * 6) : 0));
+  const rot = lerp(-0.22, -0.05, drop) + (lt > SLAP ? Math.sin(lt * 0.8) * 0.006 : 0), px = lerp(620, 540, drop), py = lerp(700, 860, drop);
+  ctx.save(); ctx.translate(px, py); ctx.rotate(rot); ctx.scale(sc, sc);
+  ctx.fillStyle = 'rgba(8,4,2,0.5)'; ctx.fillRect(-300 + 22 * sc * (2 - drop), -380 + 30 * (2 - drop), 600, 760);
+  ctx.fillStyle = PAPER; ctx.fillRect(-300, -380, 600, 760);
+  ctx.fillStyle = 'rgba(160,130,90,0.18)'; ctx.fillRect(-300, -380, 600, 22); ctx.fillRect(-300, 120, 600, 4);
+  // plain red wax blob (no seal design)
+  ctx.fillStyle = WAX_DK; ctx.beginPath(); for (let i = 0; i <= 18; i++) { const a = (i / 18) * TAU, r = 66 + Math.sin(i * 2.7) * 9; ctx.lineTo(150 + Math.cos(a) * r, 250 + Math.sin(a) * r * 0.92); } ctx.fill();
+  ctx.fillStyle = WAX; ctx.beginPath(); ctx.ellipse(146, 244, 52, 46, 0, 0, TAU); ctx.fill();
+  ctx.fillStyle = 'rgba(255,190,170,0.35)'; ctx.beginPath(); ctx.ellipse(128, 226, 18, 10, -0.5, 0, TAU); ctx.fill();
+  ctx.restore();
+  // dust puffing from under the edges on the slap
+  if (lt > SLAP) { const u = lt - SLAP; dust(240, 1250, u, { n: 5, sc: 0.9, a: 0.45 * clamp(1 - u), col: '#BFB7A6', rate: 0.8, dy: -60 }); dust(840, 460, u + 0.3, { n: 5, sc: 0.8, a: 0.4 * clamp(1 - u), col: '#BFB7A6', rate: 0.8, dy: -60 }); }
+  // grey light shaft from the upper left, slowly sliding
+  const sx = Math.sin(lt * 0.9) * 40;
+  ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = 'rgba(170,180,175,0.22)';
+  ctx.beginPath(); ctx.moveTo(-100 + sx, -100); ctx.lineTo(380 + sx, -100); ctx.lineTo(1240 + sx, 1500); ctx.lineTo(560 + sx, 1500); ctx.closePath(); ctx.fill();
+  ctx.restore();
+  // motes in the light
+  ctx.fillStyle = 'rgba(230,230,220,0.6)';
+  for (let i = 0; i < 26; i++) { const u = rnd(i + 40), y = ((rnd(i) * 1500 - lt * 40 * (0.5 + u)) % 1500 + 1500) % 1500, x = lerp(140, 900, y / 1500) + (u - 0.5) * 380 + sx + Math.sin(lt + i) * 12; ctx.fillRect(x, y, 4, 4); }
+  P.vignette(0.6);
+}
+// NAGAPATTINAM poster: busy old port, saffron sky
+const HZ5 = 880;
+function portPoster(lt) {
+  P.bg(lt, { bands: SAFF, sun: [300, 600, 170], sunCol: '#FCE7B0', horizon: HZ5 });
+  // far sails on the horizon
+  for (let i = 0; i < 4; i++) boat(((rnd(i) * 1200 + lt * 18) % 1300) - 100, HZ5 + 8, 0.16 + rnd(i + 2) * 0.06, lt + i, { sail: '#F6E6C0', hull: '#7A5A40' });
+  P.sea(HZ5, lt, { cols: ['#3C9C9A', G.sea2, G.sea1], amp: 8, gap: 120 });
+  // harbour mouth: two sand spits reaching toward each other
+  ctx.fillStyle = G.sand;
+  ctx.beginPath(); ctx.moveTo(-300, 1100); ctx.quadraticCurveTo(200, 1040, 430, 1080); ctx.quadraticCurveTo(250, 1130, -300, 1160); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(W + 300, 1060); ctx.quadraticCurveTo(860, 1020, 640, 1072); ctx.quadraticCurveTo(860, 1120, W + 300, 1130); ctx.closePath(); ctx.fill();
+  P.palm(120, 1100, 0.32, lt, PALMC); P.palm(950, 1070, 0.3, lt + 1, PALMC);
+  // ships entering / leaving through the mouth
+  boat(lerp(560, 520, eio(clamp(lt / 3))), 1040, 0.36, lt, { masts: [[-60, 300], [70, 260]] });
+  boat(1100 - ((lt * 30) % 900), 990, 0.22, lt + 2, { flip: true, sail: G.cream });
+  // inner harbour basin + moored boats
+  ctx.fillStyle = '#2D7F84'; ctx.fillRect(-300, 1130, W + 600, 260);
   ctx.strokeStyle = 'rgba(234,242,228,0.35)'; ctx.lineWidth = 4;
-  for (let i = 0; i < 10; i++) { const yy = wy0 + 60 + i * 60; ctx.beginPath(); ctx.moveTo(80 + rnd(i) * 400 + Math.sin(lt + i) * 20, yy); ctx.lineTo(260 + rnd(i) * 400 + Math.sin(lt + i) * 20, yy); ctx.stroke(); }
-  ctx.restore();
-  // coconut palms either side, swaying
-  [[60, HZ5 + 70, 0.95], [190, HZ5 + 50, 0.7], [910, HZ5 + 60, 0.8], [1010, HZ5 + 80, 1.0]].forEach(([x, y, s], i) => P.palm(x, y, s, lt + i, PALMC));
+  for (let i = 0; i < 8; i++) { const y = 1160 + i * 28, x = 100 + rnd(i) * 700 + Math.sin(lt + i) * 24; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 140, y); ctx.stroke(); }
+  boat(220 + Math.sin(lt * 0.5) * 10, 1300, 0.55, lt + 0.5, { masts: [[0, 360]] });
+  boat(560 + lt * 14, 1250, 0.42, lt + 1.1, { masts: [[-40, 300], [60, 250]], sail: '#E8D3A2', flip: true });
+  // foreground shore: sand, warehouses, huts, the brick tower small on its rise, palms
+  ctx.fillStyle = G.sandDk; ctx.beginPath(); ctx.moveTo(-300, 1370); ctx.quadraticCurveTo(540, 1330, W + 300, 1360); ctx.lineTo(W + 300, H + 300); ctx.lineTo(-300, H + 300); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = G.sand; ctx.beginPath(); ctx.moveTo(-300, 1400); ctx.quadraticCurveTo(540, 1370, W + 300, 1395); ctx.lineTo(W + 300, H + 300); ctx.lineTo(-300, H + 300); ctx.closePath(); ctx.fill();
+  P.foam(1385, lt);
+  ctx.fillStyle = G.sandDk; ctx.beginPath(); ctx.moveTo(660, 1395); ctx.quadraticCurveTo(820, 1300, 980, 1395); ctx.closePath(); ctx.fill();
+  tower(820, 1342, 330, 92, { taper: 0.62, rows: 26, side: 0.22 });
+  hut(120, 1450, 0.8); hut(300, 1470, 0.7, '#EAD8AE', '#8A6538'); hut(470, 1455, 0.62);
+  // a cart of goods rolling along the shore
+  const cx = lerp(-80, 640, (lt * 0.12) % 1);
+  ctx.fillStyle = '#7A5230'; ctx.fillRect(cx - 50, 1452, 100, 34); ctx.fillStyle = '#D9B46A'; ctx.beginPath(); ctx.ellipse(cx, 1450, 44, 20, 0, Math.PI, 0); ctx.fill();
+  ctx.fillStyle = HULL_DK; ctx.beginPath(); ctx.arc(cx, 1490, 18, 0, TAU); ctx.fill();
+  P.palm(-20, 1560, 1.05, lt, PALMC); P.palm(1000, 1580, 0.95, lt + 2, PALMC); P.palm(620, 1500, 0.5, lt + 3, PALMC);
 }
 
 export function buildA(add, cue) {
-  const t = {
-    crush: Wd('crush', 0), son: Wd('son', 0), calf: Wd('calf', 0),
-    stop: Wd('stop', 1), tiru: Wd('tiruvarur', 1),
-  };
-  const a2 = t.crush - 0.1, a3 = t.calf - 0.15;
-  const aMini = Le(0) + 0.05;
-  const a5 = L(1) + 0.3, zoomAt = t.tiru + 0.1;
-  const SNAP = 0.3;
+  const t = { down: Wd('down', 0), anc: Wd('ancient', 0), y67: Wd('1867', 0), stop: Wd('stop', 1), naga: Wd('nagapattinam', 1) };
+  const a2 = t.anc - 0.1, a3 = t.y67 - 0.15, aMini = Le(0) + 0.05, a5 = L(1) + 0.3, zoomAt = t.naga + 0.1;
 
-  // A1 · 0.0 HOOK: extreme low close, the bell swings in and strikes (burst + flash + shake), rings pulse, the cow tugs the rope
-  add({ id: 'a1-bell-strike', at: 0, cam: [540, 700], zoom: 0.1, note: 'extreme low close on the plain bronze bell of justice under its wooden beam, teal-night sky to burnt orange: already swinging toward camera, the clapper strikes at 0.1 s (burnt-orange star burst + flash + shake), gouache sound rings pulse out; a cream horned cow-head silhouette tugs the jute bell-rope from below', draw: (lt) => {
-    const [sx, sy] = P.shk(lt, HIT, 32, 0.45);
+  // A1 · 0.0 HOOK: low angle up the brick tower, the top course already breaking, bricks tumbling toward camera
+  add({ id: 'a1-tower-break', at: 0, cam: [540, 600], zoom: 0.06, note: 'low angle up the tall tapering brick tower against a storm-teal to brick-dust-orange sky, the top course already breaking: bricks tumble toward camera with dust puffs, brick-dust orange flash + shake at 0.05; TORN DOWN? tag', draw: (lt) => {
+    const [sx, sy] = P.shk(lt, FLASH, 30, 0.5);
     ctx.save(); ctx.translate(sx, sy);
-    bellClose(lt);
+    const cut = 0.035 + 0.05 * eo(clamp(lt / 0.9));
+    const tw = towerLow(lt, cut);
+    dust(540, tw.top, lt, { n: 9, sc: 1.4, a: 0.55, col: DUST_L, rate: 1.4 });
+    P.burst(540, tw.top + 10, lt, FLASH, { col: DUSTO, r: 520, n: 14 });
+    falling(lt, tw.top, 10);
     ctx.restore();
-    P.flash(0.55 * (lt < HIT ? 0 : 1 - clamp((lt - HIT) / 0.25)), '#FFD9A0');
+    P.flash(0.5 * (lt < FLASH ? 0 : 1 - clamp((lt - FLASH) / 0.25)), DUSTO);
+    P.tag('TORN DOWN?', 540, 1320, lt, t.down, { size: 96, bg: BRICK_DK, rot: -0.05 });
     P.vignette(0.5); P.grain(); P.border();
   } });
-  cue(0, 'bell', { gain: 1, dur: 1.4 }); cue(0, 'thud', { gain: 0.9 });
+  cue(0, 'slam', { gain: 1 }); cue(0, 'rumble', { gain: 0.9, dur: 1.2 });
 
-  // A2 · extreme low on the temple street at dusk: a huge spoked chariot wheel rolls toward camera, dust lifting; SON?
-  add({ id: 'a2-wheel-street', at: a2, cam: [540, 980], zoom: 0.08, note: 'extreme low angle on a wide empty temple street at dusk (lime-washed houses, far soft gopuram silhouette): one huge spoked teak chariot wheel with an iron rim rolls toward camera in 3/4 view until it fills the frame, dust lifting; SON? tag', draw: (lt, d) => {
-    const [sx, sy] = P.shk(lt, d - 0.25, 10, 0.25);
-    ctx.save(); ctx.translate(sx, sy);
-    street(lt, 0.15);
-    const u = clamp(lt / d), z = lerp(4.2, 0.62, Math.pow(u, 0.8));
-    const r = 640 / z, bottom = 980 + 520 / z, cx = lerp(620, 430, u), cy = bottom - r;
-    // ground shadow + dust at the contact point
-    ctx.save(); ctx.globalAlpha = 0.4; ctx.fillStyle = '#2A1A14'; ctx.beginPath(); ctx.ellipse(cx + r * 0.2, bottom, r * 0.7, r * 0.09, 0, 0, TAU); ctx.fill(); ctx.restore();
-    dust(cx + r * 0.3, bottom, lt, 7, r / 380, '#D9B488');
-    // a sliver of the teak chariot body above the wheel
-    ctx.fillStyle = TEAK_DK; ctx.beginPath(); ctx.moveTo(cx + r * 0.1, cy - r * 0.55); ctx.lineTo(cx + r * 1.6, cy - r * 0.75); ctx.lineTo(cx + r * 1.6, cy - r * 0.2); ctx.lineTo(cx + r * 0.2, cy - r * 0.05); ctx.closePath(); ctx.fill();
-    wheel(cx, cy, r, -lt * 7.5, 0.58);
-    dust(cx - r * 0.3, bottom, lt + 0.4, 6, r / 300, '#E8C9A0');
-    ctx.restore();
-    P.tag('SON?', 540, 300, lt, t.son - a2, { size: 130, bg: BURNT_DK, fg: G.cream, rot: -0.05 });
-    P.vignette(0.5); P.grain(); P.border();
-  } });
-  cue(a2, 'rumble', { gain: 0.9, dur: 1.1 });
-
-  // A3 · the tiny calf alone in a pool of light; the wheel's long shadow sweeps past beside it; the light snaps to teal; LEGEND
-  add({ id: 'a3-calf-shadow', at: a3, cam: [460, 1100], zoom: 0.06, note: 'a tiny cream calf standing alone in a pool of light on the empty temple street; the long shadow of the chariot wheel sweeps down the street beside it (not touching it) and the light snaps to teal; LEGEND title, ILLUSTRATION tag', draw: (lt) => {
-    calfStreet(lt, SNAP);
-    P.flash(0.35 * (lt < SNAP ? 0 : 1 - clamp((lt - SNAP) / 0.18)), '#9FD6CE');
-    const k = P.pop(lt, SNAP - 0.05, 0.35);
-    if (k > 0) P.title('LEGEND', 540, 330, 180, '#F4E8CC', { sc: k, track: 10, shadow: TEAL_DK });
-    P.tag('ILLUSTRATION', 820, 1410, lt, 0.05, { size: 30, bg: TEAL_M, rot: 0 });
+  // A2 · wide: the whole tower alone on its sandy rise by a storm-teal sea, palms bending, slow push
+  add({ id: 'a2-tower-storm', at: a2, cam: [540, 900], zoom: 0.05, note: 'wide: the whole three-storey brick tower alone on a low sandy rise by a storm-teal sea, whitecaps, palms bending in the wind, wind streaks, storm clouds drifting, slow push in', draw: (lt) => {
+    stormShore(lt);
     P.vignette(0.45); P.grain(); P.border();
   } });
-  cue(a3, 'swell', { gain: 0.75, dur: 1.0 });
+  cue(a2, 'whoosh', { gain: 0.7 });
 
-  // A3b · mini series card over the teal street
-  add({ id: 'a3b-mini', at: aMini, cam: [540, 900], zoom: 0.03, note: 'line 1 micro-context: drawMini series card (Tiruvarur 13 / 38) over the teal street with the calf (Le(0)+0.05 -> L(1)+0.3)', draw: (lt, d, tt) => {
-    calfStreet(tt - a3, SNAP);
-    P.flash(0.35, TEAL_DK);
-    drawMini(ctx, TNS.TN, { ep: 13, lt: lt + 0.1, d: d + 0.1, w: 660, h: 840, y: 800 });
+  // A3 · a blank cream paper with a plain red wax blob slaps down on a dark desk in grey light; 1867 + ILLUSTRATION
+  add({ id: 'a3-order-slap', at: a3, cam: [540, 860], zoom: 0.05, note: 'a blank cream paper with a plain red wax blob slaps down on a dark wooden desk in a sliding shaft of grey light, dust puffs, motes; big 1867 tag, small ILLUSTRATION tag', draw: (lt) => {
+    const [sx, sy] = P.shk(lt, SLAP, 14, 0.3);
+    ctx.save(); ctx.translate(sx, sy); desk(lt); ctx.restore();
+    P.tag('1867', 540, 300, lt, t.y67 - a3, { size: 150, bg: BRICK_DK, rot: -0.04 });
+    P.tag('ILLUSTRATION', 820, 1420, lt, 0.1, { size: 30, bg: TEAL_M, rot: 0 });
+    P.grain(); P.border();
+  } });
+  cue(a3 + SLAP, 'thud', { gain: 0.9 });
+
+  // A4 · mini series card over the dimmed storm sea
+  add({ id: 'a4-mini', at: aMini, cam: [540, 900], zoom: 0.03, note: 'line 1 micro-context: drawMini series card (Nagapattinam 14 / 38) over the dimmed storm-teal sea with the tower (Le(0)+0.05 -> L(1)+0.3)', draw: (lt, d, tt) => {
+    stormShore(tt - a2);
+    P.flash(0.45, TEAL_DK);
+    drawMini(ctx, TNS.TN, { ep: 14, lt: lt + 0.05, d: d + 0.05, w: 640, h: 800, y: 800 });
     P.grain(); P.border();
   } });
   cue(aMini + 0.05, 'sparkle', { gain: 0.5 });
 
-  // A5 · line 1: TIRUVARUR tank poster + STOP 13 / 38; a soft ripple across the tank water opens onto the map zoom
-  const RIP = [540, 1180];
-  add({ id: 'a5-stop-zoom', at: a5, cam: [540, 980], zoom: 0.03, note: 'TIRUVARUR poster (huge square temple tank with stone steps reflecting a far soft gopuram silhouette, coconut palms, green paddy, saffron-gold sky), STOP 13/38 ticket, TIRUVARUR title; a soft ripple spreads across the tank water and opens onto drawZoom', draw: (lt, d) => {
+  // A5 · NAGAPATTINAM port poster + STOP 14 / 38, then a wave washes up the frame onto the map zoom
+  add({ id: 'a5-port-zoom', at: a5, cam: [540, 1000], zoom: 0.035, note: 'NAGAPATTINAM poster: busy old port under a saffron sky, harbour mouth between two sand spits, ships with plain ochre/cream sails gliding in and out, moored boats, huts, a rice cart, palms, the brick tower small on its rise on the shore; STOP 14 / 38 ticket; a sea wave washes up the frame onto drawZoom', draw: (lt, d) => {
     const zt = zoomAt - a5;
     const poster = (pt) => {
-      tankPoster(pt);
-      ctx.save(); ctx.translate(300, 470); P.ticket(0, 0, pt, t.stop - a5 + 0.05, 13); ctx.restore();
-      const k = P.pop(pt, 0.2, 0.4);
-      if (k > 0) P.title('TIRUVARUR', 540, 215, 128, G.cream, { sc: k, track: 6, shadow: BURNT_DK });
+      portPoster(pt);
+      ctx.save(); ctx.translate(780, 470); P.ticket(0, 0, pt, t.stop - a5, 14); ctx.restore();
+      const k = P.pop(pt, 0.15, 0.4);
+      if (k > 0) P.title('NAGAPATTINAM', 540, 230, 104, G.cream, { sc: k, track: 4, shadow: BRICK_DK });
       P.grain(); P.border();
     };
     if (lt <= zt) { poster(lt); return; }
     const z = lt - zt;
-    drawZoom(ctx, TNS.TN, { ep: 13, lt: z, d: Math.max(0.9, d - zt) });
-    const p = eio(clamp(z / 0.75)); if (p >= 1) return;
-    const R = 40 + p * 2300, edge = (an) => R + Math.sin(an * 9 + z * 8) * 22 * (1 - p * 0.5);
-    // the poster survives outside the spreading ripple
-    ctx.save(); ctx.beginPath(); ctx.rect(-300, -300, W + 600, H + 600);
-    for (let i = 0; i <= 72; i++) { const an = (i / 72) * TAU, rr = edge(an); const x = RIP[0] + Math.cos(an) * rr, y = RIP[1] + Math.sin(an) * rr * 0.92; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
-    ctx.closePath(); ctx.clip('evenodd');
+    drawZoom(ctx, TNS.TN, { ep: 14, lt: z, d: Math.max(0.9, d - zt) });
+    const p = eio(clamp(z / 0.7)); if (p >= 1) return;
+    const edge = (x) => lerp(H + 260, -420, p) + Math.sin(x * 0.009 + z * 7) * 46 + Math.sin(x * 0.023 - z * 5) * 18;
+    // the poster survives above the rising wave front
+    ctx.save(); ctx.beginPath(); ctx.moveTo(-300, -400);
+    for (let x = -300; x <= W + 300; x += 20) ctx.lineTo(x, edge(x));
+    ctx.lineTo(W + 300, -400); ctx.closePath(); ctx.clip();
     poster(zt + z * 0.3);
     ctx.restore();
-    // soft ripple rings riding the front
-    ctx.save(); ctx.strokeStyle = '#EAF2E4';
-    for (let j = 0; j < 3; j++) {
-      const rr = Math.max(10, R - j * 70); ctx.globalAlpha = (0.6 - j * 0.17) * (1 - p); ctx.lineWidth = 14 - j * 4;
-      ctx.beginPath(); for (let i = 0; i <= 72; i++) { const an = (i / 72) * TAU, r2 = rr + Math.sin(an * 9 + z * 8 + j) * 18; const x = RIP[0] + Math.cos(an) * r2, y = RIP[1] + Math.sin(an) * r2 * 0.92; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
-      ctx.closePath(); ctx.stroke();
-    }
+    // the wave body (teal band) + foam crest riding the front
+    ctx.save(); ctx.globalAlpha = 1 - p * 0.6;
+    ctx.beginPath(); for (let x = -300; x <= W + 300; x += 20) ctx.lineTo(x, edge(x)); for (let x = W + 300; x >= -300; x -= 20) ctx.lineTo(x, edge(x) + 150 + Math.sin(x * 0.015) * 20); ctx.closePath();
+    ctx.fillStyle = TEAL_M; ctx.fill();
+    ctx.beginPath(); for (let x = -300; x <= W + 300; x += 16) { const y = edge(x); x === -300 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
+    ctx.strokeStyle = G.foam; ctx.lineWidth = 18; ctx.lineCap = 'round'; ctx.stroke();
     ctx.restore();
   } });
-  cue(a5, 'slide', { gain: 0.4 }); cue(t.stop + 0.35, 'tock', { gain: 0.7 }); cue(zoomAt, 'bubbles', { gain: 0.45, dur: 0.7 }); cue(t.tiru + 1.0, 'bell', { gain: 0.5 });
+  cue(a5, 'slide', { gain: 0.4 }); cue(t.stop + 0.3, 'tock', { gain: 0.7 }); cue(zoomAt, 'whoosh', { gain: 0.5 });
 }

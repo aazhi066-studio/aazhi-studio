@@ -1,0 +1,103 @@
+{
+ "duration": 48.634,
+ "lines": [
+  {
+   "text": "Who tore down this ancient tower in 1867?",
+   "caps": "who tore *down | this *ancient tower | in *1867?",
+   "start": 0.15,
+   "end": 3.49,
+   "i": 0
+  },
+  {
+   "text": "Aazhi thirty eight. Stop fourteen: Nagapattinam.",
+   "caps": "*AAZHI 38 | stop *14 | *Nagapattinam",
+   "start": 4.09,
+   "end": 7.252,
+   "i": 1
+  },
+  {
+   "text": "Around 1006, a Sumatran king wanted a shrine here.",
+   "caps": "around *1006 | a *Sumatran king | wanted a *shrine here",
+   "start": 7.752,
+   "end": 11.371,
+   "i": 2
+  },
+  {
+   "text": "But this was Chola land.",
+   "caps": "but this was | *Chola land",
+   "start": 11.771,
+   "end": 13.221,
+   "i": 3
+  },
+  {
+   "text": "Rajaraja Chola gave a whole village to feed it.",
+   "caps": "*Rajaraja Chola | gave a whole *village | to *feed it",
+   "start": 13.721,
+   "end": 16.919,
+   "i": 4
+  },
+  {
+   "text": "The gift was cut into copper plates.",
+   "caps": "the gift | was cut into | *copper plates",
+   "start": 17.319,
+   "end": 19.441,
+   "i": 5
+  },
+  {
+   "text": "Centuries later, a brick tower stood here. Many link it to that shrine.",
+   "caps": "centuries later | a *brick tower | stood here | many *link it | to that *shrine",
+   "start": 20.041,
+   "end": 24.318,
+   "i": 6
+  },
+  {
+   "text": "In 1867, a Jesuit college asked to pull it down.",
+   "caps": "in *1867 | a Jesuit *college | asked to *pull it down",
+   "start": 24.818,
+   "end": 29.047,
+   "i": 7
+  },
+  {
+   "text": "The government said yes.",
+   "caps": "the government | said *yes",
+   "start": 29.447,
+   "end": 30.868,
+   "i": 8
+  },
+  {
+   "text": "The copper plates went to a Dutch university.",
+   "caps": "the *copper plates | went to a | *Dutch university",
+   "start": 31.868,
+   "end": 34.445,
+   "i": 9
+  },
+  {
+   "text": "In twenty twenty-six, they came home.",
+   "caps": "in *2026 | they came *home",
+   "start": 34.845,
+   "end": 37.146,
+   "i": 10
+  },
+  {
+   "text": "The tower was built to last. The receipt outlived it.",
+   "caps": "the tower | was built to *last | the *receipt | *outlived it",
+   "start": 38.046,
+   "end": 41.339,
+   "i": 11
+  },
+  {
+   "text": "Next stop: Mayiladuthurai.",
+   "caps": "next stop | *Mayiladuthurai",
+   "start": 42.139,
+   "end": 43.828,
+   "i": 12
+  },
+  {
+   "text": "Keep old ruins, or build new? Tell me.",
+   "caps": "*keep old ruins | or *build new? | *tell me",
+   "start": 45.228,
+   "end": 47.734,
+   "i": 13
+  }
+ ]
+}

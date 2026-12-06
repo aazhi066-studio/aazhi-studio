@@ -1,0 +1,88 @@
+{
+ "title": "Who Tore Down This Ancient Tower in 1867? | Nagapattinam | AAZHI 38 #14 #shorts",
+ "voice": "af_heart",
+ "speed": 0.85,
+ "lead": 0.15,
+ "outro": 0.6,
+ "music": "gen:dust",
+ "music_seed": 60287,
+ "lines": [
+  {
+   "text": "Who tore down this ancient tower in 1867?",
+   "caps": "who tore *down | this *ancient tower | in *1867?",
+   "gap": 0.6
+  },
+  {
+   "text": "Aazhi thirty eight. Stop fourteen: Nagapattinam.",
+   "caps": "*AAZHI 38 | stop *14 | *Nagapattinam",
+   "gap": 0.5
+  },
+  {
+   "text": "Around 1006, a Sumatran king wanted a shrine here.",
+   "caps": "around *1006 | a *Sumatran king | wanted a *shrine here",
+   "gap": 0.4
+  },
+  {
+   "text": "But this was Chola land.",
+   "caps": "but this was | *Chola land",
+   "gap": 0.5
+  },
+  {
+   "text": "Rajaraja Chola gave a whole village to feed it.",
+   "caps": "*Rajaraja Chola | gave a whole *village | to *feed it",
+   "gap": 0.4
+  },
+  {
+   "text": "The gift was cut into copper plates.",
+   "caps": "the gift | was cut into | *copper plates",
+   "gap": 0.6
+  },
+  {
+   "text": "Centuries later, a brick tower stood here. Many link it to that shrine.",
+   "caps": "centuries later | a *brick tower | stood here | many *link it | to that *shrine",
+   "gap": 0.5
+  },
+  {
+   "text": "In 1867, a Jesuit college asked to pull it down.",
+   "caps": "in *1867 | a Jesuit *college | asked to *pull it down",
+   "gap": 0.4
+  },
+  {
+   "text": "The government said yes.",
+   "caps": "the government | said *yes",
+   "gap": 1.0
+  },
+  {
+   "text": "The copper plates went to a Dutch university.",
+   "caps": "the *copper plates | went to a | *Dutch university",
+   "gap": 0.4
+  },
+  {
+   "text": "In twenty twenty-six, they came home.",
+   "caps": "in *2026 | they came *home",
+   "gap": 0.9
+  },
+  {
+   "text": "The tower was built to last. The receipt outlived it.",
+   "caps": "the tower | was built to *last | the *receipt | *outlived it",
+   "gap": 0.8
+  },
+  {
+   "text": "Next stop: Mayiladuthurai.",
+   "caps": "next stop | *Mayiladuthurai",
+   "gap": 1.4
+  },
+  {
+   "text": "Keep old ruins, or build new? Tell me.",
+   "caps": "*keep old ruins | or *build new? | *tell me",
+   "gap": 0.3
+  }
+ ],
+ "music_db": -26,
+ "music_drop": [
+  [
+   30.9,
+   31.85
+  ]
+ ]
+}

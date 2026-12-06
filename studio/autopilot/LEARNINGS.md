@@ -250,3 +250,12 @@
   - 19:36 IST slot: Vatapi (28 Nov) 27 (+23); Mangammal (29 Nov) 49 (+23); Muziris (30 Nov) 17 (+10). Mean 31, median 27 (n=3). (Kuyili left out: published 11:20 IST catch-up.)
   - 21:30 IST slot: Aditya Karikalan (1 Dec) 32 (+17); Kanyakumari (2 Dec) 35 (+9); Nandi Kalambakam (3 Dec) 19; Kalabhras (4 Dec) ~79 lifetime at ~23 h (from the 5 Dec lifetime pull, no daily row yet). Mean ~41, median ~34 (n=4).
 - Verdict: 21:30 IST is slightly ahead (mean 41 vs 31, median 34 vs 27) but samples are tiny and topic matters more than the hour; no reason to move back. DECISION: keep publishing in the first run at or after 21:30 IST (first run >= 16:00 UTC). Re-check after ~7 more publishes.
+
+## Study 2026-12-06 15:10 UTC (20:40 IST), Windsor.ai YouTube (1 get_data, last_30dT per-video incl. lifetime video_view_count; worked, no cache) + Instagram (skipped: still no IG account selected in Windsor)
+- Rows: 24. Lifetime views / 30-day avg % viewed (avg s):
+  - Series: AAZHI 38 #1 Kanyakumari 51 / 46.5% (30 s), 3 likes (flat since 5 Dec). #2-#5 unlisted, 0. Still only 1 episode public.
+  - Retention-rule era: Mangammal 98 / 74.7% (66 s); Kuyili 38 / 90.7%; Aditya Karikalan 70 / 55.6%; Vatapi 95 / 48.8%; Muziris 36 / 41.9%; Video 17 Kalabhras 91 (~43 h; avg % >100 = loops); Nandi Kalambakam 35 / 63.7% (retention now in, above 60%); Maruthu Brothers (public 5 Dec ~21:45 IST) 38 in ~41 h, 59.7% on the first rows.
+  - Older: Video 1 Rajaraja 938 / 35.0% (+11 subs); Lake Nyos 431; Kallanai 198 / 54.7%; Buckingham 194; Srivijaya 156 / 40.2%; Korkai 145 / 59.4%; Video 2 Gangaikonda 97 / 67.3%. Unlisted 0-2 views (owner checks), ignored.
+- Total ~2,717 lifetime views (+~37 in 24 h). Comments still 0 on every retention-era and series video.
+- Signal: day-2 views Kalabhras 91 (contested 'erased history' MYSTERY, question hook) > Maruthu 38 (KING STORY, question hook) ~ Kanyakumari ~45 at the same age. Retention: person-story / curse stories (Kuyili 91%, Mangammal 75%, Nandi 64%, Maruthu 60%) stay above place overviews (Muziris 42%, Kanyakumari 46%).
+- Verdict: 1 public series episode = too little series data; nothing big changed (rule C keeps length/art constant). Keep the 5 Dec note: one named person at the centre of each district story; where the district allows, prefer a contested mystery angle in the hook. Next: publish at first run >= 16:00 UTC 6 Dec (21:30 IST slot kept); pre-v45 check before AAZHI 38 #13 Tiruvarur.

@@ -1,3 +1,4 @@
+YT UPLOADED v38 AAZHI 38 #6 Ramanathapuram unlisted eR9wVMRhQqQ 19:09:40 UTC 6 Dec (Video 24). Upload IST 7 Dec 1/1. Next: sheet row 25 + WhatsApp.
 heartbeat: 2026-12-06T19:10Z (run 19:08 UTC 6 Dec started: upload v38 + v45 AAZHI 38 #13 Tiruvarur; lock TAKEN)
 heartbeat: 2026-12-06T18:09Z (run 18:08 UTC 6 Dec finished: idle; lock free)
 Run 18:08 UTC 6 Dec (23:38 IST 6 Dec): idle by plan (IST 6 Dec upload 1/1 (v37), production 2/2 (v43, v44), publish Video 12 done). Zapier calls: 0. UPLOAD QUEUE (series first): v38, v39, v40, v41, v42, v43, v44, then v19-v32. PUBLISH QUEUE: v34-v37 if approved, else Video 13 Vellore, then 14 Noses; next publish at first run >= 16:00 UTC 7 Dec. Next: upload v38 + start v45 = AAZHI 38 #13 TIRUVARUR at first run >= 18:30 UTC 6 Dec. Memory /areas/aazhi-channel.md still not reachable.

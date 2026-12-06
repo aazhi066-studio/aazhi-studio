@@ -1,3 +1,4 @@
+heartbeat: 2026-12-06T19:24Z (run 19:08 UTC 6 Dec: v45 Tiruvarur script + voice done (55.9 s, 148 words); pre-v45 Windsor FAILED (quota); lock TAKEN)
 Sheet row 25 (Video 24, Pending, IG Yes) + WhatsApp uploaded sent for v38 eR9wVMRhQqQ ~19:12 UTC 6 Dec. Next: pre-v45 Windsor check + v45 AAZHI 38 #13 Tiruvarur.
 heartbeat: 2026-12-06T19:13Z (run 19:08 UTC 6 Dec: v38 upload+sheet+WhatsApp done; v45 starting; lock TAKEN)
 YT UPLOADED v38 AAZHI 38 #6 Ramanathapuram unlisted eR9wVMRhQqQ 19:09:40 UTC 6 Dec (Video 24). Upload IST 7 Dec 1/1. Next: sheet row 25 + WhatsApp.

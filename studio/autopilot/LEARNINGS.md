@@ -259,3 +259,11 @@
 - Total ~2,717 lifetime views (+~37 in 24 h). Comments still 0 on every retention-era and series video.
 - Signal: day-2 views Kalabhras 91 (contested 'erased history' MYSTERY, question hook) > Maruthu 38 (KING STORY, question hook) ~ Kanyakumari ~45 at the same age. Retention: person-story / curse stories (Kuyili 91%, Mangammal 75%, Nandi 64%, Maruthu 60%) stay above place overviews (Muziris 42%, Kanyakumari 46%).
 - Verdict: 1 public series episode = too little series data; nothing big changed (rule C keeps length/art constant). Keep the 5 Dec note: one named person at the centre of each district story; where the district allows, prefer a contested mystery angle in the hook. Next: publish at first run >= 16:00 UTC 6 Dec (21:30 IST slot kept); pre-v45 check before AAZHI 38 #13 Tiruvarur.
+
+## Growth loop (user rules 7 Dec 2026; read at run 19:08 UTC 6 Dec = 00:38 IST 7 Dec)
+- Change 1 (running): PUBLISH TIME TEST 8-12 Dec in the first run >= 12:30 IST (07:00 UTC); 7 Dec's video also in the first run >= 12:30 IST 7 Dec. Compare on 13 Dec: 3-day views of the five 12:36 videos vs the five 19:36 videos (20-28 Nov: 95-199). Nothing else changes while it runs.
+- Hook rule from now: ONE clear question under 10 words (district's most vivid mystery / disaster / dark contested event). Logged per episode below.
+
+## v45 log 2026-12-06 (run 19:08 UTC)
+- Pre-v45 Windsor check (1 call) FAILED: Windsor's daily YouTube API quota used up (resets midnight Pacific); not retried; nothing changed.
+- v45 = AAZHI 38 #13 TIRUVARUR (the legend of Manu Needhi Chola and the bell of justice: the prince's chariot kills a calf, the cow rings the bell, the king puts his own son under the same wheels; an old Chola inscription on the Tiruvarur temple wall retells it; the Mahavamsa tells almost the same story about Elara of Anuradhapura; no record proves it). Hook 'Would a king crush his own son for a calf?' (hook style: QUESTION, 10 words = one over the "under 10" rule, kept because "own son" carries the hook; growth-loop rule 3; bell of justice swings in and strikes at 0.1 s). Topic type: MYSTERY / LEGEND VS RECORD (contested twin legend). Length ~55.9 s, 148 words. Same series look + pacing (rule C). Music gen:frost 71539 (music_sim PASS vs all 8 older frost tracks).

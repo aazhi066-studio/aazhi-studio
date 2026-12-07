@@ -1,3 +1,4 @@
+heartbeat: 2026-12-07T21:08Z (run 20:09 UTC 7 Dec: v48 CHECK OK, sheet OK, mix done, rendering; lock TAKEN)
 heartbeat: 2026-12-07T20:55Z (run 20:09 UTC 7 Dec: v48 parts A+B done, C running; lock TAKEN)
 heartbeat: 2026-12-07T20:42Z (run 20:09 UTC 7 Dec: v48 desc/pinned/music_sim done, 3 shot workers running; lock TAKEN)
 heartbeat: 2026-12-07T20:30Z (run 20:09 UTC 7 Dec: v48 #16 Tiruchirappalli script+voice done (46.2 s, 103 words), shots in progress; lock TAKEN)

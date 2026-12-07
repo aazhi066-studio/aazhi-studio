@@ -65,7 +65,7 @@ function tentWall(lt, lampX, lampY, lampA = 1) {
 // turn: -1..1 (x-scale, the figure turning), arm: pointing angle (radians, 0 = facing direction), ak 0..1 arm out
 function shadowFig(x, y, s, kind, turn, arm, ak, a = 1) {
   const tint = { general: SAFFRON, rival: RIVAL_W, horse: '#6A4A2E', redcoat: REDCOAT }[kind];
-  const body = P.mix(tint, '#1A0C0C', kind === 'rival' ? 0.62 : 0.5);
+  const body = P.mix(tint, '#1A0C0C', kind === 'rival' ? 0.66 : 0.56);
   ctx.save(); ctx.globalAlpha *= a; ctx.filter = 'blur(2.5px)';
   ctx.translate(x, y); ctx.scale(s * (Math.abs(turn) < 0.12 ? 0.12 * Math.sign(turn || 1) : turn), s);
   ctx.fillStyle = body; ctx.strokeStyle = body; ctx.lineCap = 'round';
@@ -136,15 +136,15 @@ function rockFort(x, y, s, o = {}) {
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
   const shade = o.shade ?? 0;
   const c = (col) => P.mix(col, o.shadeCol || '#1A1426', shade);
-  // rock dome: one huge rounded granite hill
-  ctx.fillStyle = c(ROCK); ctx.beginPath(); ctx.moveTo(-420, 0);
-  ctx.bezierCurveTo(-420, -260, -300, -520, -90, -600); ctx.bezierCurveTo(40, -640, 180, -600, 260, -480);
-  ctx.bezierCurveTo(360, -340, 420, -160, 430, 0); ctx.closePath(); ctx.fill();
+  // rock dome: one huge lumpy granite hill (asymmetric, steeper on the left, a stepped shoulder on the right)
+  const RK = [[-430, 0], [-410, -150], [-340, -300], [-290, -420], [-200, -520], [-110, -600], [0, -630], [90, -600], [150, -520], [230, -470], [300, -390], [340, -300], [400, -250], [440, -120], [450, 0]];
+  const smooth = (pts) => { ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length - 1; i++) { const mx = (pts[i][0] + pts[i + 1][0]) / 2, my = (pts[i][1] + pts[i + 1][1]) / 2; ctx.quadraticCurveTo(pts[i][0], pts[i][1], mx, my); } ctx.lineTo(pts[pts.length - 1][0], pts[pts.length - 1][1]); ctx.closePath(); };
+  ctx.fillStyle = c(ROCK); smooth(RK); ctx.fill();
   // lit side
-  ctx.fillStyle = c(ROCK_LIT); ctx.beginPath(); ctx.moveTo(-400, 0);
-  ctx.bezierCurveTo(-400, -250, -290, -500, -90, -590); ctx.bezierCurveTo(-170, -460, -230, -260, -200, 0); ctx.closePath(); ctx.fill();
-  // boulder shoulder
-  ctx.fillStyle = c('#5E524A'); ctx.beginPath(); ctx.ellipse(250, -150, 200, 150, -0.2, Math.PI, TAU); ctx.fill();
+  ctx.fillStyle = c(ROCK_LIT); smooth([[-415, 0], [-395, -150], [-330, -300], [-280, -415], [-195, -510], [-110, -590], [-150, -450], [-210, -300], [-230, -150], [-215, 0]]); ctx.fill();
+  // boulder shoulder + lower slabs
+  ctx.fillStyle = c('#5E524A'); smooth([[150, 0], [170, -200], [250, -330], [330, -300], [400, -220], [440, -100], [450, 0]]); ctx.fill();
+  ctx.fillStyle = c('#7C7066'); smooth([[-60, -560], [20, -610], [80, -585], [40, -540]]); ctx.fill();
   // cracks
   ctx.strokeStyle = c(ROCK_CR); ctx.lineWidth = 7; ctx.lineCap = 'round';
   for (const pts of [[[-60, -560], [-30, -420], [-70, -300]], [[120, -520], [90, -380], [140, -250], [110, -150]], [[-250, -300], [-200, -200]], [[300, -330], [260, -230]], [[10, -260], [40, -120]]]) {
@@ -270,6 +270,10 @@ export function buildC(add, cue) {
     rockFort(560, 1200, 1.12, { shade: 0.15 });
     // gate in the foot wall
     const gx = 560, gy = 1200, gw = 100, gh = 150;
+    // plain gatehouse block in the wall (cream-ochre, crenellated) so the gate sits in masonry, not in the rock
+    ctx.fillStyle = WALL; ctx.fillRect(gx - gw - 90, gy - gh - gw - 70, (gw + 90) * 2, gh + gw + 74);
+    for (let i = gx - gw - 90; i < gx + gw + 90; i += 44) ctx.fillRect(i, gy - gh - gw - 98, 26, 30);
+    ctx.fillStyle = WALL_DK; ctx.fillRect(gx - gw - 90, gy - gh - gw - 70, (gw + 90) * 2, 10); ctx.fillRect(gx - gw - 90, gy - 30, (gw + 90) * 2, 8);
     ctx.fillStyle = '#E2CD98'; ctx.beginPath(); ctx.moveTo(gx - gw - 26, gy + 4); ctx.lineTo(gx - gw - 26, gy - gh); ctx.arc(gx, gy - gh, gw + 26, Math.PI, 0); ctx.lineTo(gx + gw + 26, gy + 4); ctx.closePath(); ctx.fill();
     ctx.save(); ctx.beginPath(); ctx.moveTo(gx - gw, gy); ctx.lineTo(gx - gw, gy - gh); ctx.arc(gx, gy - gh, gw, Math.PI, 0); ctx.lineTo(gx + gw, gy); ctx.closePath(); ctx.clip();
     ctx.fillStyle = '#F6C06A'; ctx.fillRect(gx - gw, gy - gh - gw, gw * 2, gh + gw);

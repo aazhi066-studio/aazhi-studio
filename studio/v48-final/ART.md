@@ -1,0 +1,40 @@
+# v48 AAZHI 38 #16 TIRUCHIRAPPALLI: the end of Chanda Sahib, June 1752. In 1751 Chanda Sahib (with French support) fought to be Nawab of the Carnatic; his rival Muhammad Ali held Trichinopoly fort (the great Rock Fort), backed by the British. The siege turned (Lawrence and Clive's relief, 1752); Chanda Sahib's army was trapped on Srirangam island between the Kaveri and the Kollidam. In June 1752 he surrendered to the Thanjavur general (Manaji / Manoji); accounts say he was promised safe passage. Soon after he was seized and beheaded; who gave the order is disputed (a 1752 London Gazette report says the allies could not agree who should keep him; others blame Manaji or Muhammad Ali's wishes). His head was sent to Muhammad Ali. Hedges: 'accounts say', 'disputed'. NEVER show the killing, a blade on a person, blood, a body or a head. Never a face.
+PACING (STORY AND PACE RULES, same as v45-v47): SHORTER, SLOWER, CLEARER. Total 46.243 s. Fast cuts (~0.7-1.0 s) ONLY in line 0 (first ~2.9 s). After that every shot holds 2.5-4 s (never under 2.2 s unless a line is short), ONE clear idea, slow gentle camera moves (zoom 0.03-0.04), max 1-2 tags per shot, tags stay on screen long. Silent beat: 1.0 s after line 7 ('his head was cut off', 30.34-31.34 s): music near-silent; the tent lamp goes out, an empty green sash lies on the sand. Series identity small: line 1 only (mini map + zoom).
+ART DIRECTION = SERIES LOOK "Gouache Travel Poster" (same kit as #1-#15; rule C keeps the look constant). Kit: src/poster.js (import * as P from './poster.js'; const { G } = P; READ ITS HEADER FULLY FIRST, lines 1-45). Do NOT edit poster.js, main.js, tn_map.js or core/ (shared); write any new shape locally in your own shots file. poster.js comments name Dutch/Travancore colours from #1: IGNORE that colour code and use the one below. poster.js fort() has a flag pole: do NOT use P.fort with a flag (draw your own fort walls, or check its options). Look at ../v47-final/src/shots_a.js (and _b, _c) for how the previous episode used the kit + map (do not copy its compositions; also read ../autopilot/compositions.md and never reuse a listed composition).
+Series map: import { TNS } from './tnstate.js'; import { drawMini, drawZoom, drawContinuity, drawTNMap, zoomView, fitView, labelXY } from './tn_map.js'; import { ctx } from './core/lib.js';
+  drawMini(ctx, TNS.TN, { ep: 16, lt, d })   drawZoom(ctx, TNS.TN, { ep: 16, lt, d })   drawContinuity(ctx, TNS.TN, { ep: 16, lt, d })
+  (TNS.TN is loaded before any draw. These draw their own dark background, except drawMini which is a card over your scene. Read the tn_map.js header for drawTNMap options.)
+COLOUR CODE: THE ROCK FORT = Trichinopoly: one huge rounded dark granite rock hill (grey-brown '#6B5E55', lit side '#8E8174', cracks '#4A403A') rising out of a flat town, plain crenellated cream-ochre walls '#D8C08A' round its foot, a small plain pavilion on top (NO deity, NO flag, NO symbol). SRIRANGAM ISLAND = a long flat green island '#5E8F4A' with palms, between TWO teal rivers '#3E9AA0' (Kaveri and Kollidam), far tall stepped gopuram silhouettes in pale stone '#C9B48A' (plain stepped towers only, no sculpture detail, no deity). CHANDA SAHIB = ONE faceless figure in an emerald-green robe '#2F6B4F' with a white turban and a long GREEN SASH '#3E8A5E' with gold edge '#D9A94A', seen from behind or as profile silhouette, never a face. THE RIVAL (Muhammad Ali) = ONE far faceless figure in white '#EDE6D6' with a deep red sash '#8C2F39', only seen far away on the Rock Fort walls. THE BRITISH = tiny faceless red-coat '#B23A2E' rows and cannon smoke puffs from walls (never aimed at a person). THE THANJAVUR GENERAL = faceless figure in saffron '#E08A2E' and maroon, at a big striped saffron-and-maroon TENT. Night sky deep indigo '#1E2440' with a hot ember-red '#C2412D' horizon; 1751 scenes warm saffron/ochre; the siege smoky dusk; the tent night; ending dusk on the Rock Fort.
+VISUAL DEVICE (episode motif) = THE TENT FLAP + THE GREEN SASH. Hook s1 at 0.0 (already moving): night, a striped saffron-and-maroon tent in a hard wind, its flap whipping and slamming shut, the oil lamp inside swinging so its glow jerks across the cloth, sparks fly, crimson-orange burst + flash + shake at 0.05 (cue slam + rumble at 0.0); NO person visible. Quick cuts in line 0: green sash streaming in the wind (0.7 s), a dashed gold 'promise' path across dark water to the glowing tent (0.8 s). It returns: line 4 at Wd('trapped',4) the two teal rivers visibly squeeze toward the island (bands tighten); line 6 at Wd('safe',6) a dashed gold path lights from the island to the tent; line 7 at Wd('seized',7) the flap drops shut, at Wd('head',7) the tent lamp goes out (shadow only, no figure action shown), through the 1.0 s silence only wind + the empty green sash settling on the sand; line 9 a covered cloth bundle carried by a far faceless rider across the river toward the Rock Fort at dawn (never show what is inside); line 10 at Wd('never',10) the Rock Fort gate closes at dusk, the green sash flutters outside the wall; final loop shot from Wd('tell',12)-0.6: the SAME night tent as A s1, the flap starts to whip and slams at the very end -> rewatch loop.
+SOUND CUES: cue(t,'slam'|'whoosh'|'rumble'|'hit'|'creak'|...) as in v47 files (check which types v47 used; mix.py knows those).
+Line times (s) (data/lines.json):
+0 0.150-2.642 | 1 3.242-6.461 | 2 6.961-11.160 | 3 11.560-15.108 | 4 15.608-19.482 | 5 19.982-23.974 | 6 24.374-26.718 | 7 27.318-30.335 | 8 31.335-33.329 | 9 33.929-35.680 | 10 36.580-39.697 | 11 40.497-41.671 | 12 43.071-45.343 | end 46.243
+ 0 "Who killed the man who surrendered on a promise?"
+ 1 "Aazhi thirty eight. Stop sixteen: Tiruchirappalli."
+ 2 "In 1751, Chanda Sahib wanted the whole Carnatic."
+ 3 "His rival held Trichinopoly fort, backed by the British."
+ 4 "The siege turned. His army was trapped on Srirangam island."
+ 5 "In 1752, he surrendered to the Thanjavur general."
+ 6 "Accounts say he was promised safe passage."
+ 7 "Soon after, he was seized. His head was cut off."
+ 8 "Who gave the order is still disputed."
+ 9 "His head was sent to his rival."
+ 10 "He came to take one fort. He never got inside."
+ 11 "Next stop: Karur."
+ 12 "Who do you think gave the order? Tell me."
+Word starts:
+0 Who@0.150 killed@0.362 the@0.627 man@0.733 who@0.945 surrendered@1.157 on@1.635 a@1.794 promise@1.953
+1 Aazhi@3.242 thirty@3.472 eight@3.817 Stop@4.334 sixteen@4.679 Tiruchirappalli@5.196
+2 In@6.961 1751@7.141 Chanda@8.641 Sahib@9.061 wanted@9.420 the@9.840 whole@9.960 Carnatic@10.260
+3 His@11.560 rival@11.793 held@12.200 Trichinopoly@12.491 fort@13.247 backed@13.770 by@14.061 the@14.294 British@14.410
+4 The@15.608 siege@15.731 turned@16.100 His@16.776 army@17.022 was@17.391 trapped@17.576 on@17.945 Srirangam@18.129 island@18.744
+5 In@19.982 1752@20.156 he@21.602 surrendered@21.776 to@22.296 the@22.470 Thanjavur@22.585 general@23.164
+6 Accounts@24.374 say@24.800 he@25.013 was@25.173 promised@25.333 safe@25.812 passage@26.079
+7 Soon@27.318 after@27.603 he@28.058 was@28.229 seized@28.400 His@29.026 head@29.253 was@29.481 cut@29.652 off@29.880
+8 Who@31.335 gave@31.534 the@31.784 order@31.883 is@32.182 still@32.282 disputed@32.531
+9 His@33.929 head@34.129 was@34.329 sent@34.479 to@34.729 his@34.880 rival@35.080
+10 He@36.580 came@36.747 to@37.025 take@37.192 one@37.471 fort@37.693 He@38.305 never@38.472 got@38.751 inside@39.029
+11 Next@40.497 stop@40.803 Karur@41.110
+12 Who@43.071 do@43.264 you@43.458 think@43.603 gave@43.844 the@44.086 order@44.183 Tell@44.715 me@44.908
+Word starts: use Wd(word, line) from ./core/timing.js (prefix match, case-insensitive; years are words like "1751"); L(i) = line start. Never hard-code absolute seconds except small offsets.
+WORKERS: A = lines 0-3 (0.00 to L(4)=15.608); B = lines 4-7 (L(4) to L(8)=31.335, includes the 1.0 s silence after line 7); C = lines 8-12 (L(8) to end 46.243, incl. drawContinuity ~3.5 s from about Le(10)+0.2 to L(12)-0.1 with nocap:true over line 11 'Next stop: Karur', then the last-question shot and the loop shot).

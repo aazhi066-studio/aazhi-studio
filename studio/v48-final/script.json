@@ -1,0 +1,77 @@
+{
+ "title": "He Surrendered on a Promise. Who Took His Head? | Tiruchirappalli | AAZHI 38 #16 #shorts",
+ "voice": "af_heart",
+ "speed": 0.85,
+ "lead": 0.15,
+ "outro": 0.6,
+ "music": "gen:ember",
+ "music_seed": 52739,
+ "lines": [
+  {
+   "text": "Who killed the man who surrendered on a promise?",
+   "caps": "who *killed | the man who | *surrendered | on a *promise?",
+   "gap": 0.6
+  },
+  {
+   "text": "Aazhi thirty eight. Stop sixteen: Tiruchirappalli.",
+   "caps": "*AAZHI 38 | stop *16 | *Tiruchirappalli",
+   "gap": 0.5
+  },
+  {
+   "text": "In 1751, Chanda Sahib wanted the whole Carnatic.",
+   "caps": "in *1751 | *Chanda Sahib | wanted the whole | *Carnatic",
+   "gap": 0.4
+  },
+  {
+   "text": "His rival held Trichinopoly fort, backed by the British.",
+   "caps": "his *rival held | *Trichinopoly fort | backed by | the *British",
+   "gap": 0.5
+  },
+  {
+   "text": "The siege turned. His army was trapped on Srirangam island.",
+   "caps": "the siege *turned | his army | was *trapped | on *Srirangam island",
+   "gap": 0.5
+  },
+  {
+   "text": "In 1752, he surrendered to the Thanjavur general.",
+   "caps": "in *1752 | he *surrendered | to the *Thanjavur | general",
+   "gap": 0.4
+  },
+  {
+   "text": "Accounts say he was promised safe passage.",
+   "caps": "accounts say | he was *promised | *safe passage",
+   "gap": 0.6
+  },
+  {
+   "text": "Soon after, he was seized. His head was cut off.",
+   "caps": "soon after | he was *seized | his *head | was cut *off",
+   "gap": 1.0
+  },
+  {
+   "text": "Who gave the order is still disputed.",
+   "caps": "who gave | the *order | is still *disputed",
+   "gap": 0.6
+  },
+  {
+   "text": "His head was sent to his rival.",
+   "caps": "his head | was *sent | to his *rival",
+   "gap": 0.9
+  },
+  {
+   "text": "He came to take one fort. He never got inside.",
+   "caps": "he came to take | *one fort | he *never | got *inside",
+   "gap": 0.8
+  },
+  {
+   "text": "Next stop: Karur.",
+   "caps": "next stop | *Karur",
+   "gap": 1.4
+  },
+  {
+   "text": "Who do you think gave the order? Tell me.",
+   "caps": "who do you think | gave the *order? | *tell me",
+   "gap": 0.3
+  }
+ ],
+ "music_db": -26
+}

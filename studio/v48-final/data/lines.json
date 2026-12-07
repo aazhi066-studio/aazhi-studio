@@ -1,0 +1,96 @@
+{
+ "duration": 46.243,
+ "lines": [
+  {
+   "text": "Who killed the man who surrendered on a promise?",
+   "caps": "who *killed | the man who | *surrendered | on a *promise?",
+   "start": 0.15,
+   "end": 2.642,
+   "i": 0
+  },
+  {
+   "text": "Aazhi thirty eight. Stop sixteen: Tiruchirappalli.",
+   "caps": "*AAZHI 38 | stop *16 | *Tiruchirappalli",
+   "start": 3.242,
+   "end": 6.461,
+   "i": 1
+  },
+  {
+   "text": "In 1751, Chanda Sahib wanted the whole Carnatic.",
+   "caps": "in *1751 | *Chanda Sahib | wanted the whole | *Carnatic",
+   "start": 6.961,
+   "end": 11.16,
+   "i": 2
+  },
+  {
+   "text": "His rival held Trichinopoly fort, backed by the British.",
+   "caps": "his *rival held | *Trichinopoly fort | backed by | the *British",
+   "start": 11.56,
+   "end": 15.108,
+   "i": 3
+  },
+  {
+   "text": "The siege turned. His army was trapped on Srirangam island.",
+   "caps": "the siege *turned | his army | was *trapped | on *Srirangam island",
+   "start": 15.608,
+   "end": 19.482,
+   "i": 4
+  },
+  {
+   "text": "In 1752, he surrendered to the Thanjavur general.",
+   "caps": "in *1752 | he *surrendered | to the *Thanjavur | general",
+   "start": 19.982,
+   "end": 23.974,
+   "i": 5
+  },
+  {
+   "text": "Accounts say he was promised safe passage.",
+   "caps": "accounts say | he was *promised | *safe passage",
+   "start": 24.374,
+   "end": 26.718,
+   "i": 6
+  },
+  {
+   "text": "Soon after, he was seized. His head was cut off.",
+   "caps": "soon after | he was *seized | his *head | was cut *off",
+   "start": 27.318,
+   "end": 30.335,
+   "i": 7
+  },
+  {
+   "text": "Who gave the order is still disputed.",
+   "caps": "who gave | the *order | is still *disputed",
+   "start": 31.335,
+   "end": 33.329,
+   "i": 8
+  },
+  {
+   "text": "His head was sent to his rival.",
+   "caps": "his head | was *sent | to his *rival",
+   "start": 33.929,
+   "end": 35.68,
+   "i": 9
+  },
+  {
+   "text": "He came to take one fort. He never got inside.",
+   "caps": "he came to take | *one fort | he *never | got *inside",
+   "start": 36.58,
+   "end": 39.697,
+   "i": 10
+  },
+  {
+   "text": "Next stop: Karur.",
+   "caps": "next stop | *Karur",
+   "start": 40.497,
+   "end": 41.671,
+   "i": 11
+  },
+  {
+   "text": "Who do you think gave the order? Tell me.",
+   "caps": "who do you think | gave the *order? | *tell me",
+   "start": 43.071,
+   "end": 45.343,
+   "i": 12
+  }
+ ]
+}

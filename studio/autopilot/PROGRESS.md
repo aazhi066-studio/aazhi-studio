@@ -1,3 +1,4 @@
+heartbeat: 2026-12-07T19:20Z (run 19:08 UTC 7 Dec: v47 CHECK OK, mix done, contact sheet OK, rendering; lock TAKEN)
 heartbeat: 2026-12-07T19:20Z (run 19:08 UTC 7 Dec: v47 shots merged, mix + sheet; lock TAKEN)
 heartbeat: 2026-12-07T19:19Z (run 19:08 UTC 7 Dec: v47 worker B done, A/C running; lock TAKEN)
 heartbeat: 2026-12-07T19:15Z (run 19:08 UTC 7 Dec: v47 shot workers running; lock TAKEN; note: the 19:32Z/19:42Z heartbeat lines above were mis-stamped (written ~19:12-19:14 UTC))

@@ -1,3 +1,4 @@
+YT UPLOADED v39 AAZHI 38 #7 Sivaganga (Keezhadi) unlisted qYwP013KhtM 19:09:44 UTC 7 Dec (Video 25). Upload IST 8 Dec 1/1. Next: sheet row 26 + WhatsApp.
 heartbeat: 2026-12-07T19:10Z (run 19:08 UTC 7 Dec started: upload v39 + v47 AAZHI 38 #15 Mayiladuthurai; lock TAKEN)
 heartbeat: 2026-12-07T18:08Z (run 18:06 UTC 7 Dec finished: idle; lock free)
 Run 18:06 UTC 7 Dec (23:36 IST 7 Dec): idle by plan (IST 7 Dec upload 1/1 (v38), production 2/2 (v45, v46), publish 1/1 (Video 20 Tirunelveli), daily study done). Zapier calls: 0. Queues unchanged. Next: upload v39 + start v47 = AAZHI 38 #15 MAYILADUTHURAI at first run >= 18:30 UTC 7 Dec (00:00 IST 8 Dec); publish at first run >= 07:00 UTC 8 Dec (12:30 IST test). Memory /areas/aazhi-channel.md still not reachable.

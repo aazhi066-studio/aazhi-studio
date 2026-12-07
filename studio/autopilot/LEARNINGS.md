@@ -282,3 +282,16 @@
   - Beats: hook 0-3.5 s; micro-context 4.1-7.3 (stop 14, map); conflict 7.8-16.9 (a foreign king wants a shrine; it is Chola land; Rajaraja grants a village); planted clue 17.3-19.4 (the gift cut into copper plates); tower + hedge 20.0-24.3; turn 24.8-30.9 (1867 request, 'The government said yes'; 1.0 s silence + music drop while the tower falls); payoff 31.9-37.1 (the plates went to Leiden and came home in 2026); aftershock 38.0-41.3 ('The tower was built to last. The receipt outlived it.'); continuity map + next stop 41.6-43.8; last-line question 45.2-47.7; tower-collapse loop.
   - Checklist (18): yes to 1-8, 10-18; 9 (distinct character voices) n/a (single narrator). Named person who wants something: the Srivijaya king (name too long for the ear, given in desc); weaker 'person' than v45; logged as a possible factor.
   - Topic type: HIDDEN COST / LOST MONUMENT. Length 48.6 s, 106 words (1 over the 105 guide, under 55 s cap), Kokoro speed 0.85. Music gen:dust 60287 at -26 dB, near-silence 30.9-31.85 s; music_sim PASS vs all 8 older dust tracks.
+
+## Daily study 2026-12-07 (run 15:06 UTC = 20:36 IST; Windsor YouTube 1 data call, last_30dT, 25 rows; comment read 1 call FAILED)
+- Lifetime views (video_view_count) / 30-day avg % viewed (avg s) / shares:
+  - Series: #1 Kanyakumari 53 / 42.0% (27 s) / 0; #2 Tirunelveli (public 7 Dec ~12:40 IST, ~8 h) 11 views, retention not in yet; #3-#6 unlisted 0.
+  - Retention-rule era: Mangammal 104 / 71.6% (63 s); Kalabhras 94 / 90.2% (loops); Aditya Karikalan 73 / 49.8%; Maruthu 53 / 59.7% (was 38 on 6 Dec); Kuyili 38 / 90.7%; Nandi 36 / 59.1%; Muziris 36 / 41.9% (2 shares); Vatapi 97 / 50.4%.
+  - Older: Video 1 Rajaraja 939 / 35.0% (+11 subs, 5 shares); Lake Nyos 431 / 45.9% (4 shares); Kallanai 200 / 54.0% (3 shares); Buckingham 196; Srivijaya 157 / 38.9%; Korkai 149 / 57.6%; Video 2 Gangaikonda 97 / 67.3%; Serfoji II (public 6 Dec ~21:38 IST, ~23 h) 23 views, 99.5% on few rows.
+- Total ~2,790 lifetime views (+~75 since 6 Dec study). Comments: still 0 on every retention-era and series video (only Video 1 (5), Lake Nyos (3), Video 2 (2), Srivijaya (1)). Shares stay tiny (0-5 per video).
+- By hook style (avg % viewed): QUESTION hooks Kalabhras 90%, Maruthu 60%, Aditya 50%; person/locked-door claims Mangammal 72%, Kuyili 91%; place overviews Muziris 42%, Kanyakumari 42%. Same signal as before: one named person + contested mystery holds viewers; place-first stories do not.
+- Publish-time test (growth loop change 1, 12:36 IST): Tirunelveli 11 views in ~8 h; Serfoji II (21:38 IST slot) 23 in ~23 h. Day 0 only; judge on 13 Dec as planned. Nothing changed.
+- Growth loop change 2 (length+pace+story, from v45): v45/v46 not uploaded yet; no data.
+- COMMENT REPLIES (growth rule 5): Windsor refused the comment read: 'This YouTube connection has read-only access, so it cannot read comments or change comments, videos or playlists. Reconnect the channel at https://onboard.windsor.ai/app/youtube and keep every permission on Google's consent screen.' No replies possible until the user reconnects. User told by push notification (no Zapier spent).
+- Instagram: not pulled (Windsor still had no IG account selected at last check; not retried to save calls).
+- Verdict: 2 public series episodes = too little series data; nothing changed (publish-time test running, change 2 just started).

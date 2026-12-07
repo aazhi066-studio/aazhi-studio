@@ -1,4 +1,4 @@
-// AAZHI 38 #13 · TIRUVARUR · THE BELL OF JUSTICE ("Gouache Travel Poster", series look)
+// AAZHI 38 #15 · MAYILADUTHURAI · THE TWO LAMPS ("Gouache Travel Poster", series look)
 import { buildA } from './shots_a.js';
 import { buildB } from './shots_b.js';
 import { buildC } from './shots_c.js';

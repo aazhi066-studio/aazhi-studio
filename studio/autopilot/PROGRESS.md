@@ -1,3 +1,4 @@
+heartbeat: 2026-12-07T19:32Z (run 19:08 UTC 7 Dec: v47 Mayiladuthurai script+voice (47.8 s, 107 words), ART.md; shot workers starting; lock TAKEN)
 Sheet row 26 (Video 25, Pending, IG Yes) + WhatsApp uploaded sent for v39 qYwP013KhtM ~19:14 UTC 7 Dec. Next: pre-v47 Windsor check + v47 AAZHI 38 #15 Mayiladuthurai.
 heartbeat: 2026-12-07T19:14Z (run 19:08 UTC 7 Dec: v39 upload+sheet+WhatsApp done; v47 starting; lock TAKEN)
 YT UPLOADED v39 AAZHI 38 #7 Sivaganga (Keezhadi) unlisted qYwP013KhtM 19:09:44 UTC 7 Dec (Video 25). Upload IST 8 Dec 1/1. Next: sheet row 26 + WhatsApp.

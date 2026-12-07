@@ -1,0 +1,96 @@
+{
+ "duration": 47.845,
+ "lines": [
+  {
+   "text": "What happened to the first Tamils taken to Denmark?",
+   "caps": "what *happened | to the first *Tamils | taken to *Denmark?",
+   "start": 0.15,
+   "end": 3.068,
+   "i": 0
+  },
+  {
+   "text": "Aazhi thirty eight. Stop fifteen: Mayiladuthurai.",
+   "caps": "*AAZHI 38 | stop *15 | *Mayiladuthurai",
+   "start": 3.668,
+   "end": 6.86,
+   "i": 1
+  },
+  {
+   "text": "In 1620, a young Danish admiral wanted Ceylon.",
+   "caps": "in *1620 | a young *Danish admiral | wanted *Ceylon",
+   "start": 7.36,
+   "end": 11.453,
+   "i": 2
+  },
+  {
+   "text": "That failed. A Tamil king let him build a fort here instead.",
+   "caps": "that *failed | a *Tamil king | let him build | a *fort here instead",
+   "start": 11.853,
+   "end": 15.561,
+   "i": 3
+  },
+  {
+   "text": "When his ship sailed home, it carried two Tamils.",
+   "caps": "when his ship | sailed *home | it carried | *two Tamils",
+   "start": 16.061,
+   "end": 19.083,
+   "i": 4
+  },
+  {
+   "text": "The records call them Cathi and Mari.",
+   "caps": "the records | call them | *Cathi and *Mari",
+   "start": 19.583,
+   "end": 21.664,
+   "i": 5
+  },
+  {
+   "text": "In Copenhagen, a schoolteacher was told to make them Christian.",
+   "caps": "in *Copenhagen | a *schoolteacher | was told to | make them *Christian",
+   "start": 22.264,
+   "end": 26.245,
+   "i": 6
+  },
+  {
+   "text": "By 1628, the church gave up on them.",
+   "caps": "by *1628 | the church | *gave up on them",
+   "start": 26.745,
+   "end": 29.696,
+   "i": 7
+  },
+  {
+   "text": "After that, the record goes silent.",
+   "caps": "after that | the record | goes *silent",
+   "start": 30.696,
+   "end": 32.732,
+   "i": 8
+  },
+  {
+   "text": "Historians trace a trade in Tamil servants to them.",
+   "caps": "historians *trace | a trade in | *Tamil servants | to *them",
+   "start": 33.332,
+   "end": 36.602,
+   "i": 9
+  },
+  {
+   "text": "The fort still stands. Their names are all that is left.",
+   "caps": "the fort | still *stands | their *names | are all that is *left",
+   "start": 37.502,
+   "end": 40.887,
+   "i": 10
+  },
+  {
+   "text": "Next stop: Tiruchirappalli.",
+   "caps": "next stop | *Tiruchirappalli",
+   "start": 41.687,
+   "end": 43.495,
+   "i": 11
+  },
+  {
+   "text": "Where do you think they ended up? Tell me.",
+   "caps": "where do you think | they *ended up? | *tell me",
+   "start": 44.895,
+   "end": 46.945,
+   "i": 12
+  }
+ ]
+}

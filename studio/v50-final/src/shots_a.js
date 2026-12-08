@@ -459,7 +459,7 @@ export function buildA(add, cue) {
   add({ id: 'a6-ori', at: a6, cam: [700, 980], zoom: 0.035, note: 'misty dawn over layered blue-green Kolli ridges, low pale sun, rays, birds; a tall faceless dark silhouette (Ori) with a long bow and leaf-green wrap stands on a rock outcrop looking over the valley; ABOUT 2,000 YEARS AGO then VALVIL ORI + KOLLI HILLS', draw: (lt) => {
     oriScene(lt);
     const tv = t.valvil - a6;
-    ctx.save(); ctx.globalAlpha = 1 - clamp((lt - tv + 0.1) / 0.3);
+    ctx.save(); ctx.globalAlpha = 1 - clamp((lt - tv + 0.4) / 0.3);
     P.tag('ABOUT 2,000 YEARS AGO', 540, 300, lt, t.two - a6, { size: 52, bg: '#7A5230', rot: -0.03 });
     ctx.restore();
     P.tag('VALVIL ORI', 540, 290, lt, tv + 0.05, { size: 104, bg: ORI, rot: -0.04 });

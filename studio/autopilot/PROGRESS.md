@@ -1,3 +1,4 @@
+heartbeat: 2026-12-08T22:16Z (run 22:06 UTC 8 Dec: v50 shots merged, CHECK OK, sheet reviewed, mix done; rendering; lock TAKEN)
 heartbeat: 2026-12-08T22:13Z (run 22:06 UTC 8 Dec: v50 workers B+C done, A drawing; lock TAKEN)
 heartbeat: 2026-12-08T22:08Z (run 22:06 UTC 8 Dec: v50 voice regenerated (timings identical), 3 workers drawing shots; lock TAKEN)
 heartbeat: 2026-12-08T22:06Z (run 22:06 UTC 8 Dec: took over STALE lock (20:06 run stopped after 20:27Z, v50 shots unwritten); resuming v50 Namakkal; lock TAKEN)

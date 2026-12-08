@@ -1,3 +1,4 @@
+heartbeat: 2026-12-08T22:08Z (run 22:06 UTC 8 Dec: v50 voice regenerated (timings identical), 3 workers drawing shots; lock TAKEN)
 heartbeat: 2026-12-08T22:06Z (run 22:06 UTC 8 Dec: took over STALE lock (20:06 run stopped after 20:27Z, v50 shots unwritten); resuming v50 Namakkal; lock TAKEN)
 heartbeat: 2026-12-08T20:27Z (run 20:06 UTC 8 Dec: v50 Namakkal voiced 47.5 s / 101 words, music PASS, 3 workers drawing shots; lock TAKEN)
 heartbeat: 2026-12-08T20:08Z (run 20:06 UTC 8 Dec started: v50 Namakkal; lock TAKEN)

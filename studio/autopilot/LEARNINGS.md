@@ -313,3 +313,15 @@
   - Beats: hook 0-2.6 s; micro-context 3.2-6.5 (stop 16, map); conflict 7.0-19.5 (Chanda Sahib WANTS the Carnatic; the rival's fort and the British stop him; trapped on the island); planted clue 20.0-26.7 (surrenders to the Thanjavur general, the promise); turn 27.3-30.3 (seized, beheaded; 1.0 s silence + music drop, tent lamp goes out); payoff 31.3-35.7 (order disputed; head sent to the rival); aftershock 36.6-39.7 ('He came to take one fort. He never got inside.'); continuity map + next stop Karur 40.5-41.7; last-line question 43.1-45.3; tent-flap loop.
   - Checklist (18): yes to 1-8, 10-18; 9 (distinct character voices) n/a (single narrator).
   - Topic type: KING STORY (betrayal / disputed death). Length 46.2 s, 103 words, Kokoro speed 0.85. Music gen:ember 52739 at -26 dB, near-silence 30.4-31.3 s; music_sim PASS vs all 8 older ember tracks. New IPA: Karur, Trichinopoly.
+
+## Daily study 2026-12-08 (run 15:08 UTC = 20:38 IST; Windsor YouTube 1 data call, last_30dT, 26 rows; comment read 1 call FAILED)
+- Lifetime views / avg % viewed (avg s) / likes / shares:
+  - Series: #1 Kanyakumari 55 / 42.0% (27 s) / 5 / 0; #2 Tirunelveli 39 (public 7 Dec ~12:40 IST, ~32 h) retention not in yet; #3 Tenkasi 42 (public 8 Dec ~12:55 IST, ~8 h) retention not in yet; #4-#7 unlisted 0.
+  - Retention-rule era: Mangammal 107 / 70.2%; Kalabhras 99 / 78.8%; Vatapi 98 / 50.4%; Aditya Karikalan 74 / 52.1%; Maruthu 56 / 46.1%; Kuyili 38 / 90.7%; Muziris 38 / 41.9% (2 shares); Nandi 37 / 59.1%.
+  - Older: Video 1 Rajaraja 939 / 34.9%; Lake Nyos 431 / 45.9%; Kallanai 200 / 54.0%; Buckingham 197; Srivijaya 159 / 38.3%; Korkai 152 / 57.6%; Video 2 Gangaikonda 97 / 65.8%; Serfoji II 29 / 99.5%.
+- Total ~2,890 lifetime views (+~100 since 7 Dec). Comments: still 0 on every retention-era and series video. Shares 0 on all series episodes.
+- Publish-time test (12:36 IST, growth loop change 1): day 1 Tenkasi 42 views in ~8 h vs day 0 Tirunelveli 11 in ~8 h (39 at ~32 h). Early and topic-dependent; judge on 13 Dec as planned. Nothing changed.
+- Growth loop change 2 (length+pace+story, from v45): v45-v48 not uploaded yet; no data.
+- COMMENT REPLIES: still BLOCKED (Windsor YouTube account 102205 read-only, same refusal as 7 Dec). User already notified 7 Dec; not re-notified (one message per problem).
+- Instagram: not pulled (saving calls; tests running).
+- Verdict: 3 public series episodes, retention data missing for #2/#3 = too little series data; nothing changed.

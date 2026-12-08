@@ -1,0 +1,24 @@
+One arrow, five animals. Then who killed the archer?
+
+AAZHI 38 | The Tamil Nadu Journey, stop 18 of 38: Namakkal district. About two thousand years ago (the date is uncertain), the chieftain Valvil Ori ruled the Kolli Hills. Sangam poets counted him among the "last seven great patrons" (kadai ezhu vallalgal), chiefs famous for their gifts to poets. A Purananuru poem by Vanparanar praises his bow: a single arrow, it says, pierced an elephant, a tiger, a deer, a boar and an iguana. The Chera kings also claimed the Kolli Hills. Tradition says Ori was defeated and killed by Kari (Malaiyaman Thirumudi Kari), himself another of the seven great patrons, who then gave the Kolli Hills to the Chera king. Today the Tamil Nadu government holds the Valvil Ori festival at Kolli Hills every August (Aadi). Next stop: Erode.
+
+SOURCES AND PROOF
+1. Valvil Ori (Wikipedia) https://en.wikipedia.org/wiki/Valvil_Ori
+   Supports: Ori as the archer-chieftain of the Kolli Hills, one of the seven great patrons; the single-arrow feat in Sangam poems; the tradition that Kari defeated and killed him and gave the Kolli Hills to the Cheras.
+2. Last seven great patrons (Wikipedia) https://en.wikipedia.org/wiki/Last_seven_great_patrons and Malaiyaman Thirumudi Kari (Wikipedia) https://en.wikipedia.org/wiki/Malaiyaman_Thirumudi_Kari
+   Supports: both Ori and Kari are listed among the seven great patrons of Sangam literature (Sirupanarruppadai).
+3. Purananuru (Sangam anthology; Tamil text at Project Madurai) https://projectmadurai.org/pm_etexts/utf8/pmuni0494_03.html ; English: G. L. Hart and H. Heifetz, The Four Hundred Songs of War and Wisdom (Columbia University Press, 1999)
+   Supports: the poem by Vanparanar on Ori's single arrow through an elephant, a tiger, a deer, a boar and an iguana.
+4. Namakkal district (Government of Tamil Nadu), events and festivals https://namakkal.nic.in/events-festivals/ and Utsav (Government of India) https://utsav.gov.in/view-event/valvil-ori-festival-1
+   Supports: the annual Valvil Ori festival at Kolli Hills on the 17th and 18th of Aadi (August).
+
+WHAT IS ILLUSTRATION
+Everything on screen is a gouache travel-poster illustration. Ori, Kari and the Chera kings are faceless silhouettes; no portraits are used or invented. The animals, lamps, palm leaf, hills and festival are simplified drawings, not exact places or objects. The seven lamps are a symbol for the seven great patrons. No quotes are invented and no poem text is shown. The Tamil Nadu district map is drawn from real boundary data (district boundaries: Survey of India derived, soi-geojson); it is not for legal or administrative use.
+
+WHAT IS UNCERTAIN
+- Ori's dates are not fixed; estimates range over the early centuries CE.
+- The single-arrow feat is poetic praise, not a record of a real shot.
+- Ori's death at Kari's hands and the handing of Kolli to the Cheras come from Sangam poems and later tradition, not from a dated inscription; details differ between accounts.
+- Poem numbers and readings differ between editions and translations.
+
+#shorts #aazhi38 #tamilnadu38 #namakkal #kollihills #valvilori #sangam #tamilhistory #aazhi

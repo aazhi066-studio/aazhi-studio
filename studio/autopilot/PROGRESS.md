@@ -1,3 +1,4 @@
+heartbeat: 2026-12-08T07:17Z (run 07:06 UTC 8 Dec: Video 21 YT public, FB video 2553427291813860 done; IG try 1 still processing, retrying in 200 s; lock TAKEN)
 heartbeat: 2026-12-08T07:14Z (run 07:06 UTC 8 Dec: publishing Video 21 Tenkasi; YT VqAVYZQVRnQ PUBLIC (PUT 200); FB/IG next; lock TAKEN)
 heartbeat: 2026-12-08T07:08Z (run 07:06 UTC 8 Dec started: daily publish (12:36 IST test); lock TAKEN)
 heartbeat: 2026-12-08T06:06Z (run 06:06 UTC 8 Dec idle; lock free)

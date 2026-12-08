@@ -14,6 +14,7 @@
 //            the string draws back and trembles, ending just before the release -> frame 0
 // Content rules: faceless silhouettes, no letters on leaves/stones, no deity/flags/religious symbols, no gore. Deterministic.
 import * as P from './poster.js';
+import { bowScene } from './shots_a.js';
 import { TNS } from './tnstate.js';
 import { drawContinuity } from './tn_map.js';
 import { ctx, W, H, clamp, lerp, eo, eio, rnd, TAU } from './core/lib.js';
@@ -336,9 +337,12 @@ export function buildC(add, cue) {
   cue(t13 + 0.05, 'whoosh', { gain: 0.15 });
 
   // 13b ── c7 LOOP: the a1 bowstring close-up, string drawn back, ending just before release -> frame 0
-  S('c7-loop', tLoop, { cam: [540, 900], zoom: 0.04, note: "LOOP: local copy of a1's extreme close-up: night-indigo sky, long dark bow limb, gold string with an arrow nocked; the string draws back and trembles with tension, ending just before the release (a1 opens on the release)" }, (lt, d) => {
+  S('c7-loop', tLoop, { cam: [620, 820], zoom: 0.04, note: "LOOP: local copy of a1's extreme close-up: night-indigo sky, long dark bow limb, gold string with an arrow nocked; the string draws back and trembles with tension, ending just before the release (a1 opens on the release)" }, (lt, d) => {
     const pull = eio(clamp(lt / (d - 0.25))), tension = clamp((lt - d + 0.9) / 0.9);
-    bowClose(lt, pull, tension);
+    const tr = Math.sin(lt * 70) * 3 * tension;
+    ctx.save(); ctx.translate(0, tr * 0.3);
+    bowScene(lt, { pull: 0.3 + 0.7 * pull, release: -1, moonY: 660 + 30 * (1 - lt / d) });
+    ctx.restore();
     P.vignette(0.5 + 0.15 * tension); P.grain(); P.border();
   });
   cue(tLoop + 0.05, 'slide', { gain: 0.2, dur: 1.6 });

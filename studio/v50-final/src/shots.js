@@ -1,4 +1,4 @@
-// AAZHI 38 #16 · KARUR · THE RIVER SIEVE + THE BOW COIN ("Gouache Travel Poster", series look)
+// AAZHI 38 #18 · NAMAKKAL · THE SINGLE ARROW + THE SEVEN LAMPS ("Gouache Travel Poster", series look)
 import { buildA } from './shots_a.js';
 import { buildB } from './shots_b.js';
 import { buildC } from './shots_c.js';

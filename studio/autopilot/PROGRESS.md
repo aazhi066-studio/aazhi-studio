@@ -1,3 +1,4 @@
+YT UPLOADED v40 AAZHI 38 #8 Madurai unlisted QS07Idhtw6Q 19:07:21 UTC 8 Dec (Video 26). Upload IST 9 Dec 1/1. Next: sheet row 27 + WhatsApp.
 heartbeat: 2026-12-08T19:08Z (run 19:06 UTC 8 Dec started: upload v40 + v49 Karur; lock TAKEN)
 heartbeat: 2026-12-08T18:08Z (run 18:06 UTC 8 Dec idle; lock free)
 Run 18:06 UTC 8 Dec (23:36 IST 8 Dec): idle by plan (IST 8 Dec upload 1/1 (v39), production 2/2 (v47, v48), publish 1/1 (Video 21 Tenkasi), study done). Zapier calls: 0. Queues unchanged. Next: upload v40 + start v49 = AAZHI 38 #17 KARUR at first run >= 18:30 UTC 8 Dec; next publish at first run >= 07:00 UTC 9 Dec. Memory /areas/aazhi-channel.md still not reachable.

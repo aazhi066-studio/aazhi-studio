@@ -1,3 +1,4 @@
+heartbeat: 2026-12-08T07:14Z (run 07:06 UTC 8 Dec: publishing Video 21 Tenkasi; YT VqAVYZQVRnQ PUBLIC (PUT 200); FB/IG next; lock TAKEN)
 heartbeat: 2026-12-08T07:08Z (run 07:06 UTC 8 Dec started: daily publish (12:36 IST test); lock TAKEN)
 heartbeat: 2026-12-08T06:06Z (run 06:06 UTC 8 Dec idle; lock free)
 Run 06:06 UTC 8 Dec (11:36 IST 8 Dec): idle by plan (IST 8 Dec upload 1/1 (v39), production 2/2 (v47, v48)). Zapier calls: 0. Queues unchanged. Next: PUBLISH at first run >= 07:00 UTC 8 Dec (12:30 IST test) with the one sheet read; daily study + comment replies at first run >= 14:30 UTC 8 Dec; next upload (v40) + start v49 = AAZHI 38 #17 KARUR at first run >= 18:30 UTC 8 Dec. Memory /areas/aazhi-channel.md still not reachable.

@@ -120,13 +120,13 @@ function emblem(g, o = {}) {
   const ends = [pts[0], pts[pts.length - 1]];
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   // string
-  if (sA > 0) { ctx.save(); ctx.globalAlpha *= sA; ctx.strokeStyle = col; ctx.lineWidth = 4; path([ends[0], [ends[0][0] + 4, 0], ends[1]]); ctx.stroke(); ctx.restore(); }
+  if (sA > 0) { ctx.save(); ctx.globalAlpha *= sA; ctx.strokeStyle = col; ctx.lineWidth = 5; path([ends[0], [ends[0][0] + 4, 0], ends[1]]); ctx.stroke(); ctx.restore(); }
   // arrow: from behind the string, pointing left through the bow
   if (aA > 0) {
-    ctx.save(); ctx.globalAlpha *= aA; ctx.strokeStyle = col; ctx.lineWidth = 6;
+    ctx.save(); ctx.globalAlpha *= aA; ctx.strokeStyle = col; ctx.lineWidth = 8;
     path([[30, 0], [-72, 0]]); ctx.stroke();
-    poly([[-88, 0], [-66, -12], [-66, 12]], col);
-    ctx.lineWidth = 4; path([[30, 0], [40, -10]]); ctx.stroke(); path([[30, 0], [40, 10]]); ctx.stroke();
+    poly([[-92, 0], [-64, -15], [-64, 15]], col);
+    ctx.lineWidth = 5; path([[30, 0], [40, -10]]); ctx.stroke(); path([[30, 0], [40, 10]]); ctx.stroke();
     ctx.restore();
   }
   // bow limb (raised: dark edge + light top)
@@ -147,7 +147,7 @@ function coin(g, lt) {
   ctx.globalAlpha = 0.25; disc(-30, -40, 60, '#D89A62'); // worn shine
   ctx.restore();
   ctx.strokeStyle = '#8A5228'; ctx.lineWidth = 5; ctx.strokeRect(-80, -80, 160, 160);
-  if (g > 0) glow(0, 0, 160, '255,205,110', 0.55 * g);
+  if (g > 0) glow(0, 0, 150, '255,205,110', 0.35 * g);
   emblem(g);
   // moving glint across the face
   const gx = ((lt * 90) % 400) - 200;
@@ -281,21 +281,21 @@ export function buildB(add, cue) {
     ctx.save(); ctx.strokeStyle = RIPPLE; ctx.lineCap = 'round';
     for (let i = 0; i < 46; i++) { const u = rnd(i + 50), y = HZ + 60 + u * u * 1000, x = rnd(i + 70) * 1400 - 160, w = 30 + u * 120; ctx.globalAlpha = 0.6; ctx.lineWidth = 2 + u * 5; ctx.beginPath(); ctx.moveTo(x - w, y); ctx.quadraticCurveTo(x, y - 8 - u * 10, x + w, y); ctx.stroke(); }
     ctx.restore();
-    // braided teal channels: wavy bands widening toward camera, splitting and rejoining
-    const chans = [[0, 1.0], [0.9, 0.7], [1.9, 0.85], [2.7, 0.6]];
-    for (const [ph, wk] of chans) {
-      const L2 = [], R2 = [];
-      for (let i = 0; i <= 40; i++) {
-        const u = i / 40, y = HZ + 40 + u * u * 1250, cx = 540 + Math.sin(u * 3.2 + ph) * (120 + u * 520) + (ph - 1.4) * u * 260;
-        const w = (6 + u * 90) * wk * (0.75 + 0.25 * Math.sin(u * 9 + ph * 2));
-        L2.push([cx - w, y]); R2.push([cx + w, y]);
-      }
-      poly(L2.concat(R2.reverse()), TEAL);
-      // sky glints flowing along the channel
+    // braided teal channels: near-parallel threads inside one wide corridor that drift, split and rejoin, widening toward camera
+    const Y = (u) => HZ + 44 + u * u * 1250, MID = (u) => 470 + Math.sin(u * 2.1 + 0.6) * 160 * u, SPR = (u) => 110 + u * 260;
+    const chX = (k, u) => MID(u) + ((k - 1.5) * 0.62 + Math.sin(u * 5.5 + k * 1.9) * 0.42) * SPR(u);
+    const chW = (k, u) => (3 + u * 46) * (0.7 + 0.3 * Math.sin(u * 7 + k * 2.3)) * (k === 1 ? 1.5 : 1);
+    // wet darker sand under the braid
+    { const A = [], B = []; for (let i = 0; i <= 40; i++) { const u = i / 40; A.push([MID(u) - SPR(u) * 1.25, Y(u)]); B.push([MID(u) + SPR(u) * 1.25, Y(u)]); }
+      ctx.save(); ctx.globalAlpha = 0.35; poly(A.concat(B.reverse()), RIPPLE); ctx.restore(); }
+    for (let k = 0; k < 4; k++) {
+      const A = [], B = [];
+      for (let i = 0; i <= 48; i++) { const u = i / 48 * 1.05, x = chX(k, u), w = chW(k, u); A.push([x - w, Y(u)]); B.push([x + w, Y(u)]); }
+      poly(A.concat(B.reverse()), TEAL);
       ctx.save(); ctx.strokeStyle = '#BFE3DE'; ctx.lineCap = 'round';
-      for (let j = 0; j < 6; j++) {
-        const u = ((j / 6 + lt * 0.05 + ph * 0.1) % 1), y = HZ + 40 + u * u * 1250, cx = 540 + Math.sin(u * 3.2 + ph) * (120 + u * 520) + (ph - 1.4) * u * 260;
-        ctx.globalAlpha = 0.65; ctx.lineWidth = 2 + u * 5; ctx.beginPath(); ctx.moveTo(cx - 20 * u - 6, y); ctx.lineTo(cx + 20 * u + 6, y); ctx.stroke();
+      for (let j = 0; j < 5; j++) {
+        const u = (j / 5 + lt * 0.05 + k * 0.13) % 1, x = chX(k, u), y = Y(u), w = chW(k, u);
+        ctx.globalAlpha = 0.7; ctx.lineWidth = 2 + u * 4; ctx.beginPath(); ctx.moveTo(x - w * 0.6, y); ctx.lineTo(x + w * 0.5, y + 1); ctx.stroke();
       }
       ctx.restore();
     }
@@ -332,8 +332,8 @@ export function buildB(add, cue) {
     for (let i = 0; i < 22; i++) { const f = (rnd(i) + lt * 0.05) % 1, x = lerp(940, 530, f) + (rnd(i + 30) - 0.5) * 300, y = lerp(-100, 1400, f); ctx.globalAlpha = 0.5 * Math.sin(f * Math.PI); disc(x, y, 3 + rnd(i + 7) * 3, '#FFF1C8'); }
     ctx.restore();
     // coin rises from the pan into the shaft
-    const lift = eio(seg(lt, 0.35, 2.0)), cx = lerp(560, 600, lift), cy = lerp(1400, 760, lift);
-    const sc = lerp(0.55, 1.25, lift) + 0.18 * eio(seg(lt, 2.0, d));
+    const lift = eio(seg(lt, 0.35, 2.0)), cx = lerp(560, 560, lift), cy = lerp(1400, 820, lift);
+    const sc = lerp(0.6, 1.6, lift) + 0.3 * eio(seg(lt, 2.0, d));
     const g = eo(seg(lt, tBow - b3, tBow - b3 + 0.45));
     // drips off the coin while rising
     for (let i = 0; i < 8; i++) {
@@ -362,7 +362,7 @@ export function buildB(add, cue) {
   cue(b4 + 0.3, 'swell', { gain: 0.16, dur: 2.0 });
   cue(tChera + 0.05, 'sparkle', { gain: 0.25 });
   add({ id: 'b4-bow-river-bend', at: b4, cam: [540, 1000], zoom: 0.03, note: 'the glowing gold bow emblem grows off the fading copper coin, the arrow + string fade, and the bow curve morphs into the teal bend of the Amaravathi on a warm ochre/rose Kongu plain with palmyras and granite hillocks, wrapping a far dashed glowing gold walled-city outline with low towers (CHERA SIGN), hold to L(8)', draw: (lt, d) => {
-    const mk = eio(seg(lt, 0.25, 1.35)), land = eio(seg(lt, 0.2, 1.1)), coinA = 1 - eo(seg(lt, 0.0, 0.45));
+    const mk = eio(seg(lt, 0.15, 1.05)), land = eio(seg(lt, 0.1, 0.75)), coinA = 1 - eo(seg(lt, 0.0, 0.45));
     // landscape (fades in under the morph)
     const HZ = 640;
     P.bg(lt, { bands: ['#F4DCA8', '#F0C98E', '#EAB57A', '#E2A06E'], sun: [820, 470, 90], sunCol: '#FBE7B0', horizon: HZ });
@@ -373,9 +373,12 @@ export function buildB(add, cue) {
     // the river path (bottom -> left bend -> back to the horizon)
     const RP = []; for (let i = 0; i <= 32; i++) RP.push(bez([430, 1780], [-40, 1320], [120, 820], [760, 690], i / 32));
     const BP = bowPts(32).map(([x, y]) => [560 + x * 4.6, 980 + y * 4.6]);
-    const pts = BP.map(([x, y], i) => [lerp(x, RP[i][0], mk), lerp(y, RP[i][1], mk)]);
+    const pts0 = BP.map(([x, y], i) => [lerp(x, RP[i][0], mk), lerp(y, RP[i][1], mk)]);
+    // extend both ends once it is a river: off the bottom of the frame, and on toward the horizon at the right
+    const pts = [[lerp(pts0[0][0], 540, mk), lerp(pts0[0][1], 2080, mk)], ...pts0];
+    for (let i = 1; i <= 8; i++) { const f = i / 8, e = bez([760, 690], [900, 670], [1060, 660], [1220, 658], f); pts.push([lerp(pts0[32][0], e[0], mk), lerp(pts0[32][1], e[1], mk)]); }
     // city outline inside the bend (far, dashed glowing gold) — drawn before the river so the banks overlap its foot
-    const cityK = eo(seg(lt, 0.9, 1.7));
+    const cityK = eo(seg(lt, 0.6, 1.4));
     const palms = [[90, 760, 0.3], [960, 820, 0.36], [1000, 1180, 0.6], [880, 1500, 0.8], [140, 1560, 0.75], [700, 760, 0.26]];
     // dark cover that the landscape fades in through
     ctx.save(); ctx.globalAlpha = 1 - land; ctx.fillStyle = '#1F3A3C'; ctx.fillRect(-300, -300, W + 600, H + 600); ctx.restore();
@@ -389,7 +392,7 @@ export function buildB(add, cue) {
       const [x0, y0] = pts[i], [x1, y1] = pts[i + 1], ym = (y0 + y1) / 2;
       ctx.save(); ctx.globalAlpha = mk; ctx.strokeStyle = SAND; ctx.lineWidth = wAt(ym, 220); ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); ctx.restore();
     }
-    glow(pts[16][0], pts[16][1], 300, '255,210,120', 0.5 * (1 - mk));
+    glow(pts0[16][0], pts0[16][1], 300, '255,210,120', 0.5 * (1 - mk));
     for (let i = 0; i < pts.length - 1; i++) {
       const [x0, y0] = pts[i], [x1, y1] = pts[i + 1], ym = (y0 + y1) / 2;
       ctx.strokeStyle = P.mix(GOLD, TEAL, mk); ctx.lineWidth = lerp(55, wAt(ym, 120), mk); ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
@@ -397,7 +400,7 @@ export function buildB(add, cue) {
     // braided glints on the water once it is a river
     if (mk > 0.6) {
       ctx.save(); ctx.globalAlpha = (mk - 0.6) * 2; ctx.strokeStyle = '#BFE3DE'; ctx.lineWidth = 4;
-      for (let j = 0; j < 9; j++) { const f = (j / 9 + lt * 0.08) % 1, i = Math.floor(f * 31), [x, y] = pts[i], w = 10 + (y - HZ) * 0.05; ctx.beginPath(); ctx.moveTo(x - w, y); ctx.lineTo(x + w, y + 2); ctx.stroke(); }
+      for (let j = 0; j < 9; j++) { const f = (j / 9 + lt * 0.08) % 1, i = Math.floor(f * (pts.length - 2)) + 1, [x, y] = pts[i], w = 10 + (y - HZ) * 0.05; ctx.beginPath(); ctx.moveTo(x - w, y); ctx.lineTo(x + w, y + 2); ctx.stroke(); }
       ctx.restore();
     }
     // the arrow + string fade off the emblem (drawn at emblem scale)
@@ -411,18 +414,18 @@ export function buildB(add, cue) {
     }
     // the far city (dashed glowing outline, low towers), inside the bend
     if (cityK > 0) {
-      const cx = 540, cy = 1000, s = 1;
+      const cx = 520, cy = 1090, s = 1.05;
       const wall = [[-230, 0], [-230, -70], [-180, -70], [-180, -120], [-130, -120], [-130, -70], [-40, -70], [-40, -150], [40, -150], [40, -70], [130, -70], [130, -120], [180, -120], [180, -70], [230, -70], [230, 0]];
       const ptsC = wall.map(([x, y]) => [cx + x * s, cy + y * s]);
       let len = 0; for (let i = 1; i < ptsC.length; i++) len += Math.hypot(ptsC[i][0] - ptsC[i - 1][0], ptsC[i][1] - ptsC[i - 1][1]);
       ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-      glow(cx, cy - 70, 300, '255,205,110', 0.35 * cityK);
-      ctx.globalAlpha = 0.35 * cityK; ctx.strokeStyle = '#FFD98A'; ctx.lineWidth = 22; path(ptsC); ctx.stroke();
-      ctx.globalAlpha = cityK; ctx.strokeStyle = GOLD; ctx.lineWidth = 9; ctx.setLineDash([26, 16]); ctx.lineDashOffset = -lt * 30;
-      ctx.beginPath(); ctx.moveTo(ptsC[0][0], ptsC[0][1]);
-      let acc = 0; const lim = len * cityK;
-      for (let i = 1; i < ptsC.length; i++) { const sl = Math.hypot(ptsC[i][0] - ptsC[i - 1][0], ptsC[i][1] - ptsC[i - 1][1]); if (acc + sl <= lim) ctx.lineTo(ptsC[i][0], ptsC[i][1]); else { const f = (lim - acc) / sl; ctx.lineTo(lerp(ptsC[i - 1][0], ptsC[i][0], f), lerp(ptsC[i - 1][1], ptsC[i][1], f)); break; } acc += sl; }
-      ctx.stroke(); ctx.setLineDash([]);
+      glow(cx, cy - 70, 320, '255,240,200', 0.45 * cityK);
+      const partial = () => { ctx.beginPath(); ctx.moveTo(ptsC[0][0], ptsC[0][1]); let acc = 0; const lim = len * cityK;
+        for (let i = 1; i < ptsC.length; i++) { const sl = Math.hypot(ptsC[i][0] - ptsC[i - 1][0], ptsC[i][1] - ptsC[i - 1][1]); if (acc + sl <= lim) ctx.lineTo(ptsC[i][0], ptsC[i][1]); else { const f = (lim - acc) / sl; ctx.lineTo(lerp(ptsC[i - 1][0], ptsC[i][0], f), lerp(ptsC[i - 1][1], ptsC[i][1], f)); break; } acc += sl; } };
+      ctx.globalAlpha = 0.45 * cityK; ctx.strokeStyle = '#FFF0C0'; ctx.lineWidth = 26; partial(); ctx.stroke();
+      ctx.setLineDash([26, 16]); ctx.lineDashOffset = -lt * 30;
+      ctx.globalAlpha = 0.6 * cityK; ctx.strokeStyle = '#5A3A14'; ctx.lineWidth = 16; partial(); ctx.stroke();
+      ctx.globalAlpha = cityK; ctx.strokeStyle = GOLD; ctx.lineWidth = 10; partial(); ctx.stroke(); ctx.setLineDash([]);
       // dashed base line
       ctx.globalAlpha = 0.6 * cityK; ctx.lineWidth = 5; ctx.setLineDash([14, 14]); path([[cx - 260, cy + 6], [cx + 260, cy + 6]]); ctx.stroke(); ctx.setLineDash([]);
       ctx.restore();

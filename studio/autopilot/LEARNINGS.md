@@ -341,3 +341,4 @@
 - Dramatic question: who killed the greatest archer of the Kolli Hills, and why does it sting? (turn: his killer was another of the seven great givers; clue planted in line 3).
 - Hook options: (1) "One arrow. Five animals. Then who killed the archer?" (2) "Who killed the archer of the Kolli Hills?" (3) "Why did one great giver kill another?" -> chose (1): concrete image + question, 9 words.
 - Hook style QUESTION (with shocking-image setup); topic type KING STORY (contested death, legend vs record); 101 words; 47.5 s; Kokoro 0.85; music gen:dust 51829 (music_sim PASS, mean cross <= 0.02).
+- FINISHED 22:xx UTC 8 Dec (run 22:06 UTC took over the stale lock): 47.5 s, 101 words, -14.0 LUFS / -3.0 dBTP, 21 shots (A 7, B 4, C 7), device THE SINGLE ARROW + THE SEVEN LAMPS; end loop reuses a1's bowScene so the last frame flows into frame 0. Compare 3-day views / avg % viewed with episodes 1-5 once public.

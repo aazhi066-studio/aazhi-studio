@@ -325,3 +325,12 @@
 - COMMENT REPLIES: still BLOCKED (Windsor YouTube account 102205 read-only, same refusal as 7 Dec). User already notified 7 Dec; not re-notified (one message per problem).
 - Instagram: not pulled (saving calls; tests running).
 - Verdict: 3 public series episodes, retention data missing for #2/#3 = too little series data; nothing changed.
+
+## v49 log 2026-12-08 (run 19:06 UTC = 00:36 IST 9 Dec)
+- Pre-v49 Windsor check (1 call, last_30dT, 27 rows): Tenkasi 51, Tirunelveli 42, Kanyakumari 56 / 42%; Mangammal 109, Kalabhras 99; series #4-#8 unlisted 0. Too little data; nothing changed (tests running).
+- v49 = AAZHI 38 #17 KARUR (5th episode under the STORY AND PACE RULES). Story: the lost Chera capital Vanji (Karur vs Kodungallur), R. Krishnamurthy's search for proof in metal; gold panners in the Amaravathi riverbed; 1987 bow-and-arrow Chera coins; silver coin with a Roman-style helmet; to many it proved Karur was Vanji, others still disagree.
+  - Dramatic question: where was the lost Chera capital, and can a river's coins prove it?
+  - Hook options: (1) 'Why do two towns claim one lost capital?' (2) 'Where was Vanji, the lost Chera capital?' (3) 'A river hid a lost capital's coins for centuries.' Chosen (1): one clear question, 8 words, needs no prior knowledge (hook style QUESTION; growth rule 3).
+  - Beats: hook 0-2.4 s; micro-context 3.0-5.7 (stop 17, map); setup 6.2-13.2 (Vanji in the poems; Karur vs Kerala); conflict 13.7-21.5 (Krishnamurthy WANTS proof in metal; no palace, only river sand; planted clue: gold panners); turn 22.0-32.9 (1987 bow-and-arrow coins = Chera sign; then the silver coin with a Roman-style helmet; 1.0 s silence + music drop); payoff 33.9-38.0 (to many it proved Karur was Vanji; others still disagree); aftershock 38.6-41.9 ('A lost capital, found grain by grain in a river.'); continuity map + next stop Namakkal; last line 'Karur or Kerala? Tell me.'
+  - Checklist (18): yes to 1-8, 10-18; 9 (distinct character voices) n/a (single narrator). Weakest point: less 'dark' than the betrayal episodes (contested-history mystery instead), noted as a topic-type variable (MYSTERY).
+  - Topic type: MYSTERY (contested lost capital). Length 48.5 s, 105 words, Kokoro speed 0.85. Music gen:frost 44617 at -26 dB, near-silence 32.95-33.85 s. New IPA: Vanji, Kerala, Krishnamurthy, Amaravathi, Namakkal.

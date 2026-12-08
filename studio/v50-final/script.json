@@ -1,0 +1,88 @@
+{
+ "title": "One Arrow, Five Animals. Who Killed the Archer? | Namakkal | AAZHI 38 #18 #shorts",
+ "voice": "af_heart",
+ "speed": 0.85,
+ "lead": 0.15,
+ "outro": 0.6,
+ "music": "gen:dust",
+ "music_seed": 51829,
+ "lines": [
+  {
+   "text": "One arrow. Five animals. Then who killed the archer?",
+   "caps": "*one arrow | *five animals | then who *killed | the *archer?",
+   "gap": 0.6
+  },
+  {
+   "text": "Aazhi thirty eight. Stop eighteen: Namakkal.",
+   "caps": "*AAZHI 38 | stop *18 | *Namakkal",
+   "gap": 0.5
+  },
+  {
+   "text": "About two thousand years ago, Valvil Ori ruled the Kolli Hills.",
+   "caps": "about *2,000 years ago | *Valvil Ori | ruled the *Kolli Hills",
+   "gap": 0.5
+  },
+  {
+   "text": "Poets counted him among seven great givers.",
+   "caps": "poets counted him | among *seven | great *givers",
+   "gap": 0.5
+  },
+  {
+   "text": "A poem says one arrow pierced elephant, tiger, deer, boar and iguana.",
+   "caps": "a *poem says | one arrow pierced | *elephant, tiger | deer, boar | and *iguana",
+   "gap": 0.6
+  },
+  {
+   "text": "But the Chera kings wanted Kolli.",
+   "caps": "but the *Chera kings | wanted *Kolli",
+   "gap": 0.5
+  },
+  {
+   "text": "Legend says a rival came for Ori.",
+   "caps": "*legend says | a *rival | came for *Ori",
+   "gap": 0.9
+  },
+  {
+   "text": "His killer was Kari.",
+   "caps": "his killer | was *Kari",
+   "gap": 0.9
+  },
+  {
+   "text": "Another of the seven great givers.",
+   "caps": "another of the | *seven great givers",
+   "gap": 1.0
+  },
+  {
+   "text": "Kari gave Kolli to the Chera king, poems say.",
+   "caps": "Kari *gave Kolli | to the *Chera king | poems say",
+   "gap": 0.6
+  },
+  {
+   "text": "Today, Tamil Nadu holds a festival for Ori.",
+   "caps": "today | Tamil Nadu holds | a *festival for Ori",
+   "gap": 0.5
+  },
+  {
+   "text": "The hills remember the archer, not the winner.",
+   "caps": "the hills *remember | the *archer | not the *winner",
+   "gap": 1.0
+  },
+  {
+   "text": "Next stop: Erode.",
+   "caps": "next stop | *Erode",
+   "gap": 1.4
+  },
+  {
+   "text": "Ori or Kari? Tell me.",
+   "caps": "*Ori or *Kari? | *tell me",
+   "gap": 0.5
+  }
+ ],
+ "music_db": -26,
+ "music_drop": [
+  [
+   30.5,
+   31.4
+  ]
+ ]
+}

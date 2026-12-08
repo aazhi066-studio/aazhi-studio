@@ -1,0 +1,96 @@
+{
+ "duration": 48.492,
+ "lines": [
+  {
+   "text": "Why do two towns claim one lost capital?",
+   "caps": "why do *two towns | claim one | *lost capital?",
+   "start": 0.15,
+   "end": 2.403,
+   "i": 0
+  },
+  {
+   "text": "Aazhi thirty eight. Stop seventeen: Karur.",
+   "caps": "*AAZHI 38 | stop *17 | *Karur",
+   "start": 3.003,
+   "end": 5.749,
+   "i": 1
+  },
+  {
+   "text": "Old Tamil poems sing of Vanji, the Chera capital.",
+   "caps": "old Tamil *poems | sing of *Vanji | the *Chera capital",
+   "start": 6.249,
+   "end": 9.548,
+   "i": 2
+  },
+  {
+   "text": "Some place it here, at Karur. Others, in Kerala.",
+   "caps": "some place it | *here, at Karur | others | in *Kerala",
+   "start": 10.048,
+   "end": 13.188,
+   "i": 3
+  },
+  {
+   "text": "Krishnamurthy, a newspaper editor, wanted proof in metal.",
+   "caps": "*Krishnamurthy | a newspaper editor | wanted *proof | in *metal",
+   "start": 13.688,
+   "end": 17.52,
+   "i": 4
+  },
+  {
+   "text": "On the Amaravathi river, gold panners sifted the sand.",
+   "caps": "on the *Amaravathi | river | gold *panners | sifted the *sand",
+   "start": 18.02,
+   "end": 21.476,
+   "i": 5
+  },
+  {
+   "text": "In 1987, he got coins stamped with a bow and arrow.",
+   "caps": "in *1987 | he got coins | stamped with | a *bow and arrow",
+   "start": 21.976,
+   "end": 26.134,
+   "i": 6
+  },
+  {
+   "text": "The bow was the Chera sign.",
+   "caps": "the bow was | the *Chera sign",
+   "start": 26.634,
+   "end": 28.244,
+   "i": 7
+  },
+  {
+   "text": "Then, a silver coin. A king in a Roman style helmet.",
+   "caps": "then | a *silver coin | a king in a | *Roman style helmet",
+   "start": 29.144,
+   "end": 32.922,
+   "i": 8
+  },
+  {
+   "text": "To many, this proved Karur was Vanji. Others still disagree.",
+   "caps": "to many | this *proved | Karur was *Vanji | others still *disagree",
+   "start": 33.922,
+   "end": 38.002,
+   "i": 9
+  },
+  {
+   "text": "A lost capital, found grain by grain in a river.",
+   "caps": "a *lost capital | found *grain by grain | in a *river",
+   "start": 38.602,
+   "end": 41.864,
+   "i": 10
+  },
+  {
+   "text": "Next stop: Namakkal.",
+   "caps": "next stop | *Namakkal",
+   "start": 42.764,
+   "end": 44.205,
+   "i": 11
+  },
+  {
+   "text": "Karur or Kerala? Tell me.",
+   "caps": "*Karur or *Kerala? | *tell me",
+   "start": 45.605,
+   "end": 47.392,
+   "i": 12
+  }
+ ]
+}

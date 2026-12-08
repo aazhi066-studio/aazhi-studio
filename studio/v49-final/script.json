@@ -1,0 +1,81 @@
+{
+ "title": "Two Towns Claim One Lost Capital. Which Is Right? | Karur | AAZHI 38 #17 #shorts",
+ "voice": "af_heart",
+ "speed": 0.85,
+ "lead": 0.15,
+ "outro": 0.6,
+ "music": "gen:frost",
+ "music_seed": 44617,
+ "lines": [
+  {
+   "text": "Why do two towns claim one lost capital?",
+   "caps": "why do *two towns | claim one | *lost capital?",
+   "gap": 0.6
+  },
+  {
+   "text": "Aazhi thirty eight. Stop seventeen: Karur.",
+   "caps": "*AAZHI 38 | stop *17 | *Karur",
+   "gap": 0.5
+  },
+  {
+   "text": "Old Tamil poems sing of Vanji, the Chera capital.",
+   "caps": "old Tamil *poems | sing of *Vanji | the *Chera capital",
+   "gap": 0.5
+  },
+  {
+   "text": "Some place it here, at Karur. Others, in Kerala.",
+   "caps": "some place it | *here, at Karur | others | in *Kerala",
+   "gap": 0.5
+  },
+  {
+   "text": "Krishnamurthy, a newspaper editor, wanted proof in metal.",
+   "caps": "*Krishnamurthy | a newspaper editor | wanted *proof | in *metal",
+   "gap": 0.5
+  },
+  {
+   "text": "On the Amaravathi river, gold panners sifted the sand.",
+   "caps": "on the *Amaravathi | river | gold *panners | sifted the *sand",
+   "gap": 0.5
+  },
+  {
+   "text": "In 1987, he got coins stamped with a bow and arrow.",
+   "caps": "in *1987 | he got coins | stamped with | a *bow and arrow",
+   "gap": 0.5
+  },
+  {
+   "text": "The bow was the Chera sign.",
+   "caps": "the bow was | the *Chera sign",
+   "gap": 0.9
+  },
+  {
+   "text": "Then, a silver coin. A king in a Roman style helmet.",
+   "caps": "then | a *silver coin | a king in a | *Roman style helmet",
+   "gap": 1.0
+  },
+  {
+   "text": "To many, this proved Karur was Vanji. Others still disagree.",
+   "caps": "to many | this *proved | Karur was *Vanji | others still *disagree",
+   "gap": 0.6
+  },
+  {
+   "text": "A lost capital, found grain by grain in a river.",
+   "caps": "a *lost capital | found *grain by grain | in a *river",
+   "gap": 0.9
+  },
+  {
+   "text": "Next stop: Namakkal.",
+   "caps": "next stop | *Namakkal",
+   "gap": 1.4
+  },
+  {
+   "text": "Karur or Kerala? Tell me.",
+   "caps": "*Karur or *Kerala? | *tell me",
+   "gap": 0.5
+  }
+ ],
+ "music_db": -26,
+ "music_drop": [
+  32.95,
+  33.85
+ ]
+}

@@ -342,3 +342,16 @@
 - Hook options: (1) "One arrow. Five animals. Then who killed the archer?" (2) "Who killed the archer of the Kolli Hills?" (3) "Why did one great giver kill another?" -> chose (1): concrete image + question, 9 words.
 - Hook style QUESTION (with shocking-image setup); topic type KING STORY (contested death, legend vs record); 101 words; 47.5 s; Kokoro 0.85; music gen:dust 51829 (music_sim PASS, mean cross <= 0.02).
 - FINISHED 22:22 UTC 8 Dec (run 22:06 UTC took over the stale lock): 47.5 s, 101 words, -14.0 LUFS / -3.0 dBTP, 18 shots (A 7, B 4, C 7), device THE SINGLE ARROW + THE SEVEN LAMPS; end loop reuses a1's bowScene so the last frame flows into frame 0. Compare 3-day views / avg % viewed with episodes 1-5 once public.
+
+## Daily study 2026-12-09 (run 15:06 UTC = 20:36 IST; Windsor YouTube 1 data call, last_30dT, 27 rows; comment read 1 call FAILED)
+- Lifetime views / avg % viewed (avg s) / likes / shares:
+  - Series: #1 Kanyakumari 57 / 42.5% (28 s) / 5 / 0; #2 Tirunelveli 46 / 102.5% (62 s, first retention data: rewatches) / 0 / 0; #3 Tenkasi 56 (public 8 Dec ~12:55 IST, ~32 h) retention not in yet; #4 Thoothukudi 20 (public 9 Dec ~12:53 IST, ~8 h) retention not in yet; #5-#8 unlisted 0.
+  - Retention-rule era: Mangammal 109 / 68.9%; Vatapi 100 / 50.4%; Kalabhras 98 / 78.0%; Aditya Karikalan 76 / 54.3%; Maruthu 57 / 47.5%; Nandi 40 / 59.1%; Kuyili 39 / 90.7%; Muziris 38 / 41.9%.
+  - Older: Video 1 Rajaraja 939 / 34.9%; Lake Nyos 431 / 45.9%; Buckingham 203 / 107%; Kallanai 200 / 53.3%; Srivijaya 160 / 38.3%; Korkai 155 / 57.6%; Video 2 Gangaikonda 97 / 65.8%; Serfoji II 34 / 80.0%.
+- Total ~2,960 lifetime views (+~70 since 8 Dec). Comments: not readable (see below). Shares 0 on all series episodes.
+- 12:36 IST publish-time test (growth loop change 1), views at ~8 h: day 0 Tirunelveli 11, day 1 Tenkasi 42, day 2 Thoothukudi 20; at ~32 h: Tirunelveli 39, Tenkasi 56. Still topic-dependent and early; judge on 13 Dec as planned. Nothing changed.
+- Hook/story signal: Tirunelveli ('One Arrest, and a Whole Town Paid', collective-punishment hidden cost) is the first series episode with retention above 100% (viewers loop it); Kanyakumari (place-first) stays at 42%. Consistent with earlier finding: one concrete human cost/person beats place overview. Not enough rows to change anything.
+- Growth loop change 2 (length+pace+story, from v45): v45-v50 still in the upload queue (v41 next); no data.
+- COMMENT REPLIES: still BLOCKED (Windsor YouTube account 102205 read-only, same refusal as 7 and 8 Dec). User already notified 7 Dec; not re-notified.
+- Instagram: not pulled (saving calls; tests running).
+- Verdict: 4 public series episodes, retention for only 2 = too little series data; nothing changed.

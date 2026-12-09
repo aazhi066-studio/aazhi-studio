@@ -203,6 +203,8 @@ export function buildB(add, cue) {
         ctx.beginPath(); ctx.moveTo(-210, 30); ctx.bezierCurveTo(-180, -100, -40, -150, 20, -118); ctx.bezierCurveTo(-60, -80, -120, -20, -150, 30); ctx.closePath(); ctx.fillStyle = P.mix(HILL, '#C9B8C8', 0.12); ctx.globalAlpha = 0.5; ctx.fill(); ctx.globalAlpha = 1;
         ctx.fillStyle = '#05060C'; ctx.beginPath(); ctx.moveTo(-46, 20); ctx.lineTo(-46, -22); ctx.arc(0, -22, 46, Math.PI, 0); ctx.lineTo(46, 20); ctx.closePath(); ctx.fill();
         ctx.restore();
+        // a fringe of crowns hiding the knoll's foot
+        for (let k = 0; k < 6; k++) { const fx = KX - 200 + k * 80, fy = KY + 24 + (k % 2) * 10, fr = 34 + (k % 3) * 6; crownTop(fx + 3, fy + 5, fr, '#0A0E1A', k * 1.3, 0.6); crownTop(fx, fy, fr, P.mix(PALMYRA, NIGHT, 0.2), k * 1.3, 0.6); }
       }
       const n = 8 + Math.round((1 - f) * 4), gap = (W + 260) / n;
       for (let i = 0; i < n; i++) {
@@ -263,7 +265,7 @@ export function buildB(add, cue) {
     // the camp: hearth + pot
     potScene(lt, { x: 270, y: 1360, s: 0.72, fire: 0.9, steam: 0.85 });
     // the cook walking away (shrinks with distance)
-    const wk = clamp((lt - 0.15) / (d - 0.2)), u = 0.8 * lerp(wk, eio(wk), 0.35), [cx, cy] = onPath(u), s = lerp(0.82, 0.3, u);
+    const wk = clamp((lt - 0.15) / (d - 0.2)), u = 0.72 * lerp(wk, eio(wk), 0.35), [cx, cy] = onPath(u), s = lerp(0.82, 0.3, u);
     ctx.save(); ctx.globalAlpha = 0.35 * (1 - u); ctx.fillStyle = '#05070E'; ctx.beginPath(); ctx.ellipse(cx, cy + 6, 60 * s, 12 * s, 0, 0, TAU); ctx.fill(); ctx.restore();
     cook(cx, cy, s, lt * 0.7);
     // near foreground palmyras framing

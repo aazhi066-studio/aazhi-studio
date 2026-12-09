@@ -1,0 +1,93 @@
+{
+ "title": "No Army Could Catch Him. Who Gave Him Away? | Erode | AAZHI 38 #19 #shorts",
+ "voice": "af_heart",
+ "speed": 0.85,
+ "lead": 0.15,
+ "outro": 0.6,
+ "music": "gen:tide",
+ "music_seed": 62953,
+ "lines": [
+  {
+   "text": "No army could catch him. So who gave him away?",
+   "caps": "no *army | could catch him | so who | *gave him away?",
+   "gap": 0.6
+  },
+  {
+   "text": "Aazhi thirty eight. Stop nineteen: Erode.",
+   "caps": "*AAZHI 38 | stop *19 | *Erode",
+   "gap": 0.5
+  },
+  {
+   "text": "Around 1800, a Kongu chieftain fought the British.",
+   "caps": "around *1800 | a *Kongu chieftain | fought the *British",
+   "gap": 0.5
+  },
+  {
+   "text": "Legend says he seized the tax bound for Mysore.",
+   "caps": "*legend says | he *seized the tax | bound for *Mysore",
+   "gap": 0.5
+  },
+  {
+   "text": "People called him Chinnamalai.",
+   "caps": "people called him | *Chinnamalai",
+   "gap": 0.5
+  },
+  {
+   "text": "From his Odanilai fort, he held out for years.",
+   "caps": "from his *Odanilai fort | he *held out | for years",
+   "gap": 0.6
+  },
+  {
+   "text": "In 1805, they still could not find him.",
+   "caps": "in *1805 | they still could | *not find him",
+   "gap": 0.5
+  },
+  {
+   "text": "Then, accounts say, someone told them where.",
+   "caps": "then | *accounts say | someone *told them where",
+   "gap": 0.9
+  },
+  {
+   "text": "His own cook.",
+   "caps": "his own *cook",
+   "gap": 1.0
+  },
+  {
+   "text": "Accounts say the British paid him.",
+   "caps": "accounts say | the British | *paid him",
+   "gap": 0.5
+  },
+  {
+   "text": "He and his two brothers were hanged at Sankagiri.",
+   "caps": "he and his | *two brothers | were *hanged | at *Sankagiri",
+   "gap": 0.5
+  },
+  {
+   "text": "Even the date is disputed.",
+   "caps": "even the *date | is *disputed",
+   "gap": 0.6
+  },
+  {
+   "text": "Today, Erode's Collector's office bears the tax rebel's name.",
+   "caps": "today | Erode's *Collector's office | bears the | *tax rebel's name",
+   "gap": 1.0
+  },
+  {
+   "text": "Next stop: Tiruppur.",
+   "caps": "next stop | *Tiruppur",
+   "gap": 1.4
+  },
+  {
+   "text": "Would you have trusted your cook? Tell me.",
+   "caps": "would you have | *trusted your cook? | *tell me",
+   "gap": 0.5
+  }
+ ],
+ "music_db": -26,
+ "music_drop": [
+  [
+   28.75,
+   29.65
+  ]
+ ]
+}

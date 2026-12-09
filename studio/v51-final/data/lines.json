@@ -1,0 +1,110 @@
+{
+ "duration": 48.612,
+ "lines": [
+  {
+   "text": "No army could catch him. So who gave him away?",
+   "caps": "no *army | could catch him | so who | *gave him away?",
+   "start": 0.15,
+   "end": 3.087,
+   "i": 0
+  },
+  {
+   "text": "Aazhi thirty eight. Stop nineteen: Erode.",
+   "caps": "*AAZHI 38 | stop *19 | *Erode",
+   "start": 3.687,
+   "end": 6.419,
+   "i": 1
+  },
+  {
+   "text": "Around 1800, a Kongu chieftain fought the British.",
+   "caps": "around *1800 | a *Kongu chieftain | fought the *British",
+   "start": 6.919,
+   "end": 10.63,
+   "i": 2
+  },
+  {
+   "text": "Legend says he seized the tax bound for Mysore.",
+   "caps": "*legend says | he *seized the tax | bound for *Mysore",
+   "start": 11.13,
+   "end": 14.563,
+   "i": 3
+  },
+  {
+   "text": "People called him Chinnamalai.",
+   "caps": "people called him | *Chinnamalai",
+   "start": 15.063,
+   "end": 16.727,
+   "i": 4
+  },
+  {
+   "text": "From his Odanilai fort, he held out for years.",
+   "caps": "from his *Odanilai fort | he *held out | for years",
+   "start": 17.227,
+   "end": 20.303,
+   "i": 5
+  },
+  {
+   "text": "In 1805, they still could not find him.",
+   "caps": "in *1805 | they still could | *not find him",
+   "start": 20.903,
+   "end": 23.738,
+   "i": 6
+  },
+  {
+   "text": "Then, accounts say, someone told them where.",
+   "caps": "then | *accounts say | someone *told them where",
+   "start": 24.238,
+   "end": 26.839,
+   "i": 7
+  },
+  {
+   "text": "His own cook.",
+   "caps": "his own *cook",
+   "start": 27.739,
+   "end": 28.688,
+   "i": 8
+  },
+  {
+   "text": "Accounts say the British paid him.",
+   "caps": "accounts say | the British | *paid him",
+   "start": 29.688,
+   "end": 31.365,
+   "i": 9
+  },
+  {
+   "text": "He and his two brothers were hanged at Sankagiri.",
+   "caps": "he and his | *two brothers | were *hanged | at *Sankagiri",
+   "start": 31.865,
+   "end": 34.552,
+   "i": 10
+  },
+  {
+   "text": "Even the date is disputed.",
+   "caps": "even the *date | is *disputed",
+   "start": 35.052,
+   "end": 36.785,
+   "i": 11
+  },
+  {
+   "text": "Today, Erode's Collector's office bears the tax rebel's name.",
+   "caps": "today | Erode's *Collector's office | bears the | *tax rebel's name",
+   "start": 37.385,
+   "end": 41.507,
+   "i": 12
+  },
+  {
+   "text": "Next stop: Tiruppur.",
+   "caps": "next stop | *Tiruppur",
+   "start": 42.507,
+   "end": 43.994,
+   "i": 13
+  },
+  {
+   "text": "Would you have trusted your cook? Tell me.",
+   "caps": "would you have | *trusted your cook? | *tell me",
+   "start": 45.394,
+   "end": 47.512,
+   "i": 14
+  }
+ ]
+}

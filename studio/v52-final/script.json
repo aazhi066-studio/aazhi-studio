@@ -1,0 +1,93 @@
+{
+ "title": "Why Beat a Man for Holding a Cloth? | Tiruppur | AAZHI 38 #20 #shorts",
+ "voice": "af_heart",
+ "speed": 0.85,
+ "lead": 0.15,
+ "outro": 0.6,
+ "music": "gen:ember",
+ "music_seed": 83617,
+ "lines": [
+  {
+   "text": "Why would police beat a man for holding a cloth?",
+   "caps": "why would *police | beat a man | for holding | a *cloth?",
+   "gap": 0.6
+  },
+  {
+   "text": "Aazhi thirty eight. Stop twenty: Tiruppur.",
+   "caps": "*AAZHI 38 | stop *20 | *Tiruppur",
+   "gap": 0.5
+  },
+  {
+   "text": "January 1932. Kumaran was twenty seven.",
+   "caps": "*January 1932 | *Kumaran | was *27",
+   "gap": 0.5
+  },
+  {
+   "text": "They marched by the Noyyal river, defying a British ban.",
+   "caps": "they marched | by the *Noyyal river | defying a | *British ban",
+   "gap": 0.5
+  },
+  {
+   "text": "Kumaran walked in front, gripping the cloth.",
+   "caps": "Kumaran walked | in *front | *gripping the cloth",
+   "gap": 0.6
+  },
+  {
+   "text": "Near the police station, the lathis came down.",
+   "caps": "near the | *police station | the *lathis | came down",
+   "gap": 0.5
+  },
+  {
+   "text": "He fell, badly hurt.",
+   "caps": "he *fell | badly hurt",
+   "gap": 0.5
+  },
+  {
+   "text": "Accounts say he never let go.",
+   "caps": "*accounts say | he *never | let go",
+   "gap": 0.9
+  },
+  {
+   "text": "The cloth was a flag.",
+   "caps": "the cloth | was a *flag",
+   "gap": 1.0
+  },
+  {
+   "text": "And the British had banned it.",
+   "caps": "and the British | had *banned it",
+   "gap": 0.5
+  },
+  {
+   "text": "He died the next day, in hospital.",
+   "caps": "he *died | the next day | in hospital",
+   "gap": 0.6
+  },
+  {
+   "text": "Tamil Nadu calls him Kodi Kaatha Kumaran.",
+   "caps": "Tamil Nadu | calls him | *Kodi Kaatha Kumaran",
+   "gap": 0.5
+  },
+  {
+   "text": "Fifteen years later, a version of that flag flew over free India.",
+   "caps": "*15 years later | a version | of that flag | flew over | *free India",
+   "gap": 1.0
+  },
+  {
+   "text": "Next stop: Coimbatore.",
+   "caps": "next stop | *Coimbatore",
+   "gap": 1.4
+  },
+  {
+   "text": "Would you have let go? Tell me.",
+   "caps": "would you | have *let go? | *tell me",
+   "gap": 0.5
+  }
+ ],
+ "music_db": -26,
+ "music_drop": [
+  [
+   27.1,
+   28.0
+  ]
+ ]
+}

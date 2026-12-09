@@ -363,3 +363,11 @@
 - Hook options: (1) "No army could catch him. So who gave him away?" (2) "Betrayed by the man who cooked his food?" (3) "Why does a tax office carry a tax rebel's name?" -> chose (1): one clear question, opens the loop without giving away the turn, 10 words.
 - Hook style QUESTION (open-loop betrayal); topic type KING STORY (betrayal / disputed death); 104 words; 48.6 s; Kokoro 0.85; silent beat 28.69-29.69 after 'His own cook.'; music gen:tide 62953 (music_sim PASS vs v7/v41 and all older tide tracks). New IPA: Kongu, Chinnamalai, Odanilai, Sankagiri, Nallappan, Tiruppur.
 - Checklist (18): yes to 1-8, 10-18; 9 (distinct character voices) n/a (single narrator).
+
+## v52 log 2026-12-09 (run 20:06 UTC = 01:36 IST 10 Dec)
+- Pre-v52 Windsor check (1 call, last_30dT, 28 rows): Tenkasi 60, Kanyakumari 59, Tirunelveli 47, Thoothukudi 30; Mangammal 111, Kalabhras 99; series #5-#9 unlisted 0. Too little data; nothing changed (tests running).
+- v52 = AAZHI 38 #20 TIRUPPUR (8th episode under the STORY AND PACE RULES). Story: Tiruppur Kumaran, 27, leads a small march by the Noyyal in January 1932 against a British ban, gripping 'a cloth' (planted clue); lathi charge near the police station; accounts say he never let go; turn: the cloth was a flag, and the British had banned it; died next day (11 Jan, one source 12 Jan); Kodi Kaatha Kumaran; aftershock: 15 years later a version of that flag flew over free India.
+- Dramatic question: why would anyone be beaten for holding a cloth, and why didn't he let go? (turn: the cloth was the banned flag).
+- Hook options: (1) "Why would police beat a man for holding a cloth?" (2) "He was beaten unconscious. Why wouldn't he let go?" (3) "He died at 27 for a piece of cloth." -> chose (1): concrete, clear question, hides the turn, 10 words.
+- Hook style QUESTION (open-loop hidden object); topic type KING STORY / HIDDEN COST (named person, colonial-era); 104 words; 46.9 s; Kokoro 0.85; silent beat 27.04-28.04 after 'The cloth was a flag.'; music gen:ember 83617 (music_sim PASS vs 9 older ember tracks).
+- Checklist (18): yes to 1-8, 10-18; 9 (distinct character voices) n/a (single narrator). Well-known figure: the less-told angle is the hidden-cloth turn + 1947 aftershock.

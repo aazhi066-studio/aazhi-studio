@@ -260,7 +260,7 @@ export function buildB(add, cue) {
     for (let i = 0; i < 9; i++) oval(150 + i * 95 + rnd(i) * 30, 1380 + (i % 2) * 40, 18, 32, P.mix(EARTH, SHD, 0.22), 0.3);
     // standing police shadows from the top edge (sun behind them)
     const PS = [[170, 120, 0.25], [520, 60, -0.05], [880, 140, -0.3]];
-    PS.forEach(([x, y, r], i) => { ctx.save(); ctx.translate(x, y - 140); ctx.rotate(Math.PI + r); P.person(0, 0, 1.25, { col: GSH, pose: 'stand', flip: i % 2 === 1 }); ctx.restore(); });
+    PS.forEach(([x, y, r]) => { oval(x, y - 120, 150, 110, GSH, r); oval(x - 60, y - 10, 46, 70, GSH, r); oval(x + 60, y - 10, 46, 70, GSH, r); }); // police: shoulder + leg shadows at the top edge
     // the figure: pivots at the feet; upright = foreshortened + a long shadow, then flat
     const fx = 640, fy = 1180, rot = -0.55, sc = lerp(1.22, 1, k), ax = lerp(0.3, 1, k);
     ctx.save(); ctx.translate(fx, fy); ctx.rotate(rot);
@@ -276,7 +276,7 @@ export function buildB(add, cue) {
     ctx.restore();
     // fist + bunched cloth beside his head (in screen space so the cloth lies flat on the ground)
     const hp = [fx + Math.sin(-rot) * 0 + (lerp(70, 118, k) * Math.cos(rot) - lerp(-560, -650, k) * Math.sin(rot)) * sc, fy + (lerp(70, 118, k) * Math.sin(rot) + lerp(-560, -650, k) * Math.cos(rot)) * sc * lerp(0.3, 1, k)];
-    ctx.save(); ctx.translate(hp[0], hp[1]); ctx.rotate(rot + 0.9);
+    ctx.save(); ctx.translate(hp[0], hp[1]); ctx.rotate(rot + 1.5);
     rrect(-8, -250, 16, 290, 8, STICK); bunch(0, -250, 0.5, lt, { len: 380 }); fist(0, 0, 0.42);
     ctx.restore();
     // dust ring at impact (no blood, no hit shown)
@@ -284,7 +284,7 @@ export function buildB(add, cue) {
     dustCloud(fx - 120, fy - 260, lt, imp, { r: 380, n: 16, sq: 0.8, dur: 1.4, rise: 0 });
     dustCloud(fx - 300, fy - 500, lt, imp + 0.1, { r: 220, n: 9, sq: 0.8, dur: 1.2, rise: 0 });
     // lathi shadows sweeping over (from the police shadows)
-    PS.forEach(([x, y, r], i) => { const a = r + Math.sin(lt * 1.6 + i * 2.1) * 0.35 + (lt > imp - 0.4 && lt < imp + 0.2 ? (i - 1) * 0.6 : 0); rodShadow(x + 55, y + 190, -a, 820, 30, 0.6); });
+    PS.forEach(([x, y, r], i) => { const a = r + Math.sin(lt * 1.6 + i * 2.1) * 0.35 + (lt > imp - 0.4 && lt < imp + 0.2 ? (i - 1) * 0.6 : 0); rodShadow(x + 40, y - 60, -a, 900, 30, 0.6); });
     P.tag('HE FELL', 540, 250, lt, imp + 0.12, { bg: '#7A2A26', size: 64 });
     ctx.restore();
     P.vignette(0.35); P.grain(); P.border();
@@ -295,8 +295,9 @@ export function buildB(add, cue) {
   cue(b3 + 0.06, 'heartbeat', { gain: 0.22 }); cue(b3 + tN, 'heartbeat', { gain: 0.3 }); cue(b3 + tN + 0.85, 'heartbeat', { gain: 0.22 });
   add({ id: 'b3-fist', at: b3, cam: [520, 1000], zoom: 0.035, note: 'extreme close: the dark fist lying on the red-brown dust, gripping the short stick with the bunched cream-grey cloth (khadi sleeve from the lower left); lathi shadows keep sliding over it, dust specks drift; the fingers tighten on never (ACCOUNTS SAY / NEVER LET GO)', draw: (lt, d) => {
     const sq = clamp(1 - Math.abs(lt - tN - 0.15) / 0.35);
-    ctx.save(); ctx.translate(560, 1020); ctx.scale(1.85, 1.85); ctx.translate(-250 - 0, -(600 + FH + 150) + 60);
-    flagScene(lt, { u: 0, sq, x: 250, y: 600, rot: 0.32 });
+    ctx.save(); const fr = 0.22, fxs = 250 - 8 * Math.cos(fr) - (FH + 150) * Math.sin(fr), fys = 600 - 8 * Math.sin(fr) + (FH + 150) * Math.cos(fr);
+    ctx.translate(600, 1080); ctx.scale(1.75, 1.75); ctx.translate(-fxs, -fys);
+    flagScene(lt, { u: 0, sq, x: 250, y: 600, rot: fr });
     ctx.restore();
     // passing lathi shadows (slow sweeps across the frame)
     for (let i = 0; i < 3; i++) { const p = (lt * 0.34 + i * 0.37) % 1, x = lerp(-500, 1500, p); rodShadow(x, -200, -0.55 - i * 0.12, 2600, 70 - i * 14, 0.55); }

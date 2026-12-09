@@ -88,11 +88,16 @@ function police(x, y, s, lt, o = {}) {
 function bunch(x, y, s, lt, o = {}) {
   const len = o.len || 380, sw = Math.sin(lt * 2.2 + (o.ph || 0));
   ctx.save(); ctx.translate(x, y); ctx.rotate(o.rot || 0); ctx.scale(s, s);
-  const lumps = [[0, 30, 50, 38], [10, 95, 62, 44], [-6, 160, 58, 46], [8, 230, 60, 44], [-4, 295, 52, 40], [4, len - 40, 42, 34]];
-  lumps.forEach(([lx, ly, rx, ry], i) => oval(lx + sw * 2 * (i % 2 ? 1 : -1), ly, rx, ry, P.mix(CLOTH, CLOTH_DK, 0.35), 0.2 * (i % 2 ? 1 : -1)));
-  lumps.forEach(([lx, ly, rx, ry], i) => oval(lx - 6, ly - 6, rx * 0.86, ry * 0.8, CLOTH, 0.2 * (i % 2 ? 1 : -1)));
-  ctx.strokeStyle = CLOTH_DK; ctx.lineWidth = 7; ctx.lineCap = 'round';
-  for (let i = 0; i < 6; i++) { const yy = 40 + i * 58; ctx.beginPath(); ctx.moveTo(-44, yy); ctx.quadraticCurveTo(0, yy + 26 + sw * 4, 46, yy - 8); ctx.stroke(); }
+  // one continuous lumpy furl around the stick (not separate balls), darker on the shade side, diagonal wrap folds
+  const n = 22, rad = (k) => 44 + 14 * Math.sin(k * 1.9 + 0.6) + 8 * Math.sin(k * 3.7) - (k < 2 ? (2 - k) * 10 : 0) - (k > n - 3 ? (k - n + 3) * 9 : 0);
+  const side = (dir) => { const pts = []; for (let k = 0; k <= n; k++) pts.push([dir * rad(k) + sw * 2 * Math.sin(k), (k / n) * len]); return pts; };
+  const R = side(1), Lp = side(-1).reverse();
+  poly([[0, -14], ...R, [0, len + 10], ...Lp], P.mix(CLOTH, CLOTH_DK, 0.45));
+  poly([[0, -10], ...R.map(([x, y]) => [x * 0.55, y]), [0, len], ...Lp.map(([x, y]) => [x * 0.95 + 4, y])], CLOTH);
+  ctx.strokeStyle = CLOTH_DK; ctx.lineWidth = 6; ctx.lineCap = 'round';
+  for (let i = 0; i < 6; i++) { const yy = 30 + i * (len - 60) / 5, r0 = rad((yy / len) * n); ctx.beginPath(); ctx.moveTo(-r0 * 0.9, yy - 18); ctx.quadraticCurveTo(-r0 * 0.1, yy + 8 + sw * 3, r0 * 0.9, yy + 30); ctx.stroke(); }
+  ctx.strokeStyle = P.mix(CLOTH, '#FFFFFF', 0.4); ctx.lineWidth = 5;
+  for (let i = 0; i < 4; i++) { const yy = 60 + i * (len - 80) / 3; ctx.beginPath(); ctx.moveTo(-30, yy); ctx.quadraticCurveTo(-18, yy + 14, -4, yy + 20); ctx.stroke(); }
   // a loose corner flicking in the wind
   poly([[40, 70], [96 + sw * 14, 52 + sw * 10], [84 + sw * 8, 120], [44, 120]], CLOTH);
   ctx.restore();
@@ -203,7 +208,7 @@ export function buildB(add, cue) {
   cue(b1 + tL, 'slam', { gain: 0.5 }); cue(b1 + tL + 0.06, 'thud', { gain: 0.4 });
   cue(b1 + tC, 'thud', { gain: 0.45 });
   cue(b1 + tD, 'slam', { gain: 0.5 }); cue(b1 + tD + 0.04, 'rumble', { gain: 0.3, dur: 1.4 });
-  const PO = [[300, 1010, 0.6, 1, 0.0], [450, 1050, 0.64, -1, 0.15], [640, 1045, 0.63, 1, 0.3], [800, 1000, 0.6, -1, 0.45]];
+  const PO = [[250, 1110, 0.78, 1, 0.0], [430, 1170, 0.84, -1, 0.15], [660, 1160, 0.82, 1, 0.3], [850, 1100, 0.78, -1, 0.45]];
   add({ id: 'b1-station', at: b1, cam: [540, 1100], zoom: 0.035, note: 'winter dawn, dusty red-brown road before a squat whitewashed police station (red-tile roof, blank board); khaki red-turban silhouettes step out and raise lathis, their long shadows stretch down the road to the white marchers (backs to camera, Kumaran in front with the bunched cloth raised); on lathis/came/down the lathi SHADOWS whip across the marchers + dust bursts + shake (POLICE STATION)', draw: (lt, d) => {
     let sh = [0, 0]; for (const h of hits) { const s = P.shk(lt, h, 14, 0.4); sh = [sh[0] + s[0], sh[1] + s[1]]; }
     ctx.save(); ctx.translate(sh[0], sh[1]);
@@ -218,7 +223,7 @@ export function buildB(add, cue) {
     const pos = PO.map(([x, y, s, f, dl]) => { const k = eio(clamp((lt - dl) / 1.1)); return [lerp(540, x, k), lerp(890, y, k), lerp(0.36, s, k), f, k]; });
     // their opaque ground shadows (sun behind the station) + lathi shadows reaching for the marchers
     pos.forEach(([x, y, s, f, k], i) => {
-      const len = 300 * s * 2.1, sx = x + (x - 720) * 0.25;
+      const len = 300 * s * 1.25, sx = x + (x - 720) * 0.25;
       poly([[x - 22 * s, y], [x + 22 * s, y], [sx + 40 * s, y + len], [sx - 40 * s, y + len]], GSH); oval(sx, y + len + 30 * s, 40 * s, 44 * s, GSH);
       const raise = clamp((lt - 0.9 - i * 0.08) / 0.5), a = lathiAngle(lt, hits.map((h) => h + i * 0.04), -0.2 * f, 1.25 * f) * raise;
       rodShadow(sx + 70 * s * f, y + len * 0.95, -a * 0.9 + (x - 540) * 0.0006, lerp(120, 330 * s * 2.6, raise), 26 * s + 8, 0.6 * clamp(k * 2));
@@ -255,7 +260,7 @@ export function buildB(add, cue) {
     for (let i = 0; i < 9; i++) oval(150 + i * 95 + rnd(i) * 30, 1380 + (i % 2) * 40, 18, 32, P.mix(EARTH, SHD, 0.22), 0.3);
     // standing police shadows from the top edge (sun behind them)
     const PS = [[170, 120, 0.25], [520, 60, -0.05], [880, 140, -0.3]];
-    PS.forEach(([x, y, r]) => { ctx.save(); ctx.translate(x, y); ctx.rotate(r); poly([[-40, -100], [40, -100], [50, 330], [-50, 330]], GSH); disc(0, 380, 52, GSH); ctx.restore(); });
+    PS.forEach(([x, y, r], i) => { ctx.save(); ctx.translate(x, y - 140); ctx.rotate(Math.PI + r); P.person(0, 0, 1.25, { col: GSH, pose: 'stand', flip: i % 2 === 1 }); ctx.restore(); });
     // the figure: pivots at the feet; upright = foreshortened + a long shadow, then flat
     const fx = 640, fy = 1180, rot = -0.55, sc = lerp(1.22, 1, k), ax = lerp(0.3, 1, k);
     ctx.save(); ctx.translate(fx, fy); ctx.rotate(rot);
@@ -272,14 +277,14 @@ export function buildB(add, cue) {
     // fist + bunched cloth beside his head (in screen space so the cloth lies flat on the ground)
     const hp = [fx + Math.sin(-rot) * 0 + (lerp(70, 118, k) * Math.cos(rot) - lerp(-560, -650, k) * Math.sin(rot)) * sc, fy + (lerp(70, 118, k) * Math.sin(rot) + lerp(-560, -650, k) * Math.cos(rot)) * sc * lerp(0.3, 1, k)];
     ctx.save(); ctx.translate(hp[0], hp[1]); ctx.rotate(rot + 0.9);
-    rrect(-10, -330, 20, 380, 10, STICK); bunch(0, -330, 0.6, lt, { len: 380 }); fist(0, 0, 0.42);
+    rrect(-8, -250, 16, 290, 8, STICK); bunch(0, -250, 0.5, lt, { len: 380 }); fist(0, 0, 0.42);
     ctx.restore();
     // dust ring at impact (no blood, no hit shown)
     P.burst(fx - 120, fy - 260, lt, imp, { col: '#E3C39C', r: 420, n: 16 });
     dustCloud(fx - 120, fy - 260, lt, imp, { r: 380, n: 16, sq: 0.8, dur: 1.4, rise: 0 });
     dustCloud(fx - 300, fy - 500, lt, imp + 0.1, { r: 220, n: 9, sq: 0.8, dur: 1.2, rise: 0 });
     // lathi shadows sweeping over (from the police shadows)
-    PS.forEach(([x, y, r], i) => { const a = r + Math.sin(lt * 1.6 + i * 2.1) * 0.35 + (lt > imp - 0.4 && lt < imp + 0.2 ? (i - 1) * 0.6 : 0); rodShadow(x + 60, y + 300, -a, 980, 34, 0.6); });
+    PS.forEach(([x, y, r], i) => { const a = r + Math.sin(lt * 1.6 + i * 2.1) * 0.35 + (lt > imp - 0.4 && lt < imp + 0.2 ? (i - 1) * 0.6 : 0); rodShadow(x + 55, y + 190, -a, 820, 30, 0.6); });
     P.tag('HE FELL', 540, 250, lt, imp + 0.12, { bg: '#7A2A26', size: 64 });
     ctx.restore();
     P.vignette(0.35); P.grain(); P.border();

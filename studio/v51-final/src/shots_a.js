@@ -154,12 +154,12 @@ export function forestScene(lt, o = {}) {
   band(1180, H + 300, '#10172A');
   // marching row (behind the clearing) on 'army'
   if (o.rowT != null && o.rowT >= 0) {
-    const k = inn(o.rowT, 0, 0.45), x0 = lerp(-700, 60, k) + o.rowT * 40;
+    const k = inn(o.rowT, 0, 0.45), x0 = lerp(-760, 40, k) + o.rowT * 40;
     for (let i = 0; i < 9; i++) {
-      const x = x0 + i * 120, y = 1210, t = o.rowT + i * 0.13;
+      const x = x0 + i * 92, y = 1196, t = o.rowT + i * 0.13;
       if (x < -120 || x > W + 120) continue;
-      const [hx, hy] = redcoat(x, y, 0.36, { pose: 'march', t, gun: i % 2 === 0 });
-      lantern(hx, hy, 0.36, Math.sin(t * 5 + i) * 0.4, 0.8);
+      const [hx, hy] = redcoat(x, y, 0.25, { pose: 'march', t, gun: i % 2 === 0 });
+      lantern(hx, hy, 0.25, Math.sin(t * 5 + i) * 0.4, 0.8);
     }
   }
   // mid palmyras (lit faintly by the beams)
@@ -196,6 +196,7 @@ export function forestScene(lt, o = {}) {
 function coinsScene(lt, tAway) {
   P.bg(lt, { bands: ['#150F14', '#1C1418', '#24171A', '#2E1A1A'], sun: null, horizon: 1500 });
   glow(300, 1500, 700, '232,131,58', 0.35 + 0.05 * Math.sin(lt * 9)); // hearth glow from below
+  P.burst(470, 900, lt, 0.04, { col: '#B3202F', r: 420, n: 14 });
   // the cook's open palm (grey) from lower-left, grey shoulder cloth edge
   ctx.save(); ctx.translate(430, 1080); ctx.rotate(-0.12);
   ctx.fillStyle = COOK; ctx.beginPath(); ctx.moveTo(-620, 380); ctx.quadraticCurveTo(-300, 120, -120, 40); ctx.lineTo(-60, 150); ctx.quadraticCurveTo(-260, 260, -520, 520); ctx.closePath(); ctx.fill();
@@ -210,7 +211,7 @@ function coinsScene(lt, tAway) {
   ctx.save(); ctx.translate(720, 560); ctx.rotate(tilt);
   ctx.fillStyle = RED; ctx.beginPath(); ctx.moveTo(560, -520); ctx.lineTo(140, -60); ctx.lineTo(10, -170); ctx.lineTo(380, -640); ctx.closePath(); ctx.fill();
   ctx.fillStyle = BELT; ctx.beginPath(); ctx.moveTo(140, -60); ctx.lineTo(10, -170); ctx.lineTo(-20, -130); ctx.lineTo(108, -20); ctx.closePath(); ctx.fill(); // white cuff
-  ctx.fillStyle = '#2A2226'; ctx.beginPath(); ctx.ellipse(-30, -40, 110, 70, 0.7, 0, TAU); ctx.fill(); // dark gloved hand
+  ctx.fillStyle = '#4A3638'; ctx.beginPath(); ctx.ellipse(-30, -40, 110, 70, 0.7, 0, TAU); ctx.fill(); // dark gloved hand
   ctx.beginPath(); ctx.ellipse(-110, 20, 64, 26, 0.9, 0, TAU); ctx.fill();
   ctx.restore();
   // coins pour: released one by one, arc down into the palm, then sit in a small heap
@@ -304,8 +305,8 @@ function taxRoad(lt, tSeize) {
   ctx.strokeStyle = '#C08C5E'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(530, 980); ctx.lineTo(300, 1700); ctx.moveTo(552, 980); ctx.lineTo(760, 1700); ctx.stroke();
   palmyra(70, 1140, 0.85, PALMYRA, lt); palmyra(1010, 1120, 0.75, PALMYRA, lt); palmyra(860, 1010, 0.45, PALMYRA, lt);
   const k = inn(lt, tSeize - 0.25, 0.4), lifted = lt > tSeize - 0.25;
-  bullock(330, 1330, 0.85, 0);
   cart(640, 1360, 0.95, 0, lifted);
+  bullock(330, 1330, 0.85, 0);
   // Chinnamalai beside the cart; raises the pouch on 'seized'
   const hx = 870, hy = 1420, s = 0.85;
   P.person(hx, hy, s, { col: HERO, sash: SASH, pose: lifted ? 'raise' : 'stand', t: lt, flip: true });
@@ -318,8 +319,8 @@ function taxRoad(lt, tSeize) {
       const vx = (rnd(i + 31) - 0.5) * 420, gy = 1380 + rnd(i + 13) * 70;
       let x = px + vx * Math.min(u, 0.6), y = py + 20 + 300 * u + 1700 * u * u;
       const landed = y >= gy; if (landed) y = gy;
-      const spin = landed ? 0.35 : Math.cos(lt * 18 + i);
-      coin(x, y, 18, spin, 0, landed ? 0.5 + 0.5 * Math.sin(lt * 9 + i * 2) : 0);
+      if (landed) { ctx.save(); ctx.translate(x, y); ctx.scale(1, 0.42); coin(0, 0, 20, 1, 0, 0); ctx.restore(); sparkle(x - 6, y - 6, 22 * clamp(Math.sin(lt * 7 + i * 2))); }
+      else coin(x, y, 18, Math.cos(lt * 18 + i), 0, 0);
     }
     sparkle(px - 30, py - 30, 40 * (0.6 + 0.4 * Math.sin(lt * 10)));
   }
@@ -329,17 +330,15 @@ function taxRoad(lt, tSeize) {
 function twoHills(lt, tCalled) {
   P.bg(lt, { bands: ['#F2B66B', '#E98A55', '#D7714A', '#C9673E'], sun: [540, 880, 150], sunCol: '#FBE3A1', horizon: 1040 });
   hump(250, 560, 1100, 420, HILL); hump(840, 600, 1100, 400, HILL_DK);
-  ctx.fillStyle = 'rgba(30,20,30,0.18)'; hump(250, 560, 1100, 420, 'rgba(30,20,30,0.0)');
   band(1080, H + 300, '#7E3420');
   ctx.fillStyle = '#B5542E'; ctx.beginPath(); ctx.moveTo(500, 1100); ctx.lineTo(580, 1100); ctx.lineTo(760, 1460); ctx.lineTo(320, 1460); ctx.closePath(); ctx.fill(); // path
   // the small silhouette between the hills
   P.person(540, 1130, 0.42, { col: HERO, sash: SASH, spear: true, t: lt });
-  ctx.fillStyle = 'rgba(251,227,161,0.0)';
   // villagers from behind in the foreground raise their arms
   const k = inn(lt, tCalled, 0.4);
   for (let i = 0; i < 6; i++) {
-    const x = 90 + i * 180 + (i % 2) * 20, y = 1470 + (i % 2) * 20, s = 0.6 + rnd(i + 4) * 0.08;
-    P.person(x, y - 30 * k * (i % 2), s, { col: '#2A1E1A', pose: k > 0.5 && i % 2 === 0 ? 'raise' : 'stand', t: lt });
+    const x = 100 + i * 176 + (i % 2) * 20, y = 1450 + (i % 2) * 14, s = 0.5 + rnd(i + 4) * 0.08;
+    P.person(x, y, s, { col: '#2A1E1A', pose: k > 0.5 && i % 2 === 0 ? 'raise' : 'stand', t: lt });
   }
 }
 
@@ -367,22 +366,22 @@ function odanilai(lt, d, tHeld) {
   // fort shadow sweeping opposite the sun
   ctx.save(); ctx.fillStyle = 'rgba(40,16,10,0.25)'; ctx.beginPath(); ctx.moveTo(110, 1250); ctx.lineTo(770, 1250); ctx.lineTo(770 - (sx - 440) * 0.5, 1330); ctx.lineTo(110 - (sx - 440) * 0.5, 1330); ctx.closePath(); ctx.fill(); ctx.restore();
   palmyra(70, 1220, 0.75, PALMYRA, lt); palmyra(200, 1130, 0.5, PALMYRA, lt);
-  mudFort(440, 1250, 0.95);
+  mudFort(380, 1270, 1.05);
   // red-coat gun crew on the right; three shots whose smoke balls bounce off the wall
   const shots = [0.35, 1.45, 2.55];
   let fire = 0; shots.forEach((s0) => { const u = lt - s0; if (u >= 0 && u < 0.6) fire = u / 0.6; });
-  redcoat(1000, 1340, 0.42, { flip: true, gun: true, t: lt });
-  ctx.save(); ctx.translate(920, 1330); ctx.scale(-0.55, 0.55); P.cannon(0, 0, 1, 0, fire); ctx.restore();
-  redcoat(830, 1300, 0.36, { flip: true, t: lt });
+  redcoat(880, 1262, 0.3, { flip: true, t: lt });
+  redcoat(1012, 1400, 0.42, { flip: true, gun: true, t: lt });
+  ctx.save(); ctx.translate(960, 1380); ctx.scale(-0.55, 0.55); P.cannon(0, 0, 1, 0, fire); ctx.restore();
   shots.forEach((s0) => {
     const u = lt - s0; if (u < 0 || u > 1.3) return;
-    const hitT = 0.28, wallX = 720;
-    let x, y, r = 30 + u * 30, a = 1;
-    if (u < hitT) { x = lerp(780, wallX, u / hitT); y = 1290 - 30 * Math.sin((u / hitT) * Math.PI); }
-    else { const v = u - hitT; x = wallX + 260 * v; y = 1290 - 260 * v + 380 * v * v; a = 1 - v / 1.0; }
+    const hitT = 0.28, wallX = 755, by = 1300;
+    let x, y, r = 28 + u * 20, a = 1;
+    if (u < hitT) { x = lerp(830, wallX, u / hitT); y = by - 40 * Math.sin((u / hitT) * Math.PI); }
+    else { const v = u - hitT; x = wallX + 120 * v; y = by - 420 * v + 200 * v * v; a = 1 - v / 0.8; r = 28 + 60 * v; }
     ctx.save(); ctx.globalAlpha = clamp(a) * 0.9; ctx.fillStyle = '#EDE6D6';
     ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.arc(x + r * 0.7, y - r * 0.4, r * 0.7, 0, TAU); ctx.arc(x - r * 0.6, y - r * 0.3, r * 0.6, 0, TAU); ctx.fill(); ctx.restore();
-    if (u >= hitT) P.burst(wallX - 10, 1290, lt, s0 + hitT, { col: '#F3D27A', r: 110, n: 10 });
+    if (u >= hitT) P.burst(wallX - 10, by, lt, s0 + hitT, { col: '#F3D27A', r: 110, n: 10 });
   });
 }
 
@@ -394,7 +393,7 @@ export function buildA(add, cue) {
     called: Wd('called', 4), chin: Wd('chinnamalai', 4), held: Wd('held', 5),
   };
   const HIT = 0.05;
-  const a1b = t.catch - 0.05, a2 = t.gave - 0.04, a3 = L(1) - 0.5, a4 = t.stop + 0.3, a5 = L(2) - 0.05, a6 = L(3) - 0.1, a7 = Le(3) + 0.1, a8 = Le(4) + 0.1;
+  const a1b = t.catch - 0.05, a2 = t.gave - 0.04, a3 = L(1) - 0.5, a4 = t.stop + 0.3, a5 = L(2) - 0.05, a6 = L(3) - 0.1, a7 = Le(3) + 0.1, a8 = L(5) - 0.1;
 
   // A1 · 0.0 HOOK: the lantern search in the palmyra forest, beams cross on an empty clearing
   add({ id: 'a1-search', at: 0, cam: [540, 1200], zoom: 0.05, note: 'night indigo palmyra forest; three faceless red-coat silhouettes (white cross-belts, tall shakos) swing lanterns, pale amber beams sweep and cross on an EMPTY clearing; burst + flash + shake at 0.05; on army a row of marching red-coats with lanterns slides in behind', draw: (lt) => {
@@ -414,15 +413,16 @@ export function buildA(add, cue) {
     // footprints from the bottom up to the clearing, then nothing
     for (let i = 0; i < 7; i++) {
       const x = 540 + (i % 2 ? 46 : -46) + Math.sin(i * 0.7) * 30, y = 1480 - i * 125;
-      ctx.save(); ctx.translate(x, y); ctx.rotate(0.06 * (i % 2 ? 1 : -1)); ctx.fillStyle = '#0B0F1C';
+      ctx.save(); ctx.translate(x, y); ctx.rotate(0.06 * (i % 2 ? 1 : -1)); ctx.fillStyle = '#05070E';
       ctx.beginPath(); ctx.ellipse(0, 0, 22, 44, 0, 0, TAU); ctx.fill();
       for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.arc(-15 + k * 10, -52 - (k === 0 ? 4 : 0), 6, 0, TAU); ctx.fill(); }
       ctx.restore();
     }
     // three lantern pools converge
     for (const [x0, y0, ph] of [[-200, 300, 0], [1300, 500, 1.3], [540, -300, 2.6]]) {
-      const k = inn(lt, 0, 0.8), x = lerp(x0, 540, k) + Math.sin(lt * 3 + ph) * 30, y = lerp(y0, 700, k) + Math.cos(lt * 2.4 + ph) * 24;
-      ctx.save(); ctx.globalCompositeOperation = 'lighter'; glow(x, y, 300, '243,210,122', 0.32); ctx.restore();
+      const k = inn(lt, 0, 0.55), x = lerp(x0, 540, k) + Math.sin(lt * 3 + ph) * 40, y = lerp(y0, 760, k) + Math.cos(lt * 2.4 + ph) * 30;
+      ctx.save(); ctx.globalCompositeOperation = 'lighter'; glow(x, y, 320, '243,210,122', 0.24);
+      ctx.fillStyle = 'rgba(243,210,122,0.07)'; ctx.beginPath(); ctx.arc(x, y, 190, 0, TAU); ctx.fill(); ctx.restore();
     }
     P.vignette(0.6); P.grain(); P.border();
   } });
@@ -433,7 +433,6 @@ export function buildA(add, cue) {
     const [sx, sy] = P.shk(lt, 0.04, 16, 0.35);
     ctx.save(); ctx.translate(sx, sy);
     coinsScene(lt, t.away - a2);
-    P.burst(450, 1040, lt, 0.04, { col: '#B3202F', r: 300, n: 14 });
     ctx.restore();
     P.flash(0.35 * (1 - clamp(lt / 0.3)), '#B3202F');
     P.tag('WHO?', 540, 330, lt, 0.3, { size: 120, bg: '#7A1620', rot: -0.05 });

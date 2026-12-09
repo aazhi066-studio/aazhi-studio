@@ -355,3 +355,11 @@
 - COMMENT REPLIES: still BLOCKED (Windsor YouTube account 102205 read-only, same refusal as 7 and 8 Dec). User already notified 7 Dec; not re-notified.
 - Instagram: not pulled (saving calls; tests running).
 - Verdict: 4 public series episodes, retention for only 2 = too little series data; nothing changed.
+
+## v51 log 2026-12-09 (run 19:06 UTC = 00:36 IST 10 Dec)
+- Pre-v51 Windsor check (1 call, last_30dT, 28 rows): Tenkasi 58, Tirunelveli 47 (102.5%), Kanyakumari 59, Thoothukudi 30; Mangammal 111, Kalabhras 99; series #5-#9 unlisted 0. Too little data; nothing changed (tests running).
+- v51 = AAZHI 38 #19 ERODE (7th episode under the STORY AND PACE RULES). Story: Dheeran Chinnamalai, Kongu chieftain vs the East India Company; legend of the seized Mysore tax money (planted clue); Odanilai fort held for years; 1805, accounts say his own cook was paid to reveal him; hanged with two brothers at Sankagiri, date disputed; today Erode's Collectorate bears the tax rebel's name (aftershock irony).
+- Dramatic question: how was a man no army could catch finally taken? (turn: his own cook; clue = 'they still could not find him').
+- Hook options: (1) "No army could catch him. So who gave him away?" (2) "Betrayed by the man who cooked his food?" (3) "Why does a tax office carry a tax rebel's name?" -> chose (1): one clear question, opens the loop without giving away the turn, 10 words.
+- Hook style QUESTION (open-loop betrayal); topic type KING STORY (betrayal / disputed death); 104 words; 48.6 s; Kokoro 0.85; silent beat 28.69-29.69 after 'His own cook.'; music gen:tide 62953 (music_sim PASS vs v7/v41 and all older tide tracks). New IPA: Kongu, Chinnamalai, Odanilai, Sankagiri, Nallappan, Tiruppur.
+- Checklist (18): yes to 1-8, 10-18; 9 (distinct character voices) n/a (single narrator).

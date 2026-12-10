@@ -1,0 +1,98 @@
+{
+ "title": "Why Were Chinese Prisoners Locked in the Nilgiris? | AAZHI 38 #22 #shorts",
+ "voice": "af_heart",
+ "speed": 0.85,
+ "lead": 0.15,
+ "outro": 0.5,
+ "music": "gen:frost",
+ "music_seed": 61904,
+ "lines": [
+  {
+   "text": "Why were Chinese prisoners locked in the Nilgiri hills?",
+   "caps": "why were *Chinese | *prisoners | locked in | the *Nilgiri hills?",
+   "gap": 0.6
+  },
+  {
+   "text": "Aazhi thirty eight. Stop twenty two: the Nilgiris.",
+   "caps": "*AAZHI 38 | stop *22 | the *Nilgiris",
+   "gap": 0.5
+  },
+  {
+   "text": "In the eighteen sixties, Madras jails were full.",
+   "caps": "the *1860s | *Madras jails | were *full",
+   "gap": 0.5
+  },
+  {
+   "text": "So convicts were shipped in from Singapore and Penang.",
+   "caps": "so *convicts | were shipped in | from *Singapore | and *Penang",
+   "gap": 0.5
+  },
+  {
+   "text": "Many were Chinese, far from home.",
+   "caps": "many were | *Chinese | far from *home",
+   "gap": 0.6
+  },
+  {
+   "text": "They laboured in the cold, wet hills.",
+   "caps": "they *laboured | in the | *cold, wet hills",
+   "gap": 0.5
+  },
+  {
+   "text": "Some say they planted cinchona, the quinine tree.",
+   "caps": "some say | they planted | *cinchona | the *quinine tree",
+   "gap": 0.6
+  },
+  {
+   "text": "More than once, they escaped.",
+   "caps": "more than once | they *escaped",
+   "gap": 0.5
+  },
+  {
+   "text": "A gazetteer says some fought the police.",
+   "caps": "a *gazetteer says | some *fought | the *police",
+   "gap": 0.6
+  },
+  {
+   "text": "They were caught. Their sentences ran out.",
+   "caps": "they were *caught | their sentences | ran *out",
+   "gap": 0.9
+  },
+  {
+   "text": "Some never left.",
+   "caps": "some | *never left",
+   "gap": 1.0
+  },
+  {
+   "text": "Near Naduvattam, they married Tamil women.",
+   "caps": "near *Naduvattam | they *married | *Tamil women",
+   "gap": 0.5
+  },
+  {
+   "text": "In 1909, Edgar Thurston recorded their families.",
+   "caps": "*1909 | Edgar *Thurston | *recorded | their *families",
+   "gap": 0.6
+  },
+  {
+   "text": "A prison sentence became a family tree.",
+   "caps": "a *prison sentence | became a | *family tree",
+   "gap": 1.0
+  },
+  {
+   "text": "Next stop: Krishnagiri.",
+   "caps": "next stop | *Krishnagiri",
+   "gap": 1.1
+  },
+  {
+   "text": "Would you have stayed? Tell me.",
+   "caps": "would you | have *stayed? | *tell me",
+   "gap": 0.5
+  }
+ ],
+ "music_db": -26,
+ "music_drop": [
+  [
+   32.95,
+   33.85
+  ]
+ ]
+}

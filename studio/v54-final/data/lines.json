@@ -1,0 +1,117 @@
+{
+ "duration": 50.322,
+ "lines": [
+  {
+   "text": "Why were Chinese prisoners locked in the Nilgiri hills?",
+   "caps": "why were *Chinese | *prisoners | locked in | the *Nilgiri hills?",
+   "start": 0.15,
+   "end": 3.661,
+   "i": 0
+  },
+  {
+   "text": "Aazhi thirty eight. Stop twenty two: the Nilgiris.",
+   "caps": "*AAZHI 38 | stop *22 | the *Nilgiris",
+   "start": 4.261,
+   "end": 7.317,
+   "i": 1
+  },
+  {
+   "text": "In the eighteen sixties, Madras jails were full.",
+   "caps": "the *1860s | *Madras jails | were *full",
+   "start": 7.817,
+   "end": 10.936,
+   "i": 2
+  },
+  {
+   "text": "So convicts were shipped in from Singapore and Penang.",
+   "caps": "so *convicts | were shipped in | from *Singapore | and *Penang",
+   "start": 11.436,
+   "end": 14.313,
+   "i": 3
+  },
+  {
+   "text": "Many were Chinese, far from home.",
+   "caps": "many were | *Chinese | far from *home",
+   "start": 14.813,
+   "end": 16.792,
+   "i": 4
+  },
+  {
+   "text": "They laboured in the cold, wet hills.",
+   "caps": "they *laboured | in the | *cold, wet hills",
+   "start": 17.392,
+   "end": 19.513,
+   "i": 5
+  },
+  {
+   "text": "Some say they planted cinchona, the quinine tree.",
+   "caps": "some say | they planted | *cinchona | the *quinine tree",
+   "start": 20.013,
+   "end": 23.066,
+   "i": 6
+  },
+  {
+   "text": "More than once, they escaped.",
+   "caps": "more than once | they *escaped",
+   "start": 23.666,
+   "end": 25.248,
+   "i": 7
+  },
+  {
+   "text": "A gazetteer says some fought the police.",
+   "caps": "a *gazetteer says | some *fought | the *police",
+   "start": 25.748,
+   "end": 27.899,
+   "i": 8
+  },
+  {
+   "text": "They were caught. Their sentences ran out.",
+   "caps": "they were *caught | their sentences | ran *out",
+   "start": 28.499,
+   "end": 30.889,
+   "i": 9
+  },
+  {
+   "text": "Some never left.",
+   "caps": "some | *never left",
+   "start": 31.789,
+   "end": 32.894,
+   "i": 10
+  },
+  {
+   "text": "Near Naduvattam, they married Tamil women.",
+   "caps": "near *Naduvattam | they *married | *Tamil women",
+   "start": 33.894,
+   "end": 36.679,
+   "i": 11
+  },
+  {
+   "text": "In 1909, Edgar Thurston recorded their families.",
+   "caps": "*1909 | Edgar *Thurston | *recorded | their *families",
+   "start": 37.179,
+   "end": 40.935,
+   "i": 12
+  },
+  {
+   "text": "A prison sentence became a family tree.",
+   "caps": "a *prison sentence | became a | *family tree",
+   "start": 41.535,
+   "end": 44.139,
+   "i": 13
+  },
+  {
+   "text": "Next stop: Krishnagiri.",
+   "caps": "next stop | *Krishnagiri",
+   "start": 45.139,
+   "end": 46.664,
+   "i": 14
+  },
+  {
+   "text": "Would you have stayed? Tell me.",
+   "caps": "would you | have *stayed? | *tell me",
+   "start": 47.764,
+   "end": 49.322,
+   "i": 15
+  }
+ ]
+}

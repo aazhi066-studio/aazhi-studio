@@ -1,0 +1,12 @@
+self ('dust', 40731): mean -0.041, max 0.716, longest repeat run 0 -> ok
+cross ../v12-final/script.json ('dust', 12907): mean 0.013, max 0.916, longest repeat run 1 -> ok
+cross ../v15-final/script.json ('dust', 15781): mean 0.024, max 0.883, longest repeat run 1 -> ok
+cross ../v24-final/script.json ('dust', 24683): mean 0.016, max 0.900, longest repeat run 1 -> ok
+cross ../v29-final/script.json ('dust', 61973): mean 0.012, max 0.929, longest repeat run 1 -> ok
+cross ../v36-final/script.json ('dust', 58263): mean 0.012, max 0.815, longest repeat run 1 -> ok
+cross ../v39-final/script.json ('dust', 51873): mean 0.016, max 0.884, longest repeat run 1 -> ok
+cross ../v43-final/script.json ('dust', 60713): mean 0.020, max 0.919, longest repeat run 1 -> ok
+cross ../v46-final/script.json ('dust', 60287): mean 0.018, max 0.941, longest repeat run 1 -> ok
+cross ../v50-final/script.json ('dust', 51829): mean 0.016, max 0.873, longest repeat run 1 -> ok
+cross ../v6-final/script.json ('dust', 62813): mean 0.015, max 0.912, longest repeat run 1 -> ok
+PASS

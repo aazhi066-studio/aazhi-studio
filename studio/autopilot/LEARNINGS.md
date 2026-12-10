@@ -371,3 +371,16 @@
 - Hook options: (1) "Why would police beat a man for holding a cloth?" (2) "He was beaten unconscious. Why wouldn't he let go?" (3) "He died at 27 for a piece of cloth." -> chose (1): concrete, clear question, hides the turn, 10 words.
 - Hook style QUESTION (open-loop hidden object); topic type KING STORY / HIDDEN COST (named person, colonial-era); 104 words; 46.9 s; Kokoro 0.85; silent beat 27.04-28.04 after 'The cloth was a flag.'; music gen:ember 83617 (music_sim PASS vs 9 older ember tracks).
 - Checklist (18): yes to 1-8, 10-18; 9 (distinct character voices) n/a (single narrator). Well-known figure: the less-told angle is the hidden-cloth turn + 1947 aftershock.
+
+## Daily study 2026-12-10 (run 15:08 UTC = 20:38 IST; Windsor YouTube 1 data call, last_30dT, 28 rows, no cache; comment text not read: connection still read-only)
+- Lifetime views / avg % viewed (avg s) / likes / shares / comments:
+  - Series: #1 Kanyakumari 59 / 42.5% (28 s) / 5 / 0 / 0; #2 Tirunelveli 47 / 65.9% (40 s; was 102.5% on 9 Dec, settled) / 2; #3 Tenkasi 62 (retention not in yet); #4 Thoothukudi 43 (~56 h, retention not in yet); #5 Virudhunagar 33 (public 10 Dec ~12:46 IST, ~8 h); #6-#9 unlisted 0.
+  - Retention-rule era: Mangammal 111 / 67.6%; Vatapi 101 / 48.0%; Kalabhras 99 / 78.0%; Aditya Karikalan 79 / 52.7%; Maruthu 58 / 48.5%; Kuyili 44 / 90.7%; Nandi 42 / 59.1%; Muziris 40 / 41.9% (2 shares).
+  - Older: Video 1 Rajaraja 941 / 34.9% (5 comments); Lake Nyos 432 / 45.9% (3 comments); Buckingham 205 / 107%; Kallanai 203 / 53.3%; Srivijaya 162 / 38.3%; Korkai 157 / 59.1%; Video 2 Gangaikonda 98 / 65.8% (2 comments); Serfoji II 36 / 70.6%.
+- Total ~3,060 lifetime views (+~100 since 9 Dec). Comments: 0 on every retention-era and series video (only the 4 oldest have any). Shares 0 on all series episodes.
+- 12:36 IST publish-time test (growth loop change 1), views at ~8 h: day 0 Tirunelveli 11, day 1 Tenkasi 42, day 2 Thoothukudi 20, day 3 Virudhunagar 33. Mean of days 1-3 ~32 at 8 h; still topic-dependent; judge 3-day views on 13 Dec as planned. Nothing changed.
+- Series signal: Tirunelveli (named-person hidden cost) 65.9% vs Kanyakumari (place-first) 42.5%; consistent with earlier finding, still 2 data points.
+- Growth loop change 2 (length+pace+story, from v45): v45-v52 still in the upload queue (v42 next); no data.
+- COMMENT REPLIES: still BLOCKED (Windsor YouTube read-only; user notified 7 Dec, not re-notified).
+- Instagram: not pulled (saving calls; tests running).
+- Verdict: 5 public series episodes, retention for only 2 = too little series data; nothing changed.

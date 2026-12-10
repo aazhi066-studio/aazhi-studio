@@ -140,7 +140,7 @@ function carFront(lt, o) {
   ctx.fillStyle = CHROME; ctx.beginPath(); ctx.roundRect(-232, -84, 464, 22, 11); ctx.fill();
   ctx.fillStyle = CHROME_DK; ctx.fillRect(-228, -68, 456, 5);
   ctx.restore();
-  if (lamp > 0) for (const sx of [-1, 1]) { glow(sx * 162, -206 + bob, 190, '255,240,190', 0.6 * lamp); glow(sx * 162, -206 + bob, 70, '255,255,240', 0.8 * lamp); }
+  if (lamp > 0) for (const sx of [-1, 1]) { glow(sx * 162, -206 + bob, 120, '255,240,190', 0.5 * lamp); glow(sx * 162, -206 + bob, 50, '255,255,240', 0.8 * lamp); }
 }
 function sheetOver(view, k, lt) {
   if (k <= 0) return;
@@ -183,7 +183,7 @@ export function carScene(lt, o = {}) {
   const pulse = hit != null && lt >= hit ? Math.max(0, 1 - (lt - hit) / 0.6) : 0;
   // approach: grows toward camera for lt >= 0; for lt < 0 (a loop shot running up to frame 0) it comes from far down the road
   const ap = 1 - Math.exp(-lt * 0.7), far = 1 - Math.exp(lt * 0.5);
-  const cs = lt >= 0 ? 1.05 + 0.75 * ap : 1.05 * (1 - far), cx = 540 + Math.sin(lt * 2.3) * 16, cy = lt >= 0 ? 1180 + 190 * ap : 1180 - 300 * far;
+  const cs = lt >= 0 ? 1.4 + 0.7 * ap : 1.4 * (1 - far), cx = 540 + Math.sin(lt * 2.3) * 16, cy = lt >= 0 ? 1220 + 170 * ap : 1220 - 340 * far;
   ctx.save(); ctx.translate(cx + sx, 1000 + sy); ctx.scale(z, z); ctx.translate(-cx, -1000);
   P.bg(lt, { bands: SKY, sun: [820, 520, 150], sunCol: '#FBF0C4', horizon: 880 });
   P.hills(720, GHAT_FAR, 2.1, 150); P.hills(850, GHAT, 4.3, 110);
@@ -212,7 +212,7 @@ export function carScene(lt, o = {}) {
     ctx.fillStyle = `rgba(236,218,170,${0.75 * (1 - a)})`;
     ctx.beginPath(); ctx.arc(cx + sd * (170 + a * 330 + rnd(i) * 60) * cs * 0.8, cy - (20 + a * 140 + rnd(i + 9) * 60) * cs * 0.6, r * 0.6, 0, TAU); ctx.fill();
   }
-  drawCar(cx, cy, cs, lt, { view: 'front', wheels: 1, lamps: 1, driver: true });
+  drawCar(cx, cy, cs, lt, { view: 'front', wheels: 1, lamps: 0.35, driver: true });
   // speed streaks
   ctx.strokeStyle = 'rgba(250,240,214,0.55)'; ctx.lineCap = 'round';
   for (let i = 0; i < 10; i++) {
@@ -223,10 +223,10 @@ export function carScene(lt, o = {}) {
   // headlamp flares (survive the dark)
   const bob = Math.sin(lt * 21) * 3;
   for (const s2 of [-1, 1]) {
-    const lx = cx + s2 * 162 * cs, ly = cy + (-206 + bob) * cs, a = 0.35 + 0.15 * Math.sin(lt * 9 + s2) + 0.5 * pulse + 0.3 * dark;
-    glow(lx, ly, 260 * cs, '255,240,190', a);
+    const lx = cx + s2 * 162 * cs, ly = cy + (-206 + bob) * cs, a = 0.22 + 0.1 * Math.sin(lt * 9 + s2) + 0.5 * pulse + 0.4 * dark;
+    glow(lx, ly, 130 * cs, '255,240,190', a);
     ctx.strokeStyle = `rgba(255,248,220,${0.5 * a + 0.2})`; ctx.lineWidth = 5;
-    const rl = (120 + 180 * pulse) * cs;
+    const rl = (70 + 160 * pulse) * cs;
     ctx.beginPath(); ctx.moveTo(lx - rl, ly); ctx.lineTo(lx + rl, ly); ctx.moveTo(lx, ly - rl * 0.5); ctx.lineTo(lx, ly + rl * 0.5); ctx.stroke();
   }
   ctx.restore();
@@ -280,7 +280,7 @@ function roadWide(lt) {
   const strips = [FIELD_LT, FIELD_DK, COTTON, FIELD, '#C9A04E', FIELD_LT, COTTON, FIELD_DK, FIELD];
   for (let i = 0; i < strips.length; i++) {
     const y0 = -560 + i * 150; ctx.fillStyle = strips[i]; ctx.fillRect(-1600, y0, 3200, 150);
-    if (strips[i] === COTTON) { ctx.fillStyle = '#7D8A52'; for (let k = 0; k < 40; k++) ctx.fillRect(-1500 + k * 80, y0 + 20 + (k % 3) * 40, 26, 10); }
+    if (strips[i] === COTTON) { ctx.fillStyle = '#8E9A5C'; ctx.fillRect(-1600, y0, 3200, 150); for (let r = 0; r < 4; r++) for (let k = 0; k < 64; k++) { ctx.fillStyle = COTTON; ctx.beginPath(); ctx.arc(-1600 + k * 50 + (r % 2) * 25, y0 + 22 + r * 36, 9, 0, TAU); ctx.fill(); } }
     else { ctx.fillStyle = 'rgba(120,80,30,0.14)'; for (let k = 0; k < 5; k++) ctx.fillRect(-1600, y0 + 18 + k * 28, 3200, 5); }
   }
   // the long road

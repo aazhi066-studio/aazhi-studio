@@ -1,0 +1,316 @@
+{
+ "duration": 47.04,
+ "cues": [
+  {
+   "t": 0,
+   "type": "slam",
+   "gain": 1
+  },
+  {
+   "t": 0,
+   "type": "whoosh",
+   "gain": 0.9
+  },
+  {
+   "t": 0.05,
+   "type": "rumble",
+   "gain": 0.6,
+   "dur": 1.2
+  },
+  {
+   "t": 1.218,
+   "type": "whoosh",
+   "gain": 0.6
+  },
+  {
+   "t": 1.86,
+   "type": "whoosh",
+   "gain": 0.6
+  },
+  {
+   "t": 1.91,
+   "type": "thud",
+   "gain": 0.5
+  },
+  {
+   "t": 2.485,
+   "type": "pop",
+   "gain": 0.55
+  },
+  {
+   "t": 2.777,
+   "type": "heartbeat",
+   "gain": 0.4
+  },
+  {
+   "t": 3.519,
+   "type": "slide",
+   "gain": 0.4
+  },
+  {
+   "t": 3.569,
+   "type": "sparkle",
+   "gain": 0.5
+  },
+  {
+   "t": 5.015,
+   "type": "pop",
+   "gain": 0.6
+  },
+  {
+   "t": 5.315,
+   "type": "tock",
+   "gain": 0.7
+  },
+  {
+   "t": 5.415,
+   "type": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "t": 7.462,
+   "type": "slide",
+   "gain": 0.35
+  },
+  {
+   "t": 7.562,
+   "type": "pop",
+   "gain": 0.5
+  },
+  {
+   "t": 8.244,
+   "type": "pop",
+   "gain": 0.5
+  },
+  {
+   "t": 10.048,
+   "type": "slide",
+   "gain": 0.3
+  },
+  {
+   "t": 10.21,
+   "type": "pop",
+   "gain": 0.5
+  },
+  {
+   "t": 10.75,
+   "type": "chisel",
+   "gain": 0.45
+  },
+  {
+   "t": 11.2,
+   "type": "tock",
+   "gain": 0.5
+  },
+  {
+   "t": 11.893,
+   "type": "slide",
+   "gain": 0.6
+  },
+  {
+   "t": 12.143,
+   "type": "tock",
+   "gain": 0.6
+  },
+  {
+   "t": 13.141,
+   "type": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "t": 13.315,
+   "type": "pop",
+   "gain": 0.55
+  },
+  {
+   "t": 15.291,
+   "type": "rumble",
+   "gain": 0.6,
+   "dur": 1.6
+  },
+  {
+   "t": 15.441,
+   "type": "sparkle",
+   "gain": 0.55
+  },
+  {
+   "t": 16.104,
+   "type": "pop",
+   "gain": 0.55
+  },
+  {
+   "t": 16.86,
+   "type": "drum",
+   "gain": 0.4
+  },
+  {
+   "t": 18.249,
+   "type": "slide",
+   "gain": 0.22,
+   "dur": 0.9
+  },
+  {
+   "t": 19.586,
+   "type": "rumble",
+   "gain": 0.28,
+   "dur": 1.4
+  },
+  {
+   "t": 20.186,
+   "type": "swell",
+   "gain": 0.32,
+   "dur": 1.2
+  },
+  {
+   "t": 20.417,
+   "type": "pop",
+   "gain": 0.18
+  },
+  {
+   "t": 22.215,
+   "type": "whoosh",
+   "gain": 0.12
+  },
+  {
+   "t": 23.777,
+   "type": "pop",
+   "gain": 0.22
+  },
+  {
+   "t": 24.177,
+   "type": "sparkle",
+   "gain": 0.14
+  },
+  {
+   "t": 25.73,
+   "type": "slide",
+   "gain": 0.12
+  },
+  {
+   "t": 26.08,
+   "type": "tock",
+   "gain": 0.12
+  },
+  {
+   "t": 26.68,
+   "type": "tock",
+   "gain": 0.12
+  },
+  {
+   "t": 26.99,
+   "type": "bell",
+   "gain": 0.16
+  },
+  {
+   "t": 27.28,
+   "type": "tock",
+   "gain": 0.12
+  },
+  {
+   "t": 27.88,
+   "type": "tock",
+   "gain": 0.12
+  },
+  {
+   "t": 28.475,
+   "type": "slide",
+   "gain": 0.18,
+   "dur": 0.6
+  },
+  {
+   "t": 28.732,
+   "type": "thud",
+   "gain": 0.18
+  },
+  {
+   "t": 29.257,
+   "type": "whoosh",
+   "gain": 0.14
+  },
+  {
+   "t": 30.98,
+   "type": "whoosh",
+   "gain": 0.16
+  },
+  {
+   "t": 31.65,
+   "type": "slide",
+   "gain": 0.2,
+   "dur": 0.8
+  },
+  {
+   "t": 32.284,
+   "type": "thud",
+   "gain": 0.4
+  },
+  {
+   "t": 33.632,
+   "type": "whoosh",
+   "gain": 0.1
+  },
+  {
+   "t": 33.902,
+   "type": "slide",
+   "gain": 0.14
+  },
+  {
+   "t": 34.819,
+   "type": "whoosh",
+   "gain": 0.1
+  },
+  {
+   "t": 36.055,
+   "type": "rumble",
+   "gain": 0.12,
+   "dur": 1
+  },
+  {
+   "t": 37.065,
+   "type": "thud",
+   "gain": 0.34
+  },
+  {
+   "t": 38.34,
+   "type": "tock",
+   "gain": 0.16
+  },
+  {
+   "t": 38.39,
+   "type": "sparkle",
+   "gain": 0.14
+  },
+  {
+   "t": 39.064,
+   "type": "bell",
+   "gain": 0.2
+  },
+  {
+   "t": 40.944,
+   "type": "sparkle",
+   "gain": 0.4
+  },
+  {
+   "t": 43.808,
+   "type": "whoosh",
+   "gain": 0.1
+  },
+  {
+   "t": 43.928,
+   "type": "heartbeat",
+   "gain": 0.14,
+   "dur": 0.9
+  },
+  {
+   "t": 45.068,
+   "type": "rumble",
+   "gain": 0.14,
+   "dur": 1.6
+  },
+  {
+   "t": 46.04,
+   "type": "swell",
+   "gain": 0.18,
+   "dur": 0.95
+  }
+ ]
+}

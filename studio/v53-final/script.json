@@ -1,0 +1,88 @@
+{
+ "title": "He Built a Car for India. Why Was It Never Sold? | Coimbatore | AAZHI 38 #21 #shorts",
+ "voice": "af_heart",
+ "speed": 0.85,
+ "lead": 0.15,
+ "outro": 0.6,
+ "music": "gen:dust",
+ "music_seed": 40731,
+ "lines": [
+  {
+   "text": "He built a car for India. Why was it never sold?",
+   "caps": "he built a *car | for *India | why was it | *never sold?",
+   "gap": 0.6
+  },
+  {
+   "text": "Aazhi thirty eight. Stop twenty one: Coimbatore.",
+   "caps": "*AAZHI 38 | stop *21 | *Coimbatore",
+   "gap": 0.5
+  },
+  {
+   "text": "G D Naidu left school as a boy.",
+   "caps": "*G. D. Naidu | left school | as a *boy",
+   "gap": 0.5
+  },
+  {
+   "text": "He learned by taking a motorcycle apart.",
+   "caps": "he learned | by taking | a *motorcycle | *apart",
+   "gap": 0.5
+  },
+  {
+   "text": "In 1937, his team built a motor called India's first.",
+   "caps": "*1937 | his team | built a *motor | called | *India's first",
+   "gap": 0.6
+  },
+  {
+   "text": "In 1952, he rolled out a tiny two seat car.",
+   "caps": "*1952 | he rolled out | a tiny | *two-seat car",
+   "gap": 0.5
+  },
+  {
+   "text": "Reports put its price near two thousand rupees.",
+   "caps": "reports put | its price | near *2,000 rupees",
+   "gap": 0.6
+  },
+  {
+   "text": "To sell it, he needed one thing.",
+   "caps": "to *sell it | he needed | *one thing",
+   "gap": 0.9
+  },
+  {
+   "text": "A government licence.",
+   "caps": "a *government | *licence",
+   "gap": 1.0
+  },
+  {
+   "text": "His son later said it was refused.",
+   "caps": "his son | later said | it was *refused",
+   "gap": 0.5
+  },
+  {
+   "text": "Production stopped. Sources say his motor had hit the same wall.",
+   "caps": "production | *stopped | sources say | his *motor | hit the *same wall",
+   "gap": 0.6
+  },
+  {
+   "text": "Some call him India's Edison.",
+   "caps": "some call him | *India's | *Edison",
+   "gap": 1.0
+  },
+  {
+   "text": "Next stop: the Nilgiris.",
+   "caps": "next stop | the *Nilgiris",
+   "gap": 1.4
+  },
+  {
+   "text": "Would you have kept building? Tell me.",
+   "caps": "would you | have kept | *building? | *tell me",
+   "gap": 0.5
+  }
+ ],
+ "music_db": -26,
+ "music_drop": [
+  [
+   30.0,
+   30.9
+  ]
+ ]
+}

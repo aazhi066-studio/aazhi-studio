@@ -384,3 +384,5 @@
 - COMMENT REPLIES: still BLOCKED (Windsor YouTube read-only; user notified 7 Dec, not re-notified).
 - Instagram: not pulled (saving calls; tests running).
 - Verdict: 5 public series episodes, retention for only 2 = too little series data; nothing changed.
+
+- v42 upload (10 Dec 19:07 UTC, lm-e5OFMLXY): first post under HASHTAG RULES. Final hashtags (14): #Ezhuthachan #shorts #tamilhistory #history #facts #mystery #didyouknow #tamil #tamilnadu #india #aazhi38 #tamilnadu38 #dindigul #polygarwars. Trending check (1 WebSearch standard): no checkable Dec 2026 India history/mystery hashtag trend found (only YouTube year-end topic lists: FIFA, IPL, films, GTA VI - unrelated), so no trending tag added.

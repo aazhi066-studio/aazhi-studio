@@ -269,7 +269,7 @@ function labourScene(lt, d) {
   D.forEach(([x, s], i) => {
     const y = pathY(x) + 30;
     oval(x, y + 4, 70 * s, 12 * s, 'rgba(0,0,0,0.25)');
-    drawConvict(x, y, s, lt + i * 0.37, { pose: 'dig' });
+    drawConvict(x, y, s, lt, { pose: 'dig', phase: i * 0.37 });
   });
   // the guard, far right on the upper slope, arms down
   P.person(985, 560, 0.46, { col: KHAKI, hat: 'turban', hatCol: TURBAN, pose: 'stand', t: lt });
@@ -296,7 +296,7 @@ function estateScene(lt) {
     for (let x = -60 + (r % 2) * gap / 2; x < W + 60; x += gap) { const y = ridge(x) + yb + Math.sin(x * 0.004 + r) * 6; seedling(x, y, s, lt, idx++); }
     if (r === 6 || r === 8) { // convicts planting small, in the mid rows
       const xs = r === 6 ? [300, 640] : [180, 820];
-      xs.forEach((x, k) => { const y = ridge(x) + yb + 12; drawConvict(x, y, s * 0.42, lt + k * 0.6 + r, { pose: 'dig', flip: k === 1 }); });
+      xs.forEach((x, k) => { const y = ridge(x) + yb + 12; drawConvict(x, y, s * 0.42, lt, { pose: 'dig', flip: k === 1, phase: k * 0.6 + r }); });
     }
   }
   // two big foreground saplings frame the shot
@@ -327,7 +327,7 @@ function ridgeScene(lt, t0) {
     const u = (lt - t0) * 0.16 + 0.42 - i * 0.075, x = lerp(260, 1040, clamp(u));
     if (u <= 0 || u >= 1) continue;
     const s = lerp(0.42, 0.24, u);
-    drawConvict(x, ry(x) + 4, s, lt * 1.6 + i * 0.4, { pose: 'run' });
+    drawConvict(x, ry(x) + 4, s, lt, { pose: 'run', phase: i * 0.4, dark: 0.35 });
   }
   mist(1350, lt, 0.2, 20, 8, 90);
   rain(lt, 0);
@@ -377,9 +377,6 @@ function fightScene(lt, tF) {
 
 // ---------- b5: years later, warm faded light over the closed door ----------
 function yearsLater(lt, t0) {
-  ctx.save(); ctx.globalCompositeOperation = 'saturation'; wash('#888888', 0.4); ctx.restore(); // the paint has faded
-  ctx.save(); ctx.globalCompositeOperation = 'screen'; wash('#7A5A2A', 0.55); ctx.restore();  // warm late light
-  wash('#F3C66B', 0.1);
   // a warm shaft of light from the upper left
   ctx.save(); ctx.globalAlpha = 0.2; poly([[-100, 100], [260, 100], [1100, 1700], [500, 1700]], '#FBE3A1'); ctx.restore();
   // grass + a creeper grown over the threshold and up the left edge
@@ -430,7 +427,7 @@ export function buildB(add, cue) {
   cue(b3 + tEsc, 'pop', { gain: 0.16 });
   add({ id: 'b3-escape', at: b3, cam: [540, 980], zoom: 0.035, note: 'lockScene open: the timber barrack door swings open in the night mist, the padlock hanging loose; brush wipe to a moonlit ridge: tiny barrack lower left with its lit door open, small faceless figures run up the ridge line toward the moon (ESCAPED)', draw: (lt, d) => {
     const p = clamp((lt - tW) / 0.55) * 1.6;
-    if (p < 0.8) lockScene(lt, { open: 1, dark: 0.25 });
+    if (p < 0.8) { lockScene(lt, { open: eio(clamp((lt + 0.2) / 1.1)), dark: 0.2 }); P.vignette(0.35); P.grain(); P.border(); }
     else { ridgeScene(lt, tW); P.vignette(0.35); P.grain(); P.border(); }
     P.brushWipe(p, HD);
     P.tag('ESCAPED', 540, 300, lt, tEsc, { bg: '#8C2F39', size: 84 });
@@ -461,13 +458,13 @@ export function buildB(add, cue) {
   add({ id: 'b5-caught', at: b5, cam: [540, 960], zoom: 0.03, note: 'grey dawn: lockScene, the door closed again, the padlock shackle swings shut with a click on caught; amber brush wipe to the same door years later: faded warm light shaft, grass and a creeper grown over the threshold, motes (SENTENCES OVER)', draw: (lt, d) => {
     const p = clamp((lt - tW5) / 0.55) * 1.6;
     if (p < 0.8) {
-      lockScene(lt, { open: 1 - eio(clamp((lt - (tC - 0.45)) / 0.45)), hit: tC, dark: 0.1 });
-      ctx.save(); ctx.globalCompositeOperation = 'screen'; wash('#8C99A3', 0.28); ctx.restore(); // grey dawn
+      lockScene(lt, { hit: tC, dark: 0 });
+      ctx.save(); ctx.globalCompositeOperation = 'screen'; wash('#8C99A3', 0.22); ctx.restore(); // grey dawn
     } else {
-      lockScene(lt, { open: 0, dark: 0 });
+      lockScene(lt, { rust: 1, warm: 0.85 });
       yearsLater(lt, tW5 + 0.4);
     }
-    P.vignette(0.3);
+    P.vignette(0.3); P.grain(); P.border();
     P.brushWipe(p, '#C9A46A');
     P.tag('CAUGHT', 540, 280, lt, tC, { bg: HD, size: 60 });
     P.tag('SENTENCES OVER', 540, 420, lt, tRan, { bg: '#D9822B', size: 64, rot: 0.03 });

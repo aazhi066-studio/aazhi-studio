@@ -291,7 +291,11 @@ export function buildC(add, cue) {
     // the hovering stamp over the empty box, all dark but one shaft of light on the box (B's dark mode)
     stampScene(lt + 2, { dark: 0.85 + 0.15 * eo(clamp(lt / 0.5)), tremble: 0.35, fan: 0, frame: false });
     // the covered car, tiny, far back in the gloom at the right, a faint cold rim of light on its sheet
-    glow(880, 360, 170, 0.16, '156,199,217');
+    // (seen through a dim open doorway in the office wall, cold moonlight on its floor)
+    ctx.fillStyle = '#1E2A36'; ctx.fillRect(770, 150, 220, 262);
+    ctx.fillStyle = '#2C3E4E'; ctx.fillRect(770, 370, 220, 42);
+    ctx.strokeStyle = '#0E0C10'; ctx.lineWidth = 12; ctx.strokeRect(770, 150, 220, 262);
+    glow(880, 340, 150, 0.14, '156,199,217');
     ctx.save(); ctx.globalAlpha = 0.8; drawCar(880, 402, 0.26, lt, { view: 'side', sheet: 1, wheels: 0 }); ctx.restore();
     P.vignette(0.35);
     P.tag('KEEP BUILDING?', 540, 250, lt, 0.12, { bg: P.G.crimson, size: 62 });
@@ -301,8 +305,11 @@ export function buildC(add, cue) {
   cue(tAsk + 0.15, 'heartbeat', { gain: 0.14, dur: 0.9 });
 
   // 13b ── c6 LOOP: carScene again, ending exactly on frame 0's state
-  S('c6-loop', tLoop, { cam: [540, 960], zoom: 0.06, note: "LOOP: carScene again (a1's frame-0 composition), the tiny car races in toward camera along the gold road; the last frame matches frame 0" }, (lt, d) => {
-    carScene(lt - d, { hit: 99, dark: 0.5 * (1 - eo(clamp(lt / 0.6))) });
+  S('c6-loop', tLoop, { cam: [540, 1100], zoom: 0.06, note: "LOOP: carScene again (a1's frame-0 composition), the tiny car races in toward camera along the gold road; the last frame matches frame 0" }, (lt, d) => {
+    // a1 opens on carScene(0) with cam [540,1100] and a 1.06 punch: land exactly there (drift 1 + 0.06 at lt = d).
+    // u counts up to 0 at real speed near the end, but eases in from further back (carScene needs u > -1: car far down the road)
+    const sLeft = d - lt, u = -0.95 * (1 - Math.exp(-sLeft / 0.95));
+    carScene(u, { dark: 0.55 * (1 - eo(clamp(lt / 0.7))) });
     P.grain(); P.border();
   });
   cue(tLoop + 0.05, 'rumble', { gain: 0.14, dur: 1.6 });

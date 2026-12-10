@@ -233,7 +233,7 @@ export function buildB(add, cue) {
     const k = eio(clamp((lt - (tR - 0.15)) / 1.6)), cs = lerp(0.5, 1.0, k), cy = lerp(1185, 1420, k);
     const bob = k > 0 && k < 1 ? Math.sin(lt * 22) * 3 : Math.sin(lt * 9) * 1.2;
     if (k < 0.25) { ctx.save(); ctx.beginPath(); ctx.rect(290, 700, 500, 500 + k * 2000); ctx.clip(); }
-    drawCar(540, cy + bob, cs, lt, { view: 'front', wheels: k * 8 });
+    drawCar(540, cy + bob, cs, lt, { view: 'front', wheels: k > 0 && k < 1 ? 1 : 0, driver: true });
     if (k < 0.25) ctx.restore();
     // sun catching the bonnet as it clears the door
     glow(540, cy - 200 * cs, 260 * cs, '255,244,200', 0.25 * clamp((k - 0.4) * 3) * (0.7 + 0.3 * Math.sin(lt * 3)));
@@ -354,4 +354,4 @@ export function buildB(add, cue) {
 }
 
 // where the side-view headlamp sits for drawCar(x, y, s, lt, {view:'side'}) (front = right)
-function HEADLAMP(x, y, s) { return [x + 250 * s, y - 120 * s]; }
+function HEADLAMP(x, y, s) { return [x + 236 * s, y - 150 * s]; }

@@ -1,4 +1,4 @@
-// AAZHI 38 #21 · COIMBATORE · THE WAITING STAMP + THE TINY CAR ("Gouache Travel Poster", series look)
+// AAZHI 38 #22 · THE NILGIRIS · THE PADLOCK THAT BLOSSOMS ("Gouache Travel Poster", series look)
 import { buildA } from './shots_a.js';
 import { buildB } from './shots_b.js';
 import { buildC } from './shots_c.js';

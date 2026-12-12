@@ -1,4 +1,4 @@
-// AAZHI 38 #23 · KRISHNAGIRI · THE RIDERS WHO LEAVE THE STONE ("Gouache Travel Poster", series look)
+// AAZHI 38 #24 · DHARMAPURI · THE GLOWING GOOSEBERRY ("Gouache Travel Poster", series look)
 import { buildA } from './shots_a.js';
 import { buildB } from './shots_b.js';
 import { buildC } from './shots_c.js';

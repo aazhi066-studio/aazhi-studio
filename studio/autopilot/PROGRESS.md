@@ -1,3 +1,4 @@
+heartbeat: 2026-12-12T06:19Z (run 06:06 UTC 12 Dec: v56 shots merged, check OK, sheet OK, rendering; lock TAKEN)
 heartbeat: 2026-12-12T06:17Z (run 06:06 UTC 12 Dec: v56 worker A done, B/C drawing (WIP committed); lock TAKEN)
 heartbeat: 2026-12-12T06:11Z (run 06:06 UTC 12 Dec: pre-v56 Windsor check logged; 3 workers drawing; lock TAKEN)
 heartbeat: 2026-12-12T06:11Z (run 06:06 UTC 12 Dec: v56 desc/pinned/music PASS; 3 workers drawing; lock TAKEN)

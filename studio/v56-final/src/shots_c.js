@@ -15,7 +15,7 @@ import * as P from './poster.js';
 import { gooseberry, chief, poet, dharmaLand, a1Fall } from './shots_a.js';
 import { TNS } from './tnstate.js';
 import { drawContinuity } from './tn_map.js';
-import { ctx, W, H, clamp, lerp, eo, eio, rnd, TAU } from './core/lib.js';
+import { ctx, setCtx, W, H, clamp, lerp, eo, eio, rnd, TAU } from './core/lib.js';
 import { L, Wd, T } from './core/timing.js';
 
 // ---------- colour code (ART.md) ----------
@@ -65,24 +65,46 @@ function cheraBanner(x, y, s, lt, i) {
   ctx.strokeStyle = '#2A2028'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -150); ctx.stroke();
   const wv = Math.sin(lt * 4 + i) * 6;
   ctx.fillStyle = CHERA; ctx.beginPath(); ctx.moveTo(0, -150); ctx.lineTo(80, -146 + wv); ctx.lineTo(78, -92 + wv); ctx.lineTo(0, -96); ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = '#E9DFC4'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(30, -121 + wv * 0.5, 20, -1.1, 1.1); ctx.stroke();
-  ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(30 + 20 * Math.cos(-1.1), -121 + wv * 0.5 + 20 * Math.sin(-1.1)); ctx.lineTo(30 + 20 * Math.cos(1.1), -121 + wv * 0.5 + 20 * Math.sin(1.1)); ctx.stroke();
+  // a plain bow lying flat: recurved limb arching up + taut string (no letters)
+  const by0 = -112 + wv * 0.5;
+  ctx.strokeStyle = '#E9DFC4'; ctx.lineCap = 'round'; ctx.lineWidth = 5; ctx.beginPath();
+  ctx.moveTo(10, by0 - 4); ctx.quadraticCurveTo(14, by0 + 2, 18, by0); ctx.quadraticCurveTo(40, by0 - 26, 62, by0); ctx.quadraticCurveTo(66, by0 + 2, 70, by0 - 4); ctx.stroke();
+  ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(18, by0); ctx.lineTo(62, by0); ctx.stroke();
   ctx.restore();
 }
 function smokeColumn(x, y, lt, s, seed) {
-  for (let k = 0; k < 9; k++) {
-    const p = (lt * 0.22 + k / 9 + rnd(seed) * 0.1) % 1;
+  for (let k = 0; k < 16; k++) {
+    const p = (lt * 0.22 + k / 16 + rnd(seed) * 0.1) % 1;
     const px = x + Math.sin(p * 4 + seed) * 30 * s + p * 120 * s, py = y - p * 620 * s, r = (26 + p * 80) * s;
-    ctx.save(); ctx.globalAlpha = 0.55 * (1 - p) * clamp(p * 6);
-    ctx.fillStyle = P.mix('#3A2A30', '#6A4A48', p); ctx.beginPath(); ctx.arc(px, py, r, 0, TAU); ctx.fill(); ctx.restore();
+    ctx.save(); ctx.globalAlpha = 0.3 * (1 - p) * clamp(p * 6);
+    ctx.fillStyle = P.mix('#2A1E26', '#5A3A40', p); ctx.beginPath(); ctx.arc(px, py, r, 0, TAU); ctx.fill(); ctx.restore();
   }
 }
 // near earthen rampart: rounded top course, darker cap, a few timber posts
 function nearRampart(y) {
-  band((x) => y + Math.sin(x * 0.02) * 4, RAMPART);
+  band((x) => y + Math.sin(x * 0.02) * 4, P.mix(RAMPART, '#7A2A2A', 0.25));
   ctx.fillStyle = RAMPART_TOP; ctx.fillRect(-300, y - 8, W + 600, 34);
+  // walkway edge then the near parapet with rounded earthen merlons
+  ctx.fillStyle = P.mix(RAMPART, '#5A2A24', 0.3); ctx.fillRect(-300, y + 150, W + 600, H);
+  for (let i = -1; i < 10; i++) { const mx = i * 124 + 20; ctx.fillStyle = P.mix(RAMPART, '#5A2A24', 0.3); ctx.beginPath(); ctx.roundRect(mx, y + 95, 84, 80, [26, 26, 0, 0]); ctx.fill(); ctx.fillStyle = RAMPART_TOP; ctx.fillRect(mx, y + 95, 84, 10); }
   for (let i = 0; i < 9; i++) { ctx.fillStyle = P.mix(RAMPART, '#5A3A20', 0.35); ctx.fillRect(40 + i * 130, y + 70 + (i % 2) * 40, 70, 10); }
   ctx.fillStyle = 'rgba(42,34,54,.35)'; ctx.fillRect(-300, y + 26, W + 600, 30);
+}
+
+// ---------- c3 ghost ----------
+// the chief drawn off-screen, flattened to one teal tone, then laid in faintly (no overlapping limb alphas)
+let GHOST = null;
+function ghostChief(x, y, s, lt, a) {
+  const main = ctx;
+  if (!GHOST) { GHOST = document.createElement('canvas'); GHOST.width = W; GHOST.height = H; }
+  const g = GHOST.getContext('2d');
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, W, H);
+  setCtx(g);
+  try { chief(x, y, s, lt, { pose: 'stand', spear: true }); } finally { setCtx(main); }
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-in'; g.fillStyle = '#2F8A8F'; g.fillRect(0, 0, W, H);
+  g.globalCompositeOperation = 'source-over';
+  glow(x, y - 330 * s, 360 * s, 0.22 * a / 0.3, '47,138,143');
+  main.save(); main.globalAlpha *= a * 1.4; main.drawImage(GHOST, 0, 0); main.restore();
 }
 
 // ---------- c3 sky ----------
@@ -182,7 +204,7 @@ export function buildC(add, cue) {
     band((x) => 1350 + Math.sin(x * 0.012) * 12, P.mix('#3A2A24', EARTH, k * 0.8));
     // faint teal ghost of the chief among the leaves
     const ga = 0.3 * clamp((lt - 0.8) / 1.2);
-    if (ga > 0) { ctx.save(); ctx.globalAlpha = ga; chief(540, 1340, 1.75, lt, { pose: 'stand', spear: true }); ctx.restore(); }
+    if (ga > 0) ghostChief(540, 1340, 1.75, lt, ga);
     // the opened bundle at the bottom
     const open = eo(clamp((lt - 0.1) / 0.6));
     for (let j = 0; j < 5; j++) palmLeaf(540, 1400 - j * 9, 300, 46, (j - 2) * 0.09 * open, 40 + j, 0.4);
@@ -191,7 +213,7 @@ export function buildC(add, cue) {
     const n = 16;
     for (let i = 0; i < n; i++) {
       const ts = 0.25 + i * 0.16, p = eo(clamp((lt - ts) / 1.5)); if (lt < ts) continue;
-      const side = i % 2 ? 1 : -1, tx = clamp(540 + side * (90 + rnd(i * 3.3) * 330), 170, 910), ty = 1140 - (i / n) * 640 - rnd(i + 5) * 80;
+      const side = i % 2 ? 1 : -1, tx = clamp(540 + side * (90 + rnd(i * 3.3) * 330), 240, 840), ty = 1140 - (i / n) * 640 - rnd(i + 5) * 80;
       const drift = Math.max(0, lt - ts - 1.2) * 22;
       const x = lerp(540, tx, p) + Math.sin(lt * 1.3 + i) * 12, y = lerp(1380, ty, p) - drift;
       const rot = lerp(0, (rnd(i + 9) - 0.5) * 1.1, p) + Math.sin(lt * 1.6 + i * 0.7) * 0.08;
@@ -208,7 +230,7 @@ export function buildC(add, cue) {
   // 12 ── c4: continuity map (captions off)
   const tAsk = L(13) - 0.3;
   S('c4-map', tMap, { nocap: true, zoom: 0.02, note: 'continuity: TN district map, Dharmapuri paints in, 24 / 38, next stop Salem (captions off)' }, (lt, d) => {
-    drawContinuity(ctx, TNS.TN, { ep: 24, lt, d });
+    drawContinuity(ctx, TNS.TN, { ep: 24, lt: lt * 1.4, d: d * 1.4 });   // sped up so 24 / 38 + NEXT STOP: SALEM land well inside the shot
   });
   cue(tMap + 0.4, 'sparkle', { gain: 0.35 });
 
@@ -240,8 +262,10 @@ export function buildC(add, cue) {
   cue(tAsk + 0.05, 'sparkle', { gain: 0.14 });
 
   // 13b ── c6 LOOP: the a1 fall again, so the end cuts straight back into frame 0
-  S('c6-loop', tLoop, { cam: [540, 900], zoom: 0.04, note: "LOOP: a1Fall again (frame 0's composition): the gooseberry tumbling down the dark rock cleft toward camera -> rewatch loop" }, (lt) => {
-    a1Fall(lt);
+  S('c6-loop', tLoop, { cam: [540, 860], zoom: 0.05, note: "LOOP: a1Fall again (frame 0's composition): the gooseberry tumbling down the dark rock cleft toward camera -> rewatch loop" }, (lt, d) => {
+    // eased clock that lands exactly on a1's time 0 at the cut back to frame 0 (a1Fall is defined from lt = -0.5)
+    const r = d - lt, A = 0.5;
+    a1Fall(-A * (1 - Math.exp(-r / A))); P.grain(); P.border();
   });
   cue(tLoop, 'thud', { gain: 0.18 });
   cue(tLoop + 0.1, 'whoosh', { gain: 0.12 });

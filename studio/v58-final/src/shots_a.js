@@ -196,6 +196,11 @@ export function fortHill(x, y, s = 1, lt = 0, o = {}) {
     ctx.save(); ctx.beginPath(); ctx.roundRect(bx - 58, -330, 116, 166, [40, 40, 4, 4]); ctx.clip(); rect(bx + 10, -340, 60, 180, sh); rect(bx - 58, -176, 116, 12, sh); ctx.restore();
     crenel(bx - 50, bx + 56, -330, wall);
   }
+  // rocky footing over the wall base (the fort grows out of the hill)
+  ctx.fillStyle = rock; ctx.beginPath(); ctx.moveTo(-300, -120);
+  for (let i = 0; i <= 20; i++) { const u = i / 20, xx = lerp(-290, 290, u), cen = Math.abs(xx) < 56; ctx.lineTo(xx, cen ? -150 : -158 - 16 * rnd(i * 2.1 + 4) + Math.pow(Math.abs(xx) / 290, 4) * 40); }
+  ctx.lineTo(300, -120); ctx.closePath(); ctx.fill();
+  ell(-190, -146, 44, 12, rockHi); ell(150, -142, 30, 9, rockHi, 0.1);
   // ---- gateway (dark arch, heavy timber doors)
   const gx = 0, gb = -168, gw = 76, gh = 104, r = gw / 2;
   const arch = () => { ctx.beginPath(); ctx.moveTo(gx - r, gb); ctx.lineTo(gx - r, gb - gh + r); ctx.arc(gx, gb - gh + r, r, Math.PI, 0); ctx.lineTo(gx + r, gb); ctx.closePath(); };
@@ -409,6 +414,8 @@ export function a1Run(lt) {
   P.burst(700, HOR + 90, lt, 0.08, { col: '#B3202F', r: 240, n: 14 });
   // gun smoke rolling off the rampart
   for (let i = 0; i < 5; i++) { const k = clamp((lt + 2.2 - i * 0.3) / 3); puff(bx - 40 - k * 160 - i * 30, by - 20 - k * 90 + i * 12, 40 + k * 70, i % 2 ? A.smoke : A.smokeDk, 0.75 * (1 - k * 0.6)); }
+  // a slow smoke column rising from behind the ramparts
+  for (let i = 0; i < 6; i++) { const q = ((lt + 3) * 0.12 + i / 6) % 1; puff(600 + q * 160 + Math.sin(q * 6 + i) * 30, HOR - 300 - q * 620, 50 + q * 110, i % 2 ? A.smoke : A.smokeDk, 0.55 * Math.sin(q * Math.PI)); }
   // haze over the field
   ctx.save(); ctx.globalAlpha = 0.25; rect(-300, HOR - 40, W + 600, 90, A.dawn1); ctx.restore();
   // the runners, far first
@@ -423,7 +430,7 @@ export function a1Run(lt) {
     if (r.hatOff) {
       // tricorn flies up and back off the head
       const k = hk, sd = r.X > 0 ? 1 : -1;
-      if (k > 0 && k < 1.4) tricornHat(fx + k * 90 * sc * sd, fy - 285 * sc - (k * 260 - k * k * 150) * sc, sc * 0.42 * (1 - 0.25 * k), k * 6 * sd);
+      if (k > 0 && k < 1.4) tricornHat(fx + k * 90 * sc * sd, fy - 285 * sc - (k * 260 - k * k * 150) * sc, sc * 0.6 * (1 - 0.25 * k), k * 6 * sd);
     }
   }
   // foreground dust rolling toward camera

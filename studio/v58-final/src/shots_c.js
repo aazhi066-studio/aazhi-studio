@@ -245,7 +245,7 @@ export function buildC(add, cue) {
   const tClive = Wd('Clive', 11), tArcot = Wd('Arcot', 11), t12 = L(12);
   S('c3-clive', t11, { cam: [640, 1000], zoom: 0.04, note: 'night cut-paper relief of the plain: young Clive (bare head, profile) on a dark rise by a lantern and bedroll, looking at a far fort (Arcot); one red ember lifts from the lantern and drifts to it (ROBERT CLIVE / THE ARCOT GAMBLE, 1751)' }, (lt) => {
     const fC = tClive - t11, fA = tArcot - t11;
-    P.bg(lt, { bands: ['#14162A', NIGHT, '#262A48'], horizon: 900, sun: [880, 330, 46], sunCol: '#E9E1C8' });
+    P.bg(lt, { bands: ['#14162A', NIGHT, '#262A48'], horizon: 900, sun: [900, 500, 46], sunCol: '#E9E1C8' });
     stars(70, 700, lt);
     // the far fort (Arcot) on the horizon ridge
     const AX = 790, AY = 830;

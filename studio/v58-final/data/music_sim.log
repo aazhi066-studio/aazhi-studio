@@ -1,0 +1,13 @@
+self ('frost', 98339): mean -0.058, max 0.786, longest repeat run 0 -> ok
+cross ../v10-final/script.json ('frost', 10427): mean 0.006, max 0.773, longest repeat run 0 -> ok
+cross ../v17-final/script.json ('frost', 17389): mean 0.003, max 0.823, longest repeat run 1 -> ok
+cross ../v19-final/script.json ('frost', 31877): mean 0.006, max 0.716, longest repeat run 0 -> ok
+cross ../v23-final/script.json ('frost', 23719): mean 0.006, max 0.857, longest repeat run 1 -> ok
+cross ../v30-final/script.json ('frost', 40417): mean 0.007, max 0.893, longest repeat run 1 -> ok
+cross ../v37-final/script.json ('frost', 47129): mean 0.008, max 0.850, longest repeat run 1 -> ok
+cross ../v42-final/script.json ('frost', 27593): mean 0.004, max 0.787, longest repeat run 0 -> ok
+cross ../v45-final/script.json ('frost', 71539): mean 0.006, max 0.798, longest repeat run 0 -> ok
+cross ../v49-final/script.json ('frost', 44617): mean 0.004, max 0.831, longest repeat run 1 -> ok
+cross ../v5-final/script.json ('frost', 51907): mean 0.003, max 0.748, longest repeat run 0 -> ok
+cross ../v54-final/script.json ('frost', 61904): mean 0.005, max 0.901, longest repeat run 1 -> ok
+PASS

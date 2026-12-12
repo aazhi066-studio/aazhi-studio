@@ -1,0 +1,98 @@
+{
+ "title": "Why Did a British Army Run From This Fort? | Perambalur | AAZHI 38 #26 #shorts",
+ "voice": "af_heart",
+ "speed": 0.85,
+ "lead": 0.15,
+ "outro": 0.5,
+ "music": "gen:frost",
+ "music_seed": 98339,
+ "lines": [
+  {
+   "text": "Why did a British army run from this fort?",
+   "caps": "why did a | *British army | *run | from this *fort?",
+   "gap": 0.6
+  },
+  {
+   "text": "Aazhi thirty eight. Stop twenty six: Perambalur.",
+   "caps": "*AAZHI 38 | stop *26 | *Perambalur",
+   "gap": 0.5
+  },
+  {
+   "text": "Valikandapuram, 1751.",
+   "caps": "*Valikandapuram | *1751",
+   "gap": 0.4
+  },
+  {
+   "text": "Two armies want one small fort.",
+   "caps": "*two armies | want one | small *fort",
+   "gap": 0.5
+  },
+  {
+   "text": "For two weeks, its governor answers neither.",
+   "caps": "for *two weeks | its *governor | answers *neither",
+   "gap": 0.5
+  },
+  {
+   "text": "The British captain, Gingens, loses patience.",
+   "caps": "the British captain | *Gingens | loses *patience",
+   "gap": 0.5
+  },
+  {
+   "text": "At dusk on July 19, he attacks.",
+   "caps": "at *dusk | on *July 19 | he *attacks",
+   "gap": 0.5
+  },
+  {
+   "text": "The fort holds.",
+   "caps": "the fort *holds",
+   "gap": 1.0
+  },
+  {
+   "text": "Then the governor opens his gates, to the enemy.",
+   "caps": "then the governor | *opens his gates | to the *enemy",
+   "gap": 0.6
+  },
+  {
+   "text": "Next morning, French guns fire.",
+   "caps": "next morning | *French guns | *fire",
+   "gap": 0.5
+  },
+  {
+   "text": "The British panic, and run back to Trichy.",
+   "caps": "the British *panic | and *run | back to *Trichy",
+   "gap": 0.6
+  },
+  {
+   "text": "To save them, young Robert Clive gambles on Arcot.",
+   "caps": "to save them | young *Robert Clive | *gambles | on *Arcot",
+   "gap": 0.9
+  },
+  {
+   "text": "Many call Arcot the start of British rule.",
+   "caps": "many call *Arcot | the *start | of *British rule",
+   "gap": 1.0
+  },
+  {
+   "text": "Maybe it began with a retreat from this fort.",
+   "caps": "maybe it *began | with a *retreat | from *this fort",
+   "gap": 1.0
+  },
+  {
+   "text": "Next stop: Ariyalur.",
+   "caps": "next stop | *Ariyalur",
+   "gap": 1.1
+  },
+  {
+   "text": "Would you have opened the gates?",
+   "caps": "would *you | have *opened | the gates?",
+   "gap": 0.5
+  }
+ ],
+ "music_db": -26,
+ "music_drop": [
+  [
+   22.98,
+   23.9
+  ]
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "duration": 49.573,
+ "lines": [
+  {
+   "text": "Why did a British army run from this fort?",
+   "caps": "why did a | *British army | *run | from this *fort?",
+   "start": 0.15,
+   "end": 2.43,
+   "i": 0
+  },
+  {
+   "text": "Aazhi thirty eight. Stop twenty six: Perambalur.",
+   "caps": "*AAZHI 38 | stop *26 | *Perambalur",
+   "start": 3.03,
+   "end": 6.076,
+   "i": 1
+  },
+  {
+   "text": "Valikandapuram, 1751.",
+   "caps": "*Valikandapuram | *1751",
+   "start": 6.576,
+   "end": 9.209,
+   "i": 2
+  },
+  {
+   "text": "Two armies want one small fort.",
+   "caps": "*two armies | want one | small *fort",
+   "start": 9.609,
+   "end": 11.652,
+   "i": 3
+  },
+  {
+   "text": "For two weeks, its governor answers neither.",
+   "caps": "for *two weeks | its *governor | answers *neither",
+   "start": 12.152,
+   "end": 14.699,
+   "i": 4
+  },
+  {
+   "text": "The British captain, Gingens, loses patience.",
+   "caps": "the British captain | *Gingens | loses *patience",
+   "start": 15.199,
+   "end": 18.3,
+   "i": 5
+  },
+  {
+   "text": "At dusk on July 19, he attacks.",
+   "caps": "at *dusk | on *July 19 | he *attacks",
+   "start": 18.8,
+   "end": 21.417,
+   "i": 6
+  },
+  {
+   "text": "The fort holds.",
+   "caps": "the fort *holds",
+   "start": 21.917,
+   "end": 22.978,
+   "i": 7
+  },
+  {
+   "text": "Then the governor opens his gates, to the enemy.",
+   "caps": "then the governor | *opens his gates | to the *enemy",
+   "start": 23.978,
+   "end": 26.853,
+   "i": 8
+  },
+  {
+   "text": "Next morning, French guns fire.",
+   "caps": "next morning | *French guns | *fire",
+   "start": 27.453,
+   "end": 29.583,
+   "i": 9
+  },
+  {
+   "text": "The British panic, and run back to Trichy.",
+   "caps": "the British *panic | and *run | back to *Trichy",
+   "start": 30.083,
+   "end": 32.584,
+   "i": 10
+  },
+  {
+   "text": "To save them, young Robert Clive gambles on Arcot.",
+   "caps": "to save them | young *Robert Clive | *gambles | on *Arcot",
+   "start": 33.184,
+   "end": 36.591,
+   "i": 11
+  },
+  {
+   "text": "Many call Arcot the start of British rule.",
+   "caps": "many call *Arcot | the *start | of *British rule",
+   "start": 37.491,
+   "end": 39.929,
+   "i": 12
+  },
+  {
+   "text": "Maybe it began with a retreat from this fort.",
+   "caps": "maybe it *began | with a *retreat | from *this fort",
+   "start": 40.929,
+   "end": 43.583,
+   "i": 13
+  },
+  {
+   "text": "Next stop: Ariyalur.",
+   "caps": "next stop | *Ariyalur",
+   "start": 44.583,
+   "end": 45.992,
+   "i": 14
+  },
+  {
+   "text": "Would you have opened the gates?",
+   "caps": "would *you | have *opened | the gates?",
+   "start": 47.092,
+   "end": 48.573,
+   "i": 15
+  }
+ ]
+}

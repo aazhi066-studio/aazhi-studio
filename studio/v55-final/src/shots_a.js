@@ -406,29 +406,26 @@ function cattleScene(lt, d, tStone) {
   const pan = 80 * eio(clamp(lt / d));
   boulderLand(lt, { sky: ['#F6E6C2', '#F4D79C', '#F0B46E', DUSK], sun: [820, 640, 140], sunCol: '#FCE0A0', pan, y: 1060 });
   ctx.save(); ctx.translate(-pan * 0.9, 0);
-  const herd = [[150, 1230, 0.78, CGREY, true], [600, 1215, 0.72, CREAM, false], [420, 1290, 0.95, CREAM, true], [180, 1400, 1.15, CREAM, true], [660, 1390, 1.05, CGREY, false]];
+  const herd = [[150, 1205, 0.62, CGREY, true], [700, 1210, 0.7, CREAM, false], [500, 1250, 0.85, CREAM, true], [560, 1400, 1.1, CGREY, true], [740, 1340, 0.9, CREAM, false]];
   herd.forEach(([x, y, s, c, g], i) => { ell(x, y, 100 * s, 12 * s, 'rgba(90,50,20,0.25)'); zebu(x + Math.sin(lt * 0.4 + i) * 6, y, s, c, { graze: g && Math.sin(lt * 0.9 + i * 2) > -0.6, step: lt * 0.8 + i }); });
   // herder with a staff
-  const hx = 880, hy = 1250;
-  stroke([[hx + 44, hy + 8], [hx + 58, hy - 330]], '#4A3020', 9);
-  P.person(hx, hy, 0.95, { col: '#3B2C2A', hat: 'turban', hatCol: CREAM, pose: 'stand' });
+  const hx = 960, hy = 1240;
+  stroke([[hx + 36, hy + 8], [hx + 48, hy - 280]], '#4A3020', 9);
+  P.person(hx, hy, 0.78, { col: '#3B2C2A', hat: 'turban', hatCol: CREAM, pose: 'stand' });
   ctx.restore();
   // the hero stone rises from the grass
   const k = P.pop(lt, tStone, 0.5);
   if (k > 0) {
-    ctx.save();
-    const sy = lerp(1900, 1110, k);
-    heroStone(lt, { panel: 'man', x: 820, y: sy, s: 0.5, light: { x: 760, y: sy - 140, r: 520, a: 0.35 } });
-    ctx.fillStyle = GRASS; ctx.beginPath(); ctx.moveTo(560, 1500);
-    for (let x = 560; x <= 1100; x += 18) ctx.lineTo(x, 1336 + 12 * Math.sin(x * 0.09 + lt * 2));
-    ctx.lineTo(1100, 1500); ctx.closePath(); ctx.fill();
-    for (let i = 0; i < 18; i++) { const gx = 580 + i * 28, sw = Math.sin(lt * 2.4 + i) * 6; stroke([[gx, 1350], [gx + sw - 6, 1300 - (i % 3) * 10]], '#B88E35', 6); }
-    ctx.restore();
-    P.burst(820, 900, lt, tStone + 0.15, { col: '#F3C66B', r: 300, n: 12 });
+    P.burst(250, 1000, lt, tStone + 0.1, { col: '#F3C66B', r: 340, n: 12 });
+    const sy = lerp(1950, 1190, k);
+    heroStone(lt, { panel: 'man', x: 250, y: sy, s: 0.52, light: { x: 200, y: sy - 160, r: 560, a: 0.3 } });
+    ctx.fillStyle = GRASS; ctx.beginPath(); ctx.moveTo(-60, 1560);
+    for (let x = -60; x <= 560; x += 18) ctx.lineTo(x, 1414 + 12 * Math.sin(x * 0.09 + lt * 2));
+    ctx.lineTo(560, 1560); ctx.closePath(); ctx.fill();
+    for (let i = 0; i < 22; i++) { const gx = 0 + i * 25, sw = Math.sin(lt * 2.4 + i) * 6; stroke([[gx, 1430], [gx + sw - 6, 1376 - (i % 3) * 12]], i % 2 ? '#B88E35' : '#C99F45', 6); }
   }
 }
 
-// ======================================================================= BUILD
 export function buildA(add, cue) {
   const t = { show: Wd('show', 0), riding: Wd('riding', 0), war: Wd('war', 0), stop: Wd('Stop', 1), cattle: Wd('cattle', 2), stone: Wd('stone', 2),
     women: Wd('Women', 3), beside: Wd('beside', 3) };
@@ -487,7 +484,7 @@ export function buildA(add, cue) {
   add({ id: 'a5-cattle', at: a5, cam: [540, 1100], zoom: 0.035, note: 'golden hour between huge granite boulder hills: humped cream and grey zebu graze in gold grass, a faceless herder in a cream turban leans on a staff, slow pan; on "stone" a grey hero stone (shield-and-spear man, cattle) rises out of the grass in the right foreground with a gold burst (CATTLE COUNTRY, HERO STONE)', draw: (lt, d) => {
     cattleScene(lt, d, t.stone - a5);
     P.tag('CATTLE COUNTRY', 540, 300, lt, t.cattle - a5, { size: 70, bg: EARTH, rot: -0.04 });
-    P.tag('HERO STONE', 760, 520, lt, t.stone - a5 + 0.2, { size: 70, bg: '#55524E', rot: 0.04 });
+    P.tag('HERO STONE', 330, 560, lt, t.stone - a5 + 0.2, { size: 70, bg: '#55524E', rot: 0.04 });
     P.grain(); P.border();
   } });
   cue(a5, 'slide', { gain: 0.35 }); cue(t.cattle, 'pop', { gain: 0.5 }); cue(t.stone, 'thud', { gain: 0.9 }); cue(t.stone + 0.2, 'pop', { gain: 0.45 });
@@ -496,7 +493,7 @@ export function buildA(add, cue) {
   add({ id: 'a6-beside', at: a6, cam: [540, 900], zoom: 0.03, note: 'close on a weathered grey hero stone in warm daylight: carved shield-and-spear man over carved cattle; slow push down and across to the small carved woman standing beside him (WOMEN, BESIDE THE DEAD)', draw: (lt, d) => {
     boulderLand(lt, { sun: [880, 300, 120], y: 1000 });
     const k = eio(clamp(lt / d)), s = 1.75;
-    const cx = lerp(-40, 110, k), cy = lerp(-60, 60, k);
+    const cx = lerp(-50, 120, k), cy = lerp(-90, 90, k);
     heroStone(lt, { panel: 'man', x: 540 - cx * s, y: 860 - cy * s, s, light: { x: 380, y: 520, r: 1300, a: 0.45 } });
     P.tag('WOMEN', 540, 230, lt, t.women - a6 + 0.05, { size: 76, bg: MAROON, rot: -0.04 });
     P.tag('BESIDE THE DEAD', 540, 1330, lt, t.beside - a6, { size: 64, bg: '#55524E', rot: 0.03 });

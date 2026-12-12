@@ -44,9 +44,6 @@ function boulder(x, y, rx, ry, col = BOULDER, dk = BOULDER_DK, seed = 1) {
   ctx.fillStyle = col; ctx.fill(); ctx.clip();
   ctx.fillStyle = dk; ctx.beginPath(); ctx.ellipse(x + rx * 0.55, y + ry * 0.1, rx * 0.75, ry * 1.05, 0, 0, TAU); ctx.fill();
   ctx.fillStyle = P.mix(col, '#FFF4E0', 0.3); ctx.beginPath(); ctx.ellipse(x - rx * 0.35, y - ry * 0.78, rx * 0.35, ry * 0.12, -0.25, 0, TAU); ctx.fill();
-  // crack line
-  ctx.strokeStyle = P.mix(dk, '#000', 0.2); ctx.lineWidth = 4; ctx.beginPath();
-  ctx.moveTo(x - rx * (0.1 + rnd(seed) * 0.3), y - ry * 0.9); ctx.quadraticCurveTo(x, y - ry * 0.4, x - rx * 0.05 + rnd(seed + 1) * 20, y); ctx.stroke();
   ctx.restore();
 }
 
@@ -94,18 +91,17 @@ function dust(x, y, k, s = 1, col = '#D8B48A') {
 
 // ---------- c2: the ruler on the dawn ridge ----------
 function ridgeScene(lt) {
-  boulderLand(lt, { sky: ['#F6D9A6', '#F4C48A', SKYPALE, '#F2E3C0'], y: 1180 });
-  // the near boulder ridge the riders stand on (rises from left to right)
-  const ry = (x) => 1290 - x * 0.12;
-  boulder(-60, 1300, 300, 210, P.mix(BOULDER, '#E8B08A', 0.15), BOULDER_DK, 3);
-  boulder(1040, 1180, 280, 260, P.mix(BOULDER, '#E8B08A', 0.15), BOULDER_DK, 7);
-  ctx.beginPath(); ctx.moveTo(-300, H + 300); ctx.lineTo(-300, ry(-300));
-  for (let x = -300; x <= W + 300; x += 30) ctx.lineTo(x, ry(x) + Math.sin(x * 0.013) * 16);
-  ctx.lineTo(W + 300, H + 300); ctx.closePath(); ctx.fillStyle = P.mix(BOULDER, '#E0A27A', 0.12); ctx.fill();
-  // flat rock face shading + highlight
-  for (let i = 0; i < 5; i++) { ctx.fillStyle = P.mix(BOULDER_DK, BOULDER, 0.45); ctx.beginPath(); ctx.ellipse(80 + i * 230 + rnd(i) * 60, 1420 + rnd(i + 2) * 120, 70 + rnd(i + 4) * 50, 16, 0, 0, TAU); ctx.fill(); }
-  ctx.strokeStyle = P.mix(BOULDER, '#FFF4E0', 0.4); ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(-300, ry(-300) + 4);
-  for (let x = -300; x <= 560; x += 30) ctx.lineTo(x, ry(x) + Math.sin(x * 0.013) * 16 + 4); ctx.stroke();
+  boulderLand(lt, { sky: ['#F6D9A6', '#F4C48A', SKYPALE, '#F2E3C0'], y: 1120, sun: [300, 700, 170] });
+  // the near grassy crest the riders stand on (rises gently to the right)
+  const ry = (x) => 1235 - x * 0.05;
+  const edge = (x) => ry(x) + Math.sin(x * 0.013) * 10;
+  ctx.beginPath(); ctx.moveTo(-300, H + 300); ctx.lineTo(-300, edge(-300));
+  for (let x = -300; x <= W + 300; x += 30) ctx.lineTo(x, edge(x));
+  ctx.lineTo(W + 300, H + 300); ctx.closePath(); ctx.fillStyle = P.mix(GRASS, '#B88E35', 0.35); ctx.fill();
+  ctx.strokeStyle = P.mix(GRASS, '#FFF0C0', 0.35); ctx.lineWidth = 8; ctx.beginPath();
+  for (let x = -300; x <= W + 300; x += 30) (x === -300 ? ctx.moveTo(x, edge(x) + 4) : ctx.lineTo(x, edge(x) + 4)); ctx.stroke();
+  // a few granite outcrops breaking through the crest
+  boulder(70, ry(70) + 60, 120, 70, BOULDER, BOULDER_DK, 2); boulder(1000, ry(1000) + 50, 150, 90, BOULDER, BOULDER_DK, 5);
   return ry;
 }
 
@@ -138,7 +134,7 @@ export function buildC(add, cue) {
     drawRider(250, ry(250) + 34, 0.82, lt, { col: MAROON, gallop: 0.15 });
     drawRider(860, ry(860) + 40, 0.8, lt + 0.4, { col: LEAF, gallop: 0.15 });
     drawRider(560, ry(560) + 6, 1.18, lt + 0.2, { col: INDIGO, umbrella: true, gallop: 0.1 });
-    grassBand(lt, 1330, 1560, 70, 11, { wind: 1.3 });
+    grassBand(lt, 1250, 1600, 90, 11, { wind: 1.3 });
     // a few wind streaks
     ctx.save(); ctx.strokeStyle = 'rgba(255,244,224,.45)'; ctx.lineWidth = 4; ctx.lineCap = 'round';
     for (let i = 0; i < 6; i++) { const x = ((lt * 520 + rnd(i) * 1400) % 1500) - 200, y = 300 + rnd(i + 3) * 700; ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + 60, y - 10, x + 140, y + 4); ctx.stroke(); }
@@ -221,8 +217,8 @@ export function buildC(add, cue) {
     // the row of other hero stones (women standing, waiting)
     const wk = clamp((lt - (tWait - t12)) / 0.5);
     for (let i = 0; i < 4; i++) {
-      const x = [130, 330, 750, 950][i], y = 1010 + [10, -6, -4, 8][i];
-      heroStone(lt, { x, y, s: 0.3, panel: 'man', dust: 0.3, light: wk > 0 ? { x, y: y + 40, r: 120, a: 0.4 * wk } : undefined });
+      const x = [110, 255, 825, 970][i], y = 1060 + [10, -6, -4, 8][i];
+      heroStone(lt, { x, y, s: 0.22, panel: 'man', dust: 0.3, light: wk > 0 ? { x, y: y + 40, r: 120, a: 0.4 * wk } : undefined });
     }
     ctx.fillStyle = P.mix(GRASS, EARTH, 0.25); ctx.fillRect(-300, 1150, W + 600, 60);
     grassBand(lt, 1140, 1220, 40, 31, { wind: 0.7, h: 0.6 });
@@ -231,7 +227,7 @@ export function buildC(add, cue) {
     heroStone(lt, { x: 540, y: 1080, s: 0.72, panel: peel > 0 ? 'empty' : 'women', dust: 0.15, colour: lerp(0.15, 0.4, clamp((lt - (tWait - t12)) / 1.5)) });
     if (peel > 0) {
       // three riders lift off the panel and gallop out right over the hills
-      const run = clamp((lt - (tPeel - t12) - 0.35) / 1.4), er = run * run;
+      const run = clamp((lt - (tPeel - t12) - 0.3) / 1.0), er = Math.pow(run, 1.5);
       // start exactly on the carved positions (stone-local hooves * 0.72 + (540,1080)), then lift forward and gallop right
       const riders = [[-195, 140, 0.44, MAROON, false, 0.12], [-10, 150, 0.52, INDIGO, true, 0], [135, 140, 0.44, LEAF, false, 0.22]];
       riders.forEach(([lx, ly, ls, col, umb, lag], i) => {
@@ -264,7 +260,7 @@ export function buildC(add, cue) {
   S('c7-ask', tAsk, { cam: [540, 1000], zoom: 0.03, note: 'the empty-carved stone at late dusk with one oil lamp at its foot, three tiny riders far on the boulder ridge against the afterglow (WHO WAS SHE?)' }, (lt) => {
     boulderLand(lt, { sky: ['#2A2C4A', '#4A3E5C', '#8E5A5A', '#D9774A'], y: 1120 });
     // three tiny riders on the far ridge
-    for (let i = 0; i < 3; i++) drawRider(820 + i * 70 + lt * 30, 1060 - i * 6, 0.13, lt * 1.5 + i * 0.3, { col: [MAROON, INDIGO, LEAF][i], umbrella: i === 1, gallop: 1 });
+    for (let i = 0; i < 3; i++) drawRider(880 + i * 60 + lt * 25, 1060 - i * 6, 0.13, lt * 1.5 + i * 0.3, { col: [MAROON, INDIGO, LEAF][i], umbrella: i === 1, gallop: 1 });
     wash(0.25, '#1E1A2A');
     ctx.fillStyle = '#3A3028'; ctx.fillRect(-300, 1260, W + 600, H);
     heroStone(lt, { x: 540, y: 960, s: 0.78, panel: 'empty', dust: 0.15, light: { x: 470, y: 1250, r: 420, a: 0.55 } });

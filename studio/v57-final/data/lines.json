@@ -1,0 +1,117 @@
+{
+ "duration": 49.62,
+ "lines": [
+  {
+   "text": "Can one lawyer sue the British Empire, and win?",
+   "caps": "can *one lawyer | sue the | *British Empire | and *win?",
+   "start": 0.15,
+   "end": 2.841,
+   "i": 0
+  },
+  {
+   "text": "Aazhi thirty eight. Stop twenty five: Salem.",
+   "caps": "*AAZHI 38 | stop *25 | *Salem",
+   "start": 3.441,
+   "end": 6.236,
+   "i": 1
+  },
+  {
+   "text": "Salem, 1882.",
+   "caps": "*Salem | *1882",
+   "start": 6.736,
+   "end": 8.428,
+   "i": 2
+  },
+  {
+   "text": "A young lawyer has just joined the town council.",
+   "caps": "a young *lawyer | has just joined | the town *council",
+   "start": 8.828,
+   "end": 11.569,
+   "i": 3
+  },
+  {
+   "text": "His name: Vijayaraghavachariar.",
+   "caps": "his name | *Vijayaraghavachariar",
+   "start": 12.069,
+   "end": 14.293,
+   "i": 4
+  },
+  {
+   "text": "That year, riots shook the town.",
+   "caps": "that year | *riots | shook the town",
+   "start": 14.793,
+   "end": 16.563,
+   "i": 5
+  },
+  {
+   "text": "The government charged him with stirring them.",
+   "caps": "the government | *charged him | with stirring them",
+   "start": 17.063,
+   "end": 19.256,
+   "i": 6
+  },
+  {
+   "text": "He was convicted, and sentenced to be shipped away.",
+   "caps": "he was *convicted | sentenced to be | *shipped away",
+   "start": 19.756,
+   "end": 22.782,
+   "i": 7
+  },
+  {
+   "text": "On appeal, the High Court freed him.",
+   "caps": "on appeal | the *High Court | *freed him",
+   "start": 23.382,
+   "end": 25.5,
+   "i": 8
+  },
+  {
+   "text": "Then the government threw him off the council.",
+   "caps": "then the government | *threw him off | the council",
+   "start": 26.0,
+   "end": 28.182,
+   "i": 9
+  },
+  {
+   "text": "So he sued the Secretary of State for India.",
+   "caps": "so he *sued | the *Secretary of State | for India",
+   "start": 29.182,
+   "end": 31.612,
+   "i": 10
+  },
+  {
+   "text": "The court ruled the removal illegal. A hundred rupees.",
+   "caps": "the court ruled | the removal *illegal | *100 rupees",
+   "start": 32.212,
+   "end": 35.835,
+   "i": 11
+  },
+  {
+   "text": "In 1920, he presided over the Congress.",
+   "caps": "in *1920 | he *presided | over the *Congress",
+   "start": 36.735,
+   "end": 39.926,
+   "i": 12
+  },
+  {
+   "text": "Small money. Proof the Empire could lose.",
+   "caps": "small *money | *proof | the Empire | could *lose",
+   "start": 40.926,
+   "end": 43.719,
+   "i": 13
+  },
+  {
+   "text": "Next stop: Perambalur.",
+   "caps": "next stop | *Perambalur",
+   "start": 44.719,
+   "end": 46.252,
+   "i": 14
+  },
+  {
+   "text": "Would you have fought back?",
+   "caps": "would *you | have *fought back?",
+   "start": 47.352,
+   "end": 48.62,
+   "i": 15
+  }
+ ]
+}

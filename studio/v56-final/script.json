@@ -1,0 +1,88 @@
+{
+ "title": "Why Would a King Give Away Immortality? | Dharmapuri | AAZHI 38 #24 #shorts",
+ "voice": "af_heart",
+ "speed": 0.85,
+ "lead": 0.15,
+ "outro": 0.5,
+ "music": "gen:tide",
+ "music_seed": 29573,
+ "lines": [
+  {
+   "text": "Why would a king give away immortality?",
+   "caps": "why would | a *king | give away | *immortality?",
+   "gap": 0.6
+  },
+  {
+   "text": "Aazhi thirty eight. Stop twenty four: Dharmapuri.",
+   "caps": "*AAZHI 38 | stop *24 | *Dharmapuri",
+   "gap": 0.5
+  },
+  {
+   "text": "About two thousand years ago, this land was Thagadur.",
+   "caps": "about | *2,000 years ago | this land | was *Thagadur",
+   "gap": 0.5
+  },
+  {
+   "text": "Its chief, Adhiyaman, was a warrior.",
+   "caps": "its chief | *Adhiyaman | was a *warrior",
+   "gap": 0.5
+  },
+  {
+   "text": "Old poems say he found a rare gooseberry.",
+   "caps": "old *poems say | he found | a rare | *gooseberry",
+   "gap": 0.5
+  },
+  {
+   "text": "Whoever ate it would live long.",
+   "caps": "whoever | *ate it | would | live *long",
+   "gap": 0.9
+  },
+  {
+   "text": "He did not eat it.",
+   "caps": "he did *not | eat it",
+   "gap": 1.0
+  },
+  {
+   "text": "He gave it to a poet. Avvaiyar.",
+   "caps": "he gave it | to a *poet | *Avvaiyar",
+   "gap": 0.6
+  },
+  {
+   "text": "The poem says he kept its power secret.",
+   "caps": "the poem says | he kept | its power | *secret",
+   "gap": 1.0
+  },
+  {
+   "text": "Later, Adhiyaman fell in battle.",
+   "caps": "later | *Adhiyaman | *fell | in battle",
+   "gap": 0.5
+  },
+  {
+   "text": "Avvaiyar lived on, and sang his death.",
+   "caps": "*Avvaiyar | lived *on | and *sang | his death",
+   "gap": 1.0
+  },
+  {
+   "text": "He gave away long life. Her songs gave him two thousand years.",
+   "caps": "he gave away | *long life | her *songs | gave him | *2,000 years",
+   "gap": 1.0
+  },
+  {
+   "text": "Next stop: Salem.",
+   "caps": "next stop | *Salem",
+   "gap": 1.1
+  },
+  {
+   "text": "Would you have eaten it?",
+   "caps": "would *you | have *eaten it?",
+   "gap": 0.5
+  }
+ ],
+ "music_db": -26,
+ "music_drop": [
+  [
+   19.75,
+   20.65
+  ]
+ ]
+}

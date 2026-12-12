@@ -1,25 +1,26 @@
-Could one young lawyer take the British government to court, and win?
+Why did a British army run from one small fort in Perambalur, and what did it set in motion?
 
-AAZHI 38 | The Tamil Nadu Journey: one story from every district of Tamil Nadu, south to north. Stop 25 of 38: Salem district. In February 1882 C. Vijayaraghavachariar, a young lawyer, was elected a municipal commissioner (town councillor) of Salem. Later that year riots broke out in the town (the Salem riots of 1882). The Madras Government prosecuted him as one of those accused of instigating the violence; he was convicted and sentenced to a term of transportation (penal exile). On appeal the High Court acquitted him. The government still removed him from the municipal council. He sued the Secretary of State for India; the High Court held that the removal was illegal and gave him a decree for 100 rupees damages with costs, as reported in the British House of Commons in 1884. In 1920 he presided over the Indian National Congress session at Nagpur. Small money, but a ruling against the government. Would you have fought back? Next stop: Perambalur.
+AAZHI 38 | The Tamil Nadu Journey: one story from every district of Tamil Nadu, south to north. Stop 26 of 38: Perambalur district. July 1751, Second Carnatic War. Near Valikandapuram (Volkondah in British accounts; local accounts link the fight to the Ranjankudi fort nearby), two armies wanted the same small fort: Muhammad Ali's men with an East India Company force under Captain Gingens, and Chanda Sahib's army with French troops. For about two weeks the fort's governor would not choose a side. On the evening of 19 July Gingens attacked: his men got over the town walls but were thrown back at the fort. The governor then let Chanda Sahib's side into the fort. Next morning the French guns opened fire, the British troops panicked and fled back to Trichinopoly (Trichy), where they were soon besieged. To draw the enemy away, young Robert Clive struck at Arcot later that year, and his defence of Arcot is often called the start of British power in India. Maybe it began with a retreat from this fort. Would you have opened the gates? Next stop: Ariyalur.
 
 SOURCES AND PROOF
-1. C. Vijayaraghavachariar (Wikipedia) https://en.wikipedia.org/wiki/C._Vijayaraghavachariar
-   Supports: Salem lawyer, the 1882 prosecution and conviction, his acquittal, his later career and his presidency of the 1920 Congress session.
-2. Salem riots of 1882 (Wikipedia) https://en.wikipedia.org/wiki/Salem_riots_of_1882
-   Supports: the riots in Salem in 1882, the prosecution of local men including Vijayaraghavachariar, and his later vindication.
-3. UK House of Commons debates (Hansard), "India - Madras - Vijiaraghava Chariar", 30 June 1884 and 21 September 1886: https://api.parliament.uk/historic-hansard/commons/1884/jun/30/india-madras-vijiaraghava-chariar and https://api.parliament.uk/historic-hansard/commons/1886/sep/21/india-madras-vijiaraghava-chariar
-   Supports: his sentence of transportation in 1882 on the Madras Government's prosecution, acquittal on appeal, his election as Salem Municipal Commissioner, his removal, the High Court finding the removal illegal, and the decree for 100 rupees damages with costs.
-4. Indian National Congress, past party presidents: https://inc.in/leadership/past-party-presidents/c-vijayaraghavachariar
-   Supports: his presidency of the Congress session of 1920 (Nagpur).
-5. Further reading: "The Salem riots, 1882: judiciary versus executive in the mediation of a communal dispute", Modern Asian Studies (Cambridge University Press).
+1. "Battle of Volkondah, 19-20 July 1751", HistoryOfWar.org: https://www.historyofwar.org/articles/battles_volkondah.html
+   Supports: the two armies waiting about two weeks while each tried to win over the governor, Gingens' attack on the evening of 19 July (town walls taken, repulsed at the fort), the governor siding with Chanda Sahib and letting his troops in, the French guns opening fire next morning, the British panic and flight.
+2. "Siege of Trichinopoly", FIBIS wiki (Families in British India Society): https://wiki.fibis.org/w/Siege_of_Trichinopoly
+   Supports: Gingen's force routed at Volconda (Valikandapuram) and retreating to Trichinopoly, which was then besieged.
+3. "Siege of Arcot 1751", FIBIS wiki: https://wiki.fibis.org/w/Siege_of_Arcot and "Siege of Arcot", HistoryOfWar.org: https://www.historyofwar.org/articles/siege_arcot_1751.html
+   Supports: Clive's march on Arcot (late August / 1 September 1751) as a diversion to draw Chanda Sahib away from Trichinopoly, and the successful defence of Arcot (ended 14 November 1751).
+4. Ranjankudi Fort, Perambalur district (Wikipedia: https://en.wikipedia.org/wiki/Ranjankudi_Fort ; Perambalur district administration: https://perambalur.nic.in/tourist-place-category/historic)
+   Supports: the fort near Perambalur on the Trichy-Chennai highway and the local tradition linking the 1751 Battle of Valikondah to it.
+5. "Robert Clive wins the battle in 1751 said to have begun British rule in India", BritishBattles.com: https://britishbattles.com/anglo-french-wars-in-india/siege-of-arcot
+   Supports: the common view that Arcot marked the start of British power in India.
 
 WHAT IS ILLUSTRATION
-Everything on screen is a gouache travel-poster illustration. Vijayaraghavachariar, the officials, the magistrate and the judges are faceless figures in simple colours; no portrait or likeness is used. The council hall, courtrooms, the convict ship and the 1920 stage are simplified drawings, not exact places. The empty teak chair, the balance scale and the silver discs are symbols linking the scenes, not real objects. The riots are shown only as smoke and distant figures; no building, group or community is depicted. Papers are blank; no document is reproduced and no quote is invented. The Tamil Nadu district map is drawn from real boundary data (district boundaries: Survey of India derived, soi-geojson); it is not for legal or administrative use.
+Everything on screen is a gouache travel-poster illustration. Captain Gingens, Robert Clive, the governor and all soldiers are faceless figures in simple colours; no portrait or likeness is used. The fort, the town walls, the camps and Arcot are simplified drawings, not exact plans. The two campfires (red for the British side, blue-white for the French side) and the lit tower window are symbols for the two sides and the governor's choice, not recorded details. No flags, documents or inscriptions are reproduced and no quote is invented. The Tamil Nadu district map is drawn from real boundary data (district boundaries: Survey of India derived, soi-geojson); it is not for legal or administrative use.
 
 WHAT IS UNCERTAIN
-- The causes of the 1882 Salem riots and who started them are disputed in the records; this video does not take a side, and the High Court acquitted him.
-- Sources differ on the length of his sentence and on whether he later received more compensation than the 100 rupees (an 1886 parliamentary answer says no further claim had been made by then).
-- Exact dates of the conviction, the appeal and the removal vary slightly between accounts.
-- "Proof the Empire could lose" is the video's reading of one court decision, not a claim about colonial law in general.
+- Sources do not name the fort's governor, and it is not certain whether the 1751 fight was at the Ranjankudi fort itself or at the town of Valikandapuram nearby; local accounts and the district site link it to Ranjankudi.
+- The night the gates were opened and the exact numbers on each side vary between accounts.
+- Whether Arcot was "the start of British rule" is a popular view, not a settled fact; British power in India grew over many decades. "Maybe it began with a retreat" is the video's reading.
+- Accounts differ on exact dates of the Arcot march (31 August or 1 September 1751).
 
-#Ezhuthachan #shorts #tamilhistory #history #historyshorts #facts #didyouknow #storytime #india #tamil #tamilnadu #aazhi38 #tamilnadu38 #salem #britishraj
+#Ezhuthachan #shorts #tamilhistory #history #historyshorts #facts #didyouknow #mystery #india #tamil #tamilnadu #aazhi38 #tamilnadu38 #perambalur #robertclive

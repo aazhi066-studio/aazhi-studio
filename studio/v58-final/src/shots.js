@@ -1,4 +1,4 @@
-// AAZHI 38 #25 · SALEM · THE EMPTY COUNCIL CHAIR ("Gouache Travel Poster", series look)
+// AAZHI 38 #26 · PERAMBALUR · THE TWO FIRES ("Gouache Travel Poster", series look)
 import { buildA } from './shots_a.js';
 import { buildB } from './shots_b.js';
 import { buildC } from './shots_c.js';

@@ -408,3 +408,4 @@
 - COMMENT REPLIES: still BLOCKED (Windsor YouTube read-only; user notified 7 Dec, not re-notified).
 - Instagram: not pulled (saving calls).
 - Verdict: nothing changed today (growth-loop tests judged 13 Dec).
+- v44 upload (12 Dec 19:07 UTC, zuGFnVmU4_o): description hashtags replaced under HASHTAG RULES (15): #Ezhuthachan #shorts #tamilhistory #history #mystery #facts #didyouknow #storytime #india #tamil #tamilnadu #aazhi38 #tamilnadu38 #thanjavur #britishraj. Trending check (1 WebSearch standard): no checkable current India history/mystery trend tag found; none added.

@@ -119,8 +119,10 @@ export function buildC(add, cue) {
     const k = eio(clamp(lt / d));
     ctx.save();
     // stone scaled up 2.6x; the tilt moves the view from the umbrella down to the rider's head and shoulders
-    ctx.translate(540, lerp(1260, 980, k)); ctx.scale(2.6, 2.6); ctx.translate(-540, -820);
-    heroStone(lt, { panel: 'women', dust: 0.12, smear: 0.15, colour: 0.08, light: { x: lerp(380, 640, k), y: lerp(690, 740, k), r: 260, a: 0.55 } });
+    // focus (stone-local) slides from the carved canopy (-33,-141) down to the ruler's head and shoulders (-20,-30)
+    const fx = lerp(-33, -18, k), fy = lerp(-150, -30, k);
+    ctx.translate(560, 840); ctx.scale(2.6, 2.6); ctx.translate(-(540 + fx), -(820 + fy));
+    heroStone(lt, { panel: 'women', dust: 0.12, smear: 0.15, colour: 0.08, light: { x: 540 + lerp(-150, 60, k), y: 820 + fy - 40, r: 300, a: 0.6 } });
     ctx.restore();
     P.vignette(0.55);
     P.tag('UMBRELLA = ROYAL SIGN?', 540, 200, lt, Math.max(0.2, tMid - t8 - 0.4), { bg: SAFFRON, size: 50 });
@@ -156,8 +158,10 @@ export function buildC(add, cue) {
     const k = eio(clamp(lt / d));
     ctx.save();
     // stone at 2.2x, framed on its top band; the camera slides right to left along it
-    ctx.translate(lerp(820, 260, k), 1240); ctx.scale(2.2, 2.2); ctx.translate(-540, -420);
-    heroStone(lt, { panel: 'women', dust: 0.2, colour: 0, light: { x: lerp(300, 780, k), y: 420, r: 230, a: 0.5 } });
+    // focus slides along the blank top band (stone-local y -345), right to left
+    const fx = lerp(170, -170, k);
+    ctx.translate(540, 820); ctx.scale(2.3, 2.3); ctx.translate(-(540 + fx), -(820 - 300));
+    heroStone(lt, { panel: 'women', dust: 0.2, colour: 0, light: { x: 540 + fx + lerp(-120, 120, k), y: 820 - 345, r: 260, a: 0.6 } });
     ctx.restore();
     P.vignette(0.5);
     P.tag('NO INSCRIPTION', 540, 200, lt, tInsc - t10 - 0.1, { bg: STONE_DK, size: 56 });
@@ -228,9 +232,11 @@ export function buildC(add, cue) {
     if (peel > 0) {
       // three riders lift off the panel and gallop out right over the hills
       const run = clamp((lt - (tPeel - t12) - 0.35) / 1.4), er = run * run;
-      const riders = [[420, MAROON, false, 0.1], [540, INDIGO, true, 0], [660, LEAF, false, 0.18]];
-      riders.forEach(([x0, col, umb, lag], i) => {
-        const r = clamp(er - lag * er), sc = lerp(0.3, 0.48, eo(peel)) , x = lerp(x0, 1400 + i * 80, r), y = lerp(1150, 1110 - i * 10, eo(peel)) - Math.sin(r * Math.PI) * 60;
+      // start exactly on the carved positions (stone-local hooves * 0.72 + (540,1080)), then lift forward and gallop right
+      const riders = [[-195, 140, 0.44, MAROON, false, 0.12], [-10, 150, 0.52, INDIGO, true, 0], [135, 140, 0.44, LEAF, false, 0.22]];
+      riders.forEach(([lx, ly, ls, col, umb, lag], i) => {
+        const x0 = 540 + lx * 0.72, y0 = 1080 + ly * 0.72, r = clamp(er - lag * er), sc = lerp(ls * 0.72, ls * 1.05, eo(peel));
+        const x = lerp(x0 + 30 * eo(peel), 1450 + i * 60, r), y = lerp(y0, 1300 - i * 30, eo(peel)) - Math.sin(r * Math.PI) * 140;
         dust(x - 60 * sc, y, clamp(r * 3), sc * 1.4);
         drawRider(x, y, sc, lt * 1.6 + i * 0.3, { col, umbrella: umb, gallop: lerp(0.2, 1.4, peel), stone: 1 - eo(peel) });
       });
@@ -271,9 +277,9 @@ export function buildC(add, cue) {
   cue(tAsk + 0.03, 'whoosh', { gain: 0.08 });
 
   // 14b ── c8 LOOP: the a1 rush again, arriving exactly at frame 0's state (u -> 0 at the end of the film)
-  S('c8-loop', tLoop, { cam: [540, 900], zoom: 0.06, note: "LOOP: a1Rush (frame 0's composition): the dark shrine, the camera rushes toward the dusty carved stone, reaching frame 0's state at the end so the cut continues the rush" }, (lt, d) => {
+  S('c8-loop', tLoop, { cam: [600, 800], zoom: 0.06, note: "LOOP: a1Rush (frame 0's composition): the dark shrine, the camera rushes toward the dusty carved stone, reaching frame 0's state at the end so the cut continues the rush" }, (lt, d) => {
     const r = d - lt, A = 0.6, u = -A * (1 - Math.exp(-r / A));
-    a1Rush(u);
+    a1Rush(u); P.grain(); P.border();
   });
   cue(tLoop + 0.03, 'whoosh', { gain: 0.1 });
   cue(T.dur - 0.3, 'whoosh', { gain: 0.14 });

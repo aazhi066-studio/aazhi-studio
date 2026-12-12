@@ -268,9 +268,9 @@ export function buildB(add, cue) {
   add({ id: 'b3-shrine', at: b3, cam: [540, 980], zoom: 0.035, note: 'inside the dark shrine: the hero stone smeared with turmeric and dusty, framed by a marigold garland, a brass oil lamp at its foot; a historian\'s flashlight (dark sleeve lower right) slides its beam down onto the carved hooves (FEW KNEW)', draw: (lt, d) => {
     shrineInside(lt);
     const k = eio(clamp((lt - 0.3) / Math.max(0.5, d - 0.9)));
-    const bx = lerp(760, 470, k), by = lerp(560, 1020, k);
+    const bx = lerp(760, 500, k), by = lerp(560, 960, k);
     heroStone(lt, { x: 540, y: 820, s: 1, panel: 'women', dust: 0.5, smear: 0.8, light: { x: bx, y: by, r: 210, a: 0.85 } });
-    garland([[318, 1220], [322, 900], [338, 620], [400, 470], [540, 420], [680, 470], [742, 620], [758, 900], [762, 1220]], lt, 15);
+    garland([[246, 1230], [244, 900], [250, 600], [296, 440], [540, 372], [784, 440], [830, 600], [836, 900], [834, 1230]], lt, 15);
     brassLamp(250, 1330, 1.05, lt);
     // flashlight beam + hand
     const hx = 1010, hy = 1560;

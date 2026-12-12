@@ -172,8 +172,8 @@ function villageDay(lt, d) {
   P.bg(lt, { bands: ['#F6EBCF', SKYP, '#F0D9A8'], sun: [840, 300, 100], sunCol: '#FFF4D6', horizon: 980 });
   // far violet hills + huge pink-grey boulder domes
   P.hills(880, VIO, 11, 50);
-  boulderHill(120, 1000, 620, 520, 3, BOUL, BOULD, '#CDBBB0');
-  boulderHill(1010, 1000, 520, 420, 9, BOUL, BOULD, '#CDBBB0');
+  boulderHill(120, 1000, 620, 520, 3, BOUL, '#97847B', '#CDBBB0');
+  boulderHill(1010, 1000, 520, 420, 9, BOUL, '#97847B', '#CDBBB0');
   boulder(330, 960, 120, 70, '#A8948A', BOULD);
   // dry grass field
   poly([[-300, 960], [W + 300, 960], [W + 300, H + 300], [-300, H + 300]], GRASS);

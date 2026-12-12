@@ -1,0 +1,11 @@
+self ('abyss', 64027): mean -0.064, max 0.973, longest repeat run 1 -> ok
+cross ../v14-final/script.json ('abyss', 14233): mean 0.003, max 0.943, longest repeat run 1 -> ok
+cross ../v20-final/script.json ('abyss', 20743): mean 0.014, max 0.934, longest repeat run 1 -> ok
+cross ../v27-final/script.json ('abyss', 52807): mean 0.010, max 0.927, longest repeat run 1 -> ok
+cross ../v32-final/script.json ('abyss', 40771): mean 0.003, max 0.881, longest repeat run 1 -> ok
+cross ../v35-final/script.json ('abyss', 72519): mean 0.012, max 0.862, longest repeat run 1 -> ok
+cross ../v4-final/script.json ('abyss', 404): mean 0.008, max 0.854, longest repeat run 1 -> ok
+cross ../v44-final/script.json ('abyss', 48271): mean 0.005, max 0.923, longest repeat run 1 -> ok
+cross ../v47-final/script.json ('abyss', 38417): mean 0.010, max 0.883, longest repeat run 1 -> ok
+cross ../v9-final/script.json ('abyss', 93061): mean 0.014, max 0.921, longest repeat run 1 -> ok
+PASS

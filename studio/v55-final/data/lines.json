@@ -1,0 +1,110 @@
+{
+ "duration": 47.441,
+ "lines": [
+  {
+   "text": "Why does this old stone show women riding to war?",
+   "caps": "why does this | *old stone | show *women | riding to *war?",
+   "start": 0.15,
+   "end": 3.291,
+   "i": 0
+  },
+  {
+   "text": "Aazhi thirty eight. Stop twenty three: Krishnagiri.",
+   "caps": "*AAZHI 38 | stop *23 | *Krishnagiri",
+   "start": 3.891,
+   "end": 7.005,
+   "i": 1
+  },
+  {
+   "text": "Here, men who died defending cattle got a stone.",
+   "caps": "here | men who *died | defending *cattle | got a *stone",
+   "start": 7.505,
+   "end": 10.548,
+   "i": 2
+  },
+  {
+   "text": "Women appear too, usually standing beside the dead.",
+   "caps": "*women | appear too | usually *beside | the *dead",
+   "start": 11.048,
+   "end": 14.196,
+   "i": 3
+  },
+  {
+   "text": "Some were widows who died in his fire.",
+   "caps": "some were | *widows | who died | in his *fire",
+   "start": 14.696,
+   "end": 16.771,
+   "i": 4
+  },
+  {
+   "text": "In 2017, local historians checked a shrine near Denkanikottai.",
+   "caps": "in *2017 | local | *historians | checked a *shrine | near *Denkanikottai",
+   "start": 17.671,
+   "end": 21.475,
+   "i": 5
+  },
+  {
+   "text": "Few knew it was a hero stone.",
+   "caps": "few *knew | it was a | *hero stone",
+   "start": 21.975,
+   "end": 23.662,
+   "i": 6
+  },
+  {
+   "text": "On it, three women ride out to battle.",
+   "caps": "on it | *three women | ride out | to *battle",
+   "start": 24.512,
+   "end": 26.777,
+   "i": 7
+  },
+  {
+   "text": "An umbrella shades the middle one.",
+   "caps": "an *umbrella | shades the | *middle one",
+   "start": 27.277,
+   "end": 29.165,
+   "i": 8
+  },
+  {
+   "text": "Its finders think she was a ruler.",
+   "caps": "its *finders think | she was | a *ruler",
+   "start": 29.765,
+   "end": 31.604,
+   "i": 9
+  },
+  {
+   "text": "No inscription. No names.",
+   "caps": "*no inscription | *no names",
+   "start": 32.604,
+   "end": 34.753,
+   "i": 10
+  },
+  {
+   "text": "Maybe seven hundred years old.",
+   "caps": "maybe | *700 years | old",
+   "start": 35.253,
+   "end": 37.175,
+   "i": 11
+  },
+  {
+   "text": "Most stones show women waiting. This one shows them leaving.",
+   "caps": "most stones | show women | *waiting | this one | shows them | *leaving",
+   "start": 37.775,
+   "end": 41.59,
+   "i": 12
+  },
+  {
+   "text": "Next stop: Dharmapuri.",
+   "caps": "next stop | *Dharmapuri",
+   "start": 42.59,
+   "end": 43.951,
+   "i": 13
+  },
+  {
+   "text": "Who was she? Tell me.",
+   "caps": "who was *she? | *tell me",
+   "start": 45.051,
+   "end": 46.441,
+   "i": 14
+  }
+ ]
+}

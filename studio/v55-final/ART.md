@@ -1,0 +1,69 @@
+# v55 AAZHI 38 #23 KRISHNAGIRI: the women riders on the Sandhanapalli hero stone. Krishnagiri / Dharmapuri country has more hero stones (nadukal) than most of Tamil Nadu: stones raised for men who died defending cattle. Women usually appear standing beside the fallen man; some stones mark a widow who died in his pyre (sati). In 2017 the Krishnagiri District History Search Organisation checked a small village shrine at Sandhanapalli near Denkanikottai: villagers worshipped the stone not knowing it was a hero stone. Carved on it: three women on horseback riding to battle, each with a small weapon, an umbrella over the middle one (the finders think she was a ruler), a man standing guard. No inscription, no names; the finders date it 13th-14th century. Aftershock: 'Most stones show women waiting. This one shows them leaving.'
+RULES: NEVER a real face or portrait. All people faceless flat silhouettes. Carved figures = flat raised relief on grey granite (simple rounded shapes, chisel-edge highlight on top-left, shadow bottom-right), NOT a copy of the real stone (we do not reproduce the real carving; ours is an illustration). The three women riders (gouache, living): faceless, hair in a bun, plain sarees tied for riding: middle rider (the ruler) indigo '#2E3A6E' with gold border '#E0B24A' under a round saffron parasol/umbrella '#E8892B' with a fringe held on a pole that is fixed to her saddle; the two others maroon '#8C2F39' and leaf green '#4C7A3D'; horses dark bay '#5A3A28' and grey '#9C948A', simple flat shapes. Each rider holds only a SMALL short blade or stick, pointed UP, never at anyone; no blood, no bodies, no fire on any person, no burning scene. Sati is shown ONLY as a carved raised arm with bangles on a stone (a real sati-stone motif) with a flicker of warm lamp light; nothing else. The 2017 historians = faceless modern figures (shirt + trousers, one with a camera, one with a blank notebook); villagers = faceless silhouettes. Shrine: small whitewashed stone shelter with a flat slab roof under a neem tree, an oil lamp, a marigold garland, turmeric-yellow smears on the stone; NO deity image, NO temple tower, NO religious symbols or flags. No text on stones (the point is: NO INSCRIPTION; the stone's border band stays blank/weathered). No living people's likeness, no politics, no castes named.
+PACING (STORY AND PACE RULES, as v45-v54): Total 47.44 s. Fast cuts (~0.6-1.0 s) ONLY in line 0 (first ~3.9 s). After that each shot holds 2.5-4.5 s, ONE clear idea, slow gentle camera (zoom 0.03-0.04), max 1-2 tags per shot, tags stay long. SILENT BEAT 31.65-32.55 s (after 'ruler'): music near-silent and NO cues, only wind in grass / parasol fringe trembling. Series identity small: line 1 only (mini map + zoom).
+ART DIRECTION = SERIES LOOK "Gouache Travel Poster" (same kit as #1-#22; rule C keeps the look constant). Kit: src/poster.js (import * as P from './poster.js'; const { G } = P; READ ITS HEADER FULLY FIRST, lines 1-45). Do NOT edit poster.js, main.js, tn_map.js or core/ (shared); write any new shape locally in your own shots file. Ignore poster.js's Dutch/Travancore colour comments; use the colour code below. Do NOT use P.fort, P.ship, P.cannon, P.palm (Krishnagiri is dry boulder country, not coast). Look at ../v54-final/src/shots_a.js (and _b, _c) for how the previous episode used the kit, the map and the shot/cue API (import { L, Wd } from './core/timing.js'; add({id, at, draw:(lt,d,t)=>{}, zoom, cam, nocap, note}); cue(t,type,{gain,dur})). Do not copy its compositions; read ../autopilot/compositions.md and never reuse a listed composition.
+Series map: import { TNS } from './tnstate.js'; import { drawMini, drawZoom, drawContinuity } from './tn_map.js'; import { ctx } from './core/lib.js';
+  drawMini(ctx, TNS.TN, { ep: 23, lt, d })   drawZoom(ctx, TNS.TN, { ep: 23, lt, d })   drawContinuity(ctx, TNS.TN, { ep: 23, lt, d })
+SOUND CUES: types from tools/mix.py: whoosh, slide, pop, plop, sparkle, thud, slam, tock, rumble, drum, bell, heartbeat, swell, inhale, chisel, sizzle, bubbles. Stone = 'thud'/'chisel'; hooves = 'drum' (soft); reveal = 'swell'; NOTHING in 31.65-32.55.
+COLOUR CODE: KRISHNAGIRI = dry granite boulder country: huge rounded boulder hills pink-grey '#B8A49A' with shadow '#6E5D57', far hills dusty violet '#8D7E93', red earth '#B5532F', dry grass gold '#D9B45A', scrub/neem/tamarind dark olive '#4E5A34', hot pale sky '#F2E3C0' -> saffron '#EE9A55' at dusk. HERO STONE = grey granite slab '#8E8A84', relief highlight '#B9B4AC', relief shadow '#55524E', lichen '#9AA36A' specks, turmeric smear '#E3B52B' (b2/b3 shrine only). Cattle = cream '#E9DFC8' and grey '#A39E95' humped zebu, flat. BLOOD-ORANGE hook sky '#C8462B'. NIGHT/LAMP: lamp gold '#F3C66B', shrine dark '#2B2422'.
+VISUAL DEVICE (episode motif) = THE RIDERS WHO LEAVE THE STONE: a grey granite hero stone whose carved relief riders come alive in gouache colour. Hook (a1): the camera rushes into a dusty stone in a dark shrine, a lamp flares, dust blows off and the carved horses are revealed (frame 0 moving). Turn (b4): torchlight sweeps the full panel: three women riding. Payoff (c5): the carved women of other stones stand still (waiting), while our three riders peel off their stone in colour and gallop out of frame over the boulder hills (leaving), the stone panel left blank-carved/empty. Loop end (c7): the a1 rush into the stone again = frame 0.
+Line times (s) (data/lines.json):
+0 0.150-3.291 | 1 3.891-7.005 | 2 7.505-10.548 | 3 11.048-14.196 | 4 14.696-16.771 | 5 17.671-21.475 | 6 21.975-23.662 | 7 24.512-26.777 | 8 27.277-29.165 | 9 29.765-31.604 | 10 32.604-34.753 | 11 35.253-37.175 | 12 37.775-41.590 | 13 42.590-43.951 | 14 45.051-46.441 | end 47.441
+ 0 "Why does this old stone show women riding to war?"
+ 1 "Aazhi thirty eight. Stop twenty three: Krishnagiri."
+ 2 "Here, men who died defending cattle got a stone."
+ 3 "Women appear too, usually standing beside the dead."
+ 4 "Some were widows who died in his fire."
+ 5 "In 2017, local historians checked a shrine near Denkanikottai."
+ 6 "Few knew it was a hero stone."
+ 7 "On it, three women ride out to battle."
+ 8 "An umbrella shades the middle one."
+ 9 "Its finders think she was a ruler."
+ 10 "No inscription. No names."
+ 11 "Maybe seven hundred years old."
+ 12 "Most stones show women waiting. This one shows them leaving."
+ 13 "Next stop: Dharmapuri."
+ 14 "Who was she? Tell me."
+Word starts:
+0 Why@0.150 does@0.387 this@0.624 old@0.861 stone@1.157 show@1.513 women@1.750 riding@2.106 to@2.521 war@2.698
+1 Aazhi@3.891 thirty@4.131 eight@4.490 Stop@5.029 twenty@5.388 three@5.807 Krishnagiri@6.107
+2 Here@7.505 men@7.899 who@8.125 died@8.350 defending@8.632 cattle@9.139 got@9.477 a@9.759 stone@9.928
+3 Women@11.048 appear@11.398 too@11.689 usually@12.097 standing@12.680 beside@13.147 the@13.555 dead@13.671
+4 Some@14.696 were@14.903 widows@15.059 who@15.422 died@15.630 in@15.889 his@16.045 fire@16.252
+5 In@17.671 2017@17.802 local@19.026 historians@19.333 checked@19.857 a@20.120 shrine@20.251 near@20.513 Denkanikottai@20.688
+6 Few@21.975 knew@22.216 it@22.409 was@22.505 a@22.650 hero@22.794 stone@23.132
+7 On@24.512 it@24.674 three@24.943 women@25.213 ride@25.537 out@25.806 to@26.022 battle@26.184
+8 An@27.277 umbrella@27.391 shades@27.849 the@28.192 middle@28.307 one@28.650
+9 Its@29.765 finders@29.918 think@30.327 she@30.582 was@30.736 a@30.889 ruler@31.042
+10 No@32.604 inscription@32.850 No@33.832 names@34.078
+11 Maybe@35.253 seven@35.627 hundred@35.947 years@36.374 old@36.641
+12 Most@37.775 stones@38.133 show@38.550 women@38.788 waiting@39.146 This@39.861 one@40.100 shows@40.338 them@40.636 leaving@40.875
+13 Next@42.590 stop@42.904 Dharmapuri@43.218
+14 Who@45.051 was@45.250 she@45.398 Tell@45.796 me@45.994
+
+SHOT PLAN (helpers: L(i) = line start, Wd(word, line) = word start)
+WORKER A = src/shots_a.js, export function buildA(add, cue); lines 0-3 (0.00 -> L(4)=14.696). ALSO export for workers B and C:
+  export function heroStone(lt, o={}) : draws (in the current transform, centred at o.x=540,o.y=820, scale o.s=1) a grey granite slab ~620x900 with a rounded top, weathered edges, lichen, a blank weathered border band at the top (no letters), and a carved relief panel. o.panel: 'women' (three women on horseback in a row riding right, the middle one larger under a round carved umbrella, each with a small weapon up; a small standing man at the right edge) | 'man' (a man with a round shield and spear over carved cattle, a small woman standing beside him) | 'arm' (a single raised arm with bangles, sati-stone motif) | 'empty' (the 'women' panel with the riders gone: only the hollow carved background and the umbrella-less recess). o.dust 0..1 (loose dust covering), o.light {x,y,r,a} warm raking lamp/torch light pool, o.colour 0..1 (relief riders tinted toward their living colours: indigo/maroon/green), o.smear 0..1 turmeric smears.
+  export function drawRider(x, y, s, lt, o={}) : living gouache faceless woman on a galloping horse (y = hooves line, height ~360*s), o.col (saree colour), o.umbrella bool (saffron fringed parasol on a saddle pole), o.flip, o.gallop speed (legs cycle from lt), o.stone 0..1 (0 = full colour, 1 = grey granite relief look) so B/C can morph stone->life.
+  export function boulderLand(lt, o={}) : Krishnagiri boulder-hill landscape background (banded sky via P.bg, layered rounded granite boulder hills, red earth, dry gold grass, a few dark olive tamarind/neem trees), o.sky [bands], o.y horizon.
+ a1-rush 0.00: dark shrine interior, camera RUSHES toward the dusty heroStone panel 'women' (o.dust high -> lower), an oil lamp flame at bottom-left FLARES, dust blows off sideways revealing carved horse heads; ALREADY MOVING at frame 0; burst + shake at 0.05 (cues thud at 0, whoosh).
+ a1b-detail ~Wd('show',0)-0.05: extreme close, carved horse head + a rider's raised small weapon, raking lamp light sweeps across (cue whoosh).
+ a2-alive ~Wd('riding',0)-0.1 -> L(1)-0.5: flash cut: the same three riders in living gouache colour, galloping right across a blood-orange banded sky over dark boulder silhouettes, dust trails; tag WOMEN AT WAR? (cue drum soft).
+ a3-mini L(1)-0.5: drawMini over a Krishnagiri travel poster (boulderLand: huge rounded granite hills, red earth, gold grass) + P.ticket STOP 23 / 38.
+ a4-zoom ~Wd('Stop',1)+0.3 -> L(2): drawZoom ep 23.
+ a5-cattle L(2): golden-hour grassland between boulder hills, a small herd of humped cream/grey cattle grazing, a faceless herder with a staff; slow pan; at Wd('stone',2) a grey hero stone rises from the grass in the foreground (P.pop) ; tags CATTLE COUNTRY then HERO STONE (cue thud at stone).
+ a6-beside L(3): heroStone panel 'man' close, lamp-less warm daylight, slow push down from the shield-and-spear man to the small woman figure standing beside him; tags WOMEN then BESIDE THE DEAD at Wd('beside',3).
+WORKER B = src/shots_b.js, export function buildB(add, cue); lines 4-7 (L(4)=14.696 -> L(8)=27.277). Import heroStone, drawRider, boulderLand from './shots_a.js'.
+ b1-arm L(4) (to L(5)): heroStone panel 'arm' on a dusk field, warm flicker of light pulsing on the carved bangled arm, dark sky; tags WIDOWS then 'SATI' STONE at Wd('fire',4) (cue sizzle soft at 'fire'). Nothing else: no fire on anyone.
+ b2-arrive L(5): bright hot day 2017: a dusty village lane among boulders, the small whitewashed slab-roof shrine under a neem tree, three faceless modern history-hunters (one camera, one blank notebook) walk up; tags 2017 then NEAR DENKANIKOTTAI (cue slide).
+ b3-shrine L(6): inside the shrine: oil lamp, marigold garland, heroStone 'women' with smear 0.8 and dust 0.5, a flashlight beam from a historian slides across and catches carved hooves; tag FEW KNEW (cue tock).
+ b4-reveal L(7) -> L(8): the reveal: heroStone 'women' frontal, smear 0.2, torchlight sweeps left->right over the three riders and the umbrella; at Wd('battle',7) a saffron burst + tiny flash, relief tint o.colour 0->0.35; tags THREE WOMEN then TO BATTLE (cue swell before 'three', drum at 'battle').
+WORKER C = src/shots_c.js, export function buildC(add, cue); lines 8-14 (L(8)=27.277 -> end 47.441). Import heroStone, drawRider, boulderLand from './shots_a.js'.
+ c1-umbrella L(8): extreme close on the carved umbrella over the middle rider, slow tilt down to her carved head-and-shoulders (faceless); tag UMBRELLA = ROYAL SIGN? (cue chisel soft).
+ c2-ruler L(9) -> L(10): living gouache: the middle rider (indigo + gold, saffron parasol) on a boulder ridge at dawn, the two others just behind, wind in the grass; tags ITS FINDERS THINK then A RULER?; SILENT BEAT 31.65-32.55: no cues, no new tags, only wind + parasol fringe trembling.
+ c3-blank L(10): back on stone, camera slides along the blank weathered top border band where an inscription would be: nothing carved; tags NO INSCRIPTION then NO NAMES at Wd('names',10) (cue tock).
+ c4-years L(11): the hero stone alone in gold grass, time-lapse: sun and moon arcs wheel over it, lichen grows, grass rises and falls; tags 13TH-14TH CENTURY? then ~700 YEARS (cue swell soft).
+ c5-leaving L(12) -> L(13)-0.6: wide: a row of other grey hero stones in the grass with small carved standing women (waiting), and in front our stone: at Wd('leaving',12)-0.4 the three riders peel off it in colour (drawRider o.stone 1->0) and gallop out of frame right over the boulder hills, leaving heroStone 'empty'; tags WAITING then LEAVING (cue whoosh + drum).
+ c6-map L(13)-0.6 -> L(14)-0.3: drawContinuity ep 23 (nocap: true), 23 / 38, next stop Dharmapuri.
+ c7-ask L(14)-0.3: the empty stone at dusk with one lamp; tag WHO WAS SHE?
+ c8-loop Wd('Tell',14)-0.3 -> end: the a1 rush again (import or re-implement the a1 draw; export it from shots_a.js as a1Rush(lt) — WORKER A must export function a1Rush(lt) for this), matching frame 0 -> rewatch loop.

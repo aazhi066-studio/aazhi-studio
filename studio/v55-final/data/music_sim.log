@@ -1,0 +1,12 @@
+self ('ember', 83147): mean -0.054, max 0.639, longest repeat run 0 -> ok
+cross ../v13-final/script.json ('ember', 13469): mean 0.008, max 0.859, longest repeat run 1 -> ok
+cross ../v18-final/script.json ('ember', 18521): mean 0.010, max 0.919, longest repeat run 1 -> ok
+cross ../v22-final/script.json ('ember', 22391): mean 0.007, max 0.684, longest repeat run 0 -> ok
+cross ../v26-final/script.json ('ember', 46219): mean 0.008, max 0.881, longest repeat run 1 -> ok
+cross ../v31-final/script.json ('ember', 53171): mean 0.006, max 0.889, longest repeat run 1 -> ok
+cross ../v34-final/script.json ('ember', 61427): mean 0.004, max 0.698, longest repeat run 0 -> ok
+cross ../v40-final/script.json ('ember', 64917): mean 0.006, max 0.722, longest repeat run 0 -> ok
+cross ../v48-final/script.json ('ember', 52739): mean 0.007, max 0.763, longest repeat run 0 -> ok
+cross ../v52-final/script.json ('ember', 83617): mean 0.008, max 0.860, longest repeat run 1 -> ok
+cross ../v8-final/script.json ('ember', 84127): mean 0.009, max 0.653, longest repeat run 0 -> ok
+PASS

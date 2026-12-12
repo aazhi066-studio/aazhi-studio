@@ -1,0 +1,93 @@
+{
+ "title": "Why Does This Stone Show Women Riding to War? | Krishnagiri | AAZHI 38 #23 #shorts",
+ "voice": "af_heart",
+ "speed": 0.85,
+ "lead": 0.15,
+ "outro": 0.5,
+ "music": "gen:ember",
+ "music_seed": 83147,
+ "lines": [
+  {
+   "text": "Why does this old stone show women riding to war?",
+   "caps": "why does this | *old stone | show *women | riding to *war?",
+   "gap": 0.6
+  },
+  {
+   "text": "Aazhi thirty eight. Stop twenty three: Krishnagiri.",
+   "caps": "*AAZHI 38 | stop *23 | *Krishnagiri",
+   "gap": 0.5
+  },
+  {
+   "text": "Here, men who died defending cattle got a stone.",
+   "caps": "here | men who *died | defending *cattle | got a *stone",
+   "gap": 0.5
+  },
+  {
+   "text": "Women appear too, usually standing beside the dead.",
+   "caps": "*women | appear too | usually *beside | the *dead",
+   "gap": 0.5
+  },
+  {
+   "text": "Some were widows who died in his fire.",
+   "caps": "some were | *widows | who died | in his *fire",
+   "gap": 0.9
+  },
+  {
+   "text": "In 2017, local historians checked a shrine near Denkanikottai.",
+   "caps": "in *2017 | local | *historians | checked a *shrine | near *Denkanikottai",
+   "gap": 0.5
+  },
+  {
+   "text": "Few knew it was a hero stone.",
+   "caps": "few *knew | it was a | *hero stone",
+   "gap": 0.85
+  },
+  {
+   "text": "On it, three women ride out to battle.",
+   "caps": "on it | *three women | ride out | to *battle",
+   "gap": 0.5
+  },
+  {
+   "text": "An umbrella shades the middle one.",
+   "caps": "an *umbrella | shades the | *middle one",
+   "gap": 0.6
+  },
+  {
+   "text": "Its finders think she was a ruler.",
+   "caps": "its *finders think | she was | a *ruler",
+   "gap": 1.0
+  },
+  {
+   "text": "No inscription. No names.",
+   "caps": "*no inscription | *no names",
+   "gap": 0.5
+  },
+  {
+   "text": "Maybe seven hundred years old.",
+   "caps": "maybe | *700 years | old",
+   "gap": 0.6
+  },
+  {
+   "text": "Most stones show women waiting. This one shows them leaving.",
+   "caps": "most stones | show women | *waiting | this one | shows them | *leaving",
+   "gap": 1.0
+  },
+  {
+   "text": "Next stop: Dharmapuri.",
+   "caps": "next stop | *Dharmapuri",
+   "gap": 1.1
+  },
+  {
+   "text": "Who was she? Tell me.",
+   "caps": "who was *she? | *tell me",
+   "gap": 0.5
+  }
+ ],
+ "music_db": -26,
+ "music_drop": [
+  [
+   31.65,
+   32.55
+  ]
+ ]
+}

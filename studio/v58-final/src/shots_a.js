@@ -17,7 +17,8 @@
 //       ~520*s tall to the tower top. o.window 0..1 tower window light (cold blue-white), o.gateGlow 0..1 cold glow in the gateway
 //       (spills onto the path), o.gateOpen 0..1 timber doors swing open, o.smoke 0..1 smoke drifting over the ramparts,
 //       o.night bool (dark night colours), o.tint [hex, k] colour wash, o.dusk 0..1 (violet-rose tint), o.flash 0..1 warm hit light. Gate centre = (x, y - 170*s).
-//       Rampart top (walk) of the lower tier at y - 290*s, x within +-240*s; upper tier top at y - 380*s, x within +-150*s.
+//       Rampart top (walk) of the lower tier at y - 290*s (parapet top), x within +-240*s; low upper terrace top at y - 370*s, x within
+//       +-175*s; round watch-tower x - 58*s, top y - 476*s, window at (x - 58*s, y - 410*s). Round drum bastions at x +-262*s, top y - 324*s.
 //   redcoat(x, y, s, lt, o)    faceless British/Company soldier, y = feet, ~300*s tall incl. tricorn, faces +x (o.flip faces -x).
 //       o.pose 'stand' | 'march' | 'run' | 'aim' | 'fall' (stumbling, never lying), o.front (front view: runs toward camera),
 //       o.officer (gold sash + sword held low, no musket: Gingens), o.clive (bare head, dark hair, no tricorn, no musket),
@@ -174,28 +175,41 @@ export function fortHill(x, y, s = 1, lt = 0, o = {}) {
   // path from the gate down the hill
   const road = nc(A.road);
   stroke([[0, -170], [-40, -140], [70, -96], [-30, -50], [40, 4]], road, 16);
-  // ---- upper tier (behind)
-  const crenel = (x0, x1, top, col) => { ctx.fillStyle = col; ctx.beginPath(); for (let i = x0; i < x1 - 10; i += 34) { ctx.moveTo(i, top + 2); ctx.lineTo(i, top - 12); ctx.arc(i + 11, top - 12, 11, Math.PI, 0); ctx.lineTo(i + 22, top + 2); } ctx.fill(); };
-  poly([[-160, -280], [160, -280], [150, -380], [-150, -380]], wall); crenel(-150, 150, -380, wall);
-  poly([[60, -280], [160, -280], [150, -380], [60, -380]], sh);
-  // watch tower with ONE window
-  rect(-100, -500, 100, 124, wall); rect(-40, -500, 40, 124, sh); crenel(-104, 4, -500, wall); rect(-104, -508, 108, 10, hi);
-  // window
-  const wx = -58, wy = -462;
+  // ---- Carnatic granite + brick: plain brick parapets with low rounded merlons, round drum bastions, a round watch-tower
+  const brick = nc('#9C5A3C'), brickSh = nc('#74412C');
+  const parapet = (x0, x1, top, h = 22) => {
+    rect(x0, top - h, x1 - x0, h, brick); rect(x0 + (x1 - x0) * 0.72, top - h, (x1 - x0) * 0.28, h, brickSh);
+    ctx.fillStyle = brick; ctx.beginPath();
+    for (let i = x0 + 4; i < x1 - 14; i += 26) { ctx.moveTo(i, top - h + 1); ctx.arc(i + 8, top - h + 1, 8, Math.PI, 0); }
+    ctx.fill();
+    for (let i = x0 + 20; i < x1 - 10; i += 52) rect(i, top - h + 7, 4, 9, nc('#2A1E1A'));
+  };
+  const drum = (cx, base, top, r, bat = 8) => {
+    poly([[cx - r - bat, base], [cx + r + bat, base], [cx + r, top], [cx - r, top]], wall);
+    poly([[cx + r * 0.35, base], [cx + r + bat, base], [cx + r, top], [cx + r * 0.3, top]], sh);
+    ctx.save(); ctx.globalAlpha *= 0.3; ctx.strokeStyle = sh; ctx.lineWidth = 3;
+    for (let k = 1; k < 4; k++) { const yy = lerp(top, base, k / 4); ctx.beginPath(); ctx.ellipse(cx, yy - 6, r + bat * k / 4, 8, 0, 0.1, Math.PI - 0.1); ctx.stroke(); }
+    ctx.restore();
+    parapet(cx - r - 4, cx + r + 4, top, 24);
+  };
+  // upper terrace (low, behind)
+  poly([[-185, -280], [185, -280], [175, -348], [-175, -348]], wall);
+  poly([[70, -280], [185, -280], [175, -348], [70, -348]], sh);
+  parapet(-178, 178, -348, 20);
+  // round watch-tower with ONE window
+  drum(-58, -360, -452, 42, 5);
+  const wx = -58, wy = -410;
   if (win > 0) glow(wx, wy, 120 * (0.85 + 0.15 * win), '191,211,240', 0.55 * win);
   const wcol = mix(night ? '#0E0C14' : '#231C22', '#EAF2FF', win);
-  ctx.fillStyle = wcol; ctx.beginPath(); ctx.moveTo(wx - 13, wy + 22); ctx.lineTo(wx - 13, wy - 6); ctx.arc(wx, wy - 6, 13, Math.PI, 0); ctx.lineTo(wx + 13, wy + 22); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = wcol; ctx.beginPath(); ctx.moveTo(wx - 12, wy + 20); ctx.lineTo(wx - 12, wy - 6); ctx.arc(wx, wy - 6, 12, Math.PI, 0); ctx.lineTo(wx + 12, wy + 20); ctx.closePath(); ctx.fill();
   // ---- lower tier (front)
-  poly([[-262, -166], [262, -166], [246, -290], [-246, -290]], wall); crenel(-246, 246, -290, wall);
-  poly([[120, -166], [262, -166], [246, -290], [120, -290]], sh);
+  poly([[-262, -166], [262, -166], [246, -270], [-246, -270]], wall);
+  poly([[120, -166], [262, -166], [246, -270], [120, -270]], sh);
+  parapet(-248, 248, -270, 20);
   rect(-262, -176, 524, 12, sh);
-  ctx.save(); ctx.globalAlpha *= 0.25; for (let k = 0; k < 4; k++) rect(-250, -200 - k * 24, 500, 3, sh); ctx.restore();
-  // round bastions
-  for (const bx of [-262, 262]) {
-    ctx.fillStyle = wall; ctx.beginPath(); ctx.roundRect(bx - 58, -330, 116, 166, [40, 40, 4, 4]); ctx.fill();
-    ctx.save(); ctx.beginPath(); ctx.roundRect(bx - 58, -330, 116, 166, [40, 40, 4, 4]); ctx.clip(); rect(bx + 10, -340, 60, 180, sh); rect(bx - 58, -176, 116, 12, sh); ctx.restore();
-    crenel(bx - 50, bx + 56, -330, wall);
-  }
+  ctx.save(); ctx.globalAlpha *= 0.25; for (let k = 0; k < 4; k++) rect(-250, -190 - k * 20, 500, 3, sh); ctx.restore();
+  // round drum bastions
+  for (const bx of [-262, 262]) drum(bx, -166, -300, 60, 10);
   // rocky footing over the wall base (the fort grows out of the hill)
   ctx.fillStyle = rock; ctx.beginPath(); ctx.moveTo(-300, -120);
   for (let i = 0; i <= 20; i++) { const u = i / 20, xx = lerp(-290, 290, u), cen = Math.abs(xx) < 56; ctx.lineTo(xx, cen ? -150 : -158 - 16 * rnd(i * 2.1 + 4) + Math.pow(Math.abs(xx) / 290, 4) * 40); }
@@ -242,7 +256,9 @@ function hatSide(hx, hy, col) {
   poly([[hx - 40, hy - 18], [hx - 30, hy - 34], [hx - 6, hy - 44], [hx + 22, hy - 40], [hx + 42, hy - 22], [hx + 18, hy - 26], [hx - 12, hy - 26]], col);
 }
 function hatFront(hx, hy, col) {
-  poly([[hx - 46, hy - 16], [hx - 8, hy - 46], [hx + 8, hy - 46], [hx + 46, hy - 16], [hx + 10, hy - 26], [hx - 10, hy - 26]], col);
+  // front-cocked tricorn seen from the front: the front corner dips down over the brow toward the viewer
+  poly([[hx - 54, hy - 22], [hx - 30, hy - 46], [hx, hy - 52], [hx + 30, hy - 46], [hx + 54, hy - 22], [hx + 14, hy - 16], [hx, hy - 4], [hx - 14, hy - 16]], col);
+  stroke([[hx - 54, hy - 22], [hx - 14, hy - 16], [hx, hy - 4], [hx + 14, hy - 16], [hx + 54, hy - 22]], '#D9D2C0', 4);
 }
 export function tricornHat(x, y, s = 1, rot = 0, col = A.hat) {
   ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
@@ -252,6 +268,7 @@ export function tricornHat(x, y, s = 1, rot = 0, col = A.hat) {
   stroke([[-74, 6], [0, -8], [74, 6]], '#D9D2C0', 5);
   ctx.restore();
 }
+const side = (K) => (K.coat === A.white ? 'white' : 'other');
 function kitOf(side, o) {
   if (side === 'red') return { coat: A.red, coatDk: A.redDk, cuff: A.redDk, collar: A.redDk, belts: A.belt, legs: A.breech, skin: A.skin, hat: 'tricorn' };
   if (side === 'white') return { coat: A.white, coatDk: A.whiteDk, cuff: A.blue, collar: A.blue, belts: null, legs: A.breechW, skin: A.skin, hat: 'tricorn' };
@@ -334,8 +351,14 @@ function soldierFront(K, C, pose, t, o, gun, showHat, officer, clive) {
   }
   // coat
   poly([[-36, hy - 112], [36, hy - 112], [44, hy], [50, hy + 26], [-50, hy + 26], [-44, hy]], coat);
-  poly([[-6, hy - 10], [6, hy - 10], [16, hy + 26], [-16, hy + 26]], coatDk);
-  if (K.collar) rect(-22, hy - 116, 44, 10, c(K.collar));
+  // FRONT of the coat: open front with the waistcoat showing, lapels, buttons, skirts parted at the bottom, white neck stock
+  const vest = c(side(K) === 'white' ? A.blue : '#E9DFC4');
+  poly([[-12, hy - 110], [12, hy - 110], [14, hy + 2], [-14, hy + 2]], vest);
+  stroke([[-16, hy - 108], [-18, hy - 30]], coatDk, 7); stroke([[16, hy - 108], [18, hy - 30]], coatDk, 7);
+  for (let k = 0; k < 4; k++) circ(0, hy - 92 + k * 24, 3.5, c('#CFC8B8'));
+  poly([[-8, hy + 2], [8, hy + 2], [24, hy + 26], [-24, hy + 26]], legs);
+  rect(-14, hy - 122, 28, 12, c('#F2EEE4'));
+  if (K.collar) { rect(-30, hy - 116, 14, 10, c(K.collar)); rect(16, hy - 116, 14, 10, c(K.collar)); }
   if (K.belts) { stroke([[-32, hy - 106], [30, hy - 12]], c(K.belts), 8); stroke([[32, hy - 106], [-30, hy - 12]], c(K.belts), 8); }
   if (officer) stroke([[-30, hy - 108], [34, hy - 20]], c(A.gold), 14);
   // arms swinging (forearms foreshortened when forward)

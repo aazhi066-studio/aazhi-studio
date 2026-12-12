@@ -245,7 +245,7 @@ export function lawyer(x, y, s, lt, o = {}) {
   // head (faceless) + turban
   ell(0, -372, 25, 29, col.skin);
   if (!back) ell(-9, -366, 9, 18, col.skinDk);
-  else { ctx.fillStyle = c('#1E1B1F'); ctx.beginPath(); ctx.ellipse(0, -372, 25.5, 29.5, 0, Math.PI * 1.02, Math.PI * 1.98 + Math.PI, false); ctx.fill(); }
+  else ell(0, -370, 25.5, 30, c('#1E1B1F'));
   ctx.fillStyle = col.turban; ctx.beginPath(); ctx.moveTo(-30, -370); ctx.quadraticCurveTo(-36, -402, -16, -416); ctx.quadraticCurveTo(4, -428, 24, -414); ctx.quadraticCurveTo(38, -400, 30, -370); ctx.quadraticCurveTo(0, -382, -30, -370); ctx.closePath(); ctx.fill();
   ctx.strokeStyle = col.turbanDk; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-31, -384); ctx.quadraticCurveTo(-6, -414, 26, -408); ctx.stroke();
   ctx.lineWidth = 3.5; ctx.beginPath(); ctx.moveTo(-24, -404); ctx.quadraticCurveTo(8, -392, 31, -378); ctx.stroke();
@@ -326,7 +326,7 @@ function plateau(base, pan, h = 300) {
   for (let i = 0; i < 7; i++) {
     const xx = 40 + i * 150 + rnd(i * 4.1) * 60, x = xx - pan, ty = top(xx) + 30 + rnd(i) * 40;
     const fh = lerp(ty, base, 0.45);
-    ctx.fillStyle = A.shevDk; ctx.beginPath(); ctx.moveTo(x - 110 - rnd(i * 2) * 40, base + 20); ctx.quadraticCurveTo(x - 30, fh + 30, x, fh); ctx.quadraticCurveTo(x + 40, fh + 40, x + 120, base + 20); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = mix(A.shev, A.shevDk, 0.6); ctx.beginPath(); ctx.moveTo(x - 110 - rnd(i * 2) * 40, base + 20); ctx.quadraticCurveTo(x - 30, fh + 30, x, fh); ctx.quadraticCurveTo(x + 40, fh + 40, x + 120, base + 20); ctx.closePath(); ctx.fill();
   }
   // sunlit rim of the plateau top
   ctx.beginPath(); for (let x = -300; x <= W + 300; x += 16) { const y = top(x + pan); x === -300 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
@@ -425,27 +425,39 @@ export function salemTown(lt, o = {}) {
   }
 }
 
-// bullock cart: white humped bull + hooded cart, walking right (y = ground)
+// bullock cart: white humped bull pulling a hooded cart, walking right (y = ground, ~520*s long)
 function cart(x, y, s, lt) {
-  const st = Math.sin(lt * 4.2);
+  const ph = lt * 4.2;
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
-  ell(-40, 4, 210, 14, 'rgba(40,24,10,0.25)');
-  // cart: hood + bed + wheel
-  stroke([[40, -82], [150, -96]], '#5A3E28', 9);
-  ctx.fillStyle = '#9C7A48'; ctx.beginPath(); ctx.moveTo(-200, -86); ctx.quadraticCurveTo(-120, -210, -20, -86); ctx.closePath(); ctx.fill();
-  for (let k = 0; k < 5; k++) stroke([[-190 + k * 40, -94], [-170 + k * 36, -150 - (k === 2 ? 30 : k % 2 ? 22 : 8)]], '#86653A', 4);
-  rect(-210, -92, 210, 18, '#6B4A2E');
-  const wr = lt * 2.2;
-  ctx.save(); ctx.translate(-110, -62); circ(0, 0, 62, '#4A3020'); circ(0, 0, 50, '#C89A5A');
+  ell(-20, 4, 270, 16, 'rgba(40,24,10,0.25)');
+  // pole to the yoke
+  stroke([[-10, -98], [196, -128]], '#5A3E28', 8);
+  // cart bed + hood
+  rect(-262, -112, 256, 20, '#6B4A2E'); rect(-262, -112, 256, 5, '#8C6440');
+  ctx.fillStyle = '#7A5A32'; ctx.beginPath(); ctx.moveTo(-250, -110); ctx.bezierCurveTo(-250, -250, -40, -250, -40, -110); ctx.closePath(); ctx.fill();
+  ctx.save(); ctx.beginPath(); ctx.moveTo(-250, -110); ctx.bezierCurveTo(-250, -250, -40, -250, -40, -110); ctx.closePath(); ctx.clip();
+  for (let k = 0; k < 7; k++) rect(-250 + k * 32, -260, 7, 160, '#94713F');
+  ctx.restore();
+  ell(-44, -150, 13, 40, '#3A2A1A');
+  // wheel
+  const wr = lt * 1.6;
+  ctx.save(); ctx.translate(-150, -62); circ(0, 0, 62, '#4A3020'); circ(0, 0, 50, '#B98C52');
   for (let k = 0; k < 8; k++) { const a = wr + (k / 8) * TAU; stroke([[0, 0], [Math.cos(a) * 50, Math.sin(a) * 50]], '#4A3020', 6); }
-  circ(0, 0, 11, '#4A3020'); ctx.restore();
+  circ(0, 0, 12, '#4A3020'); ctx.restore();
   // bull
-  const lg = (lx, ph) => stroke([[lx, -70], [lx + Math.sin(lt * 4.2 + ph) * 10, -2]], A.bullDk, 13);
-  lg(100, 0); lg(170, Math.PI); lg(110, Math.PI); lg(180, 0);
-  ell(140, -96, 64, 36, A.bull); ell(112, -132, 22, 20, A.bull);
-  poly([[190, -112], [236, -96 + st * 2], [240, -74], [212, -70], [196, -86]], A.bull);
-  stroke([[214, -108], [208, -138]], A.bullDk, 6); stroke([[226, -104], [236, -132]], A.bullDk, 6);
-  stroke([[80, -100], [66, -70 + st * 4]], A.bullDk, 5);
+  const leg = (lx, p, col) => { const sw = Math.sin(ph + p) * 12; stroke([[lx, -92], [lx + sw * 0.5, -46], [lx + sw, -6]], col, 14); rect(lx + sw - 7, -8, 14, 8, '#3A2E26'); };
+  leg(46, Math.PI, A.bullDk); leg(168, 0, A.bullDk);
+  stroke([[22, -122], [12, -72]], A.bullDk, 5); ell(11, -66, 6, 10, '#3A2E26');
+  ell(112, -104, 94, 38, A.bullDk); ell(110, -112, 92, 36, A.bull);
+  ell(162, -146, 26, 20, A.bull);
+  poly([[176, -138], [214, -134], [254, -98], [250, -80], [228, -78], [196, -104], [178, -102]], A.bull);
+  poly([[182, -100], [212, -98], [204, -66], [190, -74]], A.bullDk);
+  ell(212, -126, 10, 6, A.bullDk, -0.4);
+  ctx.strokeStyle = '#5A4632'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(218, -130); ctx.quadraticCurveTo(212, -152, 224, -166); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(230, -128); ctx.quadraticCurveTo(236, -150, 250, -158); ctx.stroke();
+  stroke([[188, -140], [196, -100]], '#8C6440', 7);
+  leg(66, 0, A.bull); leg(188, Math.PI, A.bull);
   ctx.restore();
 }
 
@@ -617,20 +629,21 @@ function councilRoom(lt, d, t6) {
 
 function nameSteps(lt, d) {
   const pan = -30 + 40 * eio(clamp(lt / d));
-  salemTown(lt, { y: 1060, pan, sky: ['#E9C890', '#F0C98A', '#EFAE6A', '#E99558'], sun: [800, 760, 130], sunCol: '#FCE0A0', road: false });
-  // hall steps (foreground) + column at left + arch spandrel
-  const sx = 0;
-  for (let k = 0; k < 6; k++) { const y0 = 1240 + k * 48 + k * k * 4; rect(-300, y0, W + 600, 60, k % 2 ? A.wallSh : A.wall); rect(-300, y0, W + 600, 6, '#F6EEDA'); }
-  rect(-300, 1560, W + 600, 400, A.wallSh);
-  // the column + arch edge (foreground frame, left)
-  rect(-300, -300, 420 + sx, 1560, A.wall);
-  rect(90, 0, 30, 1240, A.wallSh);
-  rect(-300, 1200, 440, 50, A.wallSh); rect(-300, 140, 440, 30, A.wallSh);
-  ctx.fillStyle = A.wall; ctx.beginPath(); ctx.moveTo(120, -300); ctx.lineTo(120, 260); ctx.quadraticCurveTo(140, 20, 420, -40); ctx.lineTo(420, -300); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = A.wall; ctx.beginPath(); ctx.moveTo(1180, -300); ctx.lineTo(1180, 160); ctx.quadraticCurveTo(1060, -10, 760, -40); ctx.lineTo(760, -300); ctx.closePath(); ctx.fill();
-  stroke([[120, 262], [140, 120], [260, 20], [420, -36]], A.wallSh, 10);
+  salemTown(lt, { y: 1060, pan, sky: ['#E9C890', '#F0C98A', '#EFAE6A', '#E99558'], sun: [780, 470, 110], sunCol: '#FCE0A0', road: false });
+  // hall steps (foreground), each band filled down to the next
+  const ys = [1250, 1306, 1372, 1452, 1548, 1660, 1990];
+  for (let k = 0; k < ys.length - 1; k++) { rect(-300, ys[k], W + 600, ys[k + 1] - ys[k], k % 2 ? A.wallSh : A.wall); rect(-300, ys[k], W + 600, 6, '#F8F1DF'); rect(-300, ys[k + 1] - 8, W + 600, 8, 'rgba(120,90,60,0.18)'); }
+  // portico: beam across the top + a column on each side (frames the view)
+  const col = (cx, w) => {
+    rect(cx - w / 2, 120, w, 1140, A.wall); rect(cx + w / 2 - w * 0.28, 120, w * 0.28, 1140, A.wallSh);
+    for (let k = 1; k < 4; k++) rect(cx - w / 2 + (k * w) / 4 - 2, 190, 4, 1010, 'rgba(150,130,100,0.35)');
+    rect(cx - w / 2 - 22, 112, w + 44, 46, A.wall); rect(cx - w / 2 - 22, 150, w + 44, 12, A.wallSh);
+    rect(cx - w / 2 - 26, 1200, w + 52, 56, A.wall); rect(cx - w / 2 - 26, 1240, w + 52, 16, A.wallSh);
+  };
+  col(90, 150); col(1030, 150);
+  rect(-300, -300, W + 600, 410, A.wall); rect(-300, 86, W + 600, 26, A.wallSh); rect(-300, 40, W + 600, 8, A.wallSh);
   // long golden-hour shadow of the lawyer across the steps
-  ctx.save(); ctx.globalAlpha = 0.22; ctx.fillStyle = '#5A3A2A'; ctx.beginPath(); ctx.moveTo(570, 1440); ctx.lineTo(630, 1440); ctx.lineTo(300, 1520); ctx.lineTo(230, 1510); ctx.closePath(); ctx.fill(); ctx.restore();
+  ctx.save(); ctx.globalAlpha = 0.22; ctx.fillStyle = '#5A3A2A'; ctx.beginPath(); ctx.moveTo(560, 1442); ctx.lineTo(640, 1442); ctx.lineTo(330, 1530); ctx.lineTo(250, 1520); ctx.closePath(); ctx.fill(); ctx.restore();
 }
 
 // ======================================================================= BUILD

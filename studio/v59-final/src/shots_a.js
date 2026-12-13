@@ -335,7 +335,7 @@ const CH = [ // braided channels: [x offset at the near end (fraction of half-wi
 function kGeom(o) {
   const y0 = o.y ?? 1150, yB = H + 60, vx = o.vx ?? 540;
   const Y = (v) => y0 + (yB - y0) * Math.pow(v, 1.7);
-  const half = (v) => 40 + (o.wide ?? 1) * 980 * v;
+  const half = (v) => 34 + (o.wide ?? 1) * 1250 * Math.pow(v, 1.7);
   return { y0, yB, vx, Y, half };
 }
 export function kollidam(lt = 0, o = {}) {
@@ -346,14 +346,14 @@ export function kollidam(lt = 0, o = {}) {
   for (let i = 0; i < 8; i++) { const v = 0.08 + i * 0.12; ell(rnd(i * 3.1) < 0.5 ? vx - half(v) - 120 - 160 * v : vx + half(v) + 120 + 160 * v, Y(v), 120 + 260 * v, 6 + 22 * v, nc(i % 2 ? A.grass : A.scrub)); }
   // the wide sandy bed
   ctx.fillStyle = nc(A.sand); ctx.beginPath(); ctx.moveTo(vx - half(0) - 20, y0);
-  for (let i = 0; i <= 30; i++) { const v = i / 30; ctx.lineTo(vx - half(v) - 60 * v + Math.sin(v * 9) * 14 * v, Y(v)); }
-  for (let i = 30; i >= 0; i--) { const v = i / 30; ctx.lineTo(vx + half(v) + 60 * v + Math.sin(v * 7 + 1) * 14 * v, Y(v)); }
+  for (let i = 0; i <= 30; i++) { const v = i / 30; ctx.lineTo(vx - half(v) * 1.08 - 20 + Math.sin(v * 9) * 14 * v, Y(v)); }
+  for (let i = 30; i >= 0; i--) { const v = i / 30; ctx.lineTo(vx + half(v) * 1.08 + 20 + Math.sin(v * 7 + 1) * 14 * v, Y(v)); }
   ctx.closePath(); ctx.fill();
   for (let i = 0; i < 14; i++) { const v = 0.1 + rnd(i * 2.2) * 0.9; ell(vx + (rnd(i * 5.3) - 0.5) * 1.6 * half(v), Y(v), 40 + 120 * v, 3 + 9 * v, nc(A.sandDk)); }
-  const cx = (c, v) => vx + half(v) * (c[0] * v + c[1] * Math.sin(v * c[2] + c[3]) * v) / Math.max(v, 0.05) * Math.min(1, v * 1.2) * 0.98;
+  const cx = (c, v) => vx + half(v) * (c[0] * 0.85 + c[1] * 1.6 * Math.sin(Math.pow(v, 0.6) * c[2] * 1.6 + c[3] + lt * 0.05)) * Math.min(1, 0.35 + v * 1.4);
   const cw = (c, v) => half(v) * c[4] * (0.7 + 0.3 * Math.sin(v * 5 + c[3])) + 6;
   // pool backed up behind the dam (upstream = smaller v)
-  const pool = dam * 0.3;
+  const pool = dam * 0.22;
   const drawCh = (vA, vB, col, wMul = 1) => {
     for (const c of CH) {
       ctx.fillStyle = col; ctx.beginPath();
@@ -366,15 +366,20 @@ export function kollidam(lt = 0, o = {}) {
   drawCh(0, 1, nc(A.deep), 0.42);
   if (dam > 0) {
     // water piles up behind the dam: a full-width teal pool from the dam back upstream
-    ctx.fillStyle = nc(A.teal); ctx.beginPath();
+    // layered so the far edge melts into the braided channels (wavy, softer) and the water deepens toward the dam
     const va = Math.max(0, damV - pool);
-    for (let i = 0; i <= 20; i++) { const v = lerp(va, damV, i / 20), k = i / 20; ctx.lineTo(vx - half(v) * (0.4 + 0.62 * eo(k)), Y(v)); }
-    for (let i = 20; i >= 0; i--) { const v = lerp(va, damV, i / 20), k = i / 20; ctx.lineTo(vx + half(v) * (0.4 + 0.62 * eo(k)), Y(v)); }
-    ctx.closePath(); ctx.fill();
-    ctx.save(); ctx.globalAlpha *= 0.55; ctx.fillStyle = nc(A.deep); ctx.beginPath();
-    for (let i = 0; i <= 20; i++) { const v = lerp(va + pool * 0.3, damV, i / 20), k = i / 20; ctx.lineTo(vx - half(v) * (0.25 + 0.6 * eo(k)), Y(v) - 4); }
-    for (let i = 20; i >= 0; i--) { const v = lerp(va + pool * 0.3, damV, i / 20), k = i / 20; ctx.lineTo(vx + half(v) * (0.25 + 0.6 * eo(k)), Y(v) - 4); }
-    ctx.closePath(); ctx.fill(); ctx.restore();
+    const layer = (vFar, col, a, inset) => {
+      ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = col; ctx.beginPath();
+      for (let i = 0; i <= 24; i++) { const v = lerp(vFar, damV, i / 24), k = i / 24, wv = Math.sin(i * 1.7 + lt * 1.2) * 6 * (1 - k); ctx.lineTo(vx - half(v) * (inset + (1.04 - inset) * eo(k)) - 6, Y(v) + wv); }
+      for (let i = 24; i >= 0; i--) { const v = lerp(vFar, damV, i / 24), k = i / 24, wv = Math.sin(i * 2.3 + 1 + lt * 1.2) * 6 * (1 - k); ctx.lineTo(vx + half(v) * (inset + (1.04 - inset) * eo(k)) + 6, Y(v) + wv); }
+      ctx.closePath(); ctx.fill(); ctx.restore();
+    };
+    layer(va, nc(A.teal), 0.55, 0.55); layer(lerp(va, damV, 0.25), nc(A.teal), 1, 0.7);
+    layer(lerp(va, damV, 0.55), nc(mix(A.teal, A.deep, 0.5)), 0.9, 0.85); layer(lerp(va, damV, 0.8), nc(A.deep), 0.8, 0.95);
+    // calm reflections on the held water
+    ctx.save(); ctx.globalAlpha *= 0.35; ctx.strokeStyle = nc(A.foam); ctx.lineCap = 'round';
+    for (let i = 0; i < 10; i++) { const v = lerp(va + pool * 0.3, damV - 0.01, rnd(i * 3.7)), x = vx + (rnd(i * 5.1) - 0.5) * half(v) * 1.4, len = 20 + half(v) * 0.12; ctx.lineWidth = 2 + 4 * v; ctx.beginPath(); ctx.moveTo(x - len / 2 + Math.sin(lt + i) * 6, Y(v)); ctx.lineTo(x + len / 2 + Math.sin(lt + i) * 6, Y(v)); ctx.stroke(); }
+    ctx.restore();
   }
   // flow streaks moving toward camera
   ctx.save(); ctx.lineCap = 'round';
@@ -388,7 +393,7 @@ export function kollidam(lt = 0, o = {}) {
   ctx.restore();
   // the dam: a low line of blocks across the river
   if (dam > 0) {
-    const yd = Y(damV), hw = half(damV) * 1.04, sc = 0.12 + 0.62 * Math.pow(damV, 1.25);
+    const yd = Y(damV), hw = half(damV) * 1.1 + 26, sc = 0.08 + 1.25 * Math.pow(damV, 1.7);
     const bw = 160 * sc * 0.98, n = Math.ceil((hw * 2) / bw);
     const shown = Math.round(n * eo(dam));
     // foam spilling over the front edge + downstream white water
@@ -420,13 +425,13 @@ kollidam.geom = (o = {}) => kGeom(o);
 // ======================================================================= A1 · THE FALL (hook)
 const BLOODSKY = ['#F6C27A', '#EE9A55', '#DE6A3E', '#C2442E', '#9A2E2A'];
 // low-angle wall receding to the right toward a vanishing point near eye level (the camera sits at its foot)
-const VP = [1760, 1430], WX0 = -80, WTOP0 = 140, WBOT0 = 2150, WROWS = 12, WCOLS = 12, WZ1 = 2.55;
+const VP = [1500, 1450], WX0 = -80, WTOP0 = 140, WBOT0 = 2150, WROWS = 12, WCOLS = 11, WZ1 = 2.32;
 const wz = (a) => 1 + a * (WZ1 - 1); // a 0..1 along the wall -> depth
 const wpt = (a, h) => { const z = wz(a); return [VP[0] + (WX0 - VP[0]) / z, VP[1] + (lerp(WTOP0, WBOT0, h) - VP[1]) / z]; };
 const GAP = { r: 0, c: 3 };
 function lowWall(lt, gapOn) {
   const q = (a, h) => wpt(a, h);
-  poly([q(0, 0), q(1, 0), q(1, 1), q(0, 1)], A.joint);
+  poly([q(0, 0), q(1, 0), q(1, 1), q(0, 1)], mix(A.joint, A.stoneSh, 0.45));
   for (let r = 0; r < WROWS; r++) {
     const h0 = r / WROWS, h1 = (r + 1) / WROWS, off = r % 2 ? 0.5 : 0;
     for (let c = -1; c <= WCOLS; c++) {
@@ -434,7 +439,7 @@ function lowWall(lt, gapOn) {
       if (a1 - a0 <= 0.001) continue;
       if (gapOn && r === GAP.r && c === GAP.c) continue;
       const [x0, y0] = q(a0, h0), [x1, y1] = q(a1, h0), [x2, y2] = q(a1, h1), [x3, y3] = q(a0, h1);
-      const z = wz((a0 + a1) / 2), j = 7 / z;
+      const z = wz((a0 + a1) / 2), j = 4.5 / z;
       const hsh = rnd(r * 13.1 + c * 3.7), dark = 0.12 + 0.5 * h0; // darker toward the foot (in shadow)
       const face = mix(mix(A.stone, hsh > 0.5 ? A.stoneHi : A.stoneSh, 0.3 * hsh), '#7A4A3E', dark * 0.55);
       const ins = (px, py, cx, cy) => [px + (cx - px) * 0.0 + Math.sign(cx - px) * j, py + Math.sign(cy - py) * j];
@@ -461,17 +466,17 @@ const fallPos = (lt) => {
   const a = (GAP.c + 0.5) / WCOLS, [x0, y0] = wpt(a, 0.5 / WROWS), s0 = 1.02 / wz(a) * 1.25;
   if (lt <= 0) { const w = clamp((lt + 2) / 2); return { x: x0, y: y0 - 6 * w, s: s0, r: Math.sin(lt * 24) * 0.04 * w + 0.1 * w * w, tip: 0.15 * w * w }; }
   const k = clamp(lt / 1.15), kk = Math.pow(k, 1.8);
-  return { x: lerp(x0, 560, eio(k)), y: lerp(y0 - 6, 1020, eio(k)) - 140 * Math.sin(k * Math.PI) * (1 - k), s: s0 / (1 - 0.88 * kk), r: 0.1 + 0.55 * kk + 0.35 * k, tip: 0.15 + 0.6 * k };
+  return { x: lerp(x0, 560, eio(k)), y: lerp(y0 - 6, 1020, eio(k)) - 140 * Math.sin(k * Math.PI) * (1 - k), s: s0 / (1 - 0.88 * kk), r: 0.1 + 0.55 * kk + 0.35 * k, tip: 0.15 + 0.2 * k };
 };
 export function a1Fall(lt) {
   const [dx, dy] = P.shk(lt, 0.05, 26, 0.55);
   ctx.save(); ctx.translate(dx, dy);
   P.bg(lt, { bands: BLOODSKY, sun: [800, 520, 150], sunCol: '#FBD99A', horizon: 1500 });
   // far flat plain + palmyras at eye level beyond the end of the wall
-  rect(-300, 1430, W + 600, 600, A.earth); rect(-300, 1420, W + 600, 14, '#C77A55');
-  for (const [px, sc] of [[880, 0.55], [1010, 0.75]]) palmyra(px, 1440, sc, lt, '#5A2A28');
+  rect(-300, 1450, W + 600, 600, A.earth); rect(-300, 1440, W + 600, 14, '#C77A55');
+  for (const [px, sc] of [[1000, 0.6], [1060, 0.42]]) palmyra(px, 1460, sc, lt, '#5A2A28');
   // a gateway tower where the wall turns, dark against the sun
-  ctx.save(); ctx.translate(wpt(1, 1)[0] + 40, wpt(1, 1)[1] + 4); ctx.scale(1.25, 1.25); gateTower(0, 1, lt, {}, (c) => mix(c, '#6A3430', 0.5), 1); ctx.restore();
+  ctx.save(); ctx.translate(wpt(1, 1)[0] + 70, wpt(1, 1)[1] + 4); ctx.scale(1.5, 1.5); gateTower(0, 1, lt, {}, (c) => mix(c, '#6A3430', 0.5), 1); ctx.restore();
   const p = fallPos(lt);
   lowWall(lt, lt > -0.02);
   // grit trickling from the joint, dust + chips after it goes
@@ -661,9 +666,9 @@ function rajendra(x, y, s, lt) {
   rect(-22, -610, 44, 40, '#4A2A22');
   ell(0, -650, 50, 56, '#2E1E1A');
   // tall plain gold crown (tapering, no detail)
-  poly([[-46, -676], [46, -676], [32, -800], [-32, -800]], A.sash);
-  poly([[12, -676], [46, -676], [32, -800], [8, -800]], mix(A.sash, '#B07A1E', 0.5));
-  ell(0, -806, 22, 16, A.sash); rect(-50, -684, 100, 14, mix(A.sash, '#B07A1E', 0.35));
+  ctx.fillStyle = A.sash; ctx.beginPath(); ctx.moveTo(-46, -680); ctx.quadraticCurveTo(-38, -760, -20, -810); ctx.lineTo(20, -810); ctx.quadraticCurveTo(38, -760, 46, -680); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = mix(A.sash, '#B07A1E', 0.5); ctx.beginPath(); ctx.moveTo(14, -680); ctx.quadraticCurveTo(16, -760, 8, -810); ctx.lineTo(20, -810); ctx.quadraticCurveTo(38, -760, 46, -680); ctx.closePath(); ctx.fill();
+  ell(0, -814, 22, 12, A.sash); circ(0, -828, 10, A.sash); rect(-50, -690, 100, 16, mix(A.sash, '#B07A1E', 0.35));
   ctx.restore();
 }
 function gangesScene(lt, d) {
@@ -735,7 +740,7 @@ export function buildA(add, cue) {
   const miniD = t.stop - 0.05 - a3;
   add({ id: 'a3-mini', at: a3, cam: [540, 960], zoom: 0.04, note: 'drawMini (Ariyalur 27 / 38) over an Ariyalur travel poster: gold banded sky, flat red-brown plain with limestone patches, palmyras, a small temple tower silhouette, the teal braided Kollidam at the bottom; STOP 27 / 38 ticket', draw: (lt) => {
     plainBg(lt, { pan: lt * 18, y: 1180, sun: [800, 330, 140] });
-    templeTower(300 - lt * 6, 1186, 0.42, lt, { sil: 0.35, silCol: '#8A6A5A' });
+    templeTower(960 - lt * 6, 1186, 0.3, lt, { sil: 0.35, silCol: '#8A6A5A' });
     kollidam(lt, { y: 1400, wide: 1.2, vx: 700 });
     P.flash(0.45 * (1 - clamp((lt - miniD + 0.2) / 0.35)), A.night);
     drawMini(ctx, TNS.TN, { ep: 27, lt, d: miniD, w: 620, h: 780, y: 720 });
@@ -764,7 +769,7 @@ export function buildA(add, cue) {
   add({ id: 'a6-ganges', at: a6, cam: [420, 1100], zoom: 0.035, note: 'dawn: Rajendra (faceless royal silhouette, maroon robe, gold sash, tall plain gold crown) seen from behind on a sandy bank, looking over a very wide pale misty river with sun glitter; a long line of tiny faceless soldiers recedes along the bank (no flags) (RAJENDRA CHOLA, AS FAR AS THE GANGES)', draw: (lt, d) => {
     gangesScene(lt, d);
     P.tag('RAJENDRA CHOLA', 540, 250, lt, Math.max(0.1, t.raj - a6), { size: 70, bg: A.maroon, rot: -0.03 });
-    P.tag('AS FAR AS THE GANGES', 560, 400, lt, t.ganges - a6, { size: 58, bg: A.deep, rot: 0.03 });
+    P.tag('AS FAR AS THE GANGES', 560, 420, lt, t.ganges - a6, { size: 58, bg: A.deep, rot: 0.03 });
     P.vignette(0.3); P.grain(); P.border();
   } });
   cue(a6 + 0.1, 'drum', { gain: 0.45 }); cue(t.ganges, 'pop', { gain: 0.4 });

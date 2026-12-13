@@ -114,7 +114,9 @@ function worker(x, y, s, lt, o = {}) {
 // bundle-carrier walking (bundle on the head)
 function walker(x, y, s, lt, i, col) {
   P.person(x, y, s, { col, pose: 'march', t: lt * 0.55 + i, flip: false });
-  oval(x + 2 * s, y - 368 * s, 48 * s, 26 * s, i % 2 ? '#C9B48A' : '#D8C49A');
+  const bc = i % 2 ? '#A8927A' : '#BCA584';
+  oval(x + 4 * s, y - 376 * s, 60 * s, 36 * s, bc); disc(x + 40 * s, y - 398 * s, 14 * s, bc);
+  stroke([[x - 30 * s, y - 360 * s], [x + 36 * s, y - 392 * s]], 'rgba(40,30,40,0.35)', 5 * s);
 }
 // plain tiered gate tower superstructure (flat tiers, no sculpture), centred x, base y, base width w
 function gateTiers(x, y, w, n, th, col, colD) {
@@ -186,48 +188,47 @@ export function buildB(add, cue) {
   cue(b1 + tStone + 0.05, 'tock', { gain: 0.2 });
   cue(b1 + tStone + 0.6, 'tock', { gain: 0.17 });
   add({ id: 'b1-build', at: b1, cam: [540, 1050], zoom: 0.035, note: 'golden day, side view: the city wall rises course by course, each new plain block flashing a gold outline as it is set; faceless workers push a block up an earth ramp on rollers; temple tower half-built behind in scaffolding (NEW CAPITAL, STONE WALLS)', draw: (lt, d) => {
-    const HZ = 1100, GY = 1440;
-    plainBg(lt, { sky: GOLDSKY, y: HZ, sun: [250, 600, 120] });
-    // the half-built temple tower behind, cut at ~60 % and wrapped in scaffolding
-    const TX = 790, TS = 0.82, TH = 900 * TS, cut = HZ - TH * 0.58;
-    ctx.save(); ctx.beginPath(); ctx.rect(-300, cut, W + 600, H); ctx.clip(); templeTower(TX, HZ, TS, lt, { glow: 0.4 }); ctx.restore();
-    scaffold(TX - 170, TX + 170, cut - 110, cut + 150, lt);
-    for (let i = 0; i < 3; i++) worker(TX - 110 + i * 110, cut - 4 - (i % 2) * 90, 0.15, lt + i, { col: CLOTHD });
-    // near ground: red earth with cream limestone patches
-    poly([[-300, HZ + 120], [1380, HZ + 90], [1380, 2200], [-300, 2200]], EARTH);
-    oval(820, GY + 80, 240, 26, LIME); oval(180, GY + 130, 160, 18, LIME);
-    // the wall rising course by course (worker A's cityWall, gold flash on new blocks)
-    const bk = lerp(0.3, 1, eio(seg(lt, 0.15, d - 0.4)));
-    const WX = 640, WS = 0.84, wallTop = GY - 260 * WS * bk;
-    cityWall(WX, GY, WS, lt, { build: bk, goldNew: true, gateX: 250 });
-    // earth ramp against the left end of the wall
-    const rx0 = -160, rx1 = WX - 900 * WS / 2 + 10, ry1 = wallTop + 6;
-    poly([[rx0, GY + 4], [rx1, ry1], [rx1 + 30, ry1], [rx1 + 30, GY + 4]], EARTHD);
-    poly([[rx0, GY + 4], [rx1, ry1], [rx1 + 8, ry1 + 16], [rx0 + 30, GY + 4]], '#B86A42');
+    const HZ = 1080, GY = 1450;
+    plainBg(lt, { sky: GOLDSKY, y: HZ, sun: [250, 660, 105] });
+    // the half-built temple tower behind, cut at ~55 % and wrapped in scaffolding
+    const TX = 790, TS = 0.78, TH = 900 * TS, cut = HZ - TH * 0.55;
+    ctx.save(); ctx.beginPath(); ctx.rect(-300, cut, W + 600, H); ctx.clip(); templeTower(TX, HZ, TS, lt, { glow: 0.5 }); ctx.restore();
+    scaffold(TX - 160, TX + 160, cut - 120, cut + 160, lt);
+    for (let i = 0; i < 3; i++) worker(TX - 100 + i * 100, cut - 4 - (i % 2) * 90, 0.15, lt + i, { col: CLOTHD });
+    oval(860, GY + 70, 230, 22, LIME); oval(150, GY + 110, 150, 16, LIME);
+    // the wall rising course by course (worker A's cityWall, gold flash on each new block)
+    const bk = lerp(0.3, 1, eio(seg(lt, 0.1, d - 0.3)));
+    const WX = 560, WS = 1.0, wallTop = GY - 250 * WS * bk;
+    cityWall(WX, GY, WS, lt, { build: bk, goldNew: true, gateX: -330 });
+    // earth ramp in front of the right half of the wall, rising leftward to the working course
+    const rx0 = 1160, rx1 = 560, ry1 = wallTop + 4;
+    poly([[rx0 + 140, GY + 8], [rx1, ry1], [rx1 - 40, ry1], [rx1 + 200, GY + 8]], EARTHD);
+    poly([[rx0 + 140, GY + 8], [rx1, ry1], [rx1 + 20, ry1 + 14], [rx0 + 150, GY + 24]], '#C27448');
     // block on rollers being pushed up the ramp
-    const ang = Math.atan2(ry1 - GY, rx1 - rx0), u = lerp(0.42, 0.7, eio(clamp(lt / d)));
-    const bx = lerp(rx0, rx1, u), by = lerp(GY, ry1, u);
+    const ang = Math.atan2(ry1 - GY, rx1 - rx0) + Math.PI, u = lerp(0.48, 0.82, eio(clamp(lt / d)));
+    const rp = (k) => [lerp(rx0, rx1, k), lerp(GY, ry1, k)];
+    const [bx, by] = rp(u);
     ctx.save(); ctx.translate(bx, by); ctx.rotate(ang);
-    for (let i = -1; i <= 1; i++) disc(i * 46, -9, 10, WOOD);
-    block(0, -18 - 36, 0.8, lt, { rot: 0 });
+    for (let i = -1; i <= 1; i++) disc(i * 46 + ((lt * 40) % 46) - 23, -9, 10, WOOD);
+    block(0, -18 - 34, 0.78, lt, { seed: 9.1 });
     ctx.restore();
-    // two pushers behind it, leaning in; one with a rope ahead on the slope
+    // two pushers behind it (leaning left into the slope), one puller with a rope near the top
     for (let i = 0; i < 2; i++) {
-      const pu = u - 0.16 - i * 0.1, px = lerp(rx0, rx1, pu), py = lerp(GY, ry1, pu);
-      ctx.save(); ctx.translate(px, py); ctx.rotate(0.28); worker(0, 0, 0.42, lt * 1.4 + i, { pose: 'point', col: i ? CLOTHD : CLOTH }); ctx.restore();
+      const [px, py] = rp(u - 0.12 - i * 0.09);
+      ctx.save(); ctx.translate(px, py); ctx.rotate(-0.3); worker(0, 0, 0.42, lt * 1.4 + i, { pose: 'point', flip: true, col: i ? CLOTHD : CLOTH }); ctx.restore();
     }
     {
-      const pu = Math.min(u + 0.14, 0.97), px = lerp(rx0, rx1, pu), py = lerp(GY, ry1, pu);
-      stroke([[bx + 30, by - 50], [px + 20, py - 110 * 0.42 * 2.4]], '#7A5A3A', 4);
-      ctx.save(); ctx.translate(px, py); ctx.rotate(-0.2); worker(0, 0, 0.4, lt, { pose: 'point', flip: true, col: CLOTHD }); ctx.restore();
+      const [px, py] = rp(Math.min(u + 0.12, 0.98));
+      stroke([[bx - 40, by - 46], [px + 40, py - 150]], '#7A5A3A', 4);
+      ctx.save(); ctx.translate(px, py); ctx.rotate(0.12); worker(0, 0, 0.4, lt, { pose: 'point', col: CLOTHD }); ctx.restore();
     }
     // foreground: a mason dressing a plain block, spare blocks waiting
-    block(880, GY + 120, 0.95, lt); block(1000, GY + 140, 0.8, lt, { rot: 0.04 });
-    worker(760, GY + 170, 0.5, lt, { pose: 'kneel', col: CLOTHD });
-    const hit = (lt * 2.2) % 1; stroke([[806, GY + 40 - hit * 18], [836, GY + 64]], '#3B3A2E', 6);
-    if (hit < 0.12) P.burst(840, GY + 66, lt, lt - hit * 0.5, { col: LIME, r: 34, n: 6 });
+    block(330, GY + 60, 0.9, lt, { seed: 4.4 }); block(110, GY + 70, 0.75, lt, { rot: -0.05, seed: 2.2 });
+    worker(230, GY + 112, 0.45, lt, { pose: 'kneel', col: CLOTHD, flip: false });
+    const hit = (lt * 2.2) % 1; stroke([[262, GY + 2 - hit * 18], [288, GY + 26]], '#3B3A2E', 6);
+    if (hit < 0.14) P.burst(292, GY + 26, lt, lt - hit * 0.5, { col: LIME, r: 34, n: 6 });
     P.tag('NEW CAPITAL', 380, 250, lt, tCap, { bg: MAROON, size: 74 });
-    P.tag('STONE WALLS', 600, 420, lt, tStone, { bg: '#5C4B3C', size: 74, rot: 0.03 });
+    P.tag('STONE WALLS', 640, 420, lt, tStone, { bg: '#5C4B3C', size: 74, rot: 0.03 });
     P.vignette(0.3); P.grain(); P.border();
   } });
 
@@ -235,44 +236,46 @@ export function buildB(add, cue) {
   const t250 = Wd('250', 5) - b2, tChola = Wd('Cholas', 5) - b2;
   cue(b2 + t250 - 0.1, 'swell', { gain: 0.12 });
   add({ id: 'b2-years', at: b2, cam: [540, 820], zoom: 0.035, note: 'the finished city framed by its own great gateway (we stand outside): through the doorway the road, houses, brick palace and temple tower; sun and moon race over in an arc, day/night flicker, palace lamps at night (~250 YEARS, CHOLA CAPITAL)', draw: (lt) => {
-    const HZ = 1130;
-    const cyc = (lt * 0.5 + 0.08) % 1, sunH = Math.sin(TAU * cyc), nt = clamp(0.5 - sunH * 1.6);
-    plainBg(lt, { sky: GOLDSKY.map((c, i) => P.mix(c, NIGHTSKY[i], nt)), y: HZ, sun: null, palms: false });
-    // repaint the sky band so only our sun/moon show
-    bands(GOLDSKY.map((c, i) => P.mix(c, NIGHTSKY[i], nt)), -300, HZ - 30, lt);
-    for (let i = 0; i < 50; i++) { const a = nt * (0.4 + 0.4 * Math.sin(lt * 4 + i)); if (a > 0.02) { ctx.fillStyle = `rgba(246,236,210,${a})`; ctx.fillRect(240 + rnd(i) * 620, 360 + rnd(i + 40) * 600, 4, 4); } }
-    // sun (day half) and moon (night half) on one arc
-    const arc = (p) => { const a = Math.PI * p; return [540 - Math.cos(a) * 520, 1080 - Math.sin(a) * 640]; };
-    if (cyc < 0.5) { const [sx, sy] = arc(cyc / 0.5); glow(sx, sy, 200, '251,227,161', 0.6); disc(sx, sy, 80, '#FBE3A1'); }
-    else { const [mx, my] = arc((cyc - 0.5) / 0.5); glow(mx, my, 150, '241,230,200', 0.35); disc(mx, my, 56, MOON); disc(mx + 18, my - 10, 50, P.mix(NIGHTSKY[1], GOLDSKY[1], 1 - nt)); }
-    // haze line + far palmyras
-    ctx.fillStyle = P.mix(HAZE, VIOLET, nt); ctx.fillRect(-300, HZ - 34, W + 600, 34);
-    palmyra(270, HZ - 6, 0.3, lt, P.mix(PALMD, INDIGO, nt)); palmyra(880, HZ - 4, 0.36, lt, P.mix(PALMD, INDIGO, nt));
+    const HZ = 1180, OX0 = 190, OX1 = 890, OY = 610;
+    const cyc = (lt * 0.667 + 0.717) % 1, sunH = Math.sin(TAU * cyc), nt = clamp(0.5 - sunH * 1.6);
+    const sky = GOLDSKY.map((c, i) => P.mix(c, NIGHTSKY[i], nt));
+    plainBg(lt, { sky, y: HZ, sun: null, palms: false });
+    bands(sky, -300, HZ - 26, lt);
+    for (let i = 0; i < 50; i++) { const a = nt * (0.4 + 0.4 * Math.sin(lt * 4 + i)); if (a > 0.02) { ctx.fillStyle = `rgba(246,236,210,${a})`; ctx.fillRect(OX0 + rnd(i) * (OX1 - OX0), OY + rnd(i + 40) * 480, 4, 4); } }
+    // sun (day half) and moon (night half) racing over one arc inside the doorway
+    const arc = (p) => { const a = Math.PI * p; return [540 - Math.cos(a) * 330, 1150 - Math.sin(a) * 440]; };
+    if (cyc < 0.5) { const [sx, sy] = arc(cyc / 0.5); glow(sx, sy, 190, '251,227,161', 0.55); disc(sx, sy, 62, '#FBE3A1'); }
+    else { const [mx, my] = arc((cyc - 0.5) / 0.5); glow(mx, my, 140, '241,230,200', 0.35); disc(mx, my, 44, MOON); disc(mx + 15, my - 8, 38, sky[1]); }
+    ctx.fillStyle = P.mix(HAZE, VIOLET, nt); ctx.fillRect(-300, HZ - 26, W + 600, 26);
     // the city inside: temple tower, palace, houses, the road
-    templeTower(640, HZ, 0.74, lt, { night: nt > 0.5, glow: 1 - nt });
-    palace(360, HZ + 40, 0.5, { dark: nt * 0.5 });
-    for (let i = 0; i < 5; i++) { const hx = 250 + i * 150 + (i > 2 ? 60 : 0); if (Math.abs(hx - 540) < 70) continue; const col = P.mix(i % 2 ? '#C98A5E' : '#B9A48A', INDIGO, nt * 0.5); ctx.fillStyle = col; ctx.fillRect(hx - 50, HZ + 60, 100, 70); poly([[hx - 62, HZ + 62], [hx + 62, HZ + 62], [hx, HZ + 20]], P.mix(TILE, INDIGO, nt * 0.5)); }
-    poly([[-300, HZ + 130], [1380, HZ + 130], [1380, 2200], [-300, 2200]], P.mix(EARTH, INDIGO, nt * 0.45));
-    poly([[500, HZ + 130], [580, HZ + 130], [760, 1600], [320, 1600]], P.mix('#D8B27C', INDIGO, nt * 0.45));
-    // tiny faceless townsfolk on the road (day only)
-    if (nt < 0.6) for (let i = 0; i < 4; i++) { const u = (lt * 0.08 + i * 0.25) % 1; const y = lerp(HZ + 140, 1420, u); P.person(lerp(540, 540 + (i % 2 ? 90 : -90), u), y, 0.06 + u * 0.14, { col: P.mix(CLOTHD, '#6A5A48', i % 2), pose: 'march', t: lt + i }); }
-    // night wash over the city, then the palace lamps
-    wash(INDIGO, nt * 0.35, HZ - 600, H + 300);
-    palaceLamps(360, HZ + 40, 0.5, nt, null, lt);
-    // THE GATEWAY (foreground frame): two masonry pylons, a stone lintel, plain tiers above
+    templeTower(640, HZ, 0.56, lt, { night: nt > 0.5, glow: 1 - nt });
+    palace(330, HZ + 30, 0.44, { dark: nt * 0.5 });
+    palmyra(810, HZ + 10, 0.32, lt, P.mix(PALMD, INDIGO, nt));
+    for (const [hx, k] of [[250, 0], [420, 1], [700, 0], [840, 1]]) { const col = P.mix(k ? '#C98A5E' : '#B9A48A', INDIGO, nt * 0.5); ctx.fillStyle = col; ctx.fillRect(hx - 48, HZ + 60, 96, 66); poly([[hx - 60, HZ + 62], [hx + 60, HZ + 62], [hx, HZ + 22]], P.mix(TILE, INDIGO, nt * 0.5)); }
+    poly([[-300, HZ + 126], [1380, HZ + 126], [1380, 2200], [-300, 2200]], P.mix(EARTH, INDIGO, nt * 0.45));
+    poly([[505, HZ + 126], [575, HZ + 126], [790, 1600], [290, 1600]], P.mix('#D8B27C', INDIGO, nt * 0.45));
+    // tiny faceless townsfolk on the road (day)
+    if (nt < 0.6) for (let i = 0; i < 4; i++) { const u = (lt * 0.08 + i * 0.25) % 1; const y = lerp(HZ + 140, 1440, u); P.person(lerp(540, 540 + (i % 2 ? 110 : -110), u), y, 0.06 + u * 0.16, { col: P.mix(CLOTHD, '#6A5A48', i % 2), pose: 'march', t: lt + i }); }
+    wash(INDIGO, nt * 0.35, OY - 100, H + 300);
+    palaceLamps(330, HZ + 30, 0.44, nt, null, lt);
+    // THE GATEWAY (foreground frame): masonry pylons, deep reveals, a granite lintel, plain stepped tiers above
     const gc = P.mix(STONE, '#4C4766', nt * 0.75), gcD = P.mix(STONED, '#3A3550', nt * 0.75), jn = P.mix(JOINT, '#1C1E33', nt * 0.6);
-    masonry(-300, 360, 230, 1620, 150, 84, gc, gcD, jn);
-    masonry(850, 360, 1380, 1620, 150, 84, gc, gcD, jn);
-    poly([[230, 360], [270, 400], [270, 1560], [230, 1620]], P.mix(GRANITED, INDIGO, nt * 0.6));      // reveal shade (left)
-    poly([[850, 360], [810, 400], [810, 1560], [850, 1620]], P.mix('#9A8A72', INDIGO, nt * 0.6));    // reveal (right)
-    ctx.fillStyle = P.mix(GRANITE, '#4C4766', nt * 0.75); ctx.fillRect(-300, 250, W + 600, 130);
-    ctx.fillStyle = P.mix(GRANITED, '#2A2840', nt * 0.75); ctx.fillRect(-300, 360, W + 600, 30); ctx.fillRect(-300, 250, W + 600, 14);
-    gateTiers(540, 250, 1300, 3, 90, P.mix(GRANITE, '#4C4766', nt * 0.75), P.mix(GRANITED, '#2A2840', nt * 0.75));
+    const gr = P.mix(GRANITE, '#4C4766', nt * 0.75), grD = P.mix(GRANITED, '#2A2840', nt * 0.75);
+    masonry(-300, OY, OX0, 1640, 150, 84, gc, gcD, jn);
+    masonry(OX1, OY, 1380, 1640, 150, 84, gc, gcD, jn);
+    poly([[OX0, OY], [OX0 + 46, OY + 40], [OX0 + 46, 1580], [OX0, 1640]], grD);                 // left reveal (shade)
+    poly([[OX1, OY], [OX1 - 34, OY + 40], [OX1 - 34, 1580], [OX1, 1640]], P.mix('#9A8A72', INDIGO, nt * 0.6)); // right reveal
+    ctx.fillStyle = gr; ctx.fillRect(OX0 - 40, OY, 40, 1040); ctx.fillRect(OX1, OY, 40, 1040);  // jamb pilasters
+    ctx.fillStyle = grD; ctx.fillRect(OX0 - 12, OY, 12, 1040); ctx.fillRect(OX1 + 28, OY, 12, 1040);
+    ctx.fillStyle = gr; ctx.fillRect(-300, OY - 150, W + 600, 150);
+    ctx.fillStyle = grD; ctx.fillRect(-300, OY - 30, W + 600, 30); ctx.fillRect(-300, OY - 150, W + 600, 16);
+    ctx.fillStyle = P.mix('#E2D8C2', '#5A5478', nt * 0.75); ctx.fillRect(-300, OY - 134, W + 600, 10);
+    gateTiers(540, OY - 150, 1400, 4, 110, gr, grD);
     // threshold step + ground outside
-    poly([[-300, 1620], [1380, 1620], [1380, 2200], [-300, 2200]], P.mix(EARTHD, INDIGO, nt * 0.5));
-    ctx.fillStyle = P.mix(GRANITE, INDIGO, nt * 0.5); ctx.fillRect(200, 1560, 680, 60);
-    P.tag('~250 YEARS', 540, 200, lt, t250, { bg: MAROON, size: 82 });
-    P.tag('CHOLA CAPITAL', 540, 470, lt, tChola, { bg: '#8E5A1E', size: 64, rot: 0.03 });
+    poly([[-300, 1640], [1380, 1640], [1380, 2200], [-300, 2200]], P.mix(EARTHD, INDIGO, nt * 0.5));
+    ctx.fillStyle = P.mix(GRANITE, INDIGO, nt * 0.5); ctx.fillRect(OX0 - 40, 1580, OX1 - OX0 + 80, 60);
+    P.tag('~250 YEARS', 540, 230, lt, t250, { bg: MAROON, size: 82 });
+    P.tag('CHOLA CAPITAL', 560, 420, lt, tChola, { bg: '#8E5A1E', size: 64, rot: 0.03 });
     P.vignette(0.35); P.grain(); P.border();
   } });
 
@@ -291,18 +294,18 @@ export function buildB(add, cue) {
     // last lamp: on, flickers, goes out
     const lampA = lt < tOut ? 1 : clamp(1 - (lt - tOut) / 0.3);
     palaceLamps(260, GY - 150, 0.62, lampA * (lt > tOut - 0.3 ? 0.7 + 0.3 * Math.sin(lt * 40) : 1), 5, lt);
-    cityWall(380, GY, 0.8, lt, { gateX: 0 });
-    wash('#2E2448', 0.32, HZ - 700, GY + 20);
+    cityWall(380, GY, 0.8, lt, { gateX: 0, tint: ['#3A2E50', 0.5] });
+    wash('#2E2448', 0.12, HZ - 700, GY + 20);
     // road: from the gate, curving toward us, then away to the right horizon
-    const P0 = [380, GY + 4], P1 = [640, 1530], P2 = [930, HZ + 6];
+    const P0 = [380, GY + 4], P1 = [700, 1330], P2 = [930, HZ + 6];
     const bz = (u) => [lerp(lerp(P0[0], P1[0], u), lerp(P1[0], P2[0], u), u), lerp(lerp(P0[1], P1[1], u), lerp(P1[1], P2[1], u), u)];
     ctx.beginPath(); for (let i = 0; i <= 40; i++) { const [x, y] = bz(i / 40); const w = 4 + (y - HZ) * 0.3; i ? ctx.lineTo(x + w, y) : ctx.moveTo(x + w, y); }
     for (let i = 40; i >= 0; i--) { const [x, y] = bz(i / 40); const w = 4 + (y - HZ) * 0.3; ctx.lineTo(x - w, y); }
     ctx.closePath(); ctx.fillStyle = '#9A7488'; ctx.fill();
     // the file of people walking out (pure function of time: each walker at u = start + speed*lt)
-    for (let i = 0; i < 10; i++) {
-      const u = 0.03 + i * 0.095 + lt * 0.035; if (u > 0.985) continue;
-      const [x, y] = bz(u), s = 0.06 + clamp((y - HZ) / 400) * 0.38;
+    for (let i = 7; i >= 0; i--) {
+      const u = 0.04 + i * 0.125 + lt * 0.035; if (u > 0.985) continue;
+      const [x, y] = bz(u), s = 0.05 + clamp((y - HZ) / 300) * 0.27;
       ctx.save(); ctx.globalAlpha = clamp((0.985 - u) / 0.1);
       walker(x, y, s, lt, i, i % 3 ? '#2E2438' : '#3A2E48');
       ctx.restore();
@@ -319,12 +322,12 @@ export function buildB(add, cue) {
   cue(b4 + 0.35, 'rumble', { gain: 0.1 });
   add({ id: 'b4-mound', at: b4, cam: [540, 1150], zoom: 0.03, note: 'night under a big moon: the brick palace sinks into the earth and a grassy mound swells over it; temple tower far right; SILENT BEAT: only grass in the wind and clouds over the moon (PALACE -> MOUND, MAALIGAIMEDU)', draw: (lt) => {
     const HZ = 1060, GY = 1330, PX = 520, PS = 0.95;
-    const MX = 300, MY = 430;
+    const MX = 270, MY = 650;
     plainBg(lt, { sky: NIGHTSKY, y: HZ, night: true, moon: [MX, MY, 120], palms: false });
     glow(MX, MY, 330, '241,230,200', 0.2);
     // drifting cloud bands across the moon
     for (let i = 0; i < 3; i++) {
-      const cx = -400 + ((lt * (34 + i * 10) + i * 520) % 1900), cy = 360 + i * 110;
+      const cx = -400 + ((lt * (34 + i * 10) + i * 520) % 1900), cy = 560 + i * 110;
       ctx.save(); ctx.globalAlpha = 0.85; ctx.fillStyle = i % 2 ? '#3A3456' : '#4A3E62'; ctx.beginPath();
       for (let k = 0; k < 4; k++) { const ex = cx + k * 90, rr = 46 + 18 * rnd(i * 4 + k); ctx.moveTo(ex + rr * 2, cy); ctx.ellipse(ex, cy - (k % 2) * 16, rr * 2, rr * 0.7, 0, 0, TAU); }
       ctx.fill(); ctx.restore();
@@ -358,12 +361,12 @@ export function buildB(add, cue) {
     }
     if (grow > 0) { scrub(PX - 250, GY - mh * 0.5, 0.45 * grow, '#3E4A2C'); scrub(PX + 230, GY - mh * 0.55, 0.5 * grow, '#3E4A2C'); }
     // foreground grass band waving (the only motion in the silent beat)
-    poly([[-300, 1470], [1380, 1450], [1380, 2200], [-300, 2200]], '#2E2430');
-    for (let i = 0; i < 60; i++) {
-      const x = -20 + i * 19, h = 70 + rnd(i * 7) * 90, sw = Math.sin(lt * 1.8 + i * 0.35) * 24;
-      stroke([[x, 1480], [x + sw * 0.4, 1480 - h * 0.5], [x + sw, 1480 - h]], i % 4 ? '#4A4A30' : '#6A6238', 7);
+    poly([[-300, 1470], [1380, 1450], [1380, 2200], [-300, 2200]], '#3A2C38');
+    for (let i = 0; i < 64; i++) {
+      const x = -30 + i * 18 + rnd(i) * 10, h = 80 + rnd(i * 7) * 110, sw = Math.sin(lt * 1.6 + i * 0.32) * 26 + Math.sin(lt * 3.1 + i) * 5;
+      poly([[x - 7, 1490], [x + 7, 1490], [x + sw * 0.5 + 3, 1490 - h * 0.55], [x + sw, 1490 - h], [x + sw * 0.5 - 4, 1490 - h * 0.5]], i % 4 ? '#55553A' : (i % 3 ? '#7A7044' : '#8E8A5A'));
     }
-    wash('#1C1E33', 0.18, -300, H + 300);
+    wash('#1C1E33', 0.05, -300, H + 300);
     P.tag('PALACE → MOUND', 540, 240, lt, tMound, { bg: BRICKD, size: 76 });
     tag2('MAALIGAIMEDU', '(PALACE MOUND)', 600, 430, lt, tName, { bg: '#4C5034', s1: 50, s2: 36, rot: 0.03 });
     P.vignette(0.5); P.grain(); P.border();
@@ -375,32 +378,34 @@ export function buildB(add, cue) {
   cue(b5 + tNeed, 'drum', { gain: 0.14 });
   add({ id: 'b5-engineers', at: b5, cam: [560, 1150], zoom: 0.035, note: 'sepia-rose 1800s on the wide sandy Kollidam bed: a faceless engineer (white coat, pith helmet) unrolls a BLANK plan on a trestle table; a dashed cream dam line draws itself across the river; empty bullock carts wait (UNDER BRITISH RULE, NEED STONE)', draw: (lt, d) => {
     const HZ = 900;
-    plainBg(lt, { sky: SEPIA, y: HZ });
+    plainBg(lt, { sky: SEPIA, y: HZ, sun: [820, 640, 80], sunCol: '#F6E2C4' });
     kollidam(lt, { y: HZ + 30, dam: 0 });
     // dashed cream dam line drawing itself across the river
     const dp = eio(seg(lt, tDam, tDam + 1.6));
     if (dp > 0) {
-      const y0 = kollidam.damY({ y: HZ + 30, damV: 0.55 }), y1 = y0;
-      ctx.save(); ctx.setLineDash([34, 22]); ctx.lineCap = 'round';
-      stroke([[-60, y0 + 8], [lerp(-60, 1140, dp), lerp(y0, y1, dp) + 8]], 'rgba(60,40,30,0.35)', 14);
-      stroke([[-60, y0], [lerp(-60, 1140, dp), lerp(y0, y1, dp)]], '#F6ECD2', 14);
+      const g = kollidam.geom({ y: HZ + 30 }), yd = g.Y(0.34), hw = g.half(0.34) * 1.08 + 30, xa = g.vx - hw, xb = g.vx + hw;
+      stroke([[xa, yd + 6], [xa, yd - 46]], WOOD, 6); if (dp > 0.98) stroke([[xb, yd + 6], [xb, yd - 46]], WOOD, 6);   // survey pegs
+      ctx.save(); ctx.setLineDash([30, 20]); ctx.lineCap = 'round';
+      stroke([[xa, yd + 6], [lerp(xa, xb, dp), yd + 6]], 'rgba(60,40,30,0.35)', 12);
+      stroke([[xa, yd], [lerp(xa, xb, dp), yd]], '#F6ECD2', 12);
       ctx.restore();
     }
     // near bank (where the engineer stands): pale sand strip
     poly([[-300, 1330], [1380, 1290], [1380, 2200], [-300, 2200]], '#D9B98A');
     poly([[-300, 1330], [1380, 1290], [1380, 1306], [-300, 1346]], '#C49E6E');
     // empty bullock carts waiting on the bank (left) + idle cart-men
-    cart(140, 1420, 0.62, lt); cart(380, 1360, 0.42, lt);
-    worker(30, 1440, 0.36, lt, { col: CLOTHD }); worker(520, 1370, 0.26, lt, { col: CLOTH, flip: true });
+    cart(290, 1318, 0.3, lt); cart(150, 1440, 0.5, lt);
+    worker(420, 1330, 0.2, lt, { col: CLOTH, flip: true }); worker(70, 1470, 0.34, lt, { col: CLOTHD });
     // trestle table with the blank plan unrolling
     const TX = 650, TY = 1500, ts = 1.0, top = TY - 176 * ts;
     trestle(TX, TY, ts);
-    const un = eo(seg(lt, 0.2, 1.6)), pw = lerp(30, 380, un);
-    ctx.save(); ctx.translate(TX + 190, top - 6); ctx.rotate(0.0);
-    ctx.fillStyle = 'rgba(60,40,30,0.25)'; ctx.fillRect(-pw + 6, -2, pw, 12);
-    ctx.fillStyle = '#F3E9D2'; ctx.fillRect(-pw, -10, pw, 14);
-    oval(-pw, -14, 14, 14, '#E6D8B8');                                        // the roll
+    poly([[TX - 200, top], [TX + 200, top], [TX + 180, top - 40], [TX - 220, top - 40]], '#7A5A40');   // table top (seen slightly from above)
+    const un = eo(seg(lt, 0.2, 1.6)), pw = lerp(30, 360, un), x1 = TX + 180, x0 = x1 - pw;
+    poly([[x0 + 6, top - 4], [x1, top - 4], [x1 - 18, top - 36], [x0 - 12, top - 36]], '#F3E9D2');          // the BLANK plan
+    ctx.save(); ctx.setLineDash([12, 9]); ctx.beginPath(); ctx.rect(x0, top - 40, pw, 40); ctx.clip();
+    stroke([[x1 - 330, top - 14], [x1 - 40, top - 14]], 'rgba(90,110,130,0.7)', 3); stroke([[x1 - 300, top - 26], [x1 - 70, top - 26]], 'rgba(90,110,130,0.5)', 3);
     ctx.restore();
+    oval(x0 - 4, top - 20, 13, 20, '#E6D8B8'); oval(x0 - 4, top - 20, 5, 9, '#C9B896');                    // the roll
     // engineer, side view, facing the table/river (left), one arm out over the plan
     engineer(910, 1560, 0.95, lt, { flip: true, pose: lt > 0.8 ? 'point' : 'stand' });
     palmyra(1010, 1300, 0.5, lt, '#5A4438');

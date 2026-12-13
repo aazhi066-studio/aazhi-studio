@@ -1,3 +1,4 @@
+heartbeat: 2026-12-13T20:19Z (run 20:06 UTC 13 Dec: v60 workers A, B done, C finishing; captions aligned to speech; lock TAKEN)
 heartbeat: 2026-12-13T20:12Z (run 20:06 UTC 13 Dec: v60 desc/pinned/learnings written, pre-v60 Windsor check done; 3 workers drawing; lock TAKEN)
 heartbeat: 2026-12-13T20:11Z (run 20:06 UTC 13 Dec: v60 Cuddalore 1783 voiced 46.3 s / 105 words, music dust 53917 PASS, ART.md written, 3 workers drawing; lock TAKEN)
 heartbeat: 2026-12-13T20:07Z (run 20:06 UTC 13 Dec started: v60 Cuddalore (2nd video of IST 14 Dec); lock TAKEN)

@@ -150,12 +150,15 @@ export function buildC(add, cue) {
     // flap hinged on the top edge: folded down over the base -> swings up above it
     const hingeY = cy - h / 2, fh = h * 0.9 * Math.cos(op * Math.PI); // + = down over base, - = up
     poly([[cx - w / 2, hingeY], [cx + w / 2, hingeY], [cx + w / 2, hingeY + fh], [cx - w / 2, hingeY + fh]], fh > 0 ? '#E9DDBF' : '#FAF3E2');
-    // wax seal: the lower half stays on the base, the upper half rides the flap edge
-    const sealY0 = hingeY + h * 0.9;
-    if (op < 0.02) ell(cx, sealY0, 36, 34, SEAL);
-    else {
-      ctx.save(); ctx.beginPath(); ctx.rect(cx - 60, sealY0, 120, 60); ctx.clip(); ell(cx, sealY0, 36, 34, SEAL); ctx.restore();
-      if (fh > -h * 0.88) { ctx.save(); ctx.beginPath(); ctx.rect(cx - 60, hingeY + fh - 60, 120, 60); ctx.clip(); ell(cx, hingeY + fh, 36, 34 * Math.abs(Math.cos(op * Math.PI)) + 0.1, SEAL); ctx.restore(); }
+    // wax seal rides the flap's free edge; on opening it cracks into two pieces that part a little
+    {
+      const sy = hingeY + fh, gap = 10 * clamp(op * 3), sq = Math.max(0.25, Math.abs(Math.cos(op * Math.PI)));
+      ctx.save(); ctx.translate(cx, sy); ctx.scale(1, sq);
+      ctx.beginPath(); ctx.moveTo(0, -34); ctx.lineTo(-8, -10); ctx.lineTo(6, 6); ctx.lineTo(-4, 34); ctx.arc(0, 0, 34, Math.PI / 2 + 0.12, Math.PI * 1.5 - 0.12); ctx.closePath();
+      ctx.save(); ctx.translate(-gap, 0); ctx.fillStyle = SEAL; ctx.fill(); ctx.restore();
+      ctx.beginPath(); ctx.moveTo(0, -34); ctx.lineTo(-8, -10); ctx.lineTo(6, 6); ctx.lineTo(-4, 34); ctx.arc(0, 0, 34, Math.PI / 2 - 0.12, -Math.PI / 2 + 0.12, true); ctx.closePath();
+      ctx.save(); ctx.translate(gap, 0); ctx.fillStyle = P.mix(SEAL, '#000', 0.12); ctx.fill(); ctx.restore();
+      ctx.restore();
     }
     // hands: left holds the base corner, right lifts the flap edge
     arm(-120, 1700, cx - w / 2 + 30, cy + h / 2 - 20, 1);
@@ -192,8 +195,8 @@ export function buildC(add, cue) {
     if (ra > 0) {
       ctx.save(); ctx.globalAlpha = 0.85 * ra; ctx.strokeStyle = CREAM; ctx.lineWidth = 14; ctx.lineCap = 'round';
       for (let j = 0; j < 2; j++) {
-        const a0 = -lt * 7 + j * Math.PI; ctx.beginPath(); ctx.arc(540, 960, 400, a0 - 1.1, a0, false); ctx.stroke();
-        const ax = 540 + Math.cos(a0 - 1.1) * 400, ay = 960 + Math.sin(a0 - 1.1) * 400, ta = a0 - 1.1 - Math.PI / 2;
+        const a0 = -lt * 7 + j * Math.PI; ctx.beginPath(); ctx.arc(540, 860, 470, a0 - 1.1, a0, false); ctx.stroke();
+        const ax = 540 + Math.cos(a0 - 1.1) * 470, ay = 860 + Math.sin(a0 - 1.1) * 470, ta = a0 - 1.1 - Math.PI / 2;
         ctx.fillStyle = CREAM; ctx.beginPath(); ctx.moveTo(ax + Math.cos(ta) * 30, ay + Math.sin(ta) * 30);
         ctx.lineTo(ax + Math.cos(ta + 2.3) * 26, ay + Math.sin(ta + 2.3) * 26); ctx.lineTo(ax + Math.cos(ta - 2.3) * 26, ay + Math.sin(ta - 2.3) * 26); ctx.fill();
       }
@@ -205,8 +208,8 @@ export function buildC(add, cue) {
     calendar(540, 1150, 1.45, lt, m, {});
     tracker(lt, lerp(1, 0, k), { arrive: 1 - clamp(k * 3) });
     P.tag('JAN 1783, EUROPE', 300, 300, lt, fl1 + 0.15, { bg: CREAM, fg: INK, size: 34 });
-    P.tag('PEACE AGREED', 540, 1360, lt, tAgr, { bg: GOLD, fg: INK, size: 56 });
-    P.tag('MONTHS BEFORE', 540, 450, lt, tMon, { bg: RED, size: 56, rot: 0.03 });
+    P.tag('PEACE AGREED', 540, 1265, lt, tAgr, { bg: GOLD, fg: INK, size: 56 });
+    P.tag('MONTHS BEFORE', 540, 1395, lt, tMon, { bg: RED, size: 56, rot: 0.03 });
     P.vignette(0.3); P.grain(); P.border();
   });
   for (let i = 0; i < 4; i++) cue(t9 + fl0 + 0.12 + i * (fl1 - fl0 - 0.2) / 3, 'tock', { gain: 0.35 });
@@ -253,8 +256,9 @@ export function buildC(add, cue) {
     band(940, '#D8BE8E', lt * 0, 0);
     // the tide: wet sheet reaching in and pulling back
     const tide = 0.5 - 0.5 * Math.cos(lt * 1.9);
-    const tideY = 940 + tide * 300;
-    ctx.save(); ctx.globalAlpha = 0.85; band(938, '#5FA3A6', 0, 0); ctx.restore();
+    const tideY = 960 + tide * 230;
+    band(938, '#B49E78', 0, 0);
+    ctx.save(); ctx.globalAlpha = 0.6; band(938, '#5FA3A6', 0, 0); ctx.restore();
     // sand below the tide line (drawn over the water)
     ctx.beginPath(); ctx.moveTo(-300, H + 300);
     for (let x = -300; x <= W + 300; x += 20) ctx.lineTo(x, tideY + Math.sin(x * 0.01 + lt * 1.3) * 22);

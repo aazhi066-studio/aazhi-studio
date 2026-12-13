@@ -19,7 +19,7 @@
   },
   {
    "text": "Cuddalore, 1783. Britain and France fight over this coast.",
-   "caps": "*Cuddalore | *1783 | Britain and France | fight for this *coast",
+   "caps": "*Cuddalore | *1783 | Britain and France | fight over this *coast",
    "gap": 0.5
   },
   {
@@ -54,7 +54,7 @@
   },
   {
    "text": "Britain and France had agreed to peace months before.",
-   "caps": "peace was agreed | *months before",
+   "caps": "Britain and *France | had agreed | to *peace | *months before",
    "gap": 0.6
   },
   {
@@ -64,7 +64,7 @@
   },
   {
    "text": "Those men fell after the war was already over.",
-   "caps": "they fell | after the war | was already *over",
+   "caps": "those men *fell | after the war | was already *over",
    "gap": 1.0
   },
   {

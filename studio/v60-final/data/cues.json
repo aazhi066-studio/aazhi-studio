@@ -1,0 +1,195 @@
+{
+ "duration": 46.31,
+ "cues": [
+  {
+   "t": 0,
+   "type": "slam",
+   "gain": 1
+  },
+  {
+   "t": 0.1,
+   "type": "rumble",
+   "gain": 0.8
+  },
+  {
+   "t": 0.967,
+   "type": "thud",
+   "gain": 0.45
+  },
+  {
+   "t": 1.838,
+   "type": "swell",
+   "gain": 0.4
+  },
+  {
+   "t": 2.537,
+   "type": "slide",
+   "gain": 0.4
+  },
+  {
+   "t": 4.062,
+   "type": "pop",
+   "gain": 0.6
+  },
+  {
+   "t": 4.362,
+   "type": "tock",
+   "gain": 0.7
+  },
+  {
+   "t": 4.462,
+   "type": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "t": 6.647,
+   "type": "slide",
+   "gain": 0.45
+  },
+  {
+   "t": 7.2,
+   "type": "pop",
+   "gain": 0.45
+  },
+  {
+   "t": 8.881,
+   "type": "drum",
+   "gain": 0.45
+  },
+  {
+   "t": 11.848,
+   "type": "slide",
+   "gain": 0.35
+  },
+  {
+   "t": 12.333,
+   "type": "tock",
+   "gain": 0.6
+  },
+  {
+   "t": 13.057,
+   "type": "pop",
+   "gain": 0.4
+  },
+  {
+   "t": 13.333,
+   "type": "tock",
+   "gain": 0.6
+  },
+  {
+   "t": 14.333,
+   "type": "tock",
+   "gain": 0.6
+  },
+  {
+   "t": 15.381,
+   "type": "drum",
+   "gain": 0.12
+  },
+  {
+   "t": 19.037,
+   "type": "slam",
+   "gain": 0.22
+  },
+  {
+   "t": 19.137,
+   "type": "rumble",
+   "gain": 0.16
+  },
+  {
+   "t": 20.037,
+   "type": "slam",
+   "gain": 0.13
+  },
+  {
+   "t": 20.516,
+   "type": "heartbeat",
+   "gain": 0.12
+  },
+  {
+   "t": 21.622,
+   "type": "rumble",
+   "gain": 0.09
+  },
+  {
+   "t": 21.984,
+   "type": "heartbeat",
+   "gain": 0.16
+  },
+  {
+   "t": 24.008,
+   "type": "heartbeat",
+   "gain": 0.12
+  },
+  {
+   "t": 25.909,
+   "type": "whoosh",
+   "gain": 0.25
+  },
+  {
+   "t": 27.722,
+   "type": "bell",
+   "gain": 0.3
+  },
+  {
+   "t": 29.167,
+   "type": "slide",
+   "gain": 0.35
+  },
+  {
+   "t": 29.807,
+   "type": "sparkle",
+   "gain": 0.35
+  },
+  {
+   "t": 31.17,
+   "type": "tock",
+   "gain": 0.35
+  },
+  {
+   "t": 31.407,
+   "type": "tock",
+   "gain": 0.35
+  },
+  {
+   "t": 31.644,
+   "type": "tock",
+   "gain": 0.35
+  },
+  {
+   "t": 31.881,
+   "type": "tock",
+   "gain": 0.35
+  },
+  {
+   "t": 32.011,
+   "type": "swell",
+   "gain": 0.45
+  },
+  {
+   "t": 35.129,
+   "type": "bell",
+   "gain": 0.3
+  },
+  {
+   "t": 38.616,
+   "type": "swell",
+   "gain": 0.5
+  },
+  {
+   "t": 40.603,
+   "type": "sparkle",
+   "gain": 0.3
+  },
+  {
+   "t": 43.473,
+   "type": "pop",
+   "gain": 0.25
+  },
+  {
+   "t": 45.291,
+   "type": "whoosh",
+   "gain": 0.14
+  }
+ ]
+}

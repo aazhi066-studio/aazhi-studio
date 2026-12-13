@@ -1,0 +1,110 @@
+{
+ "duration": 49.176,
+ "lines": [
+  {
+   "text": "Who turned a Chola capital into a dam?",
+   "caps": "who turned a | *Chola capital | into a *dam?",
+   "start": 0.15,
+   "end": 2.454,
+   "i": 0
+  },
+  {
+   "text": "Aazhi thirty eight. Stop twenty seven: Ariyalur.",
+   "caps": "*AAZHI 38 | stop *27 | *Ariyalur",
+   "start": 3.054,
+   "end": 6.097,
+   "i": 1
+  },
+  {
+   "text": "Gangaikonda Cholapuram, about 1025.",
+   "caps": "*Gangaikonda Cholapuram | about *1025",
+   "start": 6.597,
+   "end": 10.007,
+   "i": 2
+  },
+  {
+   "text": "Rajendra Chola wins as far as the Ganges.",
+   "caps": "*Rajendra Chola | wins as far | as the *Ganges",
+   "start": 10.407,
+   "end": 13.516,
+   "i": 3
+  },
+  {
+   "text": "He builds a new capital, ringed with stone walls.",
+   "caps": "he builds a | new *capital | ringed with | *stone walls",
+   "start": 14.016,
+   "end": 17.033,
+   "i": 4
+  },
+  {
+   "text": "For about 250 years, Cholas rule here.",
+   "caps": "for about | *250 years | *Cholas rule here",
+   "start": 17.533,
+   "end": 20.705,
+   "i": 5
+  },
+  {
+   "text": "Then the Cholas fall, and the city empties.",
+   "caps": "then the Cholas *fall | and the city | *empties",
+   "start": 21.205,
+   "end": 23.9,
+   "i": 6
+  },
+  {
+   "text": "Its palace sinks into a mound of earth.",
+   "caps": "its *palace sinks | into a mound | of *earth",
+   "start": 24.4,
+   "end": 26.551,
+   "i": 7
+  },
+  {
+   "text": "Under British rule, engineers need stone for a Kollidam dam.",
+   "caps": "under *British rule | engineers need *stone | for a *Kollidam dam",
+   "start": 27.551,
+   "end": 31.458,
+   "i": 8
+  },
+  {
+   "text": "Accounts say they took it from here.",
+   "caps": "accounts say | they took it | from *here",
+   "start": 32.058,
+   "end": 33.731,
+   "i": 9
+  },
+  {
+   "text": "Walls and gateways, carried away.",
+   "caps": "*walls and *gateways | carried *away",
+   "start": 34.231,
+   "end": 36.421,
+   "i": 10
+  },
+  {
+   "text": "Only the great temple still stands.",
+   "caps": "only the great *temple | still *stands",
+   "start": 37.021,
+   "end": 38.99,
+   "i": 11
+  },
+  {
+   "text": "The city that won the Ganges now holds back a river.",
+   "caps": "the city that | won the *Ganges | now holds back | a *river",
+   "start": 39.89,
+   "end": 43.098,
+   "i": 12
+  },
+  {
+   "text": "Next stop: Cuddalore.",
+   "caps": "next stop | *Cuddalore",
+   "start": 44.098,
+   "end": 45.559,
+   "i": 13
+  },
+  {
+   "text": "Should those stones come back?",
+   "caps": "should those *stones | come *back?",
+   "start": 46.659,
+   "end": 48.176,
+   "i": 14
+  }
+ ]
+}

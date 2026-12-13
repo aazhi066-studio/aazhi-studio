@@ -1,0 +1,93 @@
+{
+ "title": "Who Turned a Chola Capital Into a Dam? | Ariyalur | AAZHI 38 #27 #shorts",
+ "voice": "af_heart",
+ "speed": 0.85,
+ "lead": 0.15,
+ "outro": 0.5,
+ "music": "gen:tide",
+ "music_seed": 47281,
+ "lines": [
+  {
+   "text": "Who turned a Chola capital into a dam?",
+   "caps": "who turned a | *Chola capital | into a *dam?",
+   "gap": 0.6
+  },
+  {
+   "text": "Aazhi thirty eight. Stop twenty seven: Ariyalur.",
+   "caps": "*AAZHI 38 | stop *27 | *Ariyalur",
+   "gap": 0.5
+  },
+  {
+   "text": "Gangaikonda Cholapuram, about 1025.",
+   "caps": "*Gangaikonda Cholapuram | about *1025",
+   "gap": 0.4
+  },
+  {
+   "text": "Rajendra Chola wins as far as the Ganges.",
+   "caps": "*Rajendra Chola | wins as far | as the *Ganges",
+   "gap": 0.5
+  },
+  {
+   "text": "He builds a new capital, ringed with stone walls.",
+   "caps": "he builds a | new *capital | ringed with | *stone walls",
+   "gap": 0.5
+  },
+  {
+   "text": "For about 250 years, Cholas rule here.",
+   "caps": "for about | *250 years | *Cholas rule here",
+   "gap": 0.5
+  },
+  {
+   "text": "Then the Cholas fall, and the city empties.",
+   "caps": "then the Cholas *fall | and the city | *empties",
+   "gap": 0.5
+  },
+  {
+   "text": "Its palace sinks into a mound of earth.",
+   "caps": "its *palace sinks | into a mound | of *earth",
+   "gap": 1.0
+  },
+  {
+   "text": "Under British rule, engineers need stone for a Kollidam dam.",
+   "caps": "under *British rule | engineers need *stone | for a *Kollidam dam",
+   "gap": 0.6
+  },
+  {
+   "text": "Accounts say they took it from here.",
+   "caps": "accounts say | they took it | from *here",
+   "gap": 0.5
+  },
+  {
+   "text": "Walls and gateways, carried away.",
+   "caps": "*walls and *gateways | carried *away",
+   "gap": 0.6
+  },
+  {
+   "text": "Only the great temple still stands.",
+   "caps": "only the great *temple | still *stands",
+   "gap": 0.9
+  },
+  {
+   "text": "The city that won the Ganges now holds back a river.",
+   "caps": "the city that | won the *Ganges | now holds back | a *river",
+   "gap": 1.0
+  },
+  {
+   "text": "Next stop: Cuddalore.",
+   "caps": "next stop | *Cuddalore",
+   "gap": 1.1
+  },
+  {
+   "text": "Should those stones come back?",
+   "caps": "should those *stones | come *back?",
+   "gap": 0.5
+  }
+ ],
+ "music_db": -26,
+ "music_drop": [
+  [
+   26.55,
+   27.45
+  ]
+ ]
+}

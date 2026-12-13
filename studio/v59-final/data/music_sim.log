@@ -1,0 +1,13 @@
+self ('tide', 47281): mean -0.047, max 0.940, longest repeat run 1 -> ok
+cross ../v11-final/script.json ('tide', 11573): mean 0.016, max 0.858, longest repeat run 1 -> ok
+cross ../v16-final/script.json ('tide', 16249): mean 0.014, max 0.914, longest repeat run 1 -> ok
+cross ../v21-final/script.json ('tide', 21517): mean 0.016, max 0.927, longest repeat run 1 -> ok
+cross ../v25-final/script.json ('tide', 31517): mean 0.014, max 0.943, longest repeat run 1 -> ok
+cross ../v28-final/script.json ('tide', 28613): mean 0.019, max 0.889, longest repeat run 1 -> ok
+cross ../v33-final/script.json ('tide', 33811): mean 0.013, max 0.854, longest repeat run 1 -> ok
+cross ../v38-final/script.json ('tide', 38641): mean 0.016, max 0.752, longest repeat run 0 -> ok
+cross ../v41-final/script.json ('tide', 81427): mean 0.014, max 0.885, longest repeat run 1 -> ok
+cross ../v51-final/script.json ('tide', 62953): mean 0.012, max 0.874, longest repeat run 1 -> ok
+cross ../v56-final/script.json ('tide', 29573): mean 0.008, max 0.910, longest repeat run 1 -> ok
+cross ../v7-final/script.json ('tide', 73591): mean 0.011, max 0.864, longest repeat run 1 -> ok
+PASS

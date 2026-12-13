@@ -1,0 +1,88 @@
+{
+ "title": "Why Did They Die After the War Ended? | Cuddalore | AAZHI 38 #28 #shorts",
+ "voice": "af_heart",
+ "speed": 0.85,
+ "lead": 0.15,
+ "outro": 0.5,
+ "music": "gen:dust",
+ "music_seed": 53917,
+ "lines": [
+  {
+   "text": "Why did they die after the war had ended?",
+   "caps": "why did they *die | after the war | had *ended?",
+   "gap": 0.6
+  },
+  {
+   "text": "Aazhi thirty eight. Stop twenty eight: Cuddalore.",
+   "caps": "*AAZHI 38 | stop *28 | *Cuddalore",
+   "gap": 0.5
+  },
+  {
+   "text": "Cuddalore, 1783. Britain and France fight over this coast.",
+   "caps": "*Cuddalore | *1783 | Britain and France | fight for this *coast",
+   "gap": 0.5
+  },
+  {
+   "text": "And news from Europe takes months to sail here.",
+   "caps": "news from *Europe | takes *months | to sail here",
+   "gap": 0.6
+  },
+  {
+   "text": "General James Stuart wants the French fort taken.",
+   "caps": "General *James Stuart | wants the | French *fort",
+   "gap": 0.5
+  },
+  {
+   "text": "On 13 June, he attacks at dawn.",
+   "caps": "*13 June | he attacks | at *dawn",
+   "gap": 0.5
+  },
+  {
+   "text": "More than 900 of his men are killed or wounded.",
+   "caps": "more than *900 | of his men | killed or *wounded",
+   "gap": 1.0
+  },
+  {
+   "text": "At the end of June, a British ship arrives.",
+   "caps": "end of *June | a British *ship | arrives",
+   "gap": 0.5
+  },
+  {
+   "text": "It carries news of peace.",
+   "caps": "it carries | news of *peace",
+   "gap": 0.5
+  },
+  {
+   "text": "Britain and France had agreed to peace months before.",
+   "caps": "peace was agreed | *months before",
+   "gap": 0.6
+  },
+  {
+   "text": "The guns fall silent.",
+   "caps": "the guns | fall *silent",
+   "gap": 0.9
+  },
+  {
+   "text": "Those men fell after the war was already over.",
+   "caps": "they fell | after the war | was already *over",
+   "gap": 1.0
+  },
+  {
+   "text": "Next stop: Kallakurichi.",
+   "caps": "next stop | *Kallakurichi",
+   "gap": 1.1
+  },
+  {
+   "text": "Who do you blame for those deaths?",
+   "caps": "who do you *blame | for those *deaths?",
+   "gap": 0.5
+  }
+ ],
+ "music_db": -26,
+ "music_drop": [
+  [
+   24.85,
+   25.75
+  ]
+ ]
+}

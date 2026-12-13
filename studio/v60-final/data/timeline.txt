@@ -1,0 +1,30 @@
+dur 46.31
+0 0.15 - 2.437 Why did they die after the war had ended?
+1 3.037 - 5.997 Aazhi thirty eight. Stop twenty eight: Cuddalore.
+2 6.497 - 11.183 Cuddalore, 1783. Britain and France fight over this coast.
+3 11.683 - 14.322 And news from Europe takes months to sail here.
+4 14.922 - 18.087 General James Stuart wants the French fort taken.
+5 18.587 - 21.072 On 13 June, he attacks at dawn.
+6 21.572 - 24.809 More than 900 of his men are killed or wounded.
+7 25.809 - 28.417 At the end of June, a British ship arrives.
+8 28.917 - 30.4 It carries news of peace.
+9 30.9 - 33.845 Britain and France had agreed to peace months before.
+10 34.445 - 35.869 The guns fall silent.
+11 36.769 - 39.803 Those men fell after the war was already over.
+12 40.803 - 42.523 Next stop: Kallakurichi.
+13 43.623 - 45.31 Who do you blame for those deaths?
+
+0 Why@0.150 did@0.368 they@0.586 die@0.749 after@0.967 the@1.239 war@1.348 had@1.620 ended@1.838
+1 Aazhi@3.037 thirty@3.274 eight@3.629 Stop@4.162 twenty@4.517 eight@4.931 Cuddalore@5.168
+2 Cuddalore@6.497 1783@7.200 Britain@8.781 and@9.191 France@9.367 fight@9.719 over@10.011 this@10.304 coast@10.539
+3 And@11.683 news@11.848 from@12.123 Europe@12.343 takes@12.728 months@13.057 to@13.387 sail@13.552 here@13.827
+4 General@14.922 James@15.431 Stuart@15.826 wants@16.222 the@16.561 French@16.674 fort@17.070 taken@17.409
+5 On@18.587 13@18.769 June@19.254 he@19.799 attacks@19.981 at@20.345 dawn@20.466
+6 More@21.572 than@21.861 900@22.034 of@22.844 his@22.959 men@23.191 are@23.422 killed@23.595 or@23.884 wounded@24.058
+7 At@25.809 the@25.925 end@26.041 of@26.273 June@26.389 a@26.910 British@27.084 ship@27.490 arrives@27.722
+8 It@28.917 carries@29.036 news@29.392 of@29.688 peace@29.807
+9 Britain@30.900 and@31.289 France@31.456 had@31.789 agreed@32.011 to@32.400 peace@32.567 months@32.845 before@33.178
+10 The@34.445 guns@34.559 fall@34.844 silent@35.129
+11 Those@36.769 men@37.099 fell@37.363 after@37.626 the@37.956 war@38.088 was@38.418 already@38.616 over@39.143
+12 Next@40.803 stop@41.125 Kallakurichi@41.448
+13 Who@43.623 do@43.810 you@43.998 blame@44.138 for@44.420 those@44.607 deaths@44.841

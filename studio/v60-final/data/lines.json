@@ -1,0 +1,103 @@
+{
+ "duration": 46.31,
+ "lines": [
+  {
+   "text": "Why did they die after the war had ended?",
+   "caps": "why did they *die | after the war | had *ended?",
+   "start": 0.15,
+   "end": 2.437,
+   "i": 0
+  },
+  {
+   "text": "Aazhi thirty eight. Stop twenty eight: Cuddalore.",
+   "caps": "*AAZHI 38 | stop *28 | *Cuddalore",
+   "start": 3.037,
+   "end": 5.997,
+   "i": 1
+  },
+  {
+   "text": "Cuddalore, 1783. Britain and France fight over this coast.",
+   "caps": "*Cuddalore | *1783 | Britain and France | fight for this *coast",
+   "start": 6.497,
+   "end": 11.183,
+   "i": 2
+  },
+  {
+   "text": "And news from Europe takes months to sail here.",
+   "caps": "news from *Europe | takes *months | to sail here",
+   "start": 11.683,
+   "end": 14.322,
+   "i": 3
+  },
+  {
+   "text": "General James Stuart wants the French fort taken.",
+   "caps": "General *James Stuart | wants the | French *fort",
+   "start": 14.922,
+   "end": 18.087,
+   "i": 4
+  },
+  {
+   "text": "On 13 June, he attacks at dawn.",
+   "caps": "*13 June | he attacks | at *dawn",
+   "start": 18.587,
+   "end": 21.072,
+   "i": 5
+  },
+  {
+   "text": "More than 900 of his men are killed or wounded.",
+   "caps": "more than *900 | of his men | killed or *wounded",
+   "start": 21.572,
+   "end": 24.809,
+   "i": 6
+  },
+  {
+   "text": "At the end of June, a British ship arrives.",
+   "caps": "end of *June | a British *ship | arrives",
+   "start": 25.809,
+   "end": 28.417,
+   "i": 7
+  },
+  {
+   "text": "It carries news of peace.",
+   "caps": "it carries | news of *peace",
+   "start": 28.917,
+   "end": 30.4,
+   "i": 8
+  },
+  {
+   "text": "Britain and France had agreed to peace months before.",
+   "caps": "peace was agreed | *months before",
+   "start": 30.9,
+   "end": 33.845,
+   "i": 9
+  },
+  {
+   "text": "The guns fall silent.",
+   "caps": "the guns | fall *silent",
+   "start": 34.445,
+   "end": 35.869,
+   "i": 10
+  },
+  {
+   "text": "Those men fell after the war was already over.",
+   "caps": "they fell | after the war | was already *over",
+   "start": 36.769,
+   "end": 39.803,
+   "i": 11
+  },
+  {
+   "text": "Next stop: Kallakurichi.",
+   "caps": "next stop | *Kallakurichi",
+   "start": 40.803,
+   "end": 42.523,
+   "i": 12
+  },
+  {
+   "text": "Who do you blame for those deaths?",
+   "caps": "who do you *blame | for those *deaths?",
+   "start": 43.623,
+   "end": 45.31,
+   "i": 13
+  }
+ ]
+}

@@ -1,0 +1,160 @@
+{
+ "duration": 49.176,
+ "cues": [
+  {
+   "t": 0,
+   "type": "slam",
+   "gain": 1
+  },
+  {
+   "t": 0.1,
+   "type": "rumble",
+   "gain": 0.8
+  },
+  {
+   "t": 1.292,
+   "type": "thud",
+   "gain": 1
+  },
+  {
+   "t": 1.332,
+   "type": "bubbles",
+   "gain": 0.7
+  },
+  {
+   "t": 2.003,
+   "type": "swell",
+   "gain": 0.4
+  },
+  {
+   "t": 2.554,
+   "type": "slide",
+   "gain": 0.4
+  },
+  {
+   "t": 4.066,
+   "type": "pop",
+   "gain": 0.6
+  },
+  {
+   "t": 4.366,
+   "type": "tock",
+   "gain": 0.7
+  },
+  {
+   "t": 4.466,
+   "type": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "t": 6.747,
+   "type": "slide",
+   "gain": 0.45
+  },
+  {
+   "t": 8.618,
+   "type": "pop",
+   "gain": 0.45
+  },
+  {
+   "t": 10.507,
+   "type": "drum",
+   "gain": 0.45
+  },
+  {
+   "t": 12.674,
+   "type": "pop",
+   "gain": 0.4
+  },
+  {
+   "t": 14.216,
+   "type": "chisel",
+   "gain": 0.14
+  },
+  {
+   "t": 16.115,
+   "type": "tock",
+   "gain": 0.2
+  },
+  {
+   "t": 16.665,
+   "type": "tock",
+   "gain": 0.17
+  },
+  {
+   "t": 17.953,
+   "type": "swell",
+   "gain": 0.12
+  },
+  {
+   "t": 22.053,
+   "type": "rumble",
+   "gain": 0.12
+  },
+  {
+   "t": 24.75,
+   "type": "rumble",
+   "gain": 0.1
+  },
+  {
+   "t": 27.797,
+   "type": "slide",
+   "gain": 0.12
+  },
+  {
+   "t": 29.682,
+   "type": "drum",
+   "gain": 0.14
+  },
+  {
+   "t": 32.916,
+   "type": "slam",
+   "gain": 0.3
+  },
+  {
+   "t": 33.288,
+   "type": "swell",
+   "gain": 0.35
+  },
+  {
+   "t": 34.431,
+   "type": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "t": 35.281,
+   "type": "whoosh",
+   "gain": 0.35
+  },
+  {
+   "t": 36.131,
+   "type": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "t": 37.746,
+   "type": "bell",
+   "gain": 0.3
+  },
+  {
+   "t": 41.645,
+   "type": "swell",
+   "gain": 0.5
+  },
+  {
+   "t": 43.898,
+   "type": "sparkle",
+   "gain": 0.3
+  },
+  {
+   "t": 46.509,
+   "type": "pop",
+   "gain": 0.25
+  },
+  {
+   "t": 47.955,
+   "type": "whoosh",
+   "gain": 0.14
+  }
+ ]
+}

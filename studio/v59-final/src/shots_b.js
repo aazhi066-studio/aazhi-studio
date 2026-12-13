@@ -373,7 +373,7 @@ export function buildB(add, cue) {
   } });
 
   // ================= b5: British engineers need stone =================
-  const tBrit = Wd('British', 8) - b5, tNeed = Wd('stone', 8) - b5, tDam = Wd('Kollidam', 8) - b5 - 0.6;
+  const tBrit = Wd('British', 8) - b5, tNeed = Wd('stone', 8) - b5, tDam = Wd('Kollidam', 8) - b5 - 1.0;
   cue(b5 + tBrit - 0.05, 'slide', { gain: 0.12 });
   cue(b5 + tNeed, 'drum', { gain: 0.14 });
   add({ id: 'b5-engineers', at: b5, cam: [560, 1150], zoom: 0.035, note: 'sepia-rose 1800s on the wide sandy Kollidam bed: a faceless engineer (white coat, pith helmet) unrolls a BLANK plan on a trestle table; a dashed cream dam line draws itself across the river; empty bullock carts wait (UNDER BRITISH RULE, NEED STONE)', draw: (lt, d) => {
@@ -381,7 +381,7 @@ export function buildB(add, cue) {
     plainBg(lt, { sky: SEPIA, y: HZ, sun: [820, 640, 80], sunCol: '#F6E2C4' });
     kollidam(lt, { y: HZ + 30, dam: 0 });
     // dashed cream dam line drawing itself across the river
-    const dp = eio(seg(lt, tDam, tDam + 1.6));
+    const dp = eio(seg(lt, tDam, tDam + 1.4));
     if (dp > 0) {
       const g = kollidam.geom({ y: HZ + 30 }), yd = g.Y(0.34), hw = g.half(0.34) * 1.08 + 30, xa = g.vx - hw, xb = g.vx + hw;
       stroke([[xa, yd + 6], [xa, yd - 46]], WOOD, 6); if (dp > 0.98) stroke([[xb, yd + 6], [xb, yd - 46]], WOOD, 6);   // survey pegs

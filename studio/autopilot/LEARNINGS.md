@@ -423,3 +423,16 @@
   - For reference 21:36 IST slot (1-5 Dec): Aditya 54, Kanyakumari 49, Nandi 34, Kalabhras 93, Maruthu 53. Mean 57.
 - Caveat: the 19:36 videos were older non-series single topics (Kallanai/Buckingham/Korkai got a strong first-day push); the 12:36 videos are series episodes. Topic and series fatigue may explain part of the gap. Sample n=5 vs n=5.
 - VERDICT: 19:36 IST wins (mean 121 vs ~77-86). DECISION: from 13 Dec publish again in the first run at or after 19:00 IST (first run >= 13:30 UTC, about 19:36 IST). Per the growth-loop rule only the winning slot is kept; no new time test now (next single change follows the length+pace+story comparison). Re-test only if views keep falling.
+
+## Daily study 2026-12-13 (run 15:06 UTC = 20:36 IST; Windsor YouTube 1 data call, last_30dT, 31 rows, no cache; comment text not read: connection still read-only)
+- Lifetime views / avg % viewed (avg s) / likes / shares / comments:
+  - Series (public): #1 Kanyakumari 60 / 40.5% (26 s) / 6; #2 Tirunelveli 50 / 59.7% (36 s) / 4; #3 Tenkasi 70 / 56.8% (36 s) / 6; #4 Thoothukudi 81 / 61.1% (37 s) / 3 / 1 share; #5 Virudhunagar 49 / 91.4% (45 s) / 1 (the 10.6% of 12 Dec was early, incomplete data; now the best series retention); #6 Ramanathapuram 134 (retention/likes not in yet; best series count). #7 Sivaganga public since 19:47 IST today, 0 in the lagged data. #8-#12 unlisted 0.
+  - Video 13 Vellore 1806: 24 views at ~1.3 days / 59.9% (69 s). Video 14 Noses (unlisted) 1.
+  - Retention-rule era: Mangammal 118 / 65.5%; Vatapi 111 / 46.9%; Kalabhras 103 / 78.0%; Aditya Karikalan 81 / 53.3%; Maruthu 59 / 48.5%; Kuyili 46 / 85.7%; Nandi 44 / 57.9%; Muziris 41 / 41.9%.
+  - Older: Video 1 Rajaraja 941 / 34.9% (5 comments); Lake Nyos 432 / 45.9% (3); Buckingham 209 / 107%; Kallanai 203 / 52.6%; Srivijaya 163 / 38.3% (1); Korkai 159 / 55.6%; Video 2 Gangaikonda 98 / 65.8% (2); Serfoji II 41 / 62.8%.
+- Total ~3,320 lifetime views (+~60 since 12 Dec, mostly Ramanathapuram and Vellore). Comments still 0 on every retention-era and series video.
+- Series signal: retention on series episodes #2-#5 is 57-91% avg viewed (good), but reach stays low (49-81 views) except Ramanathapuram (134). Low reach, not retention, is now the main problem. Named-person / captivity stories still lead on views.
+- Tests: publish slot already decided (19:36 IST, 13 Dec). Length+pace+story comparison (episodes from v45 on) not measurable yet: none of those episodes is public. Series check after episode 10 not due yet (7 public).
+- COMMENT REPLIES: still BLOCKED (Windsor YouTube read-only; user notified 7 Dec, not re-notified).
+- Instagram: not pulled (saving calls).
+- Verdict: nothing changed today (no test finished; data on new-rule episodes still missing). Possible next single change once the length+pace comparison ends: title style aimed at reach (curiosity gap with a named place/person in the first 3 words).

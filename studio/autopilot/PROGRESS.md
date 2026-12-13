@@ -1,3 +1,5 @@
+heartbeat: 2026-12-13T15:14Z (run 15:06 UTC 13 Dec finished: daily study; lock free)
+Run 15:06 UTC 13 Dec (20:36 IST 13 Dec): daily study done (Windsor YouTube 1 data call; LEARNINGS.md): ~3,320 lifetime views (+~60 since 12 Dec); Ramanathapuram 134 (best series); Virudhunagar avg viewed now 91.4% (12 Dec 10.6% was incomplete data); series retention 57-91% but reach low (49-81 views); Vellore 24 at ~1.3 days; comments still 0 on new videos; nothing changed (no test finished). Comment replies still BLOCKED (Windsor YouTube read-only; already notified 7 Dec). Zapier calls: 0. IST 13 Dec: upload 1/1 (v44), production 2/2 (v57, v58), publish 1/1 (v39), study done. Next: upload v45 + v59 AAZHI 38 #27 ARIYALUR at first run >= 18:30 UTC 13 Dec; next publish v40 Madurai at first run >= 13:30 UTC 14 Dec. Memory /areas/aazhi-channel.md still not reachable.
 heartbeat: 2026-12-13T15:10Z (run 15:06 UTC 13 Dec: daily study, Windsor pull pending; lock TAKEN)
 heartbeat: 2026-12-13T15:08Z (run 15:06 UTC 13 Dec started: daily study; lock TAKEN)
 heartbeat: 2026-12-13T14:20Z (run 14:06 UTC 13 Dec finished: v39 published; lock free)

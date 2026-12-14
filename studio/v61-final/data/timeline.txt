@@ -1,0 +1,30 @@
+dur 45.212
+0 0.15 - 2.26 Why would a great poet walk into fire?
+1 2.86 - 6.182 Aazhi thirty eight. Stop twenty nine: Kallakurichi.
+2 6.682 - 9.857 Tirukoilur. A rock stands in the Pennai river.
+3 10.357 - 13.671 The poet Kapilar has lost his friend, the chief Pari.
+4 14.171 - 17.57 Three kings took Pari's hill. His two daughters are left.
+5 18.07 - 20.372 Kapilar wants one thing: to see them married.
+6 20.872 - 23.208 Old poems show chiefs turning him down.
+7 24.208 - 26.315 A Chola inscription tells the rest.
+8 26.815 - 30.082 He gave a daughter to Malaiyaman, lord of this land.
+9 30.582 - 32.847 He climbed that rock, and entered fire.
+10 33.847 - 36.37 But that stone was carved centuries after him.
+11 36.97 - 38.688 The rock still carries his name.
+12 39.688 - 41.208 Next stop: Villupuram.
+13 42.308 - 44.212 Was it grief, or a promise kept?
+
+0 Why@0.150 would@0.346 a@0.543 great@0.690 poet@0.984 walk@1.279 into@1.524 fire@1.769
+1 Aazhi@2.860 thirty@3.093 eight@3.443 Stop@3.967 twenty@4.317 nine@4.725 Kallakurichi@5.016
+2 Tirukoilur@6.682 A@7.659 rock@7.842 stands@8.147 in@8.575 the@8.758 Pennai@8.880 river@9.246
+3 The@10.357 poet@10.478 Kapilar@10.839 has@11.261 lost@11.502 his@11.803 friend@12.044 the@12.586 chief@12.707 Pari@13.068
+4 Three@14.171 kings@14.469 took@14.767 Pari's@15.006 hill@15.364 His@15.900 two@16.139 daughters@16.377 are@16.795 left@16.974
+5 Kapilar@18.070 wants@18.445 one@18.766 thing@18.980 to@19.194 see@19.355 them@19.569 married@19.783
+6 Old@20.872 poems@21.137 show@21.509 chiefs@21.721 turning@22.093 him@22.465 down@22.677
+7 A@24.208 Chola@24.370 inscription@24.802 tells@25.397 the@25.667 rest@25.775
+8 He@26.815 gave@26.990 a@27.282 daughter@27.457 to@27.807 Malaiyaman@27.982 lord@28.799 of@29.149 this@29.265 land@29.499
+9 He@30.582 climbed@30.748 that@31.134 rock@31.355 and@31.797 entered@31.963 fire@32.295
+10 But@33.847 that@34.057 stone@34.268 was@34.583 carved@34.741 centuries@35.108 after@35.634 him@35.897
+11 The@36.970 rock@37.077 still@37.346 carries@37.614 his@37.936 name@38.151
+12 Next@39.688 stop@40.026 Villupuram@40.364
+13 Was@42.308 it@42.458 grief@42.559 or@43.009 a@43.160 promise@43.310 kept@43.711

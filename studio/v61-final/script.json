@@ -1,0 +1,88 @@
+{
+ "title": "Why Would a Great Poet Walk Into Fire? | Kallakurichi | AAZHI 38 #29 #shorts",
+ "voice": "af_heart",
+ "speed": 0.85,
+ "lead": 0.15,
+ "outro": 0.5,
+ "music": "gen:ember",
+ "music_seed": 61429,
+ "lines": [
+  {
+   "text": "Why would a great poet walk into fire?",
+   "caps": "why would a *great poet | walk into *fire?",
+   "gap": 0.6
+  },
+  {
+   "text": "Aazhi thirty eight. Stop twenty nine: Kallakurichi.",
+   "caps": "*AAZHI 38 | stop *29 | *Kallakurichi",
+   "gap": 0.5
+  },
+  {
+   "text": "Tirukoilur. A rock stands in the Pennai river.",
+   "caps": "*Tirukoilur | a *rock stands | in the *Pennai river",
+   "gap": 0.5
+  },
+  {
+   "text": "The poet Kapilar has lost his friend, the chief Pari.",
+   "caps": "the poet *Kapilar | has lost his *friend | the chief *Pari",
+   "gap": 0.5
+  },
+  {
+   "text": "Three kings took Pari's hill. His two daughters are left.",
+   "caps": "*three kings | took Pari's *hill | his two *daughters | are left",
+   "gap": 0.5
+  },
+  {
+   "text": "Kapilar wants one thing: to see them married.",
+   "caps": "Kapilar wants | *one thing | to see them *married",
+   "gap": 0.5
+  },
+  {
+   "text": "Old poems show chiefs turning him down.",
+   "caps": "old poems show | chiefs | turning him *down",
+   "gap": 1.0
+  },
+  {
+   "text": "A Chola inscription tells the rest.",
+   "caps": "a *Chola inscription | tells the *rest",
+   "gap": 0.5
+  },
+  {
+   "text": "He gave a daughter to Malaiyaman, lord of this land.",
+   "caps": "he gave a *daughter | to *Malaiyaman | lord of this *land",
+   "gap": 0.5
+  },
+  {
+   "text": "He climbed that rock, and entered fire.",
+   "caps": "he climbed | that *rock | and entered *fire",
+   "gap": 1.0
+  },
+  {
+   "text": "But that stone was carved centuries after him.",
+   "caps": "but that stone | was carved | *centuries after him",
+   "gap": 0.6
+  },
+  {
+   "text": "The rock still carries his name.",
+   "caps": "the rock | still carries | his *name",
+   "gap": 1.0
+  },
+  {
+   "text": "Next stop: Villupuram.",
+   "caps": "next stop | *Villupuram",
+   "gap": 1.1
+  },
+  {
+   "text": "Was it grief, or a promise kept?",
+   "caps": "was it *grief | or a *promise kept?",
+   "gap": 0.5
+  }
+ ],
+ "music_db": -26,
+ "music_drop": [
+  [
+   32.9,
+   33.8
+  ]
+ ]
+}

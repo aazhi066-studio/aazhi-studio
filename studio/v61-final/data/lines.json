@@ -1,0 +1,103 @@
+{
+ "duration": 45.212,
+ "lines": [
+  {
+   "text": "Why would a great poet walk into fire?",
+   "caps": "why would a *great poet | walk into *fire?",
+   "start": 0.15,
+   "end": 2.26,
+   "i": 0
+  },
+  {
+   "text": "Aazhi thirty eight. Stop twenty nine: Kallakurichi.",
+   "caps": "*AAZHI 38 | stop *29 | *Kallakurichi",
+   "start": 2.86,
+   "end": 6.182,
+   "i": 1
+  },
+  {
+   "text": "Tirukoilur. A rock stands in the Pennai river.",
+   "caps": "*Tirukoilur | a *rock stands | in the *Pennai river",
+   "start": 6.682,
+   "end": 9.857,
+   "i": 2
+  },
+  {
+   "text": "The poet Kapilar has lost his friend, the chief Pari.",
+   "caps": "the poet *Kapilar | has lost his *friend | the chief *Pari",
+   "start": 10.357,
+   "end": 13.671,
+   "i": 3
+  },
+  {
+   "text": "Three kings took Pari's hill. His two daughters are left.",
+   "caps": "*three kings | took Pari's *hill | his two *daughters | are left",
+   "start": 14.171,
+   "end": 17.57,
+   "i": 4
+  },
+  {
+   "text": "Kapilar wants one thing: to see them married.",
+   "caps": "Kapilar wants | *one thing | to see them *married",
+   "start": 18.07,
+   "end": 20.372,
+   "i": 5
+  },
+  {
+   "text": "Old poems show chiefs turning him down.",
+   "caps": "old poems show | chiefs | turning him *down",
+   "start": 20.872,
+   "end": 23.208,
+   "i": 6
+  },
+  {
+   "text": "A Chola inscription tells the rest.",
+   "caps": "a *Chola inscription | tells the *rest",
+   "start": 24.208,
+   "end": 26.315,
+   "i": 7
+  },
+  {
+   "text": "He gave a daughter to Malaiyaman, lord of this land.",
+   "caps": "he gave a *daughter | to *Malaiyaman | lord of this *land",
+   "start": 26.815,
+   "end": 30.082,
+   "i": 8
+  },
+  {
+   "text": "He climbed that rock, and entered fire.",
+   "caps": "he climbed | that *rock | and entered *fire",
+   "start": 30.582,
+   "end": 32.847,
+   "i": 9
+  },
+  {
+   "text": "But that stone was carved centuries after him.",
+   "caps": "but that stone | was carved | *centuries after him",
+   "start": 33.847,
+   "end": 36.37,
+   "i": 10
+  },
+  {
+   "text": "The rock still carries his name.",
+   "caps": "the rock | still carries | his *name",
+   "start": 36.97,
+   "end": 38.688,
+   "i": 11
+  },
+  {
+   "text": "Next stop: Villupuram.",
+   "caps": "next stop | *Villupuram",
+   "start": 39.688,
+   "end": 41.208,
+   "i": 12
+  },
+  {
+   "text": "Was it grief, or a promise kept?",
+   "caps": "was it *grief | or a *promise kept?",
+   "start": 42.308,
+   "end": 44.212,
+   "i": 13
+  }
+ ]
+}

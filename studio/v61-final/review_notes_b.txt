@@ -1,0 +1,11 @@
+WORKER B review notes (src/shots_b.js, L(4)=14.171 -> L(7)=24.208)
+
+b1-kings 14.171-15.800: golden plain with a small green terraced hill (Parambu) left; low sun right. Three giant faceless king silhouettes (#2B2430, plain gold crowns, warm rim) rise staggered from the bottom-right; their shadow wedge sweeps left over the land and the hill, which greys out while the sky dulls.
+  Tag THREE KINGS at 'Three'. Cues drum 14.19, rumble soft 14.42. Short shot (1.63 s) by the plan.
+b2-sisters 15.800-18.070: dusk road in one-point perspective to a low sun, round trees shrinking on both sides, violet hills. The two sisters stand small at the road's start with long shadows toward camera; wind bends grass, dust wisps drift, flames bend.
+  Tag TWO DAUGHTERS at 'daughters'. Cue heartbeat soft.
+b3-promise 18.070-20.872: golden side view on the Pennai bank (riverBg, temple far bank), slow parallax pan; Kapilar walks in front between the sisters with a cream cupped hand by their lamps; foreground reeds drift past.
+  Marigold ring (orange/gold blooms + soft glow + sparkles) pops above them on 'married'. Tags ONE THING at 'one', TO SEE THEM MARRIED at 'married'. Cue sparkle soft.
+b4-doors 20.872-24.208: dusk street, three plain palace gateways (tiled roofs, no emblems) staggered far->near; Kapilar + sisters walk toward camera. Each gate shows a dark faceless chief in a warm doorway, then the leaves swing shut (slam + small shake + dust puff) at 21.75 / 22.39 / 22.97; gusts bend the sisters' flames.
+  Tags OLD POEMS SAY at 'poems', TURNED AWAY at 'down'. Cues: 3x slam gain 0.5 only.
+  SILENT BEAT 23.21-24.21 inside b4: night falls (indigo sky, stars, cream moon), the three stand outside the last shut door, only lamp glow flicker; no cues, no new tags.

@@ -1,0 +1,25 @@
+v61 worker C review notes (src/shots_c.js, L(7)=24.21 -> 45.21)
+
+c1-stone 24.21-26.82: night, torch-lit granite temple wall (plain mouldings, plain pilaster, plain gopuram shoulder against stars). A faceless dark hand carries a torch down across the wall; 13 rows of carved grooves (dashes, shallow arches, slanted nicks: unreadable, no letters) catch gold one row after another.
+  Tags CHOLA INSCRIPTION (Wd Chola) + ABOUT 1000 CE small (Wd inscription). Cues chisel 0.4 @ +0.12, swell 0.3 @ Chola.
+
+c2-gift 26.82-30.58: golden evening on the riverbank under a plain wooden pandal (cream cloth canopy with scalloped edge, leaf string, marigold strands, woven mat). Kapilar sets the rose sister's little lamp on a low granite stone beside Malaiyaman's lamp (lands on 'Malaiyaman'); halo + slow falling marigold petals once the two flames sit together.
+  Saffron sister (left, keeps her own lamp), Kapilar, indigo faceless chief with plain gold head/waist bands (reaches out after the gift), rose sister beside him. Tags MALAIYAMAN + LORD OF THIS LAND. Cue bell.
+
+c3-fire 30.58-33.85: night river, the rock big in frame; Kapilar small, from BEHIND, climbs the left shoulder with his lamp. On 'fire' a cream bloom swallows the silhouette (it fades out under the light, no body in flames) and a tall flat gouache flame column rises from where his lamp was, soft burst, sparks spiral to the stars, gentle shake.
+  SILENT BEAT 32.85-33.85: no cues, no new tags; the column settles lower, sparks drift with a slight wind, the fire shivers as streaks in the river. Tag THE INSCRIPTION SAYS (Wd climbed). Cues swell + sizzle at Wd fire only.
+
+c4-carved 33.85-36.97: cream poster with two arched panels sliding in: left the torch-lit carved wall (grooves), right the rock at night with a small ember on top. A dotted crimson thread of years with ink tick marks draws from the rock to the wall, a gold bead travels it, gold pin lands at the wall end.
+  Tags CARVED CENTURIES LATER (Wd carved) + LEGEND OR RECORD? (Wd after). Cues tock x3 slow (+0.45, +1.25, +2.05).
+
+c5-name 36.97-39.09: dawn bands, low sun, the rock today in the shallow Pennai with the tiny plain shrine block and one small lamp burning; mist bands, sun path, two egrets glide across; near bank with palmyra silhouettes + grass at left/bottom for depth.
+  Tag KAPILAR KUNDRU (Wd name). Cue swell soft.
+
+c6-map 39.09-42.01: drawContinuity ep 29 (nocap), lt*1.35 so the paint, 29 / 38 tick and NEXT STOP: VILLUPURAM all land in the 2.9 s. Cue sparkle soft.
+
+c7-ask 42.01-44.16: night river, moon low-left with its path, dark far bank + plain gopuram silhouette, the dark rock at right; two tiny lamps on leaf boats float side by side left -> right with warm reflections.
+  Tag GRIEF, OR A PROMISE? (pops at +0.15). Cue pop soft.
+
+c8-loop 44.16-45.21: a1Flame(lt - d), lt runs about -1.05 -> 0; cam/zoom chosen so the final transform matches a1's frame-0 punch-in (1.06), giving a seamless rewatch loop. Cue whoosh very soft.
+
+Notes: the gift uses a local sister() (one rose sister alone beside the chief) and local chief(); kapilar/lamp/rock/riverBg come from shots_a.js. Climb path assumes rock() is roughly a half-ellipse 620*s wide x 360*s tall.

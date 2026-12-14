@@ -453,3 +453,4 @@
 - Tests: publish slot 19:36 IST (decided 13 Dec, unchanged). Length+pace+story comparison: first episode under the new rules (v45) not public yet, not measurable. Series check after episode 10 not due (8 public).
 - COMMENT REPLIES: still BLOCKED (Windsor YouTube read-only; user notified 7 Dec, not re-notified). Instagram: not pulled (saving calls).
 - Verdict: nothing changed today.
+- v46 upload (14 Dec 19:07 UTC, 0yqlAvR_nco): description hashtags replaced under HASHTAG RULES (15): #Ezhuthachan #shorts #tamilhistory #history #mystery #facts #didyouknow #storytime #india #tamil #tamilnadu #aazhi38 #tamilnadu38 #nagapattinam #chudamanivihara. Trending check (1 WebSearch standard): no December 2026 trend list found (only #historyshorts/#UPSC mentioned in an older piece); none added.

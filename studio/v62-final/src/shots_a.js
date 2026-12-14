@@ -245,9 +245,9 @@ export function kite(x, y, s = 1, lt = 0, seed = 0) {
 
 // ======================================================================= GINGEE LANDSCAPE
 const HILLS = [
-  { x: 170, w: 520, h: 380, seed: 1.3 },
-  { x: 480, w: 600, h: 560, seed: 2.7, tower: true },
-  { x: 890, w: 540, h: 420, seed: 4.1 },
+  { x: 205, w: 450, h: 370, seed: 1.3 },
+  { x: 495, w: 540, h: 570, seed: 2.7, tower: true },
+  { x: 865, w: 470, h: 430, seed: 4.1 },
 ];
 const hillTop = (hl, base, x) => { const u = Math.abs((x - hl.x) / (hl.w / 2)); return u >= 1 ? base : base - hl.h * Math.pow(1 - Math.pow(u, 2.3), 0.55); };
 function zigzag(p0, p1, n, amp) {
@@ -274,11 +274,11 @@ function drawHill(hl, base, tn) {
     const lump = Math.abs(Math.sin(i * 0.75 + hl.seed * 3)) * 16 * Math.sin((i / N) * Math.PI);
     pts.push([x, Math.min(base + 10, hillTop(hl, base, x) - lump)]);
   }
-  ctx.beginPath(); ctx.moveTo(pts[0][0], base + 40); pts.forEach(([x, y]) => ctx.lineTo(x, y)); ctx.lineTo(pts[N][0], base + 40); ctx.closePath();
-  ctx.fillStyle = tn(C.hill); ctx.fill();
+  const path = (dx, dy, k) => { ctx.beginPath(); ctx.moveTo(hl.x + (pts[0][0] - hl.x) * k + dx, base + 40); pts.forEach(([x, y]) => ctx.lineTo(hl.x + (x - hl.x) * k + dx, base - (base - y) * k + dy)); ctx.lineTo(hl.x + (pts[N][0] - hl.x) * k + dx, base + 40); ctx.closePath(); };
+  path(0, 0, 1); ctx.fillStyle = tn(C.hillSh); ctx.fill();
   ctx.save(); ctx.clip();
-  // shade on the right flank (light from the left), boulder lumps
-  ctx.fillStyle = tn(C.hillSh); ctx.beginPath(); ctx.ellipse(hl.x + hl.w * 0.62, base - hl.h * 0.05, hl.w * 0.5, hl.h * 1.15, -0.12, 0, TAU); ctx.fill();
+  // lit dome = the same silhouette shifted left/down: leaves a crescent of shade on the right flank (light from the left)
+  path(-hl.w * 0.16, hl.h * 0.05, 0.98); ctx.fillStyle = tn(C.hill); ctx.fill();
   for (let i = 0; i < 9; i++) {
     const u = rnd(hl.seed * 10 + i) * 1.6 - 0.8, bx = hl.x + u * hl.w / 2, top = hillTop(hl, base, bx), by = lerp(top + 30, base, rnd(hl.seed * 7 + i * 1.7) * 0.85);
     const r = 30 + rnd(hl.seed + i * 3.3) * 46;
@@ -312,7 +312,8 @@ export function gingeeBg(lt = 0, o = {}) {
   // the three hills + walls
   ctx.save(); ctx.translate(540 + pan * 0.6, base); ctx.scale(z, z); ctx.translate(-540, -base);
   const [h1, h2, h3] = HILLS;
-  drawHill(h1, base, tn); drawHill(h3, base, tn);
+  const skyT = sky[sky.length - 1], far = (c) => mix(tn(c), tn(skyT), 0.16);
+  drawHill(h1, base, far); drawHill(h3, base, far);
   // back walls between hills (behind the tall hill)
   wallRun(zigzag([h2.x + 150, hillTop(h2, base, h2.x + 150) + 30], [h3.x - 130, hillTop(h3, base, h3.x - 130) + 20], 6, 16), tn, 14);
   drawHill(h2, base, tn);

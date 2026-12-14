@@ -307,42 +307,45 @@ export function buildB(add, cue) {
       const x = -60 + i * 52 + r * 26 + (rnd(i * 3 + r) - 0.5) * 20 - (off * (0.04 + r * 0.02)) % 52;
       horse(x, HZ + 4 + r * 10, 0.1 + r * 0.02, lt, { col: ARMYD, rider: 'army', saddle: null, flip: true, gait: 'walk', phase: rnd(i + r * 30), tint: ['#B8503A', 0.3 - r * 0.1] });
     }
-    // the white horse: slows its gallop with the camera, then stands
-    const ph = off / V;
-    const wx = 560 + 50 * eio(kS(lt)), wy = 1300;
-    // Desingu rides on ahead and out of frame to the right after the fall
-    const dxp = 430 + eio(clamp((lt - tF - 0.2) / 0.95)) * 1000, dyp = 1440;
-    const hasRider = lt < tF + 0.06, k = kS(lt);
-    // gallop -> walk -> stand, cross-faded (the walk/stand legs barely differ, so no visible ghosting)
+    const ph = off / V, k = kS(lt);
+    // drifting dust behind the riders; thickens a little in the silence
+    const haze = 0.2 + 0.2 * k;
+    for (let i = 0; i < 6; i++) {
+      const x = ((rnd(i * 5 + 1) * (W + 400) - off * 0.2 - lt * 26) % (W + 400) + W + 400) % (W + 400) - 200;
+      puffCloud(x, 1110 + rnd(i * 7 + 2) * 140 - lt * 6, 70 + rnd(i) * 50, DUST, haze * (0.5 + 0.5 * rnd(i + 9)));
+    }
+    // Desingu (behind, further) rides on ahead and out of frame to the right after the fall
+    const dxp = 650 + eio(clamp((lt - tF - 0.15) / 1.0)) * 900, dyp = 1220;
+    if (dxp < W + 400) horse(dxp, dyp, 0.88, ph, { col: C.bay, gait: 'gallop', phase: 0.4, saddle: C.saddle, rider: 'desingu', sword: true, dust: true, shadow: -220 });
+    // the white horse (near): slows its gallop with the camera, walks, then stands
+    const S5 = 1.08, wx = 450 + 70 * eio(k), wy = 1425;
+    const hasRider = lt < tF + 0.06;
+    // gallop -> walk -> stand, cross-faded (walk and stand legs barely differ, so no visible ghosting)
     const mG = 1 - clamp((k - 0.3) / 0.25), mS = clamp((k - 0.75) / 0.25), mW = 1 - mG - mS;
     const wo = { col: C.white, saddle: TEAL, rider: hasRider ? 'mahabat' : null, shadow: -260 };
-    if (mG > 0) horse(wx, wy, 1.0, ph, { ...wo, gait: 'gallop', phase: 0.37, dust: true, a: mG > 0.99 ? 1 : mG });
-    if (mW > 0) horse(wx, wy, 1.0, ph * 2.2, { ...wo, gait: 'walk', a: mW });
-    if (mS > 0) horse(wx, wy, 1.0, lt, { ...wo, gait: 'stand', a: mS });
-    // the fall: burst + dust swallowing the rider (no body)
-    const headX = wx + 25, headY = wy - 375;
-    P.burst(headX, headY + 60, lt, tF, { col: '#F29A4F', r: 300, n: 12 });
-    const pf = clamp((lt - tF) / 1.6);
-    if (lt >= tF) for (let i = 0; i < 4; i++) puffCloud(headX - 40 - i * 60 - (off - gOff(tF)) * 0.5, headY + 120 + i * 50, (70 + i * 25) * (0.6 + pf), DUST, 0.8 * (1 - pf));
-    // the cream turban drops, then rolls in the dust
+    if (mG > 0) horse(wx, wy, S5, ph, { ...wo, gait: 'gallop', dust: true, a: mG > 0.99 ? 1 : mG });
+    if (mW > 0) horse(wx, wy, S5, ph * 2.2, { ...wo, gait: 'walk', a: mW });
+    if (mS > 0) horse(wx, wy, S5, lt, { ...wo, gait: 'stand', a: mS });
+    // the fall: burst + a dust puff swallowing the rider (no body)
+    const headX = wx + 25 * S5, headY = wy - 380 * S5;
+    P.burst(headX, headY + 40, lt, tF, { col: '#F29A4F', r: 300, n: 12 });
+    const pf = clamp((lt - tF) / 1.1);
+    if (lt >= tF) for (let i = 0; i < 3; i++) puffCloud(headX - 20 - i * 70 - (off - gOff(tF)) * 0.4, headY + 60 + i * 40, (60 + i * 18) * (0.7 + pf), DUST, 0.85 * (1 - pf));
+    // the cream turban drops, then rolls in the dust behind the horse
     if (lt >= tF) {
-      const tl = lt - tF, land = 0.38, gy = wy + 22;
+      const tl = lt - tF, land = 0.38, gy = wy + 6;
       let x, y, rot;
-      if (tl < land) { const k = tl / land; x = headX + 40 * k; y = lerp(headY, gy - 26, k * k); rot = tl * 6; }
-      else { const roll = 140 * (1 - Math.exp(-(tl - land) * 2.2)); x = headX + 40 + roll - (off - gOff(tF + land)); y = gy - 26 - Math.abs(Math.sin((tl - land) * 9)) * 16 * Math.exp(-(tl - land) * 3); rot = land * 6 + (roll + (off - gOff(tF + land))) * 0.02; }
+      if (tl < land) { const q = tl / land; x = headX - 20 * q; y = lerp(headY, gy - 28, q * q); rot = tl * 6; }
+      else { const roll = -70 * (1 - Math.exp(-(tl - land) * 2.2)), drift = off - gOff(tF + land); x = headX - 20 + roll - drift * 0.62; y = gy - 28 - Math.abs(Math.sin((tl - land) * 9)) * 18 * Math.exp(-(tl - land) * 3); rot = land * 6 + (roll - drift * 0.62) * 0.025; }
+      x = Math.max(x, 120);
       ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
-      oval(0, 0, 40, 28, CREAM); ctx.strokeStyle = CREAMD; ctx.lineWidth = 5;
-      for (let i = -1; i <= 1; i++) { ctx.beginPath(); ctx.ellipse(0, 0, 40 - Math.abs(i) * 8, 28, i * 0.6, -1.2, 1.2); ctx.stroke(); }
+      oval(0, 0, 42, 29, CREAM); ctx.strokeStyle = CREAMD; ctx.lineWidth = 5;
+      for (let i = -1; i <= 1; i++) { ctx.beginPath(); ctx.ellipse(0, 0, 42 - Math.abs(i) * 8, 29, i * 0.6, -1.2, 1.2); ctx.stroke(); }
       ctx.restore();
       alpha(0.5 * Math.exp(-tl * 1.5), () => puffCloud(x - 30, gy - 6, 30, DUST, 1));
     }
-    if (dxp < W + 400) horse(dxp, dyp, 1.15, ph, { col: C.bay, gait: 'gallop', saddle: C.saddle, rider: 'desingu', sword: true, dust: true, shadow: -260 });
-    // drifting dust over everything; thickens in the silence
-    const haze = 0.25 + 0.3 * kS(lt);
-    for (let i = 0; i < 10; i++) {
-      const x = ((rnd(i * 5 + 1) * (W + 400) - off * 0.25 - lt * 30) % (W + 400) + W + 400) % (W + 400) - 200;
-      puffCloud(x, 1000 + rnd(i * 7 + 2) * 520 - lt * 12, 90 + rnd(i) * 80, DUST, haze * (0.5 + 0.5 * rnd(i + 9)));
-    }
+    // a few thin dust wisps in front
+    alpha(0.12 + 0.12 * k, () => { for (let i = 0; i < 3; i++) oval(((rnd(i + 50) * 1500 - lt * 40 - off * 0.3) % 1500 + 1500) % 1500 - 200, 1330 + i * 40, 260, 26, DUST); });
     ctx.restore();
     const fade = 1 - clamp((lt - tS - 0.15) / 0.75);
     alpha(fade, () => P.tag('FALLS FIRST', 540, 380, lt, tFirst, { bg: C.white, fg: INK, size: 76, rot: -0.04 }));

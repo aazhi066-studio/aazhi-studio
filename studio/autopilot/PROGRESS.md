@@ -1,3 +1,4 @@
+heartbeat: 2026-12-14T19:23Z (run 19:06 UTC 14 Dec: v61 shots merged, CHECK OK, mix done, rendering; lock TAKEN)
 heartbeat: 2026-12-14T19:22Z (run 19:06 UTC 14 Dec: v61 workers A, B done, C running; lock TAKEN)
 heartbeat: 2026-12-14T19:22Z (run 19:06 UTC 14 Dec: v61 worker B done, A/C running; lock TAKEN. Note: heartbeats 19:45Z/20:00Z/20:25Z above were stamped ahead of the real clock)
 heartbeat: 2026-12-14T20:00Z (run 19:06 UTC 14 Dec: v61 ART.md written, 3 parallel shot workers running; desc/pinned/learnings done; lock TAKEN)

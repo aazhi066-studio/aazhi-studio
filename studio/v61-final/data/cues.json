@@ -1,0 +1,160 @@
+{
+ "duration": 45.212,
+ "cues": [
+  {
+   "t": 0,
+   "type": "swell",
+   "gain": 0.8
+  },
+  {
+   "t": 0.05,
+   "type": "sizzle",
+   "gain": 0.7
+  },
+  {
+   "t": 0.964,
+   "type": "chisel",
+   "gain": 0.35
+  },
+  {
+   "t": 1.769,
+   "type": "heartbeat",
+   "gain": 0.45
+  },
+  {
+   "t": 2.36,
+   "type": "slide",
+   "gain": 0.4
+  },
+  {
+   "t": 3.867,
+   "type": "pop",
+   "gain": 0.6
+  },
+  {
+   "t": 4.167,
+   "type": "tock",
+   "gain": 0.7
+  },
+  {
+   "t": 4.267,
+   "type": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "t": 6.832,
+   "type": "slide",
+   "gain": 0.45
+  },
+  {
+   "t": 8.88,
+   "type": "slide",
+   "gain": 0.35
+  },
+  {
+   "t": 10.839,
+   "type": "bell",
+   "gain": 0.35
+  },
+  {
+   "t": 13.068,
+   "type": "bell",
+   "gain": 0.25
+  },
+  {
+   "t": 14.191,
+   "type": "drum",
+   "gain": 0.2
+  },
+  {
+   "t": 14.421,
+   "type": "rumble",
+   "gain": 0.12
+  },
+  {
+   "t": 16.327,
+   "type": "heartbeat",
+   "gain": 0.12
+  },
+  {
+   "t": 19.763,
+   "type": "sparkle",
+   "gain": 0.14
+  },
+  {
+   "t": 21.751,
+   "type": "slam",
+   "gain": 0.5
+  },
+  {
+   "t": 22.391,
+   "type": "slam",
+   "gain": 0.5
+  },
+  {
+   "t": 22.97,
+   "type": "slam",
+   "gain": 0.5
+  },
+  {
+   "t": 24.328,
+   "type": "chisel",
+   "gain": 0.4
+  },
+  {
+   "t": 24.37,
+   "type": "swell",
+   "gain": 0.3
+  },
+  {
+   "t": 27.982,
+   "type": "bell",
+   "gain": 0.4
+  },
+  {
+   "t": 32.295,
+   "type": "swell",
+   "gain": 0.6
+  },
+  {
+   "t": 32.345,
+   "type": "sizzle",
+   "gain": 0.45
+  },
+  {
+   "t": 34.297,
+   "type": "tock",
+   "gain": 0.35
+  },
+  {
+   "t": 35.097,
+   "type": "tock",
+   "gain": 0.35
+  },
+  {
+   "t": 35.897,
+   "type": "tock",
+   "gain": 0.35
+  },
+  {
+   "t": 38.151,
+   "type": "swell",
+   "gain": 0.35
+  },
+  {
+   "t": 39.488,
+   "type": "sparkle",
+   "gain": 0.3
+  },
+  {
+   "t": 42.158,
+   "type": "pop",
+   "gain": 0.25
+  },
+  {
+   "t": 44.211,
+   "type": "whoosh",
+   "gain": 0.14
+  }
+ ]
+}

@@ -22,4 +22,4 @@ c7-ask 42.01-44.16: night river, moon low-left with its path, dark far bank + pl
 
 c8-loop 44.16-45.21: a1Flame(lt - d), lt runs about -1.05 -> 0; cam/zoom chosen so the final transform matches a1's frame-0 punch-in (1.06), giving a seamless rewatch loop. Cue whoosh very soft.
 
-Notes: the gift uses a local sister() (one rose sister alone beside the chief) and local chief(); kapilar/lamp/rock/riverBg come from shots_a.js. Climb path assumes rock() is roughly a half-ellipse 620*s wide x 360*s tall.
+Notes: c2 uses a local oneSister() that copies A's daughters() figure style (so one sister can stand alone; the rose sister has folded hands, her lamp is on the stone) and a local chief() in the same kit (skin tone, indigo dhoti + upper cloth, plain gold bands, faceless); kapilar/lamp/rock/riverBg/daughters-look come from shots_a.js. c3 climb path assumes rock() is roughly a half-ellipse (top at x-20*s, y-362*s). c8 cam [540,980] matches a1-flame's cam so the loop end equals frame 0.

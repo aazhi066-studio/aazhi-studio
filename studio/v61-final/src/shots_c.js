@@ -181,34 +181,53 @@ function palmyra(x, y, s, lt, col = BANK_DK) {
   ell(0, 0, 30, 26, col);
   ctx.restore();
 }
-// faceless young sister (local, so one can stand without the other): plain long skirt + upper cloth
-function sister(x, y, s, lt, col, o = {}) {
-  ctx.save(); ctx.translate(x, y); ctx.scale(o.flip ? -s : s, s);
-  const sway = Math.sin(lt * 1.6 + x) * 2;
-  poly([[-44, 0], [-30, -140], [30, -140], [44, 0]], mix(col, '#3a1a20', 0.18));
-  poly([[-30, -140], [-26, -230], [26, -230], [30, -140]], col);
-  poly([[-26, -230], [26, -230], [-30, -140]], mix(col, CREAM, 0.25)); // draped upper cloth
-  ell(sway * 0.5, -262, 27, 29, col);
-  ell(sway * 0.5 - 14, -282, 16, 13, '#2B2430'); // plain hair knot (no face)
-  ctx.strokeStyle = col; ctx.lineWidth = 16; ctx.lineCap = 'round';
-  if (o.armOut) { ctx.beginPath(); ctx.moveTo(22, -220); ctx.lineTo(70, -168); ctx.stroke(); }
-  else { ctx.beginPath(); ctx.moveTo(22, -222); ctx.lineTo(30, -150); ctx.stroke(); }
-  ctx.beginPath(); ctx.moveTo(-22, -222); ctx.lineTo(-28, -150); ctx.stroke();
+// ONE sister on her own, drawn in the same figure kit as A's daughters() (skirt with gold border, davani, jasmine, faceless).
+// which 'rose' | 'saffron'; x = her centre, y = feet, ~230*s tall; o.noLamp: hands folded (her lamp has been given).
+function oneSister(which, x, y, s, lt, o = {}) {
+  const col = which === 'rose' ? ROSE : SAFFRON, side = o.flip ? -1 : 1;
+  const c = col, cD = mix(col, '#3A1A20', 0.3), cL = mix(col, '#FFF0E0', 0.4), sk = C.skin, hair = '#2A2024';
+  const strk = (pts, cc, w) => { ctx.strokeStyle = cc; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); pts.forEach(([px, py], i) => (i ? ctx.lineTo(px, py) : ctx.moveTo(px, py))); ctx.stroke(); };
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * side, s);
+  const sw = Math.sin(lt * 1.2 + x) * 1.5;
+  ell(0, 2, 50, 8, 'rgba(20,10,10,0.22)');
+  ell(-9, -3, 9, 5, C.skinSh); ell(9, -3, 9, 5, C.skinSh);
+  poly([[-20, -120], [20, -120], [34, -6], [-34, -6]], c);
+  poly([[-32, -22], [32, -22], [34, -6], [-34, -6]], mix(col, GOLD, 0.45));
+  strk([[0, -118], [0, -24]], cD, 3);
+  poly([[-12, -176], [-2, -174], [-14 + sw, -136], [-28 + sw, -130]], cL);       // davani tail
+  poly([[-18, -120], [-17, -168], [-10, -178], [10, -178], [17, -168], [18, -120]], cD);
+  poly([[-16, -176], [-4, -178], [20, -128], [19, -114], [6, -116], [-18, -152]], cL);
+  ctx.fillStyle = sk; ctx.fillRect(-5, -188, 10, 12);
+  ell(0, -198, 18, 18, sk); ell(0, -205, 19, 13, hair); ell(-15, -198, 7, 12, hair);
+  ell(-13, -210, 4, 4, C.jasmine); ell(-17, -204, 3.5, 3.5, C.jasmine);
+  if (o.noLamp) { strk([[-15, -170], [-20, -142], [0, -132]], sk, 8); strk([[15, -170], [20, -142], [2, -134]], sk, 8); }
+  else {
+    strk([[-15, -170], [-22, -140], [-6, -126]], sk, 8); strk([[15, -170], [22, -142], [4, -132]], sk, 8);
+    lamp(-11, -124, 0.42, lt, { flame: 1, wind: 0, seed: 9.1 });
+  }
   ctx.restore();
 }
-// faceless chief Malaiyaman: indigo, plain gold band, (y = feet)
+// faceless chief Malaiyaman (A's figure kit look: skin tone, indigo dhoti + upper cloth, plain gold bands), y = feet
 function chief(x, y, s, lt, o = {}) {
   ctx.save(); ctx.translate(x, y); ctx.scale(o.flip ? -s : s, s);
-  const b = Math.sin(lt * 1.3) * 2;
-  poly([[-56, 0], [-44, -170], [44, -170], [56, 0]], mix(INDIGO, '#000000', 0.2));
-  poly([[-48, -170], [-42, -300 + b], [42, -300 + b], [48, -170]], INDIGO);
-  ctx.fillStyle = GOLD; ctx.fillRect(-48, -186, 96, 14);                         // plain gold waist band
-  poly([[-42, -300 + b], [42, -300 + b], [44, -280 + b], [-44, -280 + b]], mix(INDIGO, CREAM, 0.15));
-  ell(0, -336 + b, 38, 40, INDIGO);
-  ctx.fillStyle = GOLD; ctx.fillRect(-40, -366 + b, 80, 14);                     // plain gold head band
-  ctx.strokeStyle = INDIGO; ctx.lineWidth = 26; ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.moveTo(-40, -290 + b); ctx.lineTo(-50, -180); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(40, -290 + b); ctx.lineTo(o.reach ? 90 : 52, o.reach ? -210 : -180); ctx.stroke();
+  const b = Math.sin(lt * 1.3) * 2, sk = C.skin, skS = C.skinSh, ind = INDIGO, indD = mix(INDIGO, '#101020', 0.35), indL = mix(INDIGO, '#E8E4F4', 0.25);
+  ell(0, 2, 70, 9, 'rgba(20,10,10,0.25)');
+  ell(-16, -4, 14, 6, skS); ell(16, -4, 14, 6, skS);
+  poly([[-50, -176], [50, -176], [58, -8], [-58, -8]], ind);                 // indigo dhoti
+  poly([[-58, -30], [58, -30], [58, -8], [-58, -8]], mix(ind, GOLD, 0.45));   // plain border
+  ctx.strokeStyle = indD; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(4, -172); ctx.lineTo(10, -34); ctx.stroke();
+  poly([[-46, -176], [-44, -280 + b], [-30, -300 + b], [30, -300 + b], [44, -280 + b], [46, -176]], sk); // torso
+  poly([[-34, -300 + b], [-10, -300 + b], [46, -200], [46, -176], [26, -176], [-44, -270 + b]], indL); // upper cloth
+  ctx.fillStyle = GOLD; ctx.fillRect(-50, -190, 100, 14);                       // plain gold waist band
+  ctx.fillStyle = sk; ctx.fillRect(-10, -318 + b, 20, 20);
+  ell(0, -340 + b, 30, 32, sk);                                                 // faceless head
+  ell(0, -356 + b, 31, 18, '#2A2024'); ell(-22, -340 + b, 10, 16, '#2A2024');  // hair
+  ctx.fillStyle = GOLD; ctx.fillRect(-32, -364 + b, 64, 11);                    // plain gold head band
+  ctx.strokeStyle = sk; ctx.lineWidth = 18; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(-40, -284 + b); ctx.lineTo(-50, -220); ctx.lineTo(-46, -170); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(40, -284 + b);
+  if (o.reach) { ctx.lineTo(70, -230); ctx.lineTo(104, -206); } else { ctx.lineTo(50, -220); ctx.lineTo(48, -170); }
+  ctx.stroke();
   ctx.restore();
 }
 // small leaf-cup boat (y = waterline)
@@ -296,11 +315,10 @@ export function buildC(add, cue) {
     const both = clamp((lt - tMal + 0.1) / 0.6);
     glow(stX, stY - 110, 420, 0.25 + 0.25 * both, '255,200,110');
     // people
-    sister(170, 1350, 0.95, lt, SAFFRON, { armOut: true });            // the saffron sister keeps her own lamp
-    lamp(170 + 66 * 0.95, 1350 - 176 * 0.95, 0.7, lt, { flame: 1, wind: 0 });
+    oneSister('saffron', 170, 1350, 1.25, lt);                          // the saffron sister keeps her own lamp
     kapilar(330, 1340, 1.0, lt, { pose: 'give', lamp: false });
     chief(800, 1345, 1.05, lt, { flip: true, reach: lt > tMal });
-    sister(940, 1345, 0.95, lt, ROSE, { flip: true });
+    oneSister('rose', 945, 1345, 1.25, lt, { noLamp: true, flip: true });
     lamp(stX + 46, stY - 76, 1.0, lt, { flame: 1, wind: 0 });
     lamp(lx, ly, 1.0, lt, { flame: 1, wind: 0 });
     glow(stX, stY - 110, 160, 0.35 * both, '255,240,190');
@@ -329,7 +347,7 @@ export function buildC(add, cue) {
       const y = RB + 30 + i * 18 + i * i * 0.9, w = (40 + i * 10) * fe, x = RX + Math.sin(lt * 2.2 + i * 1.4) * (6 + i * 2.5);
       ctx.save(); ctx.globalAlpha = (0.55 - i * 0.03) * fe; ell(x, y, w, 4 + i * 0.25, i % 3 ? F2 : F1); ctx.restore();
     }
-    rock(RX, RB, RS, lt, { glow: 0.15 + 0.85 * fe });
+    rock(RX, RB, RS, lt, { glow: 0.15 + 0.85 * fe, night: true });
     // Kapilar's climb (small, from behind) along the left shoulder to the top
     const cu = eio(clamp((lt - 0.05) / (tFire - 0.35)));
     const ex = lerp(-0.8, -0.04, cu), kx = RX + ex * 310 * RS, ky = RB - 360 * RS * Math.sqrt(Math.max(0, 1 - ex * ex)) + 8;
@@ -415,7 +433,7 @@ export function buildC(add, cue) {
   // 11 ── c5: Kapilar Kundru at dawn
   const t12 = L(12), tMap = t12 - 0.6, tName = Wd('name', 11) - t11;
   S('c5-name', t11, { cam: [600, 1000], zoom: 0.035, note: 'dawn: the rock today in the shallow Pennai, a tiny plain shrine block on top and one small lamp burning; palmyras on the near bank, mist bands, two egrets (KAPILAR KUNDRU)' }, (lt, d) => {
-    riverBg(lt, { sky: DAWN, sun: [330, 860, 110], y: 880, temple: true, pan: lt * 5 });
+    riverBg(lt, { sky: DAWN, sun: [330, 860, 110], y: 880, temple: true, templeX: 860, templeS: 0.8, pan: lt * 5 });
     // mist bands drifting over the river
     for (let i = 0; i < 3; i++) { ctx.save(); ctx.globalAlpha = 0.18; ctx.fillStyle = '#F6D9C8'; ctx.fillRect(-300 + ((lt * 20 * (i + 1)) % 200), 930 + i * 70, W + 600, 26); ctx.restore(); }
     // sun path in the water
@@ -458,9 +476,9 @@ export function buildC(add, cue) {
     glow(330, 560, 260, 0.2, '243,235,208');
     // far bank + temple silhouette
     band(900, '#141628', lt * 0, 0);
-    poly([[600, 905], [618, 740], [692, 740], [710, 905]], '#16182C');
+    for (let i = 0; i < 6; i++) { const w = 120 - i * 14; ctx.fillStyle = '#16182C'; ctx.fillRect(655 - w / 2, 905 - (i + 1) * 30, w, 32); } // plain stepped gopuram silhouette
     band(930, mix(CH_DEEP, NIGHT, 0.65), lt, 3, 0.01, 0.5);
-    rock(840, 1130, 0.75, lt, { glow: 0 });
+    rock(840, 1130, 0.75, lt, { glow: 0, pool: false, night: true });
     { const g = ctx.createLinearGradient(0, 780, 0, 900); g.addColorStop(0, 'rgba(26,28,51,0)'); g.addColorStop(1, 'rgba(26,28,51,0.55)');
       ctx.fillStyle = g; ctx.fillRect(-300, 780, W + 600, 120); ctx.fillStyle = 'rgba(26,28,51,0.55)'; ctx.fillRect(-300, 900, W + 600, 300); } // keep the rock dark
     // moon path
@@ -482,7 +500,7 @@ export function buildC(add, cue) {
   cue(tAsk + 0.15, 'pop', { gain: 0.25 });
 
   // 14 ── c8: loop back into the hook (ends exactly on a1Flame(0) = frame 0; cam/zoom mirror a1's punch-in)
-  S('c8-loop', tLoop, { cam: [540, 1000], zoom: 0.06, note: "LOOP: a1Flame preroll (lt from -d to 0), ends on frame 0's state -> rewatch loop" }, (lt, d) => {
+  S('c8-loop', tLoop, { cam: [540, 980], zoom: 0.06, note: "LOOP: a1Flame preroll (lt from -d to 0), ends on frame 0's state -> rewatch loop" }, (lt, d) => {
     a1Flame(lt - d); P.grain(); P.border();
   });
   cue(tLoop + 0.05, 'whoosh', { gain: 0.14 });

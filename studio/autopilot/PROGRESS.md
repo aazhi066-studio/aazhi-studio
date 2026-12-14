@@ -1,4 +1,4 @@
-heartbeat: 2026-12-14T20:25Z (run 19:06 UTC 14 Dec: v61 worker B done, A/C running; lock TAKEN)
+heartbeat: 2026-12-14T19:22Z (run 19:06 UTC 14 Dec: v61 worker B done, A/C running; lock TAKEN. Note: heartbeats 19:45Z/20:00Z/20:25Z above were stamped ahead of the real clock)
 heartbeat: 2026-12-14T20:00Z (run 19:06 UTC 14 Dec: v61 ART.md written, 3 parallel shot workers running; desc/pinned/learnings done; lock TAKEN)
 heartbeat: 2026-12-14T19:45Z (run 19:06 UTC 14 Dec: v61 Kallakurichi (Kapilar) voiced 45.2 s / 105 words, music ember 61429 PASS; ART next; lock TAKEN)
 heartbeat: 2026-12-14T19:20Z (run 19:06 UTC 14 Dec: v46 uploaded 0yqlAvR_nco, sheet row 33 (Video 32), WhatsApp sent; starting v61 Kallakurichi; lock TAKEN)

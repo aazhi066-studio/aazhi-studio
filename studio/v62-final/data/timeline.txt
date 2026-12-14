@@ -1,0 +1,30 @@
+dur 49.895
+0 0.15 - 2.914 Why would a king fight an army twenty times bigger?
+1 3.514 - 6.285 Aazhi thirty eight. Stop thirty: Villupuram.
+2 6.785 - 9.098 Gingee fort, 1714.
+3 9.598 - 13.13 Its young lord, Tej Singh. Tamils call him Desingu.
+4 13.63 - 17.374 The Nawab of Arcot wants his tribute. Desingu says no.
+5 17.874 - 22.371 He has a few hundred riders, accounts say. The Nawab brings thousands.
+6 22.871 - 26.252 His best friend, Mahabat Khan, rides beside him.
+7 26.752 - 28.461 Mahabat Khan falls first.
+8 29.461 - 33.448 Then Desingu falls. How exactly, the accounts disagree.
+9 33.948 - 37.182 His young queen, it is said, died on his funeral fire.
+10 37.782 - 39.251 And the enemy who won?
+11 40.151 - 43.841 Tradition says the Nawab named a town for her: Ranipet.
+12 44.441 - 46.238 Next stop: Tiruvannamalai.
+13 47.338 - 48.895 Was it pride, or honour?
+
+0 Why@0.150 would@0.367 a@0.584 king@0.746 fight@0.963 an@1.234 army@1.342 twenty@1.667 times@2.047 bigger@2.372
+1 Aazhi@3.514 thirty@3.755 eight@4.116 Stop@4.659 thirty@5.020 Villupuram@5.381
+2 Gingee@6.785 fort@7.258 1714@7.731
+3 Its@9.598 young@9.775 lord@10.010 Tej@10.540 Singh@10.893 Tamils@11.364 call@11.776 him@12.070 Desingu@12.306
+4 The@13.630 Nawab@13.747 of@14.156 Arcot@14.273 wants@14.683 his@15.034 tribute@15.268 Desingu@16.087 says@16.613 no@16.847
+5 He@17.874 has@18.045 a@18.272 few@18.443 hundred@18.728 riders@19.183 accounts@19.752 say@20.208 The@20.720 Nawab@20.834 brings@21.233 thousands@21.574
+6 His@22.871 best@23.112 friend@23.414 Mahabat@23.958 Khan@24.501 rides@24.924 beside@25.286 him@25.709
+7 Mahabat@26.752 Khan@27.265 falls@27.493 first@27.834
+8 Then@29.461 Desingu@29.706 falls@30.258 How@30.933 exactly@31.178 the@31.915 accounts@32.037 disagree@32.528
+9 His@33.948 young@34.164 queen@34.379 it@34.864 is@34.972 said@35.080 died@35.457 on@35.727 his@35.888 funeral@36.104 fire@36.643
+10 And@37.782 the@37.966 enemy@38.088 who@38.455 won@38.700
+11 Tradition@40.151 says@40.734 the@40.993 Nawab@41.122 named@41.575 a@41.964 town@42.158 for@42.482 her@42.740 Ranipet@42.935
+12 Next@44.441 stop@44.778 Tiruvannamalai@45.115
+13 Was@47.338 it@47.511 pride@47.626 or@48.145 honour@48.318

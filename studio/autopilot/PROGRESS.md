@@ -1,3 +1,4 @@
+heartbeat: 2026-12-15T19:27Z (run 19:06 UTC 15 Dec: v63 worker A done, B/C running; Zapier MCP still not connecting (v47 upload waiting); lock TAKEN)
 heartbeat: 2026-12-15T19:11Z (run 19:06 UTC 15 Dec: Zapier MCP not connected yet (v47 upload waiting); pre-v63 Windsor check done; v63 Tiruvannamalai script/desc written, voice next; lock TAKEN)
 heartbeat: 2026-12-15T19:09Z (run 19:06 UTC 15 Dec started: upload v47 + production v63 Tiruvannamalai; lock TAKEN)
 heartbeat: 2026-12-15T18:11Z (run 18:06 UTC 15 Dec idle; lock free)

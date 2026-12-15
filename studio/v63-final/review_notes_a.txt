@@ -1,0 +1,11 @@
+v63 WORKER A (src/shots_a.js) — lines 0-3, 0.00 -> L(4)
+SHOTS
+ a1-crown  0.00  siege night: burning hill fort far behind, dark leaves rushing past the frame edges, the king's plain gold crown already tumbling/spinning at frame 0 (motion ghosts), hits a lit stone at 0.70: orange+gold burst, shake, bounce + roll. Cues slam .4 @0, thud @.7, heartbeat soft @.75.
+ a1b-fort  ~0.98 night fort silhouette, fire behind walls + embers, fast push, crimson flash. Cue rumble.
+ a1c-q     ~1.31 dark lamplit dark: palm leaf slams in, wavy grooves scratch across fast (stylus tip), tag WHO KILLED HIM? (crimson). Cues slam soft, chisel.
+ a3-mini   L(1)-0.5 drawMini ep 31 over golden Padavedu poster + STOP 31/38 ticket.
+ a4-zoom   Stop+0.3 drawZoom ep 31.
+ a5-forest L(2) golden misty day, jungle leaf curtain parts (reveal 0->1) to show the rocky hill with stone walls + 3 round towers, birds; PADAVEDU -> HIDDEN IN THE FOREST, ~1362. Cues whoosh, slide, swell soft.
+ a6-court  L(3) sunset terrace: green king (plain crown) from behind at the parapet, 2 faceless attendants, plain parasol; SAMBUVARAYA KINGS. At 'end' the scene shrinks into a painted miniature on a palm leaf held up by two hands in a lamplit room; grooves scratch in around it; ONE POEM. Cues bell, whoosh, chisel x2.
+EXPORTS: see the header comment of src/shots_a.js (C, crown, elephant, palmLeaf, lamp, fortHill -> returns {towers, wallTop(x), gate, breach, foot}, a1Crown; extras glow, embers, birds, leafCluster).
+Tested in a scratch copy with empty B/C stubs: check OK, frames reviewed.

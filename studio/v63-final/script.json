@@ -1,0 +1,78 @@
+{
+ "title": "Who Killed the Last King of Padavedu? | Tiruvannamalai | AAZHI 38 #31 #shorts",
+ "voice": "af_heart",
+ "speed": 0.85,
+ "lead": 0.15,
+ "outro": 0.5,
+ "music": "gen:abyss",
+ "music_seed": 63521,
+ "lines": [
+  {
+   "text": "Who killed the last king of Padavedu?",
+   "caps": "who *killed | the last *king | of *Padavedu?",
+   "gap": 0.6
+  },
+  {
+   "text": "Aazhi thirty eight. Stop thirty one: Tiruvannamalai.",
+   "caps": "*AAZHI 38 | stop *31 | *Tiruvannamalai",
+   "gap": 0.5
+  },
+  {
+   "text": "Padavedu. A hill fort hidden in the forest. Around 1362.",
+   "caps": "*Padavedu | a *hill fort | hidden in the *forest | around *1362",
+   "gap": 0.5
+  },
+  {
+   "text": "The Sambuvaraya kings rule here. Their end survives mostly in one poem.",
+   "caps": "the *Sambuvaraya kings | rule here | their *end survives | mostly in *one poem",
+   "gap": 0.5
+  },
+  {
+   "text": "Prince Kumara Kampana marches south from Vijayanagara.",
+   "caps": "prince | *Kumara Kampana | marches *south | from *Vijayanagara",
+   "gap": 0.5
+  },
+  {
+   "text": "He wants Madurai. Padavedu stands in his way.",
+   "caps": "he wants *Madurai | *Padavedu | stands in his *way",
+   "gap": 0.5
+  },
+  {
+   "text": "The fort is besieged. It falls.",
+   "caps": "the fort is *besieged | it *falls",
+   "gap": 1.0
+  },
+  {
+   "text": "The poem says Kampana killed the king in single combat.",
+   "caps": "the *poem says | Kampana *killed the king | in *single combat",
+   "gap": 0.5
+  },
+  {
+   "text": "Other accounts say the king was captured, or even spared.",
+   "caps": "other accounts say | the king was *captured | or even *spared",
+   "gap": 0.6
+  },
+  {
+   "text": "So who wrote the poem?",
+   "caps": "so who *wrote | the poem?",
+   "gap": 0.9
+  },
+  {
+   "text": "Kampana's own wife, Gangadevi. Lost for centuries, it was found in 1916.",
+   "caps": "Kampana's own *wife | *Gangadevi | lost for *centuries | it was found in *1916",
+   "gap": 0.6
+  },
+  {
+   "text": "Next stop: Vellore.",
+   "caps": "next stop | *Vellore",
+   "gap": 1.0
+  },
+  {
+   "text": "History told by the winner's wife. Would you trust it?",
+   "caps": "history told by | the *winner's wife | would you *trust it?",
+   "gap": 0.5
+  }
+ ],
+ "music_db": -26,
+ "music_drop": []
+}

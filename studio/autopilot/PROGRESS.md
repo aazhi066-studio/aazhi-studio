@@ -1,3 +1,4 @@
+heartbeat: 2026-12-15T19:11Z (run 19:06 UTC 15 Dec: Zapier MCP not connected yet (v47 upload waiting); pre-v63 Windsor check done; v63 Tiruvannamalai script/desc written, voice next; lock TAKEN)
 heartbeat: 2026-12-15T19:09Z (run 19:06 UTC 15 Dec started: upload v47 + production v63 Tiruvannamalai; lock TAKEN)
 heartbeat: 2026-12-15T18:11Z (run 18:06 UTC 15 Dec idle; lock free)
 Run 18:06 UTC 15 Dec (23:36 IST 15 Dec): idle by plan (before the 18:30 UTC upload/production slot; IST 15 Dec upload 1/1 (v46), production 2/2 (v61, v62), publish 1/1 (v41), study done). Zapier calls: 0, Windsor 0. Queues unchanged. Next: upload v47 + production v63 = AAZHI 38 #31 TIRUVANNAMALAI (pre-v63 Windsor check) at first run >= 18:30 UTC 15 Dec; next publish v42 Dindigul at first run >= 13:30 UTC 16 Dec. Memory /areas/aazhi-channel.md still not reachable.

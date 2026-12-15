@@ -1,0 +1,40 @@
+v63 WORKER C review notes (src/shots_c.js, lines 7-12, 27.687 -> 50.092)
+
+STATUS: `node tools/capture.mjs check` = CHECK OK with A + B + C. QA frames in qa/c (28.0 ... 50.05) all reviewed.
+
+SHOTS
+ c1-duel 27.69  dark plank desk, two cover boards, lamp, stylus; big palm leaf across the frame. Groove-ink faceless figures
+               (indigo-tinted Kampana, green-tinted king) are scratched in left->right and duel; at 'killed' an orange + gold
+               burst with shake, the green figure fades, his small gold crown tumbles off the leaf onto the desk.
+               Tags THE POEM SAYS (poem), SINGLE COMBAT (single). Cues chisel, slam 0.4 at killed, tock on crown landing.
+ c2-other 31.43 same desk; the leaf flips (palmLeaf flip, my drawing squashes with the same |cos(pi*f)|): rope loop round the
+               green figure's wrists, led by the indigo figure (CAPTURED?); flips again: indigo figure lifts the crown back onto
+               the green head (SPARED? replaces CAPTURED?). OTHER ACCOUNTS small at top. Cues tock, tock, sparkle.
+ c3-who 35.45   close crop of the lamplit room: oil lamp, tied bundle with the iron stylus on top. WHO WROTE IT? at 'wrote'.
+               NO cues in the shot, nothing new after 36.75: only the flame flickers and the slow push.
+ c4-gangadevi 37.70  same room wide: Gangadevi (faceless, rose sari, gold border, hair bun) seated in profile writing with the
+               stylus on a leaf on a low table, lamp + bundle beside her, bundles on a wall shelf; indigo elephants with spear
+               riders pass as dark silhouettes in the moonlit window. HIS OWN WIFE -> GANGADEVI. Cues chisel, swell at wife.
+ c5-lost 39.78  bundle in an old wooden chest (cutaway), cobwebs + dust thicken, scene dims, counter 1360s->1900s (soft tocks);
+               at 1916 the lid opens, a lantern swings in, a warm light beam falls on the bundle, counter turns gold 1916.
+               LOST FOR CENTURIES / FOUND 1916. Cues sparkle + swell at 1916.
+ c6-map 43.17   drawContinuity ep 31 (lt*1.3), nocap. The counter reads 30/38 until the paint finishes (~44.7), then ticks to 31.
+ c7-ask 45.75   fortHill({moon, reveal 1, wallBreak 1}); the grooved leaf on a flat stone, the plain crown beside it, jungle
+               leaves sway. WOULD YOU TRUST IT? at 'Would'.
+ c8-loop 48.88  a1Crown(lt - d) (lt from -1.21 to 0) + grain/border. cam [540,1100], zoom 0.06, so at the last frame the scale
+               (1 + 0.06) equals frame 0's punch-in scale (1.06) with the same centre: the loop is seamless.
+
+RULE CHECKS: no Math.random / ctx.filter / shadowBlur; all figures faceless; leaf marks are only wavy grooves (local + palmLeaf);
+no flags/symbols/deities; no cues in 26.69-27.69 or 36.75-37.65 (verified from the cue list); tags all at y 250-1400.
+
+NOTES FOR A (did not edit shots_a.js):
+ - elephant o.tint [C.armyDk,1] still leaves lighter derived shades (hi/sh mixes) and pale toenails/tusks, so it is not a pure
+   silhouette; it reads fine at window size.
+ - a1Crown preroll at lt ~ -0.6 has a large empty dark plinth in the lower half (fine, it is A's hook composition).
+
+PROCESS NOTE: while setting up a scratch test copy, a one-line stub src/shots_b.js ("export function buildB(add, cue) {}") was
+created by mistake in the real project for about a minute (19:24) before worker B's file existed; I deleted it straight away.
+If worker B's first write was refused around then, that is why. All later testing used a scratchpad copy.
+
+IDEAS (not done): the c1/c2 leaf is a fairly small band in a tall frame; a tighter camera could make the ink figures bigger.
+c7 has no tag for the first ~2.3 s (by brief).

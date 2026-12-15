@@ -7,7 +7,7 @@
 // c3-who        lamplit room close: tied palm-leaf bundle, iron stylus on top, the oil lamp flickering; silent beat
 //               36.75-37.65 = flame only (WHO WROTE IT?)
 // c4-gangadevi  the same room wider: Gangadevi (faceless, rose sari, gold border) in profile writing on a leaf by the lamp,
-//               her shadow on the wall; through the window her husband's indigo elephants pass in silhouette
+//               tied bundles on a wall shelf; through the window her husband's indigo elephants pass in silhouette
 //               (HIS OWN WIFE -> GANGADEVI)
 // c5-lost       the bundle alone in an old chest, dust + cobwebs thicken, year counter 1360s -> 1916; the lid opens and
 //               lantern light falls on it (LOST FOR CENTURIES / FOUND 1916)
@@ -180,7 +180,7 @@ function gangadevi(x, y, s, lt, o = {}) {
   ctx.beginPath(); ctx.ellipse(-2, -312, 26, 18, 0.2, Math.PI, TAU); ctx.fill();
   // far arm holding the leaf edge, near arm with the stylus
   ctx.strokeStyle = SK; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = 16;
-  pl([[10, -226], [62, -170], [150, -178]]);
+  pl([[10, -226], [58, -164], [136, -142]]);
   const hand = [118 + wr, -160 + Math.abs(wr) * 0.6];
   ctx.lineWidth = 17; pl([[0, -220], [40, -150], hand]);
   ctx.fillStyle = SARI; ctx.beginPath(); ctx.ellipse(6, -214, 22, 30, -0.4, 0, TAU); ctx.fill(); // sleeve
@@ -193,10 +193,17 @@ function gangadevi(x, y, s, lt, o = {}) {
 // the lamplit room (c3 close, c4 wide). Layout in "wide" coordinates.
 // layout (wide coords): window upper-left, low writing table centre-right with the lamp + the tied bundle on it,
 // Gangadevi seated on the floor at the left facing the table. c3 crops in on the lamp + bundle.
-const LAMP = [720, 1150], TBL = 1150;
+const LAMP = [680, 1150], TBL = 1150;
 function room(lt, o = {}) {
   ctx.fillStyle = ROOM[0]; ctx.fillRect(-300, -300, W + 600, H + 600);
   ctx.fillStyle = '#24160F'; ctx.fillRect(-300, 1060, W + 600, 100);
+  // warm lamp light on the wall (the window glass stays cold)
+  const fl = 1 + 0.05 * Math.sin(lt * 13) + 0.04 * Math.sin(lt * 7.3 + 1);
+  glow(LAMP[0], LAMP[1] - 100, 820 * fl, 0.3, '244,184,96');
+  // wall shelf with more tied bundles
+  ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.fillRect(626, 612, 380, 18);
+  ctx.fillStyle = '#4A2E1C'; ctx.fillRect(620, 596, 380, 20); ctx.fillRect(650, 616, 16, 40); ctx.fillRect(954, 616, 16, 40);
+  bundle(720, 596, 0.34, {}); bundle(900, 596, 0.34, {}); bundle(812, 552, 0.32, {});
   // window with the night outside
   const wx = 130, wy = 360, ww = 340, wh = 430;
   ctx.save(); ctx.beginPath(); ctx.rect(wx, wy, ww, wh); ctx.clip();
@@ -217,9 +224,7 @@ function room(lt, o = {}) {
   ctx.fillStyle = ROOM[1]; ctx.fillRect(-300, 1160, W + 600, H);
   ctx.strokeStyle = 'rgba(25,14,9,0.6)'; ctx.lineWidth = 4;
   for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.moveTo(-300, 1200 + i * i * 22); ctx.lineTo(W + 300, 1200 + i * i * 22); ctx.stroke(); }
-  // warm lamp light on wall + floor
-  const fl = 1 + 0.05 * Math.sin(lt * 13) + 0.04 * Math.sin(lt * 7.3 + 1);
-  glow(LAMP[0], LAMP[1] - 100, 820 * fl, 0.3, '244,184,96');
+  glow(LAMP[0], LAMP[1] + 60, 520 * fl, 0.18, '244,184,96');
   // low writing table
   ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.beginPath(); ctx.ellipse(700, 1338, 300, 18, 0, 0, TAU); ctx.fill();
   ctx.fillStyle = '#4A2E1C'; ctx.fillRect(452, TBL + 20, 22, 168); ctx.fillRect(944, TBL + 20, 22, 168);
@@ -227,10 +232,10 @@ function room(lt, o = {}) {
   ctx.fillStyle = mixc(BOARD, '#ffffff', 0.15); ctx.fillRect(426, TBL + 2, 568, 5);
   ctx.fillStyle = '#3E2716'; ctx.fillRect(430, TBL + 28, 560, 16);
   // the bundle (stylus on top unless she holds it) + the lamp
-  bundle(880, TBL, 0.5, {});
-  if (!o.lady) stylus(790, TBL - 68, 190, -0.04, 1);
+  bundle(885, TBL, 0.5, {});
+  if (!o.lady) stylus(822, TBL - 68, 180, -0.04, 1);
   if (o.lady) {
-    palmLeaf(570, TBL - 8, 280, 40, lt, { grooves: clamp(0.4 + lt * 0.12), rot: -0.02 });
+    palmLeaf(560, TBL - 8, 260, 40, lt, { grooves: clamp(0.4 + lt * 0.12), rot: -0.02 });
     gangadevi(300, 1330, 1.45, lt);
   }
   lamp(LAMP[0], LAMP[1], 0.85, lt);
@@ -361,7 +366,7 @@ export function buildC(add, cue) {
         ctx.beginPath(); ctx.ellipse(hx, hy, 20, 14, 0.3, 0, TAU * pr); ctx.stroke();
         ctx.beginPath(); ctx.ellipse(hx + 6, hy + 4, 18, 12, 0.3, 0, TAU * pr); ctx.stroke();
         if (pr > 0.6) { ctx.beginPath(); ctx.moveTo(hx - 18, hy + 8); ctx.quadraticCurveTo(-70, hy + 80, -178, FY - 80); ctx.stroke(); }
-        crownLocal = [-40, FY - 14, 1.5];
+        crownLocal = [210, FY - 14, 1.5];
       } else {
         const k = lt - f2a - FD * 0.5;
         const raise = eo(clamp(k / 0.5));
@@ -369,7 +374,7 @@ export function buildC(add, cue) {
         inkMan(-120, FY, 1, { col: INK_K, face: 1, pose: 'offer', raise: 0.4 + 0.6 * raise });
         // crown travels from the indigo hands onto the green head
         const m = eio(clamp((k - 0.15) / 0.55));
-        crownLocal = [lerp(-50, 104, m), FY - 228 - Math.sin(m * Math.PI) * 44 + (1 - raise) * 40 * (1 - m), 0];
+        crownLocal = [lerp(-50, 104, m), FY - 228 - Math.sin(m * Math.PI) * 18 + (1 - raise) * 40 * (1 - m), 0];
       }
     });
     if (crownLocal) {
@@ -389,7 +394,7 @@ export function buildC(add, cue) {
   // ── line 9 + SILENT BEAT 2 (36.75-37.65): c3 the room close, flame only
   const t10 = L(10), tWrote = Wd('wrote', 9) - t9;
   S('c3-who', t9, { cam: [540, 960], zoom: 0.035, note: 'lamplit room close: tied palm-leaf bundle with the iron stylus on top, the oil lamp flickering; through the silent beat 36.75-37.65 only the flame moves (WHO WROTE IT?)' }, (lt, d) => {
-    ctx.save(); ctx.translate(540, 1000); ctx.scale(2.3, 2.3); ctx.translate(-790, -1090);
+    ctx.save(); ctx.translate(540, 1000); ctx.scale(2.1, 2.1); ctx.translate(-795, -1095);
     room(lt, {});
     ctx.restore();
     P.vignette(0.6);
@@ -399,8 +404,8 @@ export function buildC(add, cue) {
 
   // ── line 10a: c4 Gangadevi
   const t4 = t10 + 0.05, tLost = Wd('Lost', 10) - 0.05, tWife = Wd('wife', 10) - t4, tGanga = Wd('Gangadevi', 10) - t4;
-  S('c4-gangadevi', t4, { cam: [540, 1100], zoom: 0.035, note: "the same room wider: Gangadevi (faceless, rose sari with gold border) in profile writing on a palm leaf by the lamp, her big shadow on the wall; through the window her husband's indigo elephants pass in silhouette (HIS OWN WIFE -> GANGADEVI)" }, (lt, d) => {
-    const z = 1.22 - 0.22 * eo(clamp(lt / 0.9));
+  S('c4-gangadevi', t4, { cam: [540, 1100], zoom: 0.035, note: "the same room wider: Gangadevi (faceless, rose sari with gold border) in profile writing on a palm leaf by the lamp, more tied bundles on a wall shelf; through the window her husband's indigo elephants pass in silhouette (HIS OWN WIFE -> GANGADEVI)" }, (lt, d) => {
+    const z = 1.3 - 0.18 * eo(clamp(lt / 0.9));
     ctx.save(); ctx.translate(540, 980); ctx.scale(z, z); ctx.translate(-560, -900);
     room(lt + 2, { lady: true, elephants: true });
     ctx.restore();
@@ -476,10 +481,10 @@ export function buildC(add, cue) {
     ctx.fillStyle = '#4A4A58'; ctx.beginPath(); ctx.moveTo(110, 1420); ctx.lineTo(160, 1250); ctx.lineTo(360, 1185); ctx.lineTo(760, 1190); ctx.lineTo(950, 1260); ctx.lineTo(990, 1420); ctx.closePath(); ctx.fill();
     ctx.fillStyle = '#6E6C7A'; ctx.beginPath(); ctx.moveTo(160, 1250); ctx.lineTo(360, 1185); ctx.lineTo(760, 1190); ctx.lineTo(950, 1260); ctx.lineTo(560, 1290); ctx.closePath(); ctx.fill();
     glow(540, 1230, 420, 0.18, '243,235,208');
-    palmLeaf(470, 1232, 600, 84, lt, { grooves: 1, rot: 0.05 });
-    crown(850, 1236, 1.0, lt, { rot: 0.32 });
+    palmLeaf(430, 1236, 560, 82, lt, { grooves: 1, rot: 0.05 });
+    crown(785, 1246, 0.95, lt, { rot: 0.3 });
     jungle(lt, -1, 1500, 1.25, [FOREST[0], FOREST[1]]);
-    jungle(lt + 1, 1, 1530, 1.15, [FOREST[0], FOREST[1]]);
+    jungle(lt + 1, 1, 1600, 0.95, [FOREST[0], FOREST[1]]);
     P.vignette(0.5);
     P.tag('WOULD YOU TRUST IT?', 540, 300, lt, tWould, { bg: CREAM, fg: INK, size: 62 });
     P.grain(); P.border();

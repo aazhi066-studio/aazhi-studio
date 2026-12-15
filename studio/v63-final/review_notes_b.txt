@@ -1,0 +1,26 @@
+WORKER B review notes (src/shots_b.js: b1-march, b2-way, b3-siege; 17.131 -> 27.687)
+Checked: `node tools/capture.mjs check` OK; frames qa/b/t17.50 19.50 21.50 23.30 24.00 25.00 26.30 27.20 viewed.
+
+b1-march 17.13-20.89  backlit golden sun on a dusty ridge; 5 front-view elephants wind toward camera (hazed by distance),
+  lead elephant (s~1.22, feet y 1452) carries Kampana (elephant o.kampana: indigo, gold-banded turban, plain sword);
+  10 faceless indigo-grey spearmen flank; footfall dust. Tags KUMARA KAMPANA (y200) @Kumara, FROM VIJAYANAGARA (y320) @Vijayanagara.
+  Cues: rumble 0.25 at start, drum 0.2 every 0.537 s (synced to the front-view leg cycle, speed 0.93).
+b2-way 20.89-24.36  real TN map (drawTNMap, all outlines, warm paper theme, glow off) + gold tint on Madurai, green tint on
+  Tiruvannamalai; indigo P.arrow grows from the top edge on the Madurai->Tiruvannamalai line, hits a round stone fort icon
+  (PADAVEDU label on a cream plate) at 'Padavedu', burst + icon shake, head buckles aside; crimson target rings on Madurai,
+  faint dotted ghost route. Tags MADURAI @Madurai, IN HIS WAY (y200) @way. Cues: whoosh 0.35, tock 0.7 at the hit.
+b3-siege 24.36-27.69  fortHill night (fire, leaves:false, scaled 1.3 so walls/breach fill the frame) + my own dark corner
+  leaves; 4 ladders swing up with tiny climbers, 7 spearmen walk up the slope, 5 fire pots arc in and splash (none after the
+  fall), two tinted elephant silhouettes butt the gate; at 'falls' wallBreak 0->1 + big orange/yellow burst + shake 30 + flash.
+  Tags BESIEGED (y200) @besieged, IT FALLS (y1330) @falls+0.08.
+  SILENT BEAT 26.69-27.69: verified no cues in window (last cue 26.044 rumble with dur 0.6 -> ends 26.64; pre-siege rumble dur 1.2);
+  no new tags; smoke rolls from the breach, embers rise, fire dims 25%, camera push 0.04.
+Rules: no Math.random (rnd only), no ctx.filter, no shadowBlur in my code (tn_map.js's own internal shadow is shared code),
+  faceless people, no flags/banners/symbols. All tags within y 110-1450.
+
+Notes on A's helpers (not edited):
+ - elephant front view with rider: the rider is large relative to the elephant (sits ~y-385*s, scale 1.05) and covers most
+   of the head dome; reads fine as "Kampana on the lead elephant" but a smaller rider (~0.8) would look more natural.
+ - fortHill: at reveal 1 the curtain leaf sprays still cover the right third of the frame when scaled up, so b3 uses
+   leaves:false and adds its own two corner sprays via leafCluster (an extra export of shots_a).
+Possible polish: the 4th ladder is mid-swing at 25.0 and briefly reads like a fallen ladder (transient, 0.45 s).

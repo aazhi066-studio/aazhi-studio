@@ -11,7 +11,7 @@
 //            smoke drifts over the broken wall, embers rise, slow push.
 // Rules: faceless people, no flags/banners/symbols, deterministic (rnd only), no ctx.filter, no shadowBlur.
 import * as P from './poster.js';
-import { C, crown, elephant, palmLeaf, lamp, fortHill } from './shots_a.js';
+import { C, crown, elephant, palmLeaf, lamp, fortHill, leafCluster } from './shots_a.js';
 import { TNS } from './tnstate.js';
 import { drawTNMap, fitView, labelXY } from './tn_map.js';
 import { ctx, W, H, clamp, lerp, eo, eio, eob, rnd, TAU } from './core/lib.js';
@@ -45,7 +45,7 @@ function ridge(y0, amp, seed, col) {
 const COLUMN = [[540, 820, 0.11, 0.15, 0.7], [470, 852, 0.15, 0.55, 0.6], [612, 902, 0.21, 0.85, 0.5], [418, 985, 0.3, 0.35, 0.38], [690, 1110, 0.44, 0.7, 0.24]];
 // spearmen flanking: [x, feetY, scale, haze]
 const MEN = [[352, 870, 0.13, 0.62], [700, 880, 0.13, 0.62], [300, 935, 0.17, 0.55], [770, 955, 0.17, 0.55], [245, 1030, 0.24, 0.42],
-  [862, 1060, 0.25, 0.4], [170, 1170, 0.36, 0.28], [965, 1210, 0.37, 0.26], [95, 1400, 0.56, 0.12], [1005, 1430, 0.58, 0.1]];
+  [862, 1060, 0.25, 0.4], [170, 1170, 0.36, 0.28], [965, 1210, 0.37, 0.26], [115, 1400, 0.56, 0.12], [965, 1430, 0.58, 0.1]];
 
 function marchScene(lt, d) {
   P.bg(lt, { bands: C.day, sun: [540, 690, 190], sunCol: '#FBE3A1' });
@@ -91,10 +91,10 @@ function marchScene(lt, d) {
   for (let k = 0; k < 9; k++) {
     const tf = 0.27 + k * 0.537, q = (lt - tf) / 1.1; if (q < 0 || q > 1) continue;
     const sx = k % 2 ? 1 : -1;
-    puff(540 + sx * (90 + q * 70) * ls, 1440 - q * 30, (40 + q * 90) * ls * 0.8, DUST, 0.55 * (1 - q));
+    puff(540 + sx * (90 + q * 60) * ls, 1440 - q * 24, (30 + q * 60) * ls * 0.8, DUST, 0.42 * (1 - q));
   }
   // drifting dust haze across the bottom
-  for (let i = 0; i < 6; i++) { const x = fract(rnd(i) + lt * 0.03 * (i % 2 ? 1 : -1)) * 1500 - 210; puff(x, 1400 + rnd(i + 9) * 60, 90 + rnd(i + 3) * 60, DUST, 0.28); }
+  for (let i = 0; i < 6; i++) { const x = fract(rnd(i) + lt * 0.03 * (i % 2 ? 1 : -1)) * 1500 - 210; puff(x, 1420 + rnd(i + 9) * 60, 70 + rnd(i + 3) * 40, DUST, 0.22); }
 }
 
 // ================= b2 pieces =================
@@ -128,7 +128,9 @@ function ladder(x0, y0, x1, y1, w, col) {
 // a clay fire pot in flight (pot + flame tail along its path)
 function firePot(x, y, vx, vy, lt) {
   const a = Math.atan2(vy, vx);
-  for (let i = 5; i >= 1; i--) { const q = i / 5; alpha(0.55 * (1 - q), () => disc(x - Math.cos(a) * 26 * i, y - Math.sin(a) * 26 * i, 14 * (1 - q * 0.6), C.fire[i % 2 ? 1 : 2])); }
+  const tx = x - Math.cos(a) * 130, ty = y - Math.sin(a) * 130;
+  alpha(0.45, () => poly([[x - Math.sin(a) * 14, y + Math.cos(a) * 14], [tx, ty], [x + Math.sin(a) * 14, y - Math.cos(a) * 14]], C.fire[2]));
+  alpha(0.7, () => poly([[x - Math.sin(a) * 8, y + Math.cos(a) * 8], [lerp(x, tx, 0.6), lerp(y, ty, 0.6)], [x + Math.sin(a) * 8, y - Math.cos(a) * 8]], C.fire[1]));
   disc(x, y, 15, '#7A3A22'); disc(x - 3, y - 4, 7, '#A05030');
   disc(x + Math.cos(a) * 4, y - 14, 10 + Math.sin(lt * 30) * 2, C.fire[0]);
 }
@@ -140,8 +142,8 @@ export function buildB(add, cue) {
   const tKum = Wd('Kumara', 4) - b1, tVij = Wd('Vijayanagara', 4) - b1;
   add({ id: 'b1-march', at: b1, cam: [540, 1000], zoom: 0.035, note: 'golden dust, backlit sun on the ridge: war elephants walk toward camera in front view (lead big with Kampana: indigo, gold-banded turban; smaller ones winding back over the ridge), faceless indigo-grey spearmen flank; footfall dust (KUMARA KAMPANA, FROM VIJAYANAGARA)', draw: (lt, d) => {
     marchScene(lt, d);
-    P.tag('KUMARA KAMPANA', 540, 200, lt, tKum, { bg: C.kampana, fg: '#F7D77A', size: 76, rot: -0.03 });
-    P.tag('FROM VIJAYANAGARA', 560, 330, lt, tVij, { bg: C.cream, fg: C.armyDk, size: 52, rot: 0.03 });
+    P.tag('KUMARA KAMPANA', 540, 200, lt, tKum, { bg: C.kampana, fg: '#F7D77A', size: 64, rot: -0.03 });
+    P.tag('FROM VIJAYANAGARA', 560, 320, lt, tVij, { bg: C.cream, fg: C.armyDk, size: 46, rot: 0.03 });
     P.vignette(0.3); P.grain(); P.border();
   } });
   for (let t = b1 + 0.27; t < b2 - 0.15; t += 0.537) cue(t, 'drum', { gain: 0.2 });
@@ -166,7 +168,7 @@ export function buildB(add, cue) {
     // arrow line: from the top edge, through Tiruvannamalai, aimed at Madurai
     const ux = tx - mx, uy = ty - my, ul = Math.hypot(ux, uy), dx = ux / ul, dy = uy / ul;
     const kTop = (ty - 60) / -dy, sx0 = tx + dx * kTop, sy0 = 60;
-    const R = 52, stopX = tx - dx * (R + 16), stopY = ty - dy * (R + 16);
+    const R = 52, stopX = tx + dx * (R + 14), stopY = ty + dy * (R + 14);
     // Madurai target ring (pulses), and the ghost route it never finishes
     const tk = P.pop(lt, tMad - 0.1, 0.4);
     if (tk > 0) { ctx.save(); ctx.strokeStyle = C.crimson; ctx.lineWidth = 7; for (const rr of [34, 58]) { ctx.beginPath(); ctx.arc(mx, my, rr * tk * (1 + 0.05 * Math.sin(lt * 6)), 0, TAU); ctx.stroke(); } ctx.restore(); disc(mx, my, 10 * tk, C.crimson); }
@@ -185,9 +187,9 @@ export function buildB(add, cue) {
     fortIcon(tx, ty, R * P.pop(lt, 0.2, 0.4), lt, HIT);
     P.burst(stopX, stopY, lt, HIT, { col: C.fire[1], r: 120, n: 10 });
     // small painted name under the fort icon
-    alpha(P.inn(lt, 0.35, 0.4), () => P.title('PADAVEDU', tx + 20, ty + R + 46, 34, C.king, { shadow: C.cream, track: 3 }));
+    alpha(P.inn(lt, 0.35, 0.4), () => { ctx.fillStyle = C.cream; ctx.beginPath(); ctx.roundRect(tx - 130, ty + R + 22, 260, 50, 10); ctx.fill(); P.title('PADAVEDU', tx, ty + R + 48, 34, C.king, { shadow: null, track: 3 }); });
     P.tag('MADURAI', mx, my - 120, lt, tMad, { bg: C.gold, fg: C.ink, size: 58, rot: -0.04 });
-    P.tag('IN HIS WAY', 540, 190, lt, tWay, { bg: C.crimson, fg: C.cream, size: 86, rot: -0.03 });
+    P.tag('IN HIS WAY', 450, 200, lt, tWay, { bg: C.crimson, fg: C.cream, size: 86, rot: -0.03 });
     P.vignette(0.25); P.grain(); P.border();
   } });
   cue(b2 + ARR0, 'whoosh', { gain: 0.35 });
@@ -196,7 +198,7 @@ export function buildB(add, cue) {
   // ================= b3: the siege + silent beat =================
   const tBes = Wd('besieged', 6) - b3, tFall = Wd('falls', 6) - b3;
   const SIL0 = 26.69 - b3; // silent beat start (no cues, no new tags after this)
-  const SC = 1.28, FX = 545, FY = 820;
+  const SC = 1.3;
   // ladders: x along the front wall, swing-up time, foot offset
   const LADS = [[330, 0.15, -40], [420, 0.4, 20], [610, 0.3, 30], [500, 0.65, -30]];
   // fire pots: launch time, from x, to x, flight time
@@ -204,10 +206,10 @@ export function buildB(add, cue) {
   add({ id: 'b3-siege', at: b3, cam: [545, 860], zoom: 0.04, note: 'siege night at Padavedu: ladders swing onto the walls with tiny climbers, fire pots arc in and splash, two elephant silhouettes butt the gate; on falls the right wall section crumbles with a big orange burst + shake (BESIEGED, IT FALLS); silent beat 26.69-27.69: smoke drifts over the broken wall, embers rise', draw: (lt, d) => {
     const [shx, shy] = P.shk(lt, tFall, 30, 0.7);
     ctx.save(); ctx.translate(shx, shy);
-    ctx.save(); ctx.translate(FX, FY); ctx.scale(SC, SC); ctx.translate(-FX, -FY);
+    ctx.save(); ctx.translate(540, 800); ctx.scale(SC, SC); ctx.translate(-600, -790);
     const wb = eo(seg(lt, tFall, tFall + 0.75));
     const fire = 1 - 0.25 * seg(lt, SIL0, d);
-    const g = fortHill(lt, { night: true, reveal: 1, fire, wallBreak: wb });
+    const g = fortHill(lt, { night: true, reveal: 1, fire, wallBreak: wb, leaves: false });
     const [gx, gy] = g.gate, [bx, by] = g.breach;
     // ladders + climbers (not on the breach)
     LADS.forEach(([x, t0, off], i) => {
@@ -221,6 +223,11 @@ export function buildB(add, cue) {
         P.person(lerp(foot[0], x, q), lerp(foot[1], top, q) + 30, 0.11, { col: C.armyDk, pose: 'raise', t: lt + j });
       }
     });
+    // faceless spearmen climbing the slope toward the walls (dark silhouettes)
+    for (let i = 0; i < 7; i++) {
+      const q = fract(lt * 0.06 + rnd(i * 2.7)), x = 300 + rnd(i * 5.3) * 520, y = lerp(1130, 930, q);
+      P.person(x + Math.sin(i) * 20 * q, y, lerp(0.2, 0.15, q), { col: P.mix(C.armyDk, '#0E1020', 0.3), pose: 'march', t: lt + i, spear: true });
+    }
     // elephant silhouettes butting the gate (they stop when the wall goes)
     const ram = (ph) => (lt < tFall ? Math.pow(Math.max(0, Math.sin(lt * 5.2 + ph)), 6) * 18 : 0);
     elephant(gx - 120 + ram(0), gy + 26, 0.28, lt, { view: 'side', walk: false, rider: true, tint: [C.armyDk, 0.82] });
@@ -228,7 +235,7 @@ export function buildB(add, cue) {
     // fire pots arcing in
     POTS.forEach(([t0, x0, x1, ft]) => {
       const q = (lt - t0) / ft; if (q < 0 || t0 > tFall) return;
-      const y1 = g.wallTop(x1) - 30, y0 = 1250, peak = 380;
+      const y1 = g.wallTop(x1) - 30, y0 = 1150, peak = 520;
       if (q < 1) {
         const x = lerp(x0, x1, q), y = lerp(y0, y1, q) - Math.sin(q * Math.PI) * (y0 - peak - (y0 - y1) / 2);
         const vx = x1 - x0, vy = (y1 - y0) - Math.cos(q * Math.PI) * Math.PI * (y0 - peak - (y0 - y1) / 2);
@@ -250,6 +257,9 @@ export function buildB(add, cue) {
     P.burst(bx, by + 30, lt, tFall, { col: C.fire[1], r: 400, n: 16 });
     P.burst(bx, by + 30, lt, tFall + 0.05, { col: C.fire[0], r: 230, n: 12 });
     ctx.restore();
+    // dark jungle leaves framing the bottom corners (kept clear of the breach)
+    leafCluster(-60, 1560, 1.5, -0.6, P.mix(C.forest[0], C.night[0], 0.5), lt, 3);
+    leafCluster(1140, 1600, 1.5, Math.PI + 0.6, P.mix(C.forest[0], C.night[0], 0.5), lt, 4);
     // embers rising over the whole front (screen space), stronger after the fall
     embersB(lt, 0.4 + 0.6 * seg(lt, tFall, tFall + 0.5));
     P.flash(0.35 * (1 - seg(lt, tFall, tFall + 0.3)) * (lt >= tFall ? 1 : 0), C.fire[0]);
@@ -258,10 +268,10 @@ export function buildB(add, cue) {
     P.tag('IT FALLS', 540, 1330, lt, tFall + 0.08, { bg: C.crimson, fg: C.cream, size: 96, rot: 0.03 });
     P.vignette(0.45); P.grain(); P.border();
   } });
-  cue(b3 + 0.05, 'rumble', { gain: 0.3 });
+  cue(b3 + 0.05, 'rumble', { gain: 0.3, dur: 1.2 });
   cue(b3 + tBes, 'drum', { gain: 0.3 });
   cue(b3 + tFall, 'slam', { gain: 0.8 });
-  cue(b3 + tFall + 0.05, 'rumble', { gain: 0.7 });
+  cue(b3 + tFall + 0.05, 'rumble', { gain: 0.7, dur: 0.6 });
 }
 
 function embersB(lt, a) {

@@ -58,8 +58,8 @@
    "gap": 0.9
   },
   {
-   "text": "Kampana's own wife, Gangadevi. Lost for centuries, it was found in 1916.",
-   "caps": "Kampana's own *wife | *Gangadevi | lost for *centuries | it was found in *1916",
+   "text": "Kampana's own wife, Gangadevi. Lost for centuries, found in 1916.",
+   "caps": "Kampana's own *wife | *Gangadevi | lost for *centuries | found in *1916",
    "gap": 0.6
   },
   {
@@ -74,5 +74,14 @@
   }
  ],
  "music_db": -26,
- "music_drop": []
+ "music_drop": [
+  [
+   26.75,
+   27.6
+  ],
+  [
+   36.8,
+   37.55
+  ]
+ ]
 }

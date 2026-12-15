@@ -1,0 +1,96 @@
+{
+ "duration": 50.092,
+ "lines": [
+  {
+   "text": "Who killed the last king of Padavedu?",
+   "caps": "who *killed | the last *king | of *Padavedu?",
+   "start": 0.15,
+   "end": 2.122,
+   "i": 0
+  },
+  {
+   "text": "Aazhi thirty eight. Stop thirty one: Tiruvannamalai.",
+   "caps": "*AAZHI 38 | stop *31 | *Tiruvannamalai",
+   "start": 2.722,
+   "end": 6.036,
+   "i": 1
+  },
+  {
+   "text": "Padavedu. A hill fort hidden in the forest. Around 1362.",
+   "caps": "*Padavedu | a *hill fort | hidden in the *forest | around *1362",
+   "start": 6.536,
+   "end": 11.457,
+   "i": 2
+  },
+  {
+   "text": "The Sambuvaraya kings rule here. Their end survives mostly in one poem.",
+   "caps": "the *Sambuvaraya kings | rule here | their *end survives | mostly in *one poem",
+   "start": 11.957,
+   "end": 16.631,
+   "i": 3
+  },
+  {
+   "text": "Prince Kumara Kampana marches south from Vijayanagara.",
+   "caps": "prince | *Kumara Kampana | marches *south | from *Vijayanagara",
+   "start": 17.131,
+   "end": 20.389,
+   "i": 4
+  },
+  {
+   "text": "He wants Madurai. Padavedu stands in his way.",
+   "caps": "he wants *Madurai | *Padavedu | stands in his *way",
+   "start": 20.889,
+   "end": 23.857,
+   "i": 5
+  },
+  {
+   "text": "The fort is besieged. It falls.",
+   "caps": "the fort is *besieged | it *falls",
+   "start": 24.357,
+   "end": 26.687,
+   "i": 6
+  },
+  {
+   "text": "The poem says Kampana killed the king in single combat.",
+   "caps": "the *poem says | Kampana *killed the king | in *single combat",
+   "start": 27.687,
+   "end": 30.925,
+   "i": 7
+  },
+  {
+   "text": "Other accounts say the king was captured, or even spared.",
+   "caps": "other accounts say | the king was *captured | or even *spared",
+   "start": 31.425,
+   "end": 34.855,
+   "i": 8
+  },
+  {
+   "text": "So who wrote the poem?",
+   "caps": "so who *wrote | the poem?",
+   "start": 35.454,
+   "end": 36.75,
+   "i": 9
+  },
+  {
+   "text": "Kampana's own wife, Gangadevi. Lost for centuries, found in 1916.",
+   "caps": "Kampana's own *wife | *Gangadevi | lost for *centuries | found in *1916",
+   "start": 37.65,
+   "end": 43.168,
+   "i": 10
+  },
+  {
+   "text": "Next stop: Vellore.",
+   "caps": "next stop | *Vellore",
+   "start": 43.768,
+   "end": 45.047,
+   "i": 11
+  },
+  {
+   "text": "History told by the winner's wife. Would you trust it?",
+   "caps": "history told by | the *winner's wife | would you *trust it?",
+   "start": 46.047,
+   "end": 49.092,
+   "i": 12
+  }
+ ]
+}

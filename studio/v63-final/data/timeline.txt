@@ -1,0 +1,28 @@
+dur 50.092
+0 0.15 - 2.122 Who killed the last king of Padavedu?
+1 2.722 - 6.036 Aazhi thirty eight. Stop thirty one: Tiruvannamalai.
+2 6.536 - 11.457 Padavedu. A hill fort hidden in the forest. Around 1362.
+3 11.957 - 16.631 The Sambuvaraya kings rule here. Their end survives mostly in one poem.
+4 17.131 - 20.389 Prince Kumara Kampana marches south from Vijayanagara.
+5 20.889 - 23.857 He wants Madurai. Padavedu stands in his way.
+6 24.357 - 26.687 The fort is besieged. It falls.
+7 27.687 - 30.925 The poem says Kampana killed the king in single combat.
+8 31.425 - 34.855 Other accounts say the king was captured, or even spared.
+9 35.454 - 36.75 So who wrote the poem?
+10 37.65 - 43.168 Kampana's own wife, Gangadevi. Lost for centuries, found in 1916.
+11 43.768 - 45.047 Next stop: Vellore.
+12 46.047 - 49.092 History told by the winner's wife. Would you trust it?
+
+0 Who@0.150 killed@0.369 the@0.643 last@0.753 king@1.026 of@1.246 Padavedu@1.355
+1 Aazhi@2.722 thirty@2.963 eight@3.325 Stop@3.867 thirty@4.228 one@4.590 Tiruvannamalai@4.831
+2 Padavedu@6.536 A@7.366 hill@7.544 fort@7.781 hidden@8.137 in@8.493 the@8.670 forest@8.789 Around@9.560 1362@9.975
+3 The@11.957 Sambuvaraya@12.083 kings@12.841 rule@13.157 here@13.473 Their@14.041 end@14.231 survives@14.483 mostly@14.989 in@15.494 one@15.684 poem@15.936
+4 Prince@17.131 Kumara@17.486 Kampana@17.901 marches@18.316 south@18.849 from@19.145 Vijayanagara@19.382
+5 He@20.889 wants@21.057 Madurai@21.393 Padavedu@22.065 stands@22.569 in@22.961 his@23.129 way@23.353
+6 The@24.357 fort@24.483 is@24.861 besieged@24.987 It@25.868 falls@25.994
+7 The@27.687 poem@27.809 says@28.176 Kampana@28.420 killed@28.848 the@29.153 king@29.275 in@29.520 single@29.703 combat@30.131
+8 Other@31.425 accounts@31.670 say@32.160 the@32.405 king@32.528 was@32.773 captured@32.956 or@33.630 even@33.814 spared@34.181
+9 So@35.454 who@35.653 wrote@35.853 the@36.102 poem@36.202
+10 Kampana's@37.650 own@38.135 wife@38.378 Gangadevi@38.863 Lost@39.833 for@40.136 centuries@40.379 found@41.167 in@41.531 1916@41.713
+11 Next@43.768 stop@44.075 Vellore@44.382
+12 History@46.047 told@46.482 by@46.808 the@47.026 winner's@47.135 wife@47.461 Would@48.005 you@48.222 trust@48.385 it@48.711

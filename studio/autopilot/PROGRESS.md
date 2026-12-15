@@ -1,3 +1,4 @@
+heartbeat: 2026-12-15T20:45Z (run 20:06 UTC 15 Dec: v64 Vellore desc/pinned/learnings written, 3 shot workers running; Zapier still Bad Gateway; lock TAKEN)
 heartbeat: 2026-12-15T20:32Z (run 20:06 UTC 15 Dec: Zapier MCP Bad Gateway (v47 upload waiting); v64 Vellore (last king of Kandy) voiced 49.1 s / 105 words, music dust 64817 PASS, ART.md written, 3 shot workers starting; lock TAKEN)
 heartbeat: 2026-12-15T20:10Z (run 20:06 UTC 15 Dec started: retry v47 upload + production v64 Vellore; lock TAKEN)
 heartbeat: 2026-12-15T19:40Z (run 19:06 UTC 15 Dec finished: v63 Tiruvannamalai done; v47 upload NOT done (Zapier MCP never connected); lock free)

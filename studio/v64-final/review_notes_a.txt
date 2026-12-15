@@ -1,0 +1,7 @@
+a1-pearl    0.000  moonlit Vellore fort (granite wall, 3 round bastions) over the dark moat; white pearl already mid-fall at frame 0 (streak), hits moat at 0.55: crimson burst + splash crown + jet + droplets + rings + shake + crimson flash; tags: none (cues plop .9 + slam .35 @0.55, bubbles @0.67)
+a1b-throne  1.418  hard cut: dark teak throne hall, EMPTY plain teak-and-gold throne in a warm light shaft, dust motes, fast push, crimson edge flash; tags: none (thud, heartbeat soft)
+a1c-why     2.233  low dusk shot over the moat to the fort wall, rings still spreading, fast push; tags: WHY HERE? (crimson) (whoosh)
+a3-mini     3.199  golden Vellore-fort travel poster with drawMini ep 32 (VELLORE 32/38) + STOP 32/38 ticket; tags: ticket (slide, pop, tock)
+a4-zoom     5.038  drawZoom to Vellore ep 32; tags: map pin (whoosh)
+a5-kandy    6.823  misty dawn in Kandy hills: layered blue-green ridges, calm lake, plain white tiled-roof hill palace on the shore + reflection, drifting mist, birds; tags: KANDY, SRI LANKA (small), 1815 (whoosh soft, swell soft @1815)
+a6-king    10.481  lamplit teak throne hall, two stand lamps: faceless king (ivory robe, maroon sash, plain gold cap-crown) seated on the throne; at "South" an inset map card drops in: TN (Madurai painted) + island, gold dashed route MADURAI -> KANDY; tags: SRI VIKRAMA RAJASINHA, LAST KING OF KANDY (small), NAYAK ROOTS, SOUTH INDIA (bell soft @Sri, slide @South)

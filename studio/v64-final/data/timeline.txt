@@ -1,0 +1,28 @@
+dur 49.06
+0 0.15 - 3.099 Why is Sri Lanka's last king buried in Vellore?
+1 3.699 - 6.323 Aazhi thirty eight. Stop thirty two: Vellore.
+2 6.823 - 9.981 Kandy, in Sri Lanka's hills. 1815.
+3 10.481 - 14.786 Its king, Sri Vikrama Rajasinha, had South Indian Nayak roots.
+4 15.286 - 17.957 He wants his throne. His chiefs turn on him.
+5 18.457 - 23.418 In 1814, accounts say, he had a rebel minister's family killed.
+6 24.018 - 25.691 The chiefs let the British in.
+7 26.691 - 29.857 They expected a new king. The British kept the crown.
+8 30.457 - 32.829 Captured, he is shipped to Vellore Fort.
+9 33.329 - 35.406 A prisoner for about sixteen years.
+10 36.306 - 40.542 He died in 1832. His tomb stands by the Palar river.
+11 41.142 - 42.589 Next stop: Ranipet.
+12 43.589 - 48.06 The island's last king lies in Tamil soil. Hero or tyrant?
+
+0 Why@0.150 is@0.401 Sri@0.526 Lanka's@0.777 last@1.154 king@1.468 buried@1.719 in@2.095 Vellore@2.283
+1 Aazhi@3.699 thirty@3.918 eight@4.246 Stop@4.738 thirty@5.066 two@5.394 Vellore@5.612
+2 Kandy@6.823 in@7.359 Sri@7.538 Lanka's@7.776 hills@8.134 1815@8.730
+3 Its@10.481 king@10.671 Sri@11.114 Vikrama@11.367 Rajasinha@11.810 had@12.697 South@12.950 Indian@13.267 Nayak@13.710 roots@14.090
+4 He@15.286 wants@15.440 his@15.748 throne@15.954 His@16.519 chiefs@16.724 turn@17.084 on@17.341 him@17.495
+5 In@18.457 1814@18.643 accounts@19.883 say@20.379 he@20.813 had@21.000 a@21.248 rebel@21.434 minister's@21.806 family@22.364 killed@22.798
+6 The@24.018 chiefs@24.130 let@24.520 the@24.743 British@24.855 in@25.245
+7 They@26.691 expected@26.861 a@27.426 new@27.596 king@27.822 The@28.331 British@28.444 kept@28.839 the@29.122 crown@29.235
+8 Captured@30.457 he@31.064 is@31.229 shipped@31.340 to@31.615 Vellore@31.781 Fort@32.222
+9 A@33.329 prisoner@33.485 for@33.900 about@34.108 sixteen@34.419 years@34.887
+10 He@36.306 died@36.480 in@36.770 1832@36.944 His@38.279 tomb@38.511 stands@38.801 by@39.207 the@39.439 Palar@39.556 river@39.962
+11 Next@41.142 stop@41.476 Ranipet@41.810
+12 The@43.589 island's@43.724 last@44.266 king@44.605 lies@44.876 in@45.215 Tamil@45.418 soil@45.825 Hero@46.502 or@46.976 tyrant@47.179

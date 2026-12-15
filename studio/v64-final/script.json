@@ -1,0 +1,87 @@
+{
+ "title": "Why Is Sri Lanka's Last King Buried in Vellore? | Vellore | AAZHI 38 #32 #shorts",
+ "voice": "af_heart",
+ "speed": 0.85,
+ "lead": 0.15,
+ "outro": 0.5,
+ "music": "gen:dust",
+ "music_seed": 64817,
+ "lines": [
+  {
+   "text": "Why is Sri Lanka's last king buried in Vellore?",
+   "caps": "why is *Sri Lanka's | last *king | buried in *Vellore?",
+   "gap": 0.6
+  },
+  {
+   "text": "Aazhi thirty eight. Stop thirty two: Vellore.",
+   "caps": "*AAZHI 38 | stop *32 | *Vellore",
+   "gap": 0.5
+  },
+  {
+   "text": "Kandy, in Sri Lanka's hills. 1815.",
+   "caps": "*Kandy | in Sri Lanka's *hills | *1815",
+   "gap": 0.5
+  },
+  {
+   "text": "Its king, Sri Vikrama Rajasinha, had South Indian Nayak roots.",
+   "caps": "its king | *Sri Vikrama Rajasinha | South Indian | *Nayak roots",
+   "gap": 0.5
+  },
+  {
+   "text": "He wants his throne. His chiefs turn on him.",
+   "caps": "he wants | his *throne | his *chiefs | turn on him",
+   "gap": 0.5
+  },
+  {
+   "text": "In 1814, accounts say, he had a rebel minister's family killed.",
+   "caps": "in *1814 | accounts say | a rebel minister's | *family killed",
+   "gap": 0.6
+  },
+  {
+   "text": "The chiefs let the British in.",
+   "caps": "the chiefs | let the *British in",
+   "gap": 1.0
+  },
+  {
+   "text": "They expected a new king. The British kept the crown.",
+   "caps": "they expected | a *new king | the British | *kept the crown",
+   "gap": 0.6
+  },
+  {
+   "text": "Captured, he is shipped to Vellore Fort.",
+   "caps": "*captured | shipped to | *Vellore Fort",
+   "gap": 0.5
+  },
+  {
+   "text": "A prisoner for about sixteen years.",
+   "caps": "a *prisoner | for about | *sixteen years",
+   "gap": 0.9
+  },
+  {
+   "text": "He died in 1832. His tomb stands by the Palar river.",
+   "caps": "he died in *1832 | his *tomb stands | by the *Palar river",
+   "gap": 0.6
+  },
+  {
+   "text": "Next stop: Ranipet.",
+   "caps": "next stop | *Ranipet",
+   "gap": 1.0
+  },
+  {
+   "text": "The island's last king lies in Tamil soil. Hero or tyrant?",
+   "caps": "the island's *last king | lies in *Tamil soil | *hero or tyrant?",
+   "gap": 0.5
+  }
+ ],
+ "music_db": -26,
+ "music_drop": [
+  [
+   25.75,
+   26.6
+  ],
+  [
+   35.45,
+   36.25
+  ]
+ ]
+}

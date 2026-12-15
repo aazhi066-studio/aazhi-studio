@@ -1,0 +1,96 @@
+{
+ "duration": 49.06,
+ "lines": [
+  {
+   "text": "Why is Sri Lanka's last king buried in Vellore?",
+   "caps": "why is *Sri Lanka's | last *king | buried in *Vellore?",
+   "start": 0.15,
+   "end": 3.099,
+   "i": 0
+  },
+  {
+   "text": "Aazhi thirty eight. Stop thirty two: Vellore.",
+   "caps": "*AAZHI 38 | stop *32 | *Vellore",
+   "start": 3.699,
+   "end": 6.323,
+   "i": 1
+  },
+  {
+   "text": "Kandy, in Sri Lanka's hills. 1815.",
+   "caps": "*Kandy | in Sri Lanka's *hills | *1815",
+   "start": 6.823,
+   "end": 9.981,
+   "i": 2
+  },
+  {
+   "text": "Its king, Sri Vikrama Rajasinha, had South Indian Nayak roots.",
+   "caps": "its king | *Sri Vikrama Rajasinha | South Indian | *Nayak roots",
+   "start": 10.481,
+   "end": 14.786,
+   "i": 3
+  },
+  {
+   "text": "He wants his throne. His chiefs turn on him.",
+   "caps": "he wants | his *throne | his *chiefs | turn on him",
+   "start": 15.286,
+   "end": 17.957,
+   "i": 4
+  },
+  {
+   "text": "In 1814, accounts say, he had a rebel minister's family killed.",
+   "caps": "in *1814 | accounts say | a rebel minister's | *family killed",
+   "start": 18.457,
+   "end": 23.418,
+   "i": 5
+  },
+  {
+   "text": "The chiefs let the British in.",
+   "caps": "the chiefs | let the *British in",
+   "start": 24.018,
+   "end": 25.691,
+   "i": 6
+  },
+  {
+   "text": "They expected a new king. The British kept the crown.",
+   "caps": "they expected | a *new king | the British | *kept the crown",
+   "start": 26.691,
+   "end": 29.857,
+   "i": 7
+  },
+  {
+   "text": "Captured, he is shipped to Vellore Fort.",
+   "caps": "*captured | shipped to | *Vellore Fort",
+   "start": 30.457,
+   "end": 32.829,
+   "i": 8
+  },
+  {
+   "text": "A prisoner for about sixteen years.",
+   "caps": "a *prisoner | for about | *sixteen years",
+   "start": 33.329,
+   "end": 35.406,
+   "i": 9
+  },
+  {
+   "text": "He died in 1832. His tomb stands by the Palar river.",
+   "caps": "he died in *1832 | his *tomb stands | by the *Palar river",
+   "start": 36.306,
+   "end": 40.542,
+   "i": 10
+  },
+  {
+   "text": "Next stop: Ranipet.",
+   "caps": "next stop | *Ranipet",
+   "start": 41.142,
+   "end": 42.589,
+   "i": 11
+  },
+  {
+   "text": "The island's last king lies in Tamil soil. Hero or tyrant?",
+   "caps": "the island's *last king | lies in *Tamil soil | *hero or tyrant?",
+   "start": 43.589,
+   "end": 48.06,
+   "i": 12
+  }
+ ]
+}

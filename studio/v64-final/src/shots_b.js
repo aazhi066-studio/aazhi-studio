@@ -228,22 +228,22 @@ function drawB3(lt, d) {
   const items = men.map(([p, i]) => ({ y: p.y, f: () => redcoat(p.x, p.y, depthS(p.y), lt, { walk: true, phase: i * 0.23, flip: p.dx < 0, tint: [C.mist, clamp((1000 - p.y) / 500) * 0.55] }) }));
   const bp = roadAt(BAR_W), bs = depthS(bp.y), bq = roadAt(BAR_W + 40);
   const ul = Math.hypot(bq.x - bp.x, bq.y - bp.y) || 1, ux = (bq.x - bp.x) / ul, uy = (bq.y - bp.y) / ul;
-  const nx = -uy, ny = ux, hw = (260 * bs + 6) / 2 + 26 * bs; // n points down-right (across the road)
-  const A = [bp.x + nx * hw, bp.y + ny * hw], B = [bp.x - nx * hw, bp.y - ny * hw], postH = 150 * bs;
-  const post = (q) => { rect(q[0] - 14 * bs, q[1] - postH, 28 * bs, postH, '#5C3A26'); rect(q[0] - 14 * bs, q[1] - postH, 28 * bs, 8 * bs, '#3A2418'); };
+  const nx = -uy, ny = ux, hw = (260 * bs + 6) / 2 + 60 * bs; // n points down-right (across the road)
+  const A = [bp.x + nx * hw, bp.y + ny * hw], B = [bp.x - nx * hw, bp.y - ny * hw], postH = 190 * bs;
+  const post = (q) => { rect(q[0] - 18 * bs, q[1] - postH, 36 * bs, postH, '#5C3A26'); rect(q[0] - 18 * bs, q[1] - postH, 36 * bs, 10 * bs, '#3A2418'); };
   items.push({ y: B[1], f: () => post(B) });
   items.push({ y: A[1], f: () => post(A) });
   // the pole pivots on the far post B: at rest it lies across the road onto post A, then swings up to vertical
   items.push({ y: Math.max(A[1], B[1]) + 1, f: () => {
     const a0 = Math.atan2(A[1] - B[1], A[0] - B[0]), ang = lerp(a0, -Math.PI / 2 - 0.12, lift), len = Math.hypot(A[0] - B[0], A[1] - B[1]) + 50 * bs;
     ctx.save(); ctx.translate(B[0], B[1] - postH + 6 * bs); ctx.rotate(ang);
-    rect(-110 * bs, -9 * bs, len + 110 * bs, 18 * bs, '#8A5A34'); rect(-110 * bs, -9 * bs, len + 110 * bs, 5 * bs, '#B07A4A');
-    for (let k = 1; k < 6; k++) rect(k * len / 6, -9 * bs, 26 * bs, 18 * bs, '#F4F1EA');
+    rect(-110 * bs, -15 * bs, len + 110 * bs, 30 * bs, '#8A5A34'); rect(-110 * bs, -15 * bs, len + 110 * bs, 8 * bs, '#B07A4A');
+    for (let k = 1; k < 6; k++) rect(k * len / 6, -15 * bs, 34 * bs, 30 * bs, '#F4F1EA');
     rect(-140 * bs, -17 * bs, 44 * bs, 34 * bs, '#5C3A26');
     ctx.restore();
   } });
   // two white chiefs: one at the pivot pushing the short end, one at the far post stepping back
-  const cB = [B[0] - nx * 70 * bs - ux * 60 * bs, B[1] - ny * 70 * bs - uy * 60 * bs], cA = [A[0] + nx * 80 * bs, A[1] + ny * 80 * bs];
+  const cB = [B[0] - nx * 70 * bs - ux * 60 * bs, B[1] - ny * 70 * bs - uy * 60 * bs], cA = [A[0] + nx * 120 * bs + 40 * bs, A[1] + ny * 120 * bs];
   items.push({ y: cB[1], f: () => chief(cB[0], cB[1], bs * 0.95, lt, { turn: 0.15 + 0.25 * lift }) });
   items.push({ y: cA[1], f: () => chief(cA[0] + 30 * bs * lift, cA[1] + 10 * bs * lift, bs * 0.95, lt, { turn: 0.1, flip: true }) });
   items.sort((a, b) => a.y - b.y).forEach((it) => it.f());

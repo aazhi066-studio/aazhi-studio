@@ -201,7 +201,7 @@ export function buildC(add, cue) {
     P.tag('A FALSE EMBRACE', 600, 300, lt, tFalse, { bg: CRIMSON, size: 58, rot: 0.03 });
     P.grain(); P.border();
   });
-  cue(t2 + tDag + 0.05, 'sizzle', { gain: 0.12 });
+  cue(t2 + Math.max(tDag, 0.6) + 0.05, 'sizzle', { gain: 0.12 });
   cue(t2 + tFalse, 'slide', { gain: 0.15 });
 
   // ── c3 the north lost (line 9)

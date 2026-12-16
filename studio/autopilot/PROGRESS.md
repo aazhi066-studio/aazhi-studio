@@ -1,3 +1,4 @@
+heartbeat: 2026-12-16T19:23Z (run 19:06 UTC 16 Dec: v65 workers A+B done, C running; lock TAKEN)
 heartbeat: 2026-12-16T19:21Z (run 19:06 UTC 16 Dec: v65 worker A done, B/C running; lock TAKEN)
 heartbeat: 2026-12-16T19:20Z (run 19:06 UTC 16 Dec: v65 shot workers running; NOTE the 19:40Z/19:50Z/19:58Z lines below were stamped ahead of the real clock; lock TAKEN)
 heartbeat: 2026-12-16T19:58Z (run 19:06 UTC 16 Dec: v65 shot workers running; lock TAKEN)

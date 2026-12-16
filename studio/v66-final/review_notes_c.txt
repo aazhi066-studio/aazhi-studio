@@ -1,0 +1,7 @@
+v66 worker C review notes (src/shots_c.js, lines 7-13, 24.555 -> 48.272)
+Tested in a scratch copy (stub/real shots_b.js): capture check OK, no errors; frames reviewed at 25.3, 26.9, 27.8, 29.5, 32.5, 35.0, 36.6, 39.0, 40.0, 40.5, 41.5, 43.0, 45.0, 46.8, 47.9.
+Shots: c1-break 24.555 | c1-still 27.200 (silent beat 2) | c2-arcot 28.100 | c3-winners 30.930 | c4-two 33.799 | c5-lesson 37.403 (silent beat 3 from 40.94) | c6-map 41.243 | c7-ask 44.093 | c8-loop 47.277.
+Silent beats: no cues and no tag pops in 27.20-28.10 or 40.94-41.84 (c5 swell at 'make' is dur 0.85 -> ends 40.88; c6 sparkle waits until 41.95; c1 rumble dur 1.8 ends ~26.63).
+Loop: c8 = a1Hook(lt - d) with cam [540,900], zoom 0.06 so the final scale (1.06) matches a1-hook's frame-0 punch-in at the same cam.
+Fixes made after review: French line in c1 drawn over the smoke curtain (was hidden); kettle drum in c1-still larger, sticks on ground visible; c3 wall shadow redrawn as a drum-shaped barrel + crossed sticks + musket tripod (first version read as a tower); musket stocks redrawn; drill drum hands:false in c4/c5/c7 and on the ground in c3 (the drummer's arms were huge in close shots); c5 moon moved out from behind the tags; c6 continuity runs at lt*1.3 so 34/38 and NEXT STOP: KANCHEEPURAM land before the cut; c7 push reduced so the kettle drum stays in frame.
+Known/accepted: c4 drill drum strap is visible in the lower-left corner (unseen drummer); c6 starts inside silent beat 3 (no cue there).

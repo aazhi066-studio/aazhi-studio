@@ -105,7 +105,7 @@ const HZ2 = 640;
 const B2BEAT = [0.06, 1.06];
 function drawB2(lt, d) {
   const tH = Wd('huge', 5) - L(5);
-  valley(lt + 3, { sky: 'gold', horizon: HZ2, sun: [860, 420, 110], pan: lt * 8, smoke: 0.15 });
+  valley(lt + 3, { sky: 'gold', horizon: HZ2, sun: [860, 420, 110], pan: lt * 8, smoke: 0.15, river: false });
   // the army: two great masses filling the plain, horsemen dots among them, swaying slowly forward
   const sw = lt * 6;
   const army = (x, y, w, h, n, seed, sc) => {
@@ -187,14 +187,23 @@ function drummer(x, y, s, lt, tS) {
   ell(bx + 4, sh - 70 + breath, 42, 44, C.skin);
   poly([[bx - 70, sh - 86 + breath], [bx - 16, sh - 150 + breath], [bx + 22, sh - 134 + breath], [bx + 74, sh - 94 + breath], [bx + 8, sh - 102 + breath]], C.ink);
   // arms: shoulder -> elbow -> hand at the grip (follow the sticks as they lift)
-  drillDrum(x, y, s, lt, { beat: B3BEAT, freeze: tS, hands: false });
-  for (const sx of [-1, 1]) {
-    const [gx, gy] = grip(sx), s0 = [bx + sx * 62, sh + 30], el = [bx + sx * 150, (s0[1] + gy) / 2 + 30];
+  const arms = [-1, 1].map((sx) => { const [gx, gy] = grip(sx), s0 = [bx + sx * 62, sh + 30]; return { sx, gx, gy, s0, el: [bx + sx * 150, (s0[1] + gy) / 2 + 30] }; });
+  // sleeves behind the sticks
+  for (const { sx, gx, gy, s0, el } of arms) {
     ctx.strokeStyle = sleeve; ctx.lineWidth = 44; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     ctx.beginPath(); ctx.moveTo(...s0); ctx.lineTo(...el); ctx.lineTo(gx - sx * 8, gy - 26); ctx.stroke();
     ctx.strokeStyle = C.frBlue; ctx.lineWidth = 48; ctx.beginPath(); ctx.moveTo(gx - sx * 22 + (el[0] - gx) * 0.12, gy - 40); ctx.lineTo(gx - sx * 10, gy - 22); ctx.stroke();
-    ell(gx, gy, 22, 22, C.skin);
   }
+  // the drum + sticks in front, then the hands round the grips
+  // (the kit's strap runs up-left to an unseen wearer; here the drummer is visible, so hide its upper half above his elbow)
+  const sx0 = x - 90 * s, sy0 = y - 40 * s, sx1 = x - 260 * s, sy1 = y - 520 * s, cut = y - 340 * s;
+  const at = (yy) => sx1 + (yy - sy1) * (sx0 - sx1) / (sy0 - sy1);
+  ctx.save(); ctx.beginPath(); ctx.rect(-400, -400, W + 800, H + 800);
+  ctx.moveTo(at(sy1 - 60) - 50, sy1 - 60); ctx.lineTo(at(sy1 - 60) + 50, sy1 - 60); ctx.lineTo(at(cut) + 30, cut); ctx.lineTo(at(cut) - 30, cut); ctx.closePath();
+  ctx.clip('evenodd');
+  drillDrum(x, y, s, lt, { beat: B3BEAT, freeze: tS, hands: false });
+  ctx.restore();
+  for (const { gx, gy } of arms) ell(gx, gy, 22, 22, C.skin);
 }
 function drawB3(lt, d) {
   const tF = Wd('French', 6) - L(6), tD = Wd('drill', 6) - L(6), tS = Le(6) - L(6);
@@ -209,11 +218,11 @@ function drawB3(lt, d) {
   poly([[-300, 1325], [W + 300, 1300], [W + 300, 1350], [-300, 1360]], mix(C.field[1], C.battle[0], 0.3));
   // the line: 4 soldiers, big, levelling muskets together on the beat
   const aim = eo(seg(lt, B3LEVEL, B3LEVEL + 0.2));
-  frenchLine(500, 1340, 4, 190, 1.2, lt, { aim });
+  frenchLine(600, 1340, 4, 175, 1.15, lt, { aim });
   // match-cord / lock wisp from the third soldier (only once all is still)
-  wisp(500 + 2 * 190 + 30, 1340 - 275, lt, tS - 0.2);
+  wisp(600 + 2 * 175 + 30, 1340 - 265, lt, tS - 0.2);
   // the drill drum close to camera, lower left, sticks in crisp pairs; stays still in the silent beat
-  drummer(300, 1400, 1.15, lt, tS);
+  drummer(370, 1400, 1.05, lt, tS);
   ctx.restore();
   P.tag('FRENCH MUSKETS', 560, 300, lt, tF, { size: 76, bg: C.frBlue, rot: -0.03 });
   P.tag('AND DRILL', 600, 450, lt, tD, { size: 70, bg: C.crimson, rot: 0.03 });

@@ -62,7 +62,8 @@ function musketStack(x, y, s, col = '#5A3A24') {
   for (const [bx, tx] of [[-90, 8], [90, -8], [10, 0]]) {
     ctx.strokeStyle = col; ctx.lineWidth = 14; ctx.beginPath(); ctx.moveTo(bx, 0); ctx.lineTo(tx, -330); ctx.stroke();
     ctx.strokeStyle = '#2A2A2E'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(lerp(bx, tx, 0.55), -330 * 0.55); ctx.lineTo(tx + (tx - bx) * 0.12, -370); ctx.stroke();
-    ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(bx, -14, 16, 26, (tx - bx) * -0.002, 0, TAU); ctx.fill();
+    const ang = Math.atan2(-330, tx - bx); ctx.save(); ctx.translate(bx, 0); ctx.rotate(ang + Math.PI / 2);
+    ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(-9, -110); ctx.lineTo(9, -110); ctx.lineTo(20, 0); ctx.lineTo(-16, 4); ctx.closePath(); ctx.fill(); ctx.restore();
   }
   ctx.restore();
 }
@@ -77,7 +78,7 @@ function tricorn(x, y, s) {
 // drill drum resting on the ground: the shared drum clipped to its body (no strap, no raised sticks) + two sticks lying on top
 function drumOnGround(x, y, s, lt, o = {}) {
   ctx.save(); ctx.beginPath(); ctx.rect(x - 150 * s, y - 135 * s, 300 * s, 270 * s); ctx.clip();
-  drillDrum(x, y, s, lt, { freeze: -10, ...o });
+  drillDrum(x, y, s, lt, { freeze: -10, hands: false, ...o });
   ctx.restore();
   // ground contact shadow
   ctx.save(); ctx.globalAlpha = 0.35; ctx.fillStyle = '#1A0E08'; ctx.beginPath(); ctx.ellipse(x, y + 126 * s, 150 * s, 22 * s, 0, 0, TAU); ctx.fill(); ctx.restore();
@@ -123,10 +124,10 @@ export function buildC(add, cue) {
     const buck = clamp((lt - tBr - 0.4) / 1.4);
     armyMass(380, 1210, 900, 230, lt, { n: 300, buckle: buck, seed: 3 });
     // the white line, right foreground, facing left: volley on 'break'
-    frenchLine(700, 1400, 4, 92, 0.62, lt, { flip: true, fire: tBr, aim: true });
     // the smoke curtain rolls out from the right across the army
     const g = clamp((lt - tBr - 0.05) / 2.1);
     smokeCurtain(-260, 1290, 1120, 560, lt, { grow: g, dir: -1, flashes: [tBr + 0.05, tBr + 0.5, tBr + 1.0] });
+    frenchLine(660, 1430, 4, 112, 0.72, lt, { flip: true, fire: tBr, aim: true, stagger: 0.03 });
     // the Nawab swallowed: crimson burst over the knoll
     glow(250, 820, 320, CRIMSON, 0.55 * clamp((lt - tNaw) / 0.15) * (1 - clamp((lt - tNaw - 0.6) / 0.9)));
     P.burst(250, 830, lt, tNaw, { col: CRIMSON, r: 190, n: 12 });
@@ -153,8 +154,8 @@ export function buildC(add, cue) {
     drift(lt, 7, 880, 1120, 0.75, 14, 120, 220, 7);
     ctx.fillStyle = P.mix(C.field[0], C.smoke[1], 0.55); ctx.fillRect(-300, 1150, W + 600, 900);
     ctx.fillStyle = P.mix(C.field[1], C.smoke[1], 0.5); ctx.fillRect(-300, 1150, W + 600, 20);
-    kettleDrum(540, 1360, 1.3, lt, { still: true });
-    drift(lt, 6, 1250, 1460, 0.55, 22, 90, 170, 11);
+    kettleDrum(540, 1380, 1.5, lt, { still: true });
+    drift(lt, 3, 1180, 1300, 0.4, 22, 90, 150, 11);
     P.vignette(0.5);
     P.grain(); P.border();
   });
@@ -172,7 +173,7 @@ export function buildC(add, cue) {
     ctx.fillStyle = '#E2C690'; ctx.fillRect(gx - gw, gy - 140, gw * 2, 160);
     ctx.fillStyle = 'rgba(80,40,20,0.35)'; ctx.fillRect(gx - gw / 2, gy - gh, 70, gh); ctx.fillRect(gx + gw / 2 - 50, gy - gh, 50, gh);
     // small French soldiers walking behind, inside the gate
-    frenchLine(gx - 150 + lt * 18, gy - 20, 4, 70, 0.32, lt, { march: true });
+    frenchLine(gx - 205 + lt * 14, gy - 20, 3, 62, 0.3, lt, { march: true });
     ctx.restore();
     // ground: sandy road widening toward camera between monsoon-green verges
     ctx.fillStyle = C.field[0]; ctx.fillRect(-300, gy, W + 600, 900);
@@ -215,18 +216,21 @@ export function buildC(add, cue) {
     const sk = eo(clamp((lt + 0.4) / 2.4));
     ctx.save(); ctx.beginPath(); ctx.rect(-300, 330, W + 600, gy - 330); ctx.clip();
     ctx.globalAlpha = 0.5; ctx.fillStyle = '#2A1218';
-    const sx0 = 700, sTop = lerp(gy - 260, gy - 700, sk), sW = lerp(260, 520, sk);
-    // drum shadow: a tall stretched barrel with a wide head
-    ctx.beginPath(); ctx.moveTo(sx0 - sW / 2, gy); ctx.lineTo(sx0 - sW / 2 + 30, sTop + 60); ctx.ellipse(sx0 + 30, sTop + 60, sW / 2, 50 * (0.6 + sk), 0, Math.PI, 0); ctx.lineTo(sx0 + sW / 2, gy); ctx.closePath(); ctx.fill();
-    // musket-stack shadow: three long converging bars
-    ctx.lineCap = 'round'; ctx.strokeStyle = '#2A1218'; ctx.lineWidth = 24;
-    const mx = 920, mTop = lerp(gy - 300, gy - 760, sk);
-    for (const dx of [-110, 110, 0]) { ctx.beginPath(); ctx.moveTo(mx + dx, gy); ctx.lineTo(mx + 10, mTop); ctx.stroke(); }
+    const sx0 = 640, sW = lerp(330, 560, sk), sH = lerp(300, 600, sk), ey = sW * 0.16;
+    // drum shadow: a stretched barrel (flat top + bottom ellipses) with the two crossed sticks poking out
+    ctx.beginPath(); ctx.ellipse(sx0, gy - sH, sW / 2, ey, 0, 0, TAU); ctx.fill();
+    ctx.fillRect(sx0 - sW / 2, gy - sH, sW, sH);
+    ctx.lineCap = 'round'; ctx.strokeStyle = '#2A1218'; ctx.lineWidth = 26 * (0.8 + 0.5 * sk);
+    for (const sg of [-1, 1]) { ctx.beginPath(); ctx.moveTo(sx0 - sg * sW * 0.7, gy - sH - ey * 2.6); ctx.lineTo(sx0 + sg * sW * 0.5, gy - sH + ey * 1.4); ctx.stroke(); }
+    // musket-stack shadow: a tall tripod of three converging bars
+    ctx.lineWidth = 22;
+    const mx = 930, mTop = lerp(gy - 330, gy - 720, sk);
+    for (const dx of [-130, 130, 0]) { ctx.beginPath(); ctx.moveTo(mx + dx * (0.8 + 0.6 * sk), gy); ctx.lineTo(mx + 10, mTop); ctx.lineTo(mx + 10 - dx * 0.12, mTop - 80 * sk); ctx.stroke(); }
     ctx.restore();
     // foreground objects
-    musketStack(320, 1380, 1.05);
-    drumOnGround(640, 1290, 1.05, lt);
-    tricorn(860, 1410, 1.0);
+    musketStack(890, 1400, 1.0);
+    drumOnGround(600, 1300, 1.05, lt);
+    tricorn(330, 1420, 0.95);
     glow(600, 1260, 380, '#FFC070', 0.18);
     P.vignette(0.45);
     P.tag('THE REAL WINNERS?', 540, 200, lt, tReal, { bg: CRIMSON, size: 62 });
@@ -245,7 +249,7 @@ export function buildC(add, cue) {
     frenchLine(lerp(-240, 80, k), 1270, 5, 74, 0.58, lt, { march: marching, fire: tFou });
     frenchLine(lerp(1020, 700, k), 1270, 5, 74, 0.58, lt, { march: marching, fire: tFou + 0.08, red: true, flip: true });
     // the drill drum keeping time in the near lower-left corner
-    drillDrum(170, 1400, 0.62, lt, { beat: beats4 });
+    drillDrum(130, 1430, 0.5, lt, { beat: beats4, hands: false });
     P.vignette(0.35);
     P.tag('FRENCH', 260, 720, lt, tFr, { bg: C.frBlue, size: 50, rot: -0.03 });
     P.tag('BRITISH', 820, 720, lt, tBrit, { bg: C.brRed, size: 50, rot: 0.03 });
@@ -262,9 +266,9 @@ export function buildC(add, cue) {
   const tLes = Wd('lesson', 11) - t5, tDri = Wd('drilled', 11) - t5, tMake = Wd('make', 11) - t5;
   const beats5 = [0.35, 1.35, 2.05];
   S('c5-lesson', t5, { cam: [540, 1150], zoom: 0.035, note: 'night, close: drill drum in a pool of moonlight, sticks strike slowly; on make the sticks freeze and their shadows become a crown outline on the ground (THE LESSON, DRILLED SOLDIERS, COULD MAKE KINGS); silent beat: crown shadow holds' }, (lt, d) => {
-    P.bg(lt, { bands: [C.night[0], '#1C2540', C.night[1]], sun: [820, 300, 64], sunCol: C.moon, horizon: 980 });
+    P.bg(lt, { bands: [C.night[0], '#1C2540', C.night[1]], sun: [850, 600, 60], sunCol: C.moon, horizon: 980 });
     stars(lt, 36, 820);
-    glow(820, 300, 260, '#F3EBD0', 0.25);
+    glow(850, 600, 240, '#F3EBD0', 0.25);
     granite(200, 980, 620, 160, '#2A3048'); granite(860, 980, 520, 120, '#262B42');
     ctx.fillStyle = '#18213A'; ctx.fillRect(-300, 980, W + 600, 1000);
     // the moonlight pool
@@ -282,7 +286,7 @@ export function buildC(add, cue) {
     }
     shadowCrown(520, 1440, 420, 150, ck, 0.72 * ck);
     // the drum itself
-    drillDrum(560, 1120, 1.15, lt, { beat: beats5, freeze: tMake + 0.15, tint: ['#3A4670', 0.35] });
+    drillDrum(560, 1150, 1.0, lt, { beat: beats5, freeze: tMake + 0.15, tint: ['#3A4670', 0.35], hands: false });
     // moonlit rim
     glow(600, 1040, 320, '#F3EBD0', 0.12);
     P.vignette(0.55);
@@ -297,7 +301,7 @@ export function buildC(add, cue) {
   // ── c6 continuity map (captions off); starts inside silent beat 3, its cue waits until after 41.84
   const t7 = L(13) - 0.3;
   S('c6-map', t6, { nocap: true, zoom: 0, note: 'continuity: TN map, Tirupathur paints in, 34 / 38, NEXT STOP: KANCHEEPURAM (captions off)' }, (lt, d) => {
-    drawContinuity(ctx, TNS.TN, { ep: 34, lt, d });
+    drawContinuity(ctx, TNS.TN, { ep: 34, lt: lt * 1.3, d: d * 1.3 });
   });
   cue(Math.max(t6 + 0.4, 41.95), 'sparkle', { gain: 0.3 });
 
@@ -306,11 +310,11 @@ export function buildC(add, cue) {
   S('c7-ask', t7, { cam: [540, 1000], zoom: 0.03, note: 'dawn smoke over the empty valley: kettle drum still (sticks on the ground) left, drill drum with sticks raised right; slow push onto the drill drum on Or (WHO HIRED WHOM?, THE KINGS?, THE FRENCH?)' }, (lt, d) => {
     const pk = eio(clamp((lt - tOr) / 1.5));
     const fx = 780, fy = 1150;
-    ctx.save(); ctx.translate(fx, fy); ctx.scale(1 + 0.22 * pk, 1 + 0.22 * pk); ctx.translate(-fx + (540 - fx) * 0.25 * pk, -fy);
+    ctx.save(); ctx.translate(660, fy); ctx.scale(1 + 0.14 * pk, 1 + 0.14 * pk); ctx.translate(-660, -fy);
     valley(lt, { sky: 'dawn', horizon: 960, smoke: 0.7 });
     drift(lt, 7, 900, 1150, 0.6, 16, 110, 200, 21);
     kettleDrum(290, 1330, 0.78, lt, { still: true });
-    drillDrum(fx, fy, 0.9, lt, {});
+    drillDrum(fx, fy, 0.9, lt, { hands: false });
     drift(lt, 5, 1300, 1480, 0.45, 20, 80, 150, 31);
     ctx.restore();
     P.vignette(0.35);

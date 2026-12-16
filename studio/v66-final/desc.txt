@@ -1,0 +1,23 @@
+How did 400 French soldiers choose who ruled here?
+
+AAZHI 38 | The Tamil Nadu Journey, stop 34 of 38: Tirupathur district. On 3 August 1749, at Ambur, Anwaruddin Khan, Nawab of Arcot, around 77 years old by most accounts, fought to keep his throne from a rival claimant, Chanda Sahib, who was allied with Muzaffar Jang. The Nawab's own army was large (about 20,000 in common accounts). But Chanda Sahib had a small French force sent by Dupleix from Pondicherry: about 400 Europeans plus sepoys. The French-led attack broke the Nawab's line and the old Nawab was killed (shot, most accounts say). The next day Chanda Sahib and Muzaffar Jang entered Arcot, and Chanda Sahib became Nawab. Soon French and British armies were fighting over this land in the Second Carnatic War, with the British backing the Nawab's son Muhammad Ali. Many historians see Ambur as the moment the European companies learned that a few hundred drilled soldiers could decide who ruled. Did they hire the French? Or did the French hire them? Next stop: Kancheepuram.
+
+SOURCES AND PROOF
+1. Battle of Ambur (Wikipedia) https://en.wikipedia.org/wiki/Battle_of_Ambur
+   Supports: the date (3 August 1749) and place, the sides (Anwaruddin Khan against Muzaffar Jang and Chanda Sahib with French support), the decisive French infantry attack, Anwaruddin's death in the battle, the allies' entry into Arcot, and the battle as the start of the Second Carnatic War.
+2. Anwaruddin Khan (Wikipedia) https://en.wikipedia.org/wiki/Anwaruddin_Khan
+   Supports: Nawab of Arcot, born about 1672, killed at Ambur on 3 August 1749 aged about 77; his son Muhammad Ali Khan Wallajah.
+3. Battle of Ambur, 3 August 1749 (HistoryOfWar.org) https://www.historyofwar.org/articles/battles_ambur.html and Battle of Amboor (FIBIS wiki) https://wiki.fibis.org/w/Battle_of_Amboor
+   Support: the force sizes as usually given (about 400 Europeans and 2,000 sepoys from Dupleix; the Nawab's army about 20,000), and the Nawab's death in the fighting.
+4. Ambur (Wikipedia) https://en.wikipedia.org/wiki/Ambur
+   Supports: Ambur is a town in Tirupathur district (district formed in 2019).
+These are secondary summaries (older narratives such as Robert Orme's history underlie them); the original records were not read for this video.
+
+WHAT IS ILLUSTRATION
+Everything on screen is a gouache travel-poster illustration. Anwaruddin Khan, Chanda Sahib and the soldiers are generic faceless figures, not portraits; their clothes and colours are invented for clarity. The two drums, the smoke curtain, the city gate and the shadow crown are symbols, not recorded objects. The armies and the battle are simplified; no killing is shown. No quotes are invented. The Tamil Nadu district map is drawn from real boundary data (district boundaries: Survey of India derived, soi-geojson); it is not for legal or administrative use.
+
+WHAT IS UNCERTAIN
+- Anwaruddin's exact age is uncertain: most accounts give about 77 (born about 1672); some older writers give other ages.
+- Force sizes differ between sources; the numbers here are approximate.
+- How exactly the Nawab was killed is told differently (most accounts: shot while commanding in the battle).
+- "A few hundred drilled soldiers could make kings" is a historians' interpretation of the battle's meaning, not a recorded statement.

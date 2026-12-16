@@ -1,5 +1,5 @@
 {
- "duration": 48.24,
+ "duration": 48.272,
  "lines": [
   {
    "text": "How did 400 French soldiers choose who ruled here?",
@@ -37,66 +37,66 @@
    "i": 4
   },
   {
-   "text": "His army is far bigger.",
-   "caps": "his army | is *far bigger",
+   "text": "His own army is huge.",
+   "caps": "his own army | is *huge",
    "start": 18.833,
-   "end": 20.351,
+   "end": 20.383,
    "i": 5
   },
   {
    "text": "But the rival brought French muskets, and drill.",
    "caps": "but the rival brought | *French muskets | and *drill",
-   "start": 20.851,
-   "end": 23.524,
+   "start": 20.883,
+   "end": 23.555,
    "i": 6
   },
   {
    "text": "They break the line. The old Nawab is killed.",
    "caps": "they *break the line | the *old Nawab | is *killed",
-   "start": 24.524,
-   "end": 27.168,
+   "start": 24.555,
+   "end": 27.2,
    "i": 7
   },
   {
    "text": "Chanda Sahib rides into Arcot.",
    "caps": "*Chanda Sahib | rides into *Arcot",
-   "start": 28.068,
-   "end": 30.298,
+   "start": 28.1,
+   "end": 30.33,
    "i": 8
   },
   {
    "text": "But the real winners were not on the throne.",
    "caps": "but the *real winners | were *not on the throne",
-   "start": 30.898,
-   "end": 33.267,
+   "start": 30.93,
+   "end": 33.299,
    "i": 9
   },
   {
    "text": "Soon, French and British armies fought over this land.",
    "caps": "soon | *French and *British armies | fought over *this land",
-   "start": 33.767,
-   "end": 36.872,
+   "start": 33.799,
+   "end": 36.903,
    "i": 10
   },
   {
    "text": "The lesson: a few hundred drilled soldiers could make kings.",
    "caps": "the *lesson | a few hundred | *drilled soldiers | could *make kings",
-   "start": 37.372,
-   "end": 40.911,
+   "start": 37.403,
+   "end": 40.943,
    "i": 11
   },
   {
    "text": "Next stop: Kancheepuram.",
    "caps": "next stop | *Kancheepuram",
-   "start": 41.811,
-   "end": 43.358,
+   "start": 41.843,
+   "end": 43.39,
    "i": 12
   },
   {
    "text": "Did they hire the French? Or did the French hire them?",
    "caps": "did *they hire | the *French? | or did the French | *hire them?",
-   "start": 44.358,
-   "end": 47.24,
+   "start": 44.39,
+   "end": 47.272,
    "i": 13
   }
  ]

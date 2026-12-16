@@ -34,8 +34,8 @@
    "gap": 0.5
   },
   {
-   "text": "His army is far bigger.",
-   "caps": "his army | is *far bigger",
+   "text": "His own army is huge.",
+   "caps": "his own army | is *huge",
    "gap": 0.5
   },
   {
@@ -78,5 +78,19 @@
    "caps": "did *they hire | the *French? | or did the French | *hire them?",
    "gap": 0.5
   }
+ ],
+ "music_drop": [
+  [
+   23.6,
+   24.4
+  ],
+  [
+   27.25,
+   28.0
+  ],
+  [
+   40.99,
+   41.75
+  ]
  ]
 }

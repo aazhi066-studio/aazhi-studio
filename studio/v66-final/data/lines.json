@@ -1,0 +1,103 @@
+{
+ "duration": 48.24,
+ "lines": [
+  {
+   "text": "How did 400 French soldiers choose who ruled here?",
+   "caps": "how did *400 | *French soldiers | choose who *ruled here?",
+   "start": 0.15,
+   "end": 3.37,
+   "i": 0
+  },
+  {
+   "text": "Aazhi thirty eight. Stop thirty four: Tirupathur.",
+   "caps": "*AAZHI 38 | stop *34 | *Tirupathur",
+   "start": 3.97,
+   "end": 6.935,
+   "i": 1
+  },
+  {
+   "text": "Ambur. August 1749.",
+   "caps": "*Ambur | August *1749",
+   "start": 7.435,
+   "end": 9.767,
+   "i": 2
+  },
+  {
+   "text": "The Nawab of Arcot, Anwaruddin Khan, is around 77.",
+   "caps": "the *Nawab of Arcot | *Anwaruddin Khan | around *77",
+   "start": 10.267,
+   "end": 14.518,
+   "i": 3
+  },
+  {
+   "text": "He wants to keep his throne from a rival, Chanda Sahib.",
+   "caps": "he wants | to *keep his throne | from a rival | *Chanda Sahib",
+   "start": 15.018,
+   "end": 18.333,
+   "i": 4
+  },
+  {
+   "text": "His army is far bigger.",
+   "caps": "his army | is *far bigger",
+   "start": 18.833,
+   "end": 20.351,
+   "i": 5
+  },
+  {
+   "text": "But the rival brought French muskets, and drill.",
+   "caps": "but the rival brought | *French muskets | and *drill",
+   "start": 20.851,
+   "end": 23.524,
+   "i": 6
+  },
+  {
+   "text": "They break the line. The old Nawab is killed.",
+   "caps": "they *break the line | the *old Nawab | is *killed",
+   "start": 24.524,
+   "end": 27.168,
+   "i": 7
+  },
+  {
+   "text": "Chanda Sahib rides into Arcot.",
+   "caps": "*Chanda Sahib | rides into *Arcot",
+   "start": 28.068,
+   "end": 30.298,
+   "i": 8
+  },
+  {
+   "text": "But the real winners were not on the throne.",
+   "caps": "but the *real winners | were *not on the throne",
+   "start": 30.898,
+   "end": 33.267,
+   "i": 9
+  },
+  {
+   "text": "Soon, French and British armies fought over this land.",
+   "caps": "soon | *French and *British armies | fought over *this land",
+   "start": 33.767,
+   "end": 36.872,
+   "i": 10
+  },
+  {
+   "text": "The lesson: a few hundred drilled soldiers could make kings.",
+   "caps": "the *lesson | a few hundred | *drilled soldiers | could *make kings",
+   "start": 37.372,
+   "end": 40.911,
+   "i": 11
+  },
+  {
+   "text": "Next stop: Kancheepuram.",
+   "caps": "next stop | *Kancheepuram",
+   "start": 41.811,
+   "end": 43.358,
+   "i": 12
+  },
+  {
+   "text": "Did they hire the French? Or did the French hire them?",
+   "caps": "did *they hire | the *French? | or did the French | *hire them?",
+   "start": 44.358,
+   "end": 47.24,
+   "i": 13
+  }
+ ]
+}

@@ -1,3 +1,4 @@
+heartbeat: 2026-12-16T20:12Z (run 20:06 UTC 16 Dec: v66 shot workers running, Windsor pre-check pending; lock TAKEN)
 heartbeat: 2026-12-16T20:12Z (run 20:06 UTC 16 Dec: v66 shot workers A/B/C running; desc/pinned/hashtags + music_sim PASS done; lock TAKEN)
 heartbeat: 2026-12-16T20:09Z (run 20:06 UTC 16 Dec: v66 Tirupathur (Battle of Ambur 1749) script+voice done 48.2 s, 108 words; ART + workers next; lock TAKEN)
 heartbeat: 2026-12-16T20:06Z (run 20:06 UTC 16 Dec: production v66 Tirupathur starting; lock TAKEN)

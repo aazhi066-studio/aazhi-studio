@@ -1,0 +1,19 @@
+v66 worker A review notes (src/shots_a.js, lines 0-3, 0.00 -> L(4)=15.018)
+Tested in a scratch copy with stub buildB/buildC: `node tools/capture.mjs check` -> CHECK OK (no exceptions),
+frames at 0, 0.45/0.47, 1.30, 1.45, 1.5, 1.6, 2.5, 2.6, 4.5, 6.5, 8.5, 11.0, 12, 13.6 viewed.
+Checked:
+- All exports present with ART.md signatures: C, kettleDrum, drillDrum, nawab, rival, frenchLine, smokeCurtain, valley, a1Hook
+  (+ extras armyMass, puff, granite, glow, crimsonEdges, sparks, town, DRILL, A1). Documented in the file header.
+- Deterministic: no Math.random/Date; everything a function of lt (rnd() hash only).
+- a1-hook: drill drum lower left with left stick striking at lt=0 (pair 0/0.12 = tock cues), smoke curtain + muzzle flashes,
+  volley at 0.45 with crimson/orange burst, sparks, flash, shake. Preroll lt in [-2,0] continuous (beats every 0.6 s incl. 0).
+- a1b-drum: kettle drum with faceless drummer behind, sticks strike at lt 0.18 (drum + rumble cue), crimson edge flash.
+- a1c-few: tiny white French line vs a vast dark-green army mass (no flags/banners), WHO CHOSE THE RULER? fits inside border.
+- a3-mini / a4-zoom ep 34 (STOP 34/38 ticket). a5-valley: granite domes, fields, river, trees, flat ochre town (no bastions),
+  AMBUR / 3 AUGUST 1749. a6-nawab: kettle drum beats every 1.3 s (drum cues), faceless stooped Nawab (green, gold sash,
+  white turban, sword) hand to brow; tags NAWAB OF ARCOT / ANWARUDDIN KHAN / AROUND 77 + MOST ACCOUNTS, no overlap with figures.
+- Rules: faceless figures, no flags/religious symbols/elephants/gore, UPPERCASE short tags, key art within y 110-1450,
+  no cues in the silent beats (part A ends at 15.018).
+Fixed during review: floating drum sticks (added drummer / sleeves), weak volley frame at 0.45, oversized hook tag,
+army mass blob plate, sword poking out, tag overlap in a6, stray smoke blob by the town.
+Known/not mine: drawMini label counts up during its paint animation (tn_map.js).

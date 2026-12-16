@@ -1,0 +1,103 @@
+{
+ "duration": 45.093,
+ "lines": [
+  {
+   "text": "Who killed the Chola prince on his elephant?",
+   "caps": "who *killed | the *Chola prince | on his *elephant?",
+   "start": 0.15,
+   "end": 2.519,
+   "i": 0
+  },
+  {
+   "text": "Aazhi thirty eight. Stop thirty three: Ranipet.",
+   "caps": "*AAZHI 38 | stop *33 | *Ranipet",
+   "start": 3.119,
+   "end": 6.028,
+   "i": 1
+  },
+  {
+   "text": "Takkolam, near Arakkonam. Around 949.",
+   "caps": "*Takkolam | near Arakkonam | around *949",
+   "start": 6.528,
+   "end": 10.443,
+   "i": 2
+  },
+  {
+   "text": "The Chola crown prince, Rajaditya, guards the north.",
+   "caps": "the Chola | *crown prince | *Rajaditya | guards the *north",
+   "start": 10.943,
+   "end": 14.529,
+   "i": 3
+  },
+  {
+   "text": "He wants to stop the Rashtrakuta army here.",
+   "caps": "he wants | to *stop | the *Rashtrakuta army | here",
+   "start": 15.029,
+   "end": 17.686,
+   "i": 4
+  },
+  {
+   "text": "He rides into battle on a war elephant.",
+   "caps": "he rides | into *battle | on a *war elephant",
+   "start": 18.186,
+   "end": 20.597,
+   "i": 5
+  },
+  {
+   "text": "The enemy's stone says Butuga's arrow struck him there.",
+   "caps": "the enemy's *stone says | *Butuga's arrow | *struck him there",
+   "start": 21.097,
+   "end": 24.017,
+   "i": 6
+  },
+  {
+   "text": "But another record tells it differently.",
+   "caps": "but another *record | tells it *differently",
+   "start": 25.017,
+   "end": 26.953,
+   "i": 7
+  },
+  {
+   "text": "A dagger, after a false embrace.",
+   "caps": "a *dagger | after a *false embrace",
+   "start": 27.553,
+   "end": 29.674,
+   "i": 8
+  },
+  {
+   "text": "The Cholas lost the north for years.",
+   "caps": "the Cholas | *lost the north | for *years",
+   "start": 30.574,
+   "end": 32.721,
+   "i": 9
+  },
+  {
+   "text": "Yet their records gave him one name.",
+   "caps": "yet their records | gave him | *one name",
+   "start": 33.221,
+   "end": 35.323,
+   "i": 10
+  },
+  {
+   "text": "The one who died on the elephant.",
+   "caps": "the one who *died | on the *elephant",
+   "start": 35.823,
+   "end": 37.689,
+   "i": 11
+  },
+  {
+   "text": "Next stop: Tirupathur.",
+   "caps": "next stop | *Tirupathur",
+   "start": 38.589,
+   "end": 40.1,
+   "i": 12
+  },
+  {
+   "text": "He never became king. Arrow, or betrayal?",
+   "caps": "he *never | became *king | *arrow | or *betrayal?",
+   "start": 41.1,
+   "end": 44.093,
+   "i": 13
+  }
+ ]
+}

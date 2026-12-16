@@ -1,0 +1,96 @@
+{
+ "title": "Who Killed the Chola Prince on His Elephant? | Ranipet | AAZHI 38 #33 #shorts",
+ "voice": "af_heart",
+ "speed": 0.85,
+ "lead": 0.15,
+ "outro": 0.5,
+ "music": "gen:tide",
+ "music_seed": 58213,
+ "lines": [
+  {
+   "text": "Who killed the Chola prince on his elephant?",
+   "caps": "who *killed | the *Chola prince | on his *elephant?",
+   "gap": 0.6
+  },
+  {
+   "text": "Aazhi thirty eight. Stop thirty three: Ranipet.",
+   "caps": "*AAZHI 38 | stop *33 | *Ranipet",
+   "gap": 0.5
+  },
+  {
+   "text": "Takkolam, near Arakkonam. Around 949.",
+   "caps": "*Takkolam | near Arakkonam | around *949",
+   "gap": 0.5
+  },
+  {
+   "text": "The Chola crown prince, Rajaditya, guards the north.",
+   "caps": "the Chola | *crown prince | *Rajaditya | guards the *north",
+   "gap": 0.5
+  },
+  {
+   "text": "He wants to stop the Rashtrakuta army here.",
+   "caps": "he wants | to *stop | the *Rashtrakuta army | here",
+   "gap": 0.5
+  },
+  {
+   "text": "He rides into battle on a war elephant.",
+   "caps": "he rides | into *battle | on a *war elephant",
+   "gap": 0.5
+  },
+  {
+   "text": "The enemy's stone says Butuga's arrow struck him there.",
+   "caps": "the enemy's *stone says | *Butuga's arrow | *struck him there",
+   "gap": 1.0
+  },
+  {
+   "text": "But another record tells it differently.",
+   "caps": "but another *record | tells it *differently",
+   "gap": 0.6
+  },
+  {
+   "text": "A dagger, after a false embrace.",
+   "caps": "a *dagger | after a *false embrace",
+   "gap": 0.9
+  },
+  {
+   "text": "The Cholas lost the north for years.",
+   "caps": "the Cholas | *lost the north | for *years",
+   "gap": 0.5
+  },
+  {
+   "text": "Yet their records gave him one name.",
+   "caps": "yet their records | gave him | *one name",
+   "gap": 0.5
+  },
+  {
+   "text": "The one who died on the elephant.",
+   "caps": "the one who *died | on the *elephant",
+   "gap": 0.9
+  },
+  {
+   "text": "Next stop: Tirupathur.",
+   "caps": "next stop | *Tirupathur",
+   "gap": 1.0
+  },
+  {
+   "text": "He never became king. Arrow, or betrayal?",
+   "caps": "he *never | became *king | *arrow | or *betrayal?",
+   "gap": 0.5
+  }
+ ],
+ "music_db": -26,
+ "music_drop": [
+  [
+   24.07,
+   24.9
+  ],
+  [
+   29.72,
+   30.5
+  ],
+  [
+   37.74,
+   38.5
+  ]
+ ]
+}

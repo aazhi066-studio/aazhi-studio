@@ -1,0 +1,32 @@
+dur None
+0 0.15 - 2.195 Did the sea swallow six temples here?
+1 2.795 - 6.01 Aazhi thirty eight. Stop thirty six: Chengalpattu.
+2 6.51 - 9.654 At Mamallapuram, one temple stands on the shore.
+3 10.154 - 12.414 Sailors called it the Seven Pagodas.
+4 12.914 - 14.336 So where are the other six?
+5 14.936 - 19.265 Around 1772, William Chambers heard the local story.
+6 19.765 - 22.129 The sea, they said, had swallowed a city.
+7 22.629 - 24.354 Most scholars called it a myth.
+8 25.354 - 29.934 In December two thousand and four, the sea pulled back before the tsunami.
+9 30.534 - 33.19 People said they saw stone ruins on the seabed.
+10 33.69 - 38.213 The sand also gave back a brick temple, perhaps two thousand years old.
+11 39.113 - 40.979 Six temples? Not proven.
+12 41.479 - 43.362 But the legend may have been a memory.
+13 44.362 - 45.871 Next stop: Tiruvallur.
+14 46.871 - 49.459 A city under the waves, or just a story?
+
+0 Did@0.150 the@0.360 sea@0.465 swallow@0.674 six@1.041 temples@1.304 here@1.723
+1 Aazhi@2.795 thirty@3.038 eight@3.402 Stop@3.948 thirty@4.312 six@4.675 Chengalpattu@4.979
+2 At@6.510 Mamallapuram@6.633 one@7.620 temple@7.866 stands@8.298 on@8.729 the@8.914 shore@9.038
+3 Sailors@10.154 called@10.582 it@10.948 the@11.070 Seven@11.192 Pagodas@11.559
+4 So@12.914 where@13.125 are@13.335 the@13.493 other@13.599 six@13.809
+5 Around@14.936 1772@15.335 William@16.873 Chambers@17.271 heard@17.784 the@18.069 local@18.183 story@18.581
+6 The@19.765 sea@19.872 they@20.249 said@20.410 had@20.786 swallowed@21.001 a@21.431 city@21.592
+7 Most@22.629 scholars@22.933 called@23.339 it@23.644 a@23.745 myth@23.897
+8 In@25.354 December@25.542 two@26.044 thousand@26.295 and@26.797 four@26.985 the@27.487 sea@27.613 pulled@27.864 back@28.177 before@28.428 the@28.867 tsunami@28.993
+9 People@30.534 said@30.921 they@31.143 saw@31.309 stone@31.530 ruins@31.862 on@32.249 the@32.415 seabed@32.526
+10 The@33.690 sand@33.811 also@34.112 gave@34.534 back@34.836 a@35.077 brick@35.258 temple@35.560 perhaps@36.163 two@36.585 thousand@36.826 years@37.308 old@37.610
+11 Six@39.113 temples@39.372 Not@40.046 proven@40.305
+12 But@41.479 the@41.663 legend@41.755 may@42.122 have@42.306 been@42.489 a@42.673 memory@42.811
+13 Next@44.362 stop@44.685 Tiruvallur@45.009
+14 A@46.871 city@47.033 under@47.302 the@47.572 waves@47.680 or@48.165 just@48.327 a@48.650 story@48.812

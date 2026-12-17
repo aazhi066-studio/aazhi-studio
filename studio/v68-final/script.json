@@ -1,0 +1,101 @@
+{
+ "title": "Did the Sea Swallow Six Temples Here? | Chengalpattu | AAZHI 38 #36 #shorts",
+ "voice": "af_heart",
+ "speed": 0.85,
+ "lead": 0.15,
+ "outro": 0.5,
+ "music": "gen:tide",
+ "music_seed": 81529,
+ "music_db": -26,
+ "lines": [
+  {
+   "text": "Did the sea swallow six temples here?",
+   "caps": "did the *sea | swallow *six temples | here?",
+   "gap": 0.6
+  },
+  {
+   "text": "Aazhi thirty eight. Stop thirty six: Chengalpattu.",
+   "caps": "*AAZHI 38 | stop *36 | *Chengalpattu",
+   "gap": 0.5
+  },
+  {
+   "text": "At Mamallapuram, one temple stands on the shore.",
+   "caps": "at *Mamallapuram | *one temple | stands on the shore",
+   "gap": 0.5
+  },
+  {
+   "text": "Sailors called it the Seven Pagodas.",
+   "caps": "sailors called it | the *Seven Pagodas",
+   "gap": 0.5
+  },
+  {
+   "text": "So where are the other six?",
+   "caps": "so where are | the other *six?",
+   "gap": 0.6
+  },
+  {
+   "text": "Around 1772, William Chambers heard the local story.",
+   "caps": "around *1772 | *William Chambers | heard the local story",
+   "gap": 0.5
+  },
+  {
+   "text": "The sea, they said, had swallowed a city.",
+   "caps": "the sea, they said | had *swallowed | a *city",
+   "gap": 0.5
+  },
+  {
+   "text": "Most scholars called it a myth.",
+   "caps": "most scholars | called it a *myth",
+   "gap": 1.0
+  },
+  {
+   "text": "In December two thousand and four, the sea pulled back before the tsunami.",
+   "caps": "in *December 2004 | the sea *pulled back | before the *tsunami",
+   "gap": 0.6
+  },
+  {
+   "text": "People said they saw stone ruins on the seabed.",
+   "caps": "people said they saw | *stone ruins | on the *seabed",
+   "gap": 0.5
+  },
+  {
+   "text": "The sand also gave back a brick temple, perhaps two thousand years old.",
+   "caps": "the sand also gave back | a *brick temple | perhaps *2,000 years old",
+   "gap": 0.9
+  },
+  {
+   "text": "Six temples? Not proven.",
+   "caps": "*six temples? | not *proven",
+   "gap": 0.5
+  },
+  {
+   "text": "But the legend may have been a memory.",
+   "caps": "but the legend | may have been | a *memory",
+   "gap": 1.0
+  },
+  {
+   "text": "Next stop: Tiruvallur.",
+   "caps": "next stop | *Tiruvallur",
+   "gap": 1.0
+  },
+  {
+   "text": "A city under the waves, or just a story?",
+   "caps": "a *city under the waves | or just a *story?",
+   "gap": 0.5
+  }
+ ],
+ "music_drop": [
+  [
+   24.4,
+   25.3
+  ],
+  [
+   38.26,
+   39.06
+  ],
+  [
+   43.41,
+   44.31
+  ]
+ ]
+}

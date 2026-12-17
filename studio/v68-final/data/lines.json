@@ -1,0 +1,110 @@
+{
+ "duration": 50.459,
+ "lines": [
+  {
+   "text": "Did the sea swallow six temples here?",
+   "caps": "did the *sea | swallow *six temples | here?",
+   "start": 0.15,
+   "end": 2.195,
+   "i": 0
+  },
+  {
+   "text": "Aazhi thirty eight. Stop thirty six: Chengalpattu.",
+   "caps": "*AAZHI 38 | stop *36 | *Chengalpattu",
+   "start": 2.795,
+   "end": 6.01,
+   "i": 1
+  },
+  {
+   "text": "At Mamallapuram, one temple stands on the shore.",
+   "caps": "at *Mamallapuram | *one temple | stands on the shore",
+   "start": 6.51,
+   "end": 9.654,
+   "i": 2
+  },
+  {
+   "text": "Sailors called it the Seven Pagodas.",
+   "caps": "sailors called it | the *Seven Pagodas",
+   "start": 10.154,
+   "end": 12.414,
+   "i": 3
+  },
+  {
+   "text": "So where are the other six?",
+   "caps": "so where are | the other *six?",
+   "start": 12.914,
+   "end": 14.336,
+   "i": 4
+  },
+  {
+   "text": "Around 1772, William Chambers heard the local story.",
+   "caps": "around *1772 | *William Chambers | heard the local story",
+   "start": 14.936,
+   "end": 19.265,
+   "i": 5
+  },
+  {
+   "text": "The sea, they said, had swallowed a city.",
+   "caps": "the sea, they said | had *swallowed | a *city",
+   "start": 19.765,
+   "end": 22.129,
+   "i": 6
+  },
+  {
+   "text": "Most scholars called it a myth.",
+   "caps": "most scholars | called it a *myth",
+   "start": 22.629,
+   "end": 24.354,
+   "i": 7
+  },
+  {
+   "text": "In December two thousand and four, the sea pulled back before the tsunami.",
+   "caps": "in *December 2004 | the sea *pulled back | before the *tsunami",
+   "start": 25.354,
+   "end": 29.934,
+   "i": 8
+  },
+  {
+   "text": "People said they saw stone ruins on the seabed.",
+   "caps": "people said they saw | *stone ruins | on the *seabed",
+   "start": 30.534,
+   "end": 33.19,
+   "i": 9
+  },
+  {
+   "text": "The sand also gave back a brick temple, perhaps two thousand years old.",
+   "caps": "the sand also gave back | a *brick temple | perhaps *2,000 years old",
+   "start": 33.69,
+   "end": 38.213,
+   "i": 10
+  },
+  {
+   "text": "Six temples? Not proven.",
+   "caps": "*six temples? | not *proven",
+   "start": 39.113,
+   "end": 40.979,
+   "i": 11
+  },
+  {
+   "text": "But the legend may have been a memory.",
+   "caps": "but the legend | may have been | a *memory",
+   "start": 41.479,
+   "end": 43.362,
+   "i": 12
+  },
+  {
+   "text": "Next stop: Tiruvallur.",
+   "caps": "next stop | *Tiruvallur",
+   "start": 44.362,
+   "end": 45.871,
+   "i": 13
+  },
+  {
+   "text": "A city under the waves, or just a story?",
+   "caps": "a *city under the waves | or just a *story?",
+   "start": 46.871,
+   "end": 49.459,
+   "i": 14
+  }
+ ]
+}

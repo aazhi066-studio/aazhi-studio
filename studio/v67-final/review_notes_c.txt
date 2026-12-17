@@ -1,0 +1,26 @@
+v67 worker C review notes (src/shots_c.js, lines 7-13, 23.881 -> 48.937)
+
+Tested in a scratch copy (shots_b.js stubbed): node --check OK, capture.mjs check OK, frames at
+24.0 25.8 26.6 28.5 30.2 31.5 32.6 34.0 34.9 35.8 37.8 39.0 40.8 41.8 42.5 44.5 45.5 46.5 47.6 48.5 48.9 viewed.
+
+Checked
+- c1 morph reads clearly: seated monk shadow -> traveller (tall cap, long coat) by 'Persian'; no tags after 25.58.
+- c2 simplified Asia: flat land + teal sea, no borders/names; indigo land road + crimson sea road reach the gold dot;
+  south road glows on 'South'. Small SIMPLIFIED MAP bottom right.
+- c3 unravel is clear: gold prince stays above a fraying line that climbs up; loose gold threads curl away below it.
+- c4 three fighter shadows stacked like manual plates, all facing right (nobody faces or hits anyone), fold into an
+  open-book shadow on 'That'; c4-book: blue thread-bound book, white side stitching, blank pages, NO lettering, no label;
+  window has no mullions (avoids a cross shape). Silent beat 37.32-38.22: no cues/tags, page flutter + dust motes.
+- c5 monk from behind (pose 'stand' back + bob/sway, since monk 'walk' is side-view only) walks up the path; indigo and
+  crimson roads meet under his feet; mist thickens in silent beat. No cues 41.31-42.20.
+- c6 continuity: shows 34/38 -> 35/38, KANCHEEPURAM, NEXT STOP: CHENGALPATTU (nocap). Sparkle cue at 42.30.
+- c7 traveller (left) / prince (right) shadows with the seated monk between; warm glow brightens each on its word.
+- c8 loop: a1Hook(lt - d), cam [540,900], zoom 0.06, nocap, grain/border at identity -> last frame = a1-hook frame 0
+  (a1-hook uses cam [540,900], zoom 0, punch 1.06, fin() at identity). If A changes a1-hook cam/zoom, update c8.
+
+FOR WORKER A / LEAD (not changed by me): silkLoom(o.unravel) leaves a BLACK prince silhouette where gold rows are
+removed (shadowLayer draws the shape in '#000' and source-in only recolours kept rows). c3 works around it (draws the
+loom with image 'none', clips the gold prince above the unravel line, draws its own loose threads). Worth fixing in
+shots_a.js if anyone else uses unravel.
+
+v67 worker C: c1-persian 23.881 cave wall in blood-orange dusk light, small seated monk from behind at the bottom, his seated shadow morphs into the traveller (long coat, tall cap) on 'Persian' (THE OLDEST RECORD, YANG XUANZHI 547 CE, A PERSIAN; 26.20-27.10 holds); c2-south 27.103 simplified painted Asia map (flat sand land, teal sea bands, misty-blue Himalaya peaks, no borders/names): indigo dashed road over land from the far west and crimson dashed sea road from the tip of South India round the Malay tip draw to a glowing gold dot in China, south road glows on 'South' (ANOTHER EARLY WRITER, TANLIN 6TH CENTURY, A KING'S SON, FROM SOUTH INDIA, SIMPLIFIED MAP); c3-neither 31.166 the woven gold prince on the crimson silk panel unravels from the bottom up, a fraying line climbing and gold threads curling away (NEITHER NAMES KANCHEEPURAM); c4-kungfu 33.381 three kung-fu shadows stacked down the rock wall like manual plates strike palms out in turn then fold into an open-book shadow (KUNG FU?); c4-book 35.101 moonlit desk, plain window, closed blue thread-bound book with white side stitching opens to blank pages, page flutter + dust motes in the silent beat (A BOOK OF THE 1600s, YIJIN JING ABOUT 1624); c5-real 38.216 dawn Song mountains, the small monk from behind walks up a pale path, long shadow toward camera, indigo and crimson dashed roads meet under his feet, mist thickens in the silent beat (THE MONK WAS REAL, MOST SCHOLARS, BIRTHPLACE: STILL ARGUED); c6-map 41.605 drawContinuity ep 35 (nocap); c7-ask 44.599 rock wall: traveller shadow left, prince shadow right, small seated monk between, warm glow brightens each on its word (PERSIAN MONK?, TAMIL PRINCE?, YOU DECIDE); c8-loop 47.895 a1Hook preroll ending at frame 0 (cam [540,900], zoom 0.06, nocap) (TAGS: THE OLDEST RECORD / A PERSIAN / ANOTHER EARLY WRITER / A KING'S SON / FROM SOUTH INDIA / NEITHER NAMES KANCHEEPURAM / KUNG FU? / A BOOK OF THE 1600s / THE MONK WAS REAL / BIRTHPLACE: STILL ARGUED / PERSIAN MONK? / TAMIL PRINCE? / YOU DECIDE)

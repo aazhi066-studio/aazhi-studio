@@ -70,7 +70,7 @@ function smooth(pts, n = 8) {
 }
 
 // --- simplified Asia (lon/lat -> frame). No borders, no names. ---
-const MX = (lon) => 40 + (lon - 44) * 12.5, MY = (lat) => 520 + (50 - lat) * 12.5;
+const MX = (lon) => 40 + (lon - 44) * 12.5, MY = (lat) => 600 + (50 - lat) * 12.5;
 const M = (a) => a.map(([lo, la]) => [MX(lo), MY(la)]);
 const ASIA = M([[20, 90], [140, 90], [140, 46], [133, 43], [129, 41], [126, 39], [122, 40.5], [119, 38.5], [121.5, 36.8], [120.5, 34],
   [121.8, 31], [121, 28], [119.5, 25.5], [117, 23.4], [114, 22.3], [110.5, 21], [108.5, 21.5], [107.5, 18.5], [109.2, 15], [109, 11.8],
@@ -114,10 +114,28 @@ function asiaMap(lt) {
   }
   ctx.fillStyle = C.snow;
   for (let i = 0; i < 16; i += 2) { const lo = 72 + i * 1.75, la = 36 - i * 0.42 + Math.sin(i * 1.7) * 0.6, x = MX(lo), y = MY(la), h = 34 + rnd(i * 3.3) * 26; ctx.beginPath(); ctx.moveTo(x - 9, y - h + 12); ctx.lineTo(x, y - h); ctx.lineTo(x + 9, y - h + 12); ctx.closePath(); ctx.fill(); }
-  // dry west (pale) and green south (peacock-green tint) as soft planes, not borders
-  ctx.globalAlpha = 0.35; poly(M([[44, 40], [62, 41], [66, 30], [62, 24], [44, 20]]), '#F0DDB0');
-  poly(M([[74, 22], [86, 22], [80, 12], [77, 8]]), C.earth);
-  ctx.globalAlpha = 0.22; poly(M([[98, 28], [122, 30], [122, 20], [100, 10]]), C.silk.green);
+  ctx.restore();
+}
+
+// loose gold weft threads: rows below the unravel line pull out sideways and drift down/away as curls
+function looseThreads(x, w, fy, fh, cut, u, lt) {
+  if (u <= 0) return;
+  const n = 34, fx = x + w / 2;
+  ctx.save(); ctx.lineCap = 'round';
+  for (let i = 0; i < n; i++) {
+    const ry = fy - (i / n) * fh; const rel = clamp((ry - cut) / 220); if (rel <= 0) continue;
+    const side = rnd(i * 3.1) > 0.5 ? 1 : -1, x0 = fx + (rnd(i * 5.3) - 0.5) * w * 0.28;
+    const dx = side * rel * (160 + rnd(i * 7) * 300), dy = rel * (90 + rnd(i * 2) * 320);
+    ctx.globalAlpha = clamp(1.3 - rel * 0.8);
+    ctx.strokeStyle = i % 3 ? C.silk.gold : '#F0CF6A'; ctx.lineWidth = 5; ctx.beginPath();
+    for (let k = 0; k <= 30; k++) {
+      const q = k / 30, cx = x0 + dx * q + Math.sin(q * 10 + lt * 2 + i) * 34 * rel * q, cy = ry + dy * q * q + Math.cos(q * 10 + lt * 2 + i) * 26 * rel * q;
+      k ? ctx.lineTo(cx, cy) : ctx.moveTo(cx, cy);
+    }
+    ctx.stroke();
+  }
+  // the bright fraying edge on the unravel line
+  if (u < 1) { ctx.globalAlpha = 0.85; ctx.fillStyle = '#F0CF6A'; for (let i = 0; i < 18; i++) ctx.fillRect(fx - 230 + i * 26 + Math.sin(lt * 5 + i) * 4, cut - 2 + Math.sin(i * 2.3 + lt * 4) * 5, 16, 4); }
   ctx.restore();
 }
 
@@ -126,7 +144,8 @@ function book(x, y, w, h, open, lt, o = {}) {
   ctx.save();
   // soft shadow under the book
   ctx.globalAlpha = 0.45; ctx.fillStyle = '#05070F';
-  ctx.beginPath(); ctx.roundRect(x - w * eo(open) - 10 + 18, y - h / 2 + 22, w + w * eo(open) + 20, h + 10, 8); ctx.fill(); ctx.globalAlpha = 1;
+  const lw = w * Math.max(0, -Math.cos(open * Math.PI));
+  ctx.beginPath(); ctx.roundRect(x - lw - 10 + 18, y - h / 2 + 22, w + lw + 20, h + 10, 8); ctx.fill(); ctx.globalAlpha = 1;
   // page block on the right (blank cream)
   const page = C.page;
   ctx.fillStyle = P.mix(page, '#8A7A5A', 0.35); ctx.fillRect(x, y - h / 2 + 4, w + 6, h); // page edges
@@ -183,15 +202,16 @@ export function buildC(add, cue) {
   S('c1-persian', t1, { cam: [540, 900], zoom: 0.035, note: 'dusk light on the cave wall: small monk seated from behind at the bottom; his shadow on the rock morphs monk -> traveller (long coat, tall cap) on calls..Persian (THE OLDEST RECORD, YANG XUANZHI 547 CE, A PERSIAN); 26.20-27.10 holds, no new tags' }, (lt, d) => {
     rockWall(lt, { light: { x: 1000, y: 620 }, dark: 0.1 });
     // dusk wash from the cave mouth on the right
-    glow(1080, 640, 900, C.dusk[2], 0.28);
+    glow(1080, 640, 900, C.dusk[2], 0.38);
+    glow(1080, 420, 600, C.dusk[0], 0.25);
+    glow(470, 820, 520, C.mouth, 0.22 * clamp((lt - tPer) / 0.4));
     const m = eio(clamp((lt - tCalls) / (tPer + 0.3 - tCalls)));
     castShadow('monk', 470, 1200, 1.0, lt, { a: 0.55, skew: -0.08, pose: 'sit', morph: { to: 'traveller', p: m } });
-    P.burst(470, 820, lt, tPer, { col: C.dusk[2], r: 150, n: 10 });
     monk(560, 1440, 0.5, lt, { pose: 'sit', back: true });
     P.vignette(0.4);
     P.tag('THE OLDEST RECORD', 540, 200, lt, tOld, { bg: INK, fg: CREAM, size: 56 });
     P.tag('YANG XUANZHI, 547 CE', 540, 305, lt, tOld + 0.3, { bg: CREAM, fg: INK, size: 32, rot: 0.02 });
-    P.tag('A PERSIAN', 800, 470, lt, tPer, { bg: C.trav, size: 58, rot: 0.04 });
+    P.tag('A PERSIAN', 760, 470, lt, tPer, { bg: C.trav, size: 58, rot: 0.04 });
     fin();
   });
   cue(t1 + tOld, 'heartbeat', { gain: 0.3 });
@@ -221,8 +241,8 @@ export function buildC(add, cue) {
     P.tag('ANOTHER EARLY WRITER', 540, 200, lt, Math.max(tAno, 0.1), { bg: INK, fg: CREAM, size: 52 });
     P.tag('TANLIN, 6TH CENTURY', 540, 302, lt, tAno + 0.35, { bg: CREAM, fg: INK, size: 32, rot: 0.02 });
     P.tag("A KING'S SON", 560, 420, lt, tKing, { bg: C.silk.gold, fg: INK, size: 52, rot: 0.03 });
-    P.tag('FROM SOUTH INDIA', 360, 1360, lt, tSou, { bg: CRIMSON, size: 48, rot: -0.03 });
-    P.title('SIMPLIFIED MAP', 900, 1430, 22, CREAM, { shadow: INK, track: 2, a: 0.8 });
+    P.tag('FROM SOUTH INDIA', 420, 1400, lt, tSou, { bg: CRIMSON, size: 48, rot: -0.03 });
+    P.title('SIMPLIFIED MAP', 900, 1450, 22, CREAM, { shadow: INK, track: 2, a: 0.8 });
     fin();
   });
   cue(t2 + 0.2, 'slide', { gain: 0.35 });
@@ -233,8 +253,16 @@ export function buildC(add, cue) {
   S('c3-neither', t3, { cam: [540, 820], zoom: 0.03, note: 'the silk panel from b3 (woven prince complete); on Neither the gold threads unravel from the bottom, curls drifting away (NEITHER NAMES KANCHEEPURAM)' }, (lt, d) => {
     ctx.fillStyle = '#2A1418'; ctx.fillRect(-300, -300, W + 600, H + 600);
     glow(540, 800, 900, '#F2C98A', 0.25);
-    const u = eio(clamp((lt - tNei) / (tEnd3 - tNei)));
-    silkLoom(110, 140, 860, 1300, lt, { weave: 1, image: 'prince', unravel: u });
+    const u = clamp((lt - tNei - 0.15) / (tEnd3 - tNei - 0.15));
+    const lx = 110, ly = 140, lw = 860, lh = 1300;
+    // the cloth without the image, then the woven gold prince only ABOVE the unravel line (below it the crimson ground shows
+    // again), then our own loose gold threads pulling away from that line
+    const fh = lh * 0.72, fy = ly + lh * 0.9, cut = fy - u * (fh + 40);
+    silkLoom(lx, ly, lw, lh, lt, { weave: 1, image: 'none' });
+    ctx.save(); ctx.beginPath(); ctx.rect(lx - 20, ly - 20, lw + 40, cut - ly + 20); ctx.clip();
+    silkLoom(lx, ly, lw, lh, lt, { weave: 1, image: 'prince' });
+    ctx.restore();
+    looseThreads(lx, lw, fy, fh, cut, u, lt);
     P.vignette(0.4);
     P.tag('NEITHER NAMES KANCHEEPURAM', 540, 205, lt, tNei, { bg: INK, fg: CREAM, size: 44 });
     fin();
@@ -253,20 +281,20 @@ export function buildC(add, cue) {
     // book shadow grows as the fighters fold down into it
     if (f > 0) {
       ctx.save(); ctx.globalAlpha = 0.55 * f; ctx.fillStyle = C.shadow;
-      const bw = 520 * lerp(0.3, 1, f), bh = 330 * lerp(0.3, 1, f), by = 1000;
+      const bw = 300 * lerp(0.3, 1, f), bh = 400 * lerp(0.3, 1, f), by = 1000;
       ctx.beginPath(); ctx.moveTo(540 - bw, by - bh / 2 + 30); ctx.quadraticCurveTo(540 - bw / 2, by - bh / 2 - 10, 540, by - bh / 2 + 20);
       ctx.quadraticCurveTo(540 + bw / 2, by - bh / 2 - 10, 540 + bw, by - bh / 2 + 30); ctx.lineTo(540 + bw, by + bh / 2); ctx.quadraticCurveTo(540 + bw / 2, by + bh / 2 - 30, 540, by + bh / 2 - 10);
       ctx.quadraticCurveTo(540 - bw / 2, by + bh / 2 - 30, 540 - bw, by + bh / 2); ctx.closePath(); ctx.fill(); ctx.restore();
     }
-    const xs = [230, 540, 850];
-    xs.forEach((x, i) => {
-      const p = clamp((lt - strikes[i]) / 0.3);
+    // three fighters stacked down the wall like the plates of a manual, all facing right (nobody faces anybody)
+    const F = [[430, 650, 0.56], [430, 995, 0.56], [430, 1340, 0.56]];
+    F.forEach(([x, y, s], i) => {
+      const p = clamp((lt - strikes[i]) / 0.3) * (1 - 0.35 * clamp((lt - strikes[i] - 0.5) / 0.3));
       const fx = lerp(x, 540, f), sy = 1 - f, sx = 1 - 0.6 * f;
       if (sy <= 0.02) return;
-      ctx.save(); ctx.translate(fx, 1180); ctx.scale(sx, sy); ctx.translate(-x, -1180);
-      castShadow('fighter', x, 1180, 0.95, lt, { p, flip: i === 1, a: 0.55 });
+      ctx.save(); ctx.translate(fx, lerp(y, 1060, f)); ctx.scale(sx, sy * (1 - 0.4 * f)); ctx.translate(-x, -y);
+      castShadow('fighter', x, y, s, lt, { p, a: 0.55, skew: 0.05 });
       ctx.restore();
-      P.burst(x + (i === 1 ? -190 : 190), 760, lt, strikes[i] + 0.12, { col: C.dusk[2], r: 90, n: 9 });
     });
     P.vignette(0.45);
     P.tag('KUNG FU?', 540, 230, lt, tKung, { bg: CRIMSON, size: 68 });
@@ -283,7 +311,6 @@ export function buildC(add, cue) {
     ctx.fillStyle = '#1A2238'; ctx.fillRect(-300, -300, W + 600, 1030);
     ctx.fillStyle = C.night[1]; ctx.fillRect(700, 300, 260, 320);
     ctx.fillStyle = C.moon; ctx.beginPath(); ctx.arc(840, 420, 52, 0, TAU); ctx.fill();
-    ctx.fillStyle = '#141A2C'; ctx.fillRect(824, 300, 12, 320); ctx.fillRect(700, 452, 260, 12);
     ctx.strokeStyle = '#3A2E26'; ctx.lineWidth = 18; ctx.strokeRect(700, 300, 260, 320);
     // desk (dark wood plane) from y 730
     ctx.fillStyle = '#3A2A22'; ctx.fillRect(-300, 730, W + 600, 1500);
@@ -297,7 +324,7 @@ export function buildC(add, cue) {
     const op = eio(clamp((lt - 0.3) / (tBook + 0.8 - 0.3)));
     const fl = clamp((lt - tSil + 0.1) / 0.8);
     const settle = Math.sin(clamp((lt - (tBook + 0.8)) / 0.5) * Math.PI) * 0.015;
-    book(540, 1080, 360, 470, Math.min(1, op + settle), lt, { flutter: fl });
+    book(540, 1080, 400, 540, Math.min(1, op + settle), lt, { flutter: fl });
     // dust motes drifting in the beam
     for (let i = 0; i < 26; i++) {
       const x = 260 + rnd(i * 3.7) * 600 + Math.sin(lt * 0.7 + i) * 20, y = 420 + fract(rnd(i * 1.3) - lt * 0.03 * (0.5 + rnd(i))) * 900;
@@ -362,14 +389,14 @@ export function buildC(add, cue) {
     rockWall(lt, { light: { x: 540, y: 1500 }, dark: 0.1 });
     const bl = clamp((lt - tP) / 0.35) * (1 - 0.5 * clamp((lt - tT) / 0.4)), br = clamp((lt - tT) / 0.35);
     const both = clamp((lt - tW) / 0.4);
-    glow(290, 900, 420, C.mouth, 0.45 * Math.max(bl, both * 0.6));
-    glow(790, 900, 420, C.silk.gold, 0.45 * Math.max(br * (1 - 0.4 * both), both * 0.6));
+    glow(290, 900, 440, C.mouth, 0.7 * Math.max(bl, both * 0.6));
+    glow(790, 900, 440, C.silk.gold, 0.7 * Math.max(br * (1 - 0.4 * both), both * 0.6));
     castShadow('traveller', 290, 1220, 0.95, lt, { a: 0.55 + 0.25 * bl, skew: 0.06 });
     castShadow('prince', 790, 1220, 0.95, lt, { a: 0.55 + 0.25 * br, skew: -0.06, flip: true });
     monk(540, 1440, 0.48, lt, { pose: 'sit', back: true });
     P.vignette(0.4);
-    P.tag('PERSIAN MONK?', 290, 470, lt, tP, { bg: C.trav, size: 38, rot: -0.04 });
-    P.tag('TAMIL PRINCE?', 790, 470, lt, tT, { bg: C.silk.crimson, size: 38, rot: 0.04 });
+    P.tag('PERSIAN MONK?', 300, 470, lt, tP, { bg: C.trav, size: 36, rot: -0.04 });
+    P.tag('TAMIL PRINCE?', 785, 470, lt, tT, { bg: C.silk.crimson, size: 36, rot: 0.04 });
     P.tag('YOU DECIDE', 540, 230, lt, tW, { bg: C.silk.gold, fg: INK, size: 64 });
     fin();
   });
@@ -377,7 +404,7 @@ export function buildC(add, cue) {
   cue(t7 + tW, 'sparkle', { gain: 0.2 });
 
   // ── c8 loop: a1Hook preroll (lt - d -> 0). cam + zoom 0.06 make the last frame's scale equal a1-hook frame 0's punch-in.
-  S('c8-loop', t8, { cam: [540, 900], zoom: 0.06, note: "LOOP: a1Hook preroll (lt from -d to 0), ends exactly on frame 0's state -> rewatch loop" }, (lt, d) => {
+  S('c8-loop', t8, { cam: [540, 900], zoom: 0.06, nocap: true, note: "LOOP: a1Hook preroll (lt from -d to 0), ends exactly on frame 0's state -> rewatch loop" }, (lt, d) => {
     a1Hook(lt - d); fin();
   });
 }

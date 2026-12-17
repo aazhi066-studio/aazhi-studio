@@ -1,4 +1,4 @@
-heartbeat: 2026-12-17T19:14Z (run 19:06 UTC 17 Dec ACTIVE: v49 UPLOADED unlisted 4E51JFXdpSY; next sheet row, WhatsApp, v67)
+heartbeat: 2026-12-17T19:20Z (run 19:06 UTC 17 Dec ACTIVE: v49 uploaded + sheet row 36 + WhatsApp done; starting v67 Kancheepuram)
 heartbeat: 2026-12-17T18:08Z (run 18:06 UTC 17 Dec finished: idle, nothing due; lock free)
 Run 18:06 UTC 17 Dec (23:36 IST 17 Dec): lock free (last heartbeat 17:08Z, run finished). Nothing due: run started before the 18:30 UTC upload/production slot; IST 17 Dec upload 1/1 (v48), production 2/2 (v65, v66), publish 1/1 (v43), daily study done. Zapier calls 0, Windsor 0. Next: upload v49 + production v67 KANCHEEPURAM (pre-v67 Windsor check) at first run >= 18:30 UTC 17 Dec (the 19:06 UTC run); next publish at first run >= 13:30 UTC 18 Dec. Memory /areas/aazhi-channel.md still not reachable.
 heartbeat: 2026-12-17T17:08Z (run 17:06 UTC 17 Dec finished: idle, nothing due; lock free)

@@ -1,4 +1,4 @@
-heartbeat: 2026-12-17T19:50Z (run 19:06 UTC 17 Dec ACTIVE: v67 Kancheepuram script+voice done, shots next)
+heartbeat: 2026-12-17T19:17Z (run 19:06 UTC 17 Dec ACTIVE: v67 Kancheepuram script+voice done, shots next)
 heartbeat: 2026-12-17T18:08Z (run 18:06 UTC 17 Dec finished: idle, nothing due; lock free)
 Run 18:06 UTC 17 Dec (23:36 IST 17 Dec): lock free (last heartbeat 17:08Z, run finished). Nothing due: run started before the 18:30 UTC upload/production slot; IST 17 Dec upload 1/1 (v48), production 2/2 (v65, v66), publish 1/1 (v43), daily study done. Zapier calls 0, Windsor 0. Next: upload v49 + production v67 KANCHEEPURAM (pre-v67 Windsor check) at first run >= 18:30 UTC 17 Dec (the 19:06 UTC run); next publish at first run >= 13:30 UTC 18 Dec. Memory /areas/aazhi-channel.md still not reachable.
 heartbeat: 2026-12-17T17:08Z (run 17:06 UTC 17 Dec finished: idle, nothing due; lock free)
@@ -58,7 +58,7 @@ heartbeat: 2026-12-16T19:23Z (run 19:06 UTC 16 Dec: v65 workers A+B done, C runn
 heartbeat: 2026-12-16T19:21Z (run 19:06 UTC 16 Dec: v65 worker A done, B/C running; lock TAKEN)
 heartbeat: 2026-12-16T19:20Z (run 19:06 UTC 16 Dec: v65 shot workers running; NOTE the 19:40Z/19:50Z/19:58Z lines below were stamped ahead of the real clock; lock TAKEN)
 heartbeat: 2026-12-16T19:58Z (run 19:06 UTC 16 Dec: v65 shot workers running; lock TAKEN)
-heartbeat: 2026-12-16T19:50Z (run 19:06 UTC 16 Dec: v65 Ranipet shot workers running; desc/pinned/music_sim PASS done; lock TAKEN)
+heartbeat: 2026-12-16T19:17Z (run 19:06 UTC 16 Dec: v65 Ranipet shot workers running; desc/pinned/music_sim PASS done; lock TAKEN)
 heartbeat: 2026-12-16T19:40Z (run 19:06 UTC 16 Dec: v65 Ranipet (Takkolam 949) script+voice done 45.1 s, 96 words; shot workers starting; lock TAKEN)
 heartbeat: 2026-12-16T19:14Z (run 19:06 UTC 16 Dec: v48 uploaded 0TU0fNX75dI, sheet row 35 (Video 34), WhatsApp sent; starting v65 Ranipet production; lock TAKEN)
 heartbeat: 2026-12-16T19:10Z (run 19:06 UTC 16 Dec: v48 UPLOADED unlisted 0TU0fNX75dI (https://www.youtube.com/watch?v=0TU0fNX75dI) 19:07:41 UTC; sheet row + WhatsApp next; lock TAKEN)

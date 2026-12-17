@@ -1,4 +1,4 @@
-// AAZHI 38 #34 · TIRUPATHUR · THE TWO DRUMS + THE SMOKE CURTAIN ("Gouache Travel Poster", series look)
+// AAZHI 38 #35 · KANCHEEPURAM · THE SHADOW ON THE CAVE WALL + THE WOVEN THREAD ("Gouache Travel Poster", series look)
 import { buildA } from './shots_a.js';
 import { buildB } from './shots_b.js';
 import { buildC } from './shots_c.js';

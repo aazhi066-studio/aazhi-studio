@@ -1,0 +1,103 @@
+{
+ "duration": 48.937,
+ "lines": [
+  {
+   "text": "Did a Kancheepuram prince teach the Shaolin monks?",
+   "caps": "did a *Kancheepuram prince | teach the *Shaolin monks?",
+   "start": 0.15,
+   "end": 3.05,
+   "i": 0
+  },
+  {
+   "text": "Aazhi thirty eight. Stop thirty five: Kancheepuram.",
+   "caps": "*AAZHI 38 | stop *35 | *Kancheepuram",
+   "start": 3.65,
+   "end": 6.765,
+   "i": 1
+  },
+  {
+   "text": "About 1500 years ago, an Indian monk reached China.",
+   "caps": "about *1,500 years ago | an *Indian monk | reached *China",
+   "start": 7.265,
+   "end": 11.146,
+   "i": 2
+  },
+  {
+   "text": "His name was Bodhidharma.",
+   "caps": "his name was | *Bodhidharma",
+   "start": 11.646,
+   "end": 13.286,
+   "i": 3
+  },
+  {
+   "text": "Legend says he faced a cave wall for nine years.",
+   "caps": "*legend says | he faced | a *cave wall | for *nine years",
+   "start": 13.786,
+   "end": 17.099,
+   "i": 4
+  },
+  {
+   "text": "Zen honours him as its first teacher.",
+   "caps": "*Zen honours him | as its *first teacher",
+   "start": 17.599,
+   "end": 19.782,
+   "i": 5
+  },
+  {
+   "text": "Here, they call him a prince of Kancheepuram.",
+   "caps": "here they call him | a *prince | of *Kancheepuram",
+   "start": 20.282,
+   "end": 22.881,
+   "i": 6
+  },
+  {
+   "text": "But the oldest record calls him a Persian.",
+   "caps": "but the *oldest record | calls him | a *Persian",
+   "start": 23.881,
+   "end": 26.203,
+   "i": 7
+  },
+  {
+   "text": "Another early writer says: a king's son from South India.",
+   "caps": "another early writer says | a *king's son | from *South India",
+   "start": 27.103,
+   "end": 30.566,
+   "i": 8
+  },
+  {
+   "text": "Neither names Kancheepuram.",
+   "caps": "*neither | names *Kancheepuram",
+   "start": 31.166,
+   "end": 32.881,
+   "i": 9
+  },
+  {
+   "text": "And the kung fu? That story comes from a book of the 1600s.",
+   "caps": "and the *kung fu? | that story comes | from a book | of the *1600s",
+   "start": 33.381,
+   "end": 37.316,
+   "i": 10
+  },
+  {
+   "text": "The monk was real. His birthplace is still argued.",
+   "caps": "the monk | was *real | his birthplace | is still *argued",
+   "start": 38.216,
+   "end": 41.305,
+   "i": 11
+  },
+  {
+   "text": "Next stop: Chengalpattu.",
+   "caps": "next stop | *Chengalpattu",
+   "start": 42.205,
+   "end": 43.899,
+   "i": 12
+  },
+  {
+   "text": "Persian monk, or Tamil prince? What do you think?",
+   "caps": "*Persian monk | or *Tamil prince? | what do *you think?",
+   "start": 44.899,
+   "end": 47.937,
+   "i": 13
+  }
+ ]
+}

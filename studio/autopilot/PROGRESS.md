@@ -1,3 +1,4 @@
+heartbeat: 2026-12-18T14:07Z (run 14:06 UTC 18 Dec: PUBLISH run starting, sheet read next; lock TAKEN)
 heartbeat: 2026-12-18T13:08Z (run 13:06 UTC 18 Dec finished: idle, nothing due; lock free)
 Run 13:06 UTC 18 Dec (18:36 IST 18 Dec): lock free (last heartbeat 12:06Z, run finished). Nothing due: production IST 18 Dec 2/2 (v67, v68), upload IST 18 Dec 1/1 (v49), publish not before 13:30 UTC 18 Dec (this run started 13:06 UTC, before it), study not before 14:30 UTC 18 Dec, upload v50 + production v69 TIRUVALLUR not before 18:30 UTC 18 Dec. Zapier calls 0, Windsor 0. Next: PUBLISH at the 14:06 UTC run (sheet read once; v44-v48 if approved, else Video 14 Noses). Memory /areas/aazhi-channel.md still not reachable.
 heartbeat: 2026-12-18T12:06Z (run 12:06 UTC 18 Dec finished: idle, nothing due; lock free)

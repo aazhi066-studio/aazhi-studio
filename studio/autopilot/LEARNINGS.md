@@ -512,3 +512,8 @@
 - No new numbers, so no comparison was made. The SERIES CHECK (Dindigul 3-day views), due at the 19 Dec study, needs Windsor working again.
 - Verdict: nothing changed today.
 
+
+## Check 2026-12-25 13:20 IST (interactive session, YouTube API via Zapier, 1 call)
+- Channel: 31 subs, 4,784 views, 29 public videos. No posts 19-24 Dec (scheduled runs failed).
+- Views: Rajaraja 945, Thanjavur 728 (7 days old, best series episode by far), Lake Nyos 432, Buckingham 220, Kallanai 203, Korkai 171, Srivijaya 167, Ramanathapuram 153, Vatapi 144, Mangammal 135, Thoothukudi 134, Sivaganga 130, Madurai 116, Kalabhras 105, Rajendra 101, Dindigul 97, Aditya 86, Tenkasi 83, Pudukkottai 80, Maruthu 77, Serfoji 69, Tirunelveli 67, Kanyakumari 60, Theni 59, Virudhunagar 57, Kuyili 56, Nandi 45, Muziris 44, Vellore 29.
+- Change: REACH MIX added (see SCHEDULE_PROMPT.md).

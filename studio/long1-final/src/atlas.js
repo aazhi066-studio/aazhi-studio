@@ -11,7 +11,7 @@ export function finish(t) {
     fin = new OffscreenCanvas(W + 64, H + 64); const c = fin.getContext('2d'), im = c.createImageData(W + 64, H + 64);
     let s = 7; for (let i = 0; i < im.data.length; i += 4) { s = (s * 16807) % 2147483647; const v = s & 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v > 127 ? 255 : 0; im.data[i + 3] = 4 + (v & 7); } c.putImageData(im, 0, 0);
   }
-  const k = Math.floor(t * 12); ctx.drawImage(fin, -Math.floor(rnd(k) * 64), -Math.floor(rnd(k + 9) * 64));
+  ctx.globalAlpha = .5; ctx.drawImage(fin, 0, 0); ctx.globalAlpha = 1;   // still and faint: moving grain cannot be compressed
   const g = ctx.createRadialGradient(960, 500, 560, 960, 540, 1180); g.addColorStop(0, 'rgba(3,7,20,0)'); g.addColorStop(1, 'rgba(3,7,20,.62)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 }
 // ---------- line work ----------

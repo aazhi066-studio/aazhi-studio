@@ -1,3 +1,4 @@
+heartbeat: 2026-12-25T10:22Z (run 10:06 UTC: long #1 rendering, ~12 min; lock TAKEN)
 heartbeat: 2026-12-25T10:19Z (run 10:06 UTC: long #1 fixes + mix, render next; lock TAKEN)
 heartbeat: 2026-12-25T10:18Z (run 10:06 UTC: long #1 all 78 shots drafted, visual QA next; lock TAKEN)
 heartbeat: 2026-12-25T10:12Z (run 10:06 UTC: long #1 engine written, shots next; lock TAKEN)

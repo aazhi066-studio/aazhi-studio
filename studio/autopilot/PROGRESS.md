@@ -1,3 +1,5 @@
+heartbeat: 2026-12-25T10:38Z (run 10:06 UTC: long #1 on videos branch (v/long1.mp4), YouTube upload next; lock TAKEN)
+heartbeat: 2026-12-25T10:34Z (run 10:06 UTC: long #1 rendered, final QA + upload; lock TAKEN)
 heartbeat: 2026-12-25T10:22Z (run 10:06 UTC: long #1 rendering, ~12 min; lock TAKEN)
 heartbeat: 2026-12-25T10:19Z (run 10:06 UTC: long #1 fixes + mix, render next; lock TAKEN)
 heartbeat: 2026-12-25T10:18Z (run 10:06 UTC: long #1 all 78 shots drafted, visual QA next; lock TAKEN)

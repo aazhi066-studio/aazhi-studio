@@ -1,3 +1,4 @@
+heartbeat: 2026-12-25T19:11Z (run 19:06 UTC 25 Dec: v70 voice + shots drafted, visual QA next; lock TAKEN)
 heartbeat: 2026-12-25T19:09Z (run 19:06 UTC 25 Dec: LANE B Short v70 (Mona Lisa theft 1911, the empty wall) starting; lock TAKEN)
 heartbeat: 2026-12-25T18:08Z (run 18:06 UTC 25 Dec finished: idle, nothing due; lock free)
 Run 18:06 UTC 25 Dec (23:36 IST 25 Dec): lock free (last heartbeat 17:09Z, run finished). Nothing due: IST 25 Dec lane Short 1/1 (v69), upload 1/1 (v69), publish 1/1 (v45), study done, long video of the week done (long #1, unlisted). Zapier 0, Windsor 0. Next: LANE B Short (+ its upload) at first run >= 18:30 UTC 25 Dec; publish at first run >= 13:30 UTC 26 Dec (v69 if approved, else v46 Nagapattinam); study >= 14:30 UTC 26 Dec; long video #2 not before 1 Jan. TOOLING: again, a run-start fetch of `videos` hung for 2 min; use only 'timeout 30 git ls-remote origin main'. Memory /areas/aazhi-channel.md still not reachable.

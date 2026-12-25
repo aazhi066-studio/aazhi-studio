@@ -1,0 +1,77 @@
+{
+ "title": "Why Did Crowds Rush to See an Empty Wall? #shorts",
+ "voice": "af_heart",
+ "speed": 0.85,
+ "lead": 0.12,
+ "outro": 0.7,
+ "music": "gen:frost",
+ "music_seed": 70191,
+ "music_db": -25,
+ "lines": [
+  {
+   "text": "Why did crowds rush to see an empty wall?",
+   "caps": "why did *crowds | rush to see | an *empty wall?",
+   "gap": 0.6
+  },
+  {
+   "text": "Paris, 1911. The Mona Lisa is stolen from the Louvre.",
+   "caps": "*Paris, 1911 | the *Mona Lisa | is *stolen | from the Louvre",
+   "gap": 0.5
+  },
+  {
+   "text": "For a whole day, nobody notices.",
+   "caps": "for a *whole day | *nobody notices",
+   "gap": 0.55
+  },
+  {
+   "text": "Police find one clue. A thumbprint on the glass.",
+   "caps": "police find | *one clue | a *thumbprint | on the glass",
+   "gap": 0.5
+  },
+  {
+   "text": "They question a worker who helped build her glass case.",
+   "caps": "they question | a *worker | who helped build | her *glass case",
+   "gap": 0.45
+  },
+  {
+   "text": "Vincenzo Peruggia. He has an alibi, and they believe him.",
+   "caps": "*Vincenzo Peruggia | he has an *alibi | and they | *believe him",
+   "gap": 1.0
+  },
+  {
+   "text": "She was in his room, inside a trunk.",
+   "caps": "she was in | *his room | inside a *trunk",
+   "gap": 0.7
+  },
+  {
+   "text": "His fingerprints were already on file.",
+   "caps": "his *fingerprints | were already | on *file",
+   "gap": 0.45
+  },
+  {
+   "text": "But police had filed his right thumb. This was the left.",
+   "caps": "but police had filed | his *right thumb | this was | the *left",
+   "gap": 0.6
+  },
+  {
+   "text": "Two years later, he tried to sell her, and got caught.",
+   "caps": "*two years later | he tried to | *sell her | and got *caught",
+   "gap": 0.5
+  },
+  {
+   "text": "He said he was taking her home to Italy.",
+   "caps": "he said he was | taking her *home | to *Italy",
+   "gap": 0.55
+  },
+  {
+   "text": "Before the theft, art lovers knew her. After it, the whole world did.",
+   "caps": "*before the theft | art lovers | knew her | *after it | the *whole world did",
+   "gap": 0.9
+  },
+  {
+   "text": "So who made her famous? Leonardo, or the thief?",
+   "caps": "so who made her | *famous? | *Leonardo | or the *thief?",
+   "gap": 0.4
+  }
+ ]
+}

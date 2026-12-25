@@ -1,0 +1,96 @@
+{
+ "duration": 48.027,
+ "lines": [
+  {
+   "text": "Why did crowds rush to see an empty wall?",
+   "caps": "why did *crowds | rush to see | an *empty wall?",
+   "start": 0.12,
+   "end": 2.508,
+   "i": 0
+  },
+  {
+   "text": "Paris, 1911. The Mona Lisa is stolen from the Louvre.",
+   "caps": "*Paris, 1911 | the *Mona Lisa | is *stolen | from the Louvre",
+   "start": 3.108,
+   "end": 7.327,
+   "i": 1
+  },
+  {
+   "text": "For a whole day, nobody notices.",
+   "caps": "for a *whole day | *nobody notices",
+   "start": 7.827,
+   "end": 10.113,
+   "i": 2
+  },
+  {
+   "text": "Police find one clue. A thumbprint on the glass.",
+   "caps": "police find | *one clue | a *thumbprint | on the glass",
+   "start": 10.663,
+   "end": 13.806,
+   "i": 3
+  },
+  {
+   "text": "They question a worker who helped build her glass case.",
+   "caps": "they question | a *worker | who helped build | her *glass case",
+   "start": 14.306,
+   "end": 17.434,
+   "i": 4
+  },
+  {
+   "text": "Vincenzo Peruggia. He has an alibi, and they believe him.",
+   "caps": "*Vincenzo Peruggia | he has an *alibi | and they | *believe him",
+   "start": 17.884,
+   "end": 21.728,
+   "i": 5
+  },
+  {
+   "text": "She was in his room, inside a trunk.",
+   "caps": "she was in | *his room | inside a *trunk",
+   "start": 22.728,
+   "end": 25.057,
+   "i": 6
+  },
+  {
+   "text": "His fingerprints were already on file.",
+   "caps": "his *fingerprints | were already | on *file",
+   "start": 25.757,
+   "end": 27.936,
+   "i": 7
+  },
+  {
+   "text": "But police had filed his right thumb. This was the left.",
+   "caps": "but police had filed | his *right thumb | this was | the *left",
+   "start": 28.386,
+   "end": 31.789,
+   "i": 8
+  },
+  {
+   "text": "Two years later, he tried to sell her, and got caught.",
+   "caps": "*two years later | he tried to | *sell her | and got *caught",
+   "start": 32.389,
+   "end": 35.367,
+   "i": 9
+  },
+  {
+   "text": "He said he was taking her home to Italy.",
+   "caps": "he said he was | taking her *home | to *Italy",
+   "start": 35.867,
+   "end": 38.144,
+   "i": 10
+  },
+  {
+   "text": "Before the theft, art lovers knew her. After it, the whole world did.",
+   "caps": "*before the theft | art lovers | knew her | *after it | the *whole world did",
+   "start": 38.694,
+   "end": 42.981,
+   "i": 11
+  },
+  {
+   "text": "So who made her famous? Leonardo, or the thief?",
+   "caps": "so who made her | *famous? | *Leonardo | or the *thief?",
+   "start": 43.881,
+   "end": 46.927,
+   "i": 12
+  }
+ ]
+}

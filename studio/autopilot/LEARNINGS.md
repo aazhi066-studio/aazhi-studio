@@ -531,3 +531,7 @@
 - Lane test: 0 of 8 lane videos published (v69 Lake Peigneur unlisted, Pending at the last sheet read). No lane result yet.
 - Limits: this route gives no retention, average view duration, shares or 3-day snapshots. New comments not read and no replies sent (that step uses Windsor, paused).
 - Verdict: nothing changed today.
+
+
+## Lane test log, continued
+- v70 LANE B (world history mystery) MONA LISA THEFT 1911, uploaded unlisted aYCp6WuR9VY 25 Dec. Hook options: (1) 'Why did crowds rush to see an empty wall?' (2) 'Police questioned the thief. She was in his room.' (3) 'One wrong thumb hid the Mona Lisa.'; chosen (1): QUESTION, 9 words. Dramatic question: how did an empty wall make her famous? (turn: police believed the man who had her; his right thumb was on file, the print was his left). 121 words (over the 80-105 guide), 48.0 s, speed 0.85. Music gen:frost 70191 (music_sim PASS vs all 13 older frost tracks). Hashtags (12): #Ezhuthachan #shorts #history #mystery #facts #didyouknow #storytime #viral #explore #india #monalisa #art (trending check 25 Dec: no dated December 2026 list, none added). Named person: Vincenzo Peruggia. Shorten the next script to 105 words or fewer.

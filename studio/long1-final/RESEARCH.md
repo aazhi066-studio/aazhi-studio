@@ -55,3 +55,5 @@ Engine: copy v69 core, set 1920x1080 in index.html, core/lib.js W/H, capture.mjs
 Chapters for the description: take start times from data/lines.json using "chapters" in script.json (first must be 0:00, each at least 10 s).
 
 STAGE 3 VOICE DONE 25 Dec: 492.9 s (8:13), 1203 words, 104 lines, phonemes checked for all names and years (not listened to: no ears here). data/narration.m4a is committed; make the wav with: ffmpeg -i data/narration.m4a -ar 24000 -ac 1 data/narration.wav. Word times are estimated inside exact line times. -22.6 LUFS raw, mix.py must bring it to -14.
+
+STAGES 4-6 DONE 25 Dec: rendered, QA, uploaded unlisted sK4KsnVKtDM. data/land.json = Natural Earth 1:110m and 1:10m land (public domain).

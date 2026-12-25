@@ -35,7 +35,7 @@
   },
   {
    "text": "Below them is a salt mine, with about fifty miners inside.",
-   "caps": "below them | is a *salt mine | with about *fifty miners inside",
+   "caps": "below them | is a *salt mine | with about | *fifty miners | inside",
    "gap": 0.5
   },
   {

@@ -15,7 +15,7 @@ export function buildShots() {
   const fall = Wd('down', 0) - .06;
   add('hook', 0, (lt) => { spinShot(lt, 150 + 40 * lt); label('A WHOLE LAKE', 540, 250, 92, lt, .3, { hot: 1, rot: -.03 }); }, { zoom: .16, cam: [540, 760] });
   cue(0, 'slam'); cue(0, 'rumble', { dur: 2.4 }); cue(fall, 'whoosh');
-  add('fall', fall, (lt, d, t) => { const p = eio(seg(lt, 0, d)); view(540, lerp(-100, 1950, p), lerp(1.0, 1.25, p), () => cut(t, { hole: 150, lv: .5, flood: .3 + .3 * p, rig: false, men: false })); }, { zoom: 0 });
+  add('fall', fall, (lt, d, t) => { const p = eio(seg(lt, 0, d)); view(540, lerp(330, 1950, p), lerp(1.15, 1.35, p), () => cut(t, { hole: 150, lv: .5, flood: .3 + .3 * p, rig: false, men: false })); }, { zoom: 0 });
   cue(fall + .85, 'thud');
   // 1 the calm before: wide lake, small rig
   const s1 = L(1) - .1, s1b = Wd('A', 1) - .08;
@@ -51,7 +51,7 @@ export function buildShots() {
   for (let i = 0; i < 5; i++) cue(s4 + .12 + i * .23, 'tock', { gain: .8 });
   // 5 the long fall through the ground to the mine
   const s5 = L(5) - .1, dig = Wd('salt', 5), arr = dig + .5;
-  add('descend', s5, (lt, d, t) => { const p = eio(seg(t, s5 + .1, arr)), q = seg(t, arr, s5 + d); view(540 + 190 * eio(q), lerp(40, 2010, p), lerp(1.0, 1.55, eio(seg(t, dig, arr + .8))), () => cut(t, { pipe: .9, tilt: .26, sink: 40, hole: 14 }));
+  add('descend', s5, (lt, d, t) => { const p = eio(seg(t, s5 + .1, arr)), q = seg(t, arr, s5 + d); view(540 + 250 * eio(q), lerp(40, 1950, p), lerp(1.0, 2.15, eio(seg(t, dig, arr + .8))), () => cut(t, { pipe: .9, tilt: .26, sink: 40, hole: 14 }));
     if (p < .995) { const ft = Math.round(1300 * p / 10) * 10; shp(box(690, 250, 330, 110), I.navy, { lw: 0 }); txt(`${ft.toLocaleString('en-US')} FT`, 860, 310, 62, I.yel); } else label('1,300 FEET DOWN', 540, 300, 78, t, arr);
     label('SALT MINE', 540, 435, 100, t, arr + .12, { hot: 1 }); }, { zoom: 0 });
   cue(s5 + .1, 'whoosh', { dur: 1.7 }); cue(arr, 'thud'); cue(Wd('fifty', 5), 'heartbeat');
@@ -81,13 +81,13 @@ export function buildShots() {
   // 9 rig, barges, shore over the lip
   const s9 = L(9) - .1, tb = Wd('barges', 9), ts = Wd('shore', 9);
   add('swallow', s9, (lt, d, t) => { bg(I.paper, I.red, 3); shp(disc(230, 420, 130), I.yel, { lw: 0 });
+    for (const [y, c, tn] of [[800, I.soil2, I.clay], [960, I.clay, I.navy], [1130, I.navy, I.deep], [1320, '#0A0F28', null]]) shp(() => { ctx.moveTo(200, 2000); for (let x = 200; x <= 1000; x += 40) ctx.lineTo(x, y + 12 * Math.sin(x * .02 + y)); ctx.lineTo(1000, 2000); ctx.closePath(); }, c, { tone: tn, lw: 7, off: 0 });
     shp(() => { ctx.moveTo(-90, 780); ctx.quadraticCurveTo(300, 790, 380, 1000); ctx.lineTo(420, 1990); ctx.lineTo(-90, 1990); ctx.closePath(); }, I.blue, { tone: I.deep });
-    shp(poly([[380, 1000], [820, 960], [900, 1990], [400, 1990]]), '#0A0F28', { lw: 0, off: 0 });
     const slip = eio(seg(t, ts - .5, ts + .9)); // shore block
     at(960, 800, 0, 1, () => { shp(poly([[60, -20], [300, -20], [300, 1200], [10, 1200], [-10, 500]]), I.soil, { tone: I.soil2 }); });
     at(880 - 130 * slip, 800 + 560 * slip * slip, -.5 * slip, 1, () => { shp(poly([[-110, 0], [150, -10], [150, 330], [20, 420], [-90, 260]]), I.soil, { tone: I.soil2 }); cypress(-30, 0, 1.15); cypress(90, -4, .9); });
     const r = seg(t, s9, s9 + 1.5); rig(560, 860 + 720 * r * r, 1.05, .2 + .9 * r, { legs: false });
-    for (let i = 0; i < 3; i++) { const u = seg(t, tb - .35 + i * .3, tb + .95 + i * .3), x = lerp(40 - i * 60, 600, u), y = 730 + (u > .5 ? 1100 * (u - .5) ** 2 * 3 : 0); if (u < 1) barge(x, y, 1, u > .5 ? (u - .5) * 2.4 : .05 * Math.sin(t * 5 + i), i % 2 ? I.green : I.red); }
+    for (let i = 0; i < 3; i++) { const u = seg(t, tb - .35 + i * .3, tb + .95 + i * .3), x = lerp(120 - i * 270, 600, u), y = 730 + (u > .5 ? 1100 * (u - .5) ** 2 * 3 : 0); if (u < 1) barge(x, y, 1, u > .5 ? (u - .5) * 2.4 : .05 * Math.sin(t * 5 + i), i % 2 ? I.green : I.red); }
     for (let i = 0; i < 34; i++) { const u = (t * 1.3 + rnd(i)) % 1, x = 300 + 260 * u + rnd(i + 4) * 60, y = 850 + 1000 * u * u; ln([[x, y], [x + 24 * (1 - u), y + 90 * u + 20]], i % 2 ? I.foam : I.blue, 12); }
     label('65 ACRES OF LAND', 540, 270, 80, t, ts); });
   cue(Wd('rig', 9), 'whoosh'); cue(tb, 'whoosh'); cue(tb + .4, 'thud'); cue(ts, 'rumble', { dur: 1 });
@@ -99,10 +99,10 @@ export function buildShots() {
     shp(() => { ctx.moveTo(-90, 1180); for (let x = -90; x <= 1170; x += 30) ctx.lineTo(x, 1180 + 26 * Math.sin(x * .013) + 6 * Math.sin(x * .05 + t * 3)); ctx.lineTo(1170, 2000); ctx.lineTo(-90, 2000); ctx.closePath(); }, I.deep, { tone: I.blue, r: 4 });
     ctx.beginPath(); curve(); ctx.lineWidth = 104; ctx.strokeStyle = I.navy; ctx.lineCap = 'butt'; ctx.stroke(); ctx.lineWidth = 86; ctx.strokeStyle = I.blue; ctx.stroke();
     ctx.beginPath(); curve(); ctx.lineWidth = 16; ctx.strokeStyle = t > bk ? I.foam : I.navy; ctx.setLineDash([44, 40]); const v = t < bk ? -(t - s10) * 160 : (t - bk) * 520; ctx.lineDashOffset = v; ctx.stroke(); ctx.setLineDash([]);
-    shp(() => { ctx.moveTo(300, 470); for (let i = 0; i <= 40; i++) { const a = i / 40 * TAU, r = 1 + .08 * Math.sin(a * 3 + 1) + .05 * Math.sin(a * 5); ctx.lineTo(540 + Math.cos(a) * 270 * r, 460 + Math.sin(a) * 165 * r); } ctx.closePath(); }, I.soil, { tone: I.soil2, lw: 9 });
+    shp(() => { for (let i = 0; i <= 40; i++) { const a = i / 40 * TAU, r = 1 + .08 * Math.sin(a * 3 + 1) + .05 * Math.sin(a * 5); ctx[i ? 'lineTo' : 'moveTo'](540 + Math.cos(a) * 270 * r, 460 + Math.sin(a) * 165 * r); } ctx.closePath(); }, I.soil, { tone: I.soil2, lw: 9 });
     shp(disc(560, 440, 86, 62), '#0A0F28', { lw: 8 }); for (let i = 0; i < 5; i++) { const a = -t * 4 + i * 1.26; ln([[560 + Math.cos(a) * 130, 440 + Math.sin(a) * 92], [560 + Math.cos(a - .5) * 100, 440 + Math.sin(a - .5) * 72]], I.blue, 14); }
     const ay = 930, ar = Math.PI * (1 - flip); at(800, ay, ar, 1 + .25 * Math.sin(flip * Math.PI), () => shp(poly([[0, -150], [95, -30], [40, -30], [40, 140], [-40, 140], [-40, -30], [-95, -30]]), t > bk ? I.red : I.yel, { lw: 10, off: 9 }));
-    txt('LAKE', 330, 330, 0.1); label('EMPTY LAKE', 540, 235, 62, lt, .15, { bg: I.paper }); label('CANAL', 290, 830, 62, t, Wd('canal', 10), { bg: I.paper }); label('SEAWATER', 290, 1130, 72, t, se, { hot: 1 }); });
+    label('EMPTY LAKE', 540, 235, 62, lt, .15, { bg: I.paper }); label('CANAL', 290, 830, 62, t, Wd('canal', 10), { bg: I.paper }); label('SEAWATER', 290, 1130, 72, t, se, { hot: 1 }); });
   cue(s10 + .1, 'slide', { dur: .8 }); cue(bk, 'whoosh'); cue(se, 'swell', { gain: .7 });
   // 11 the miners come up
   const s11 = L(11) - .15, ev = Wd('Every', 11), out = Wd('out', 11);
@@ -136,18 +136,18 @@ export function buildShots() {
   add('file', s13, (lt, d, t) => { bg(I.soil, I.soil2, 3);
     at(540, 790, -.03, 1, () => { shp(box(-420, -430, 840, 860, 8), I.paper, { lw: 9, off: 14 });
       const dx = 95 * Math.sin((t - s13) * 1.9), rooms = (ox, oy, col, al) => { ctx.globalAlpha = al; for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) { if ((r + c * 2) % 5 === 4) continue; shp(box(-330 + c * 170 + ox, -330 + r * 170 + oy, 118, 118), col, { lw: 5, off: 3 }); } ctx.globalAlpha = 1; };
-      rooms(0, 0, I.salt, 1); ctx.globalCompositeOperation = 'multiply'; rooms(dx, dx * .4, '#9CC6F2', .85); ctx.globalCompositeOperation = 'source-over';
+      ctx.beginPath(); ctx.rect(-414, -424, 828, 848); ctx.clip(); rooms(0, 0, I.salt, 1); ctx.globalCompositeOperation = 'multiply'; rooms(dx, dx * .4, '#9CC6F2', .85); ctx.globalCompositeOperation = 'source-over';
       const q = 1 + .12 * Math.sin(t * 7); shp(disc(-24, 60, 30 * q), I.red, { lw: 9 }); ln([[-24, -20], [-24, 140]], I.navy, 5); ln([[-104, 60], [56, 60]], I.navy, 5); });
     label('WHOSE MISTAKE?', 540, 270, 92, lt, .12, { bg: I.navy, col: I.yel });
     const p = seg(t, np, np + .16); if (p > 0) at(540, 1080, -.12, lerp(2.2, 1, eo(p)), () => { ctx.globalAlpha = p; shp(box(-360, -90, 720, 180, 14), I.paper, { lw: 16, ink: I.red, off: 0 }); txt('NOT PROVEN', 0, 6, 104, I.red); ctx.globalAlpha = 1; }); });
   cue(s13 + .1, 'slide', { dur: .7 }); cue(np + .1, 'thud');
   // 14 choice, then the water starts to turn again (exact pre-roll of frame 0)
   const s14 = L(14) - .12, w1 = Wd('wrong', 14), w2 = Wd('spot', 14) - .23, you = Wd('You', 14);
-  add('choice', s14, (lt, d, t) => { bg(I.navy); const a = eo(seg(t, s14, s14 + .35)), b = eo(seg(t, w2 - .1, w2 + .3));
+  add('choice', s14, (lt, d, t) => { bg(I.navy); const a = eo(seg(t, s14, s14 + .35)), b = eo(seg(t, s14 + .1, s14 + .5));
     ctx.save(); ctx.translate(-1100 * (1 - a), 0); shp(poly([[-90, -90], [1170, -90], [1170, 620], [-90, 860]]), I.yel, { tone: I.red, r: 2.4, lw: 12 }); at(540, 380, -.08 + .02 * Math.sin(t * 3), 1, () => { shp(poly([[-250, -120], [-85, -160], [85, -120], [250, -160], [250, 130], [85, 170], [-85, 130], [-250, 170]]), I.paper, { lw: 9, off: 10 }); ln([[-85, -160], [-85, 130]], I.navy, 5); ln([[85, -120], [85, 170]], I.navy, 5); for (const [x, y] of [[-190, -70], [-190, 30], [-40, -50], [-40, 50], [130, -60], [130, 40]]) shp(box(x, y, 66, 60), I.salt, { lw: 5, off: 2 }); }); ctx.restore();
-    ctx.save(); ctx.translate(1100 * (1 - b), 0); shp(poly([[-90, 890], [1170, 650], [1170, 2100], [-90, 2100]]), I.red, { tone: I.navy, r: 2, lw: 12 }); if (b > 0) rig(740, 1200, .78, .12 * Math.sin(t * 2)); ctx.restore();
-    label('WRONG MAP?', 540, 655, 96, t, s14 + .25, { bg: I.paper, rot: -.1 }); label('WRONG SPOT?', 390, 1010, 96, t, w2 + .15, { bg: I.paper, rot: -.1 }); });
-  cue(s14, 'whoosh'); cue(w2 - .05, 'whoosh');
+    ctx.save(); ctx.translate(1100 * (1 - b), 0); shp(poly([[-90, 890], [1170, 650], [1170, 2100], [-90, 2100]]), I.red, { tone: I.navy, r: 2, lw: 12 }); if (b > 0) rig(840, 1210, .85, .12 * Math.sin(t * 2)); ctx.restore();
+    label('WRONG MAP?', 540, 655, 96, t, s14 + .25, { bg: I.paper, rot: -.1 }); label('WRONG SPOT?', 400, 1040, 88, t, w2 + .15, { bg: I.paper, rot: -.1 }); });
+  cue(s14, 'whoosh'); cue(w2 + .15, 'pop');
   const lp = you + .45;
   add('loop', lp, (lt, d, t) => { spinShot(t - T.dur, 150 + 40 * (t - T.dur) * 1.0); const p = 1 - eo(seg(lt, 0, .3)); if (p > 0) { ctx.globalAlpha = p; ctx.fillStyle = I.foam; ctx.fillRect(-100, -100, 1300, 2200); ctx.globalAlpha = 1; } label('YOU DECIDE', 540, 250, 104, lt, .05, { hot: 1 }); }, { zoom: 0, cam: [540, 760] });
   cue(you, 'pop'); cue(lp, 'swell', { dur: 1.2, gain: .7 });

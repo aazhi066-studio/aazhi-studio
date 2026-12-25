@@ -58,7 +58,7 @@ export function cypress(x, y, s, sway = 0) { at(x, y, sway, s, () => { shp(poly(
 // top view whirlpool. k = spin, R = radius of the spiral, hole = radius of the dark mouth
 export function whirl(cx, cy, t, k, hole, o = {}) {
   bg(I.blue, I.deep, 3);
-  for (let i = 0; i < 26; i++) { const r = hole + 40 + i * 48; const a0 = -t * k * (3.4 / (1 + i * .16)) + i * 1.9;
+  for (let i = 0; i < 26; i++) { const r = hole + 40 + i * 48; const a0 = -t * k * (3.4 / (1 + i * .16)) + rnd(i * 5.3) * 6.28;
     for (let j = 0; j < 3; j++) { ctx.beginPath(); for (let q = 0; q <= 16; q++) { const a = a0 + j * 2.1 + q * .085, rr = r - q * 3.2; ctx[q ? 'lineTo' : 'moveTo'](cx + Math.cos(a) * rr, cy + Math.sin(a) * rr * .92); }
       ctx.strokeStyle = [I.foam, I.navy, I.foam][(i + j) % 3]; ctx.globalAlpha = .9 * (o.a ?? 1); ctx.lineWidth = 7 + (i % 3) * 5; ctx.lineCap = 'round'; ctx.stroke(); } }
   ctx.globalAlpha = 1;
@@ -71,7 +71,7 @@ export const HX = 540, MY = 1900, MH = 250;
 const bed = (x) => 110 - 110 * Math.pow(clamp(Math.abs(x - 540) / 1180), 6) - (Math.abs(x - 540) > 1180 ? 40 : 0);
 export function cut(t, st = {}) {
   const L = -1300, R = 2400, hole = st.hole ?? 0, lv = st.lv ?? 0, wy = 110 * lv;
-  ctx.fillStyle = I.paper; ctx.fillRect(L, -2400, R - L, 2500); ctx.fillStyle = dots(I.yel, 3.5); ctx.fillRect(L, -900, R - L, 1000);
+  ctx.fillStyle = I.paper; ctx.fillRect(L, -2400, R - L, 2500); ctx.fillStyle = dots(I.yel, 3.5); ctx.fillRect(L, -2400, R - L, 2500);
   shp(disc(860, -640, 110), I.red, { lw: 0 });
   // earth layers
   const band = (y, col, tone, ph) => { shp(() => { ctx.moveTo(L, 5200); for (let x = L; x <= R; x += 60) ctx.lineTo(x, y === 0 ? bed(x) : y + 26 * Math.sin(x * .004 + ph) + 12 * Math.sin(x * .013 + ph * 2)); ctx.lineTo(R, 5200); ctx.closePath(); }, col, { tone, lw: 7, r: 3 }); };
@@ -85,7 +85,7 @@ export function cut(t, st = {}) {
   shp(box(-900, MY, 2700, MH, 10), I.navy, { lw: 9, off: 0 });
   ctx.save(); ctx.beginPath(); ctx.rect(-900, MY, 2700, MH); ctx.clip();
   for (let i = 0; i < 10; i++) { const x = -760 + i * 270; ctx.globalAlpha = .9; ctx.fillStyle = dots(I.yel, 3); ctx.beginPath(); ctx.moveTo(x, MY + 26); ctx.lineTo(x - 120, MY + MH); ctx.lineTo(x + 120, MY + MH); ctx.fill(); ctx.globalAlpha = 1; shp(disc(x, MY + 26, 13), I.yel, { lw: 0 }); }
-  if (st.men !== false) for (let i = 0; i < 11; i++) { const x = -700 + i * 205 + 30 * Math.sin(i * 9); man(x, MY + MH - 6, 1.05, { c: i % 3 ? I.red : I.blue, flip: i % 2, run: st.run ? t + i * .3 : null }); }
+  if (st.men !== false) for (let i = 0; i < 24; i++) { const x = -720 + i * 98 + 22 * Math.sin(i * 9); man(x, MY + MH - 6 - (i % 3) * 5, 1.15 + .12 * (i % 2), { c: i % 3 ? I.red : I.blue, flip: i % 2, run: st.run ? t + i * .3 : null }); }
   if (st.flood) { const h = MH * st.flood; ctx.fillStyle = I.blue; ctx.beginPath(); ctx.moveTo(-900, MY + MH); for (let x = -900; x <= 1800; x += 30) ctx.lineTo(x, MY + MH - h + 8 * Math.sin(x * .03 + t * 7)); ctx.lineTo(1800, MY + MH); ctx.fill(); }
   ctx.restore();
   for (let i = 0; i < 9; i++) { const x = -640 + i * 270; if (Math.abs(x - HX) < hole + 40) continue; shp(box(x, MY - 4, 62, MH + 8), I.salt, { tone: I.salt2, lw: 7 }); }

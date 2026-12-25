@@ -522,3 +522,12 @@
 - v69 LANE A (science and disaster) LAKE PEIGNEUR 1980, uploaded unlisted MCbN43DcoYc. Hook options: (1) 'How did a whole lake vanish down one hole?' (2) 'One drill hole drained an entire lake.' (3) 'What did they drill into?'; chosen (1): QUESTION, 9 words. Dramatic question: how can a pizza-wide hole empty a lake? (answer: fresh water dissolves salt, the lake dug its own drain). 115 words (over the 80-105 guide), 47.6 s, speed 0.85. Music gen:abyss 69317 (music_sim PASS vs all older abyss tracks). Hashtags (12): #Ezhuthachan #shorts #history #mystery #facts #didyouknow #science #storytime #viral #explore #india #lakepeigneur (trending check 25 Dec: no usable hashtag list, none added). No single named person in the story (crew and miners instead).
 - LONG #1 'The Sun Turned Blue, and Nobody Knew Why' (lanes A+B, 16:9, 8:13, 1203 words, speed 0.85): question = how can the Earth explode and nobody notice? Hook: 'In August 1831, the sun turned blue.' (CLAIM, 7 words). Script + voice done 25 Dec, not rendered.
 - LONG #1 finished and uploaded unlisted 25 Dec (sK4KsnVKtDM): 8:13, 78 shots (average 6.3 s), first image already changing at 0:00, hashtags (11): #Ezhuthachan #history #mystery #volcano #science #facts #didyouknow #documentary #climatehistory #india #explore (no trending check this run). Compare long-form watch hours separately from the Shorts lanes.
+
+## Daily study 2026-12-25 (run 15:06 UTC = 20:36 IST; YouTube API via Zapier, 2 calls, 0 billing tasks; no Windsor)
+- Channel: 31 subs, 4,784 views, 30 public videos (v45 Tiruvarur went public 14:07 UTC; API still shows 0 views after 1 h, too early to read).
+- Almost flat since the 13:20 IST check: Kuyili, Rajaraja (945), Thanjavur (728), Lake Nyos (432) unchanged; the largest moves seen are +3 Thoothukudi (137) and +1 on a few others.
+- Lifetime medians (different ages, so only a rough picture, NOT the 3-day comparison): AAZHI 38 #1-#12 = 90.5 (57-728); 17 non-series videos = 106 (29-945). Last 8 series episodes #5-#12 = 107. Thanjavur is an outlier, so use medians, not means.
+- Likes per view: Thanjavur 6 / 728 (0.8%) vs Lake Nyos 15 / 432 (3.5%) and Rajaraja 26 / 945 (2.8%). Big reach does not mean equal response; one video each, so a hint only.
+- Lane test: 0 of 8 lane videos published (v69 Lake Peigneur unlisted, Pending at the last sheet read). No lane result yet.
+- Limits: this route gives no retention, average view duration, shares or 3-day snapshots. New comments not read and no replies sent (that step uses Windsor, paused).
+- Verdict: nothing changed today.

@@ -12,5 +12,5 @@ L=[("Why did crowds rush to see an empty wall?","why did *crowds | rush to see |
 ("He said he was taking her home to Italy.","he said he was | taking her *home | to *Italy",.55),
 ("Before the theft, art lovers knew her. After it, the whole world did.","*before the theft | art lovers | knew her | *after it | the *whole world did",.9),
 ("So who made her famous? Leonardo, or the thief?","so who made her | *famous? | *Leonardo | or the *thief?",.4)]
-json.dump({"title":"Why Did Crowds Rush to See an Empty Wall? #shorts","voice":"af_heart","speed":.85,"lead":.12,"outro":.7,"music":"gen:frost","music_seed":70191,"music_db":-25,"lines":[{"text":a,"caps":b,"gap":g} for a,b,g in L]},open("script.json","w"),indent=1)
+json.dump({"title":"Why Did Crowds Rush to See an Empty Wall? #shorts","voice":"af_heart","speed":.85,"lead":.12,"outro":.7,"music":"gen:frost","music_seed":70191,"music_db":-25,"music_drop":[[21.8,22.8]],"lines":[{"text":a,"caps":b,"gap":g} for a,b,g in L]},open("script.json","w"),indent=1)
 print(sum(len(a.split()) for a,_,_ in L))

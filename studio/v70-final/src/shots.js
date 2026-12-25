@@ -33,7 +33,7 @@ export function buildShots() {
     for (const s of [-1, 1]) for (let i = 0; i < 4; i++) { const k = [.62, 1, 1.65, 2.8][i], x0 = 540 + s * 230 * k, x1 = 540 + s * 330 * k * 1.02, a = 130 * k, b = 150 * k; rough([[x0, 700 - a], [x1, 700 - a * 1.35], [x1, 700 + b * 1.25], [x0, 700 + b]], P, 4, true, P, 6); rough([[x0 + s * 9 * k, 700 - a + 14 * k], [x1 - s * 9 * k, 700 - a * 1.35 + 18 * k], [x1 - s * 9 * k, 700 + b * 1.25 - 18 * k], [x0 + s * 9 * k, 700 + b - 14 * k]], K, 3); }
     if (o.her) gold(460, 560, 160, 232, t, { frame: 12, fc: P, fe: K }); else { rough(rect(460, 560, 160, 232), P, 4); hooks(460, 560, 160, 232); } };
   add('gallery', s1b, (lt, d, t) => { at(540, 676, 0, 1 + .5 * eio(seg(lt, 0, d)), () => { ctx.translate(-540, -676); gallery(t, { her: 1 }); }); label('THE LOUVRE', 540, 270, 96, t, s1b + .15); }, { zoom: 0 }); cue(s1b, 'whoosh');
-  add('smock', s1c, (lt, d, t) => { gallery(t); const u = seg(lt, 0, d), y = lerp(1130, 1500, u), s = lerp(1.1, 2.5, u); fig(540 + 40 * u, y, s, { smock: 1, hat: 'cap', walk: t }); at(540 + 40 * u, y, 0, s, () => { rough(rect(-46, -300, 92, 134), G, 4, true, K, 4); for (let i = 0; i < 5; i++) gouge(-44 + i * 22, -304, 146, 1.57, 5, P); }); label('STOLEN', 540, 270, 120, t, s1c + .1, { hot: 1 }); }, { zoom: 0 });
+  add('smock', s1c, (lt, d, t) => { gallery(t); const u = seg(lt, 0, d), y = lerp(1130, 1460, u), s = lerp(1.1, 2.05, u); fig(540 + 40 * u, y, s, { smock: 1, hat: 'cap', walk: t }); at(540 + 40 * u, y, 0, s, () => { rough(rect(-46, -300, 92, 134), G, 4, true, K, 4); for (let i = 0; i < 5; i++) gouge(-44 + i * 22, -304, 146, 1.57, 5, P); }); label('STOLEN', 540, 270, 120, t, s1c + .1, { hot: 1 }); }, { zoom: 0 });
   cue(s1c + .1, 'slam', { gain: .8 }); for (let i = 0; i < 4; i++) cue(s1c + .25 + i * .32, 'tock');
   // 2 a whole day: the wall, the light crosses, the guard passes three times
   const s2 = L(2) - .15, nob = Wd('nobody', 2);
@@ -44,11 +44,11 @@ export function buildShots() {
     rough(rect(-90, 1160, 1260, 900), K, 5); cuts(-60, 1190, 1240, 700, 0, 40, 170, 9, P, .6);
     for (const [o, f] of [[0, 0], [1.05, 1]]) { const q = (lt - o) / 1.35, x = f ? lerp(1300, -220, q) : lerp(-220, 1300, q); if (q > 0 && q < 1) fig(x, 1300, 1.75, { hat: 'kepi', walk: t, flip: f }); }
     at(540, 300, 0, 1, () => { rough(oval(0, 0, 118), P, 4, true, K, 16); for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; gouge(Math.cos(a) * 78, Math.sin(a) * 78, 24, a, 9, K); } const a = u * TAU * 2 - 1.57; gouge(0, 0, 84, a, 14, K); gouge(0, 0, 56, a / 12 - 2.2, 18, K); });
-    label('NOBODY NOTICED', 540, 1180, 88, t, nob, { hot: 1 }); }, { zoom: .04 });
+    label('21 AUGUST 1911', 540, 1180, 88, t, nob, { hot: 1 }); }, { zoom: .04 });
   for (let i = 0; i < 7; i++) cue(s2 + .1 + i * .3, 'tock', { gain: .7 }); cue(nob, 'pop');
   // 3 the glass
   const s3 = L(3) - .15, th = Wd('thumbprint', 3) - .1;
-  add('clue', s3, (lt, d, t) => { bg(K); cuts(-60, 140, 1240, 1750, .7, 46, 150, 9, P, .35); const lx = lerp(-260, 1240, eio(seg(lt, .1, 1.3))); // torch sweeps the empty case
+  add('clue', s3, (lt, d, t) => { bg(K); cuts(-60, 140, 1240, 1750, .7, 46, 150, 9, P, .35); const lx = 540 + 800 * Math.pow(2 * seg(lt, 0, d) - 1, 3); // torch sweeps the empty case
     clip(oval(lx, 740, 300, 420), () => { bg(P); cuts(-60, 140, 1240, 1300, .7, 36, 120, 8, K, .5); });
     rough([[290, 385], [790, 385], [790, 1055], [290, 1055]], null, 4, true, P, 26); rough([[290, 385], [790, 385], [790, 1055], [290, 1055]], null, 4, true, K, 8); for (let i = 0; i < 4; i++) gouge(330 + i * 60, 980 - i * 100, 330, -.95, 10, P); label('ONE CLUE', 540, 270, 104, t, Wd('one', 3) - .05); }, { zoom: .04 });
   cue(s3 + .1, 'slide', { dur: 1.1 });
@@ -67,9 +67,9 @@ export function buildShots() {
     label('HER GLASS CASE', 540, 270, 92, t, Wd('glass', 4), { hot: 1 }); }, { zoom: .03 }); for (let i = 0; i < 4; i++) cue(s4b + .4 + i * .24, 'tock', { gain: 1.1 });
   // 5 the room: trunk stands in plain sight
   const s5 = L(5) - .15, al = Wd('alibi', 5), bv = Wd('believe', 5), s6 = L(6) - .45;
-  const room = (t, o = {}) => { bg(K); rough([[-90, 150], [1170, 150], [1170, 1180], [-90, 1180]], K, 2); cuts(-60, 160, 1240, 980, 1.57, 74, 64, 8, P, .55); // wallpaper
+  const room = (t, o = {}) => { bg(K); rough([[-90, 150], [1170, 150], [1170, 1180], [-90, 1180]], K, 2); cuts(-700, 160, 2200, 980, 1.57, 74, 64, 8, P, .55); // wallpaper
     rough(rect(660, 400, 250, 360), P, 5, true, P, 10); rough(rect(680, 420, 210, 320), K, 4); for (let i = 0; i < 26; i++) { const y = (rnd(i) * 320 + t * 60 * (o.fast || 1)) % 320; if (o.snow) rough(oval(690 + rnd(i + 4) * 190, 424 + y, 6, 6, 6), P, 2); } rough(oval(810, 510, 40), P, 3); rough(rect(778, 420, 14, 320), P, 3); rough(rect(680, 570, 210, 14), P, 3);
-    rough([[-90, 1180], [1170, 1180], [1170, 2100], [-90, 2100]], P, 5); for (let i = 0; i < 9; i++) rough([[540 + (i - 4) * 120, 1180], [540 + (i - 4) * 330, 2100]], null, 4, false, K, 8); };
+    rough([[-900, 1180], [1900, 1180], [1900, 2100], [-900, 2100]], P, 5); for (let i = -4; i < 13; i++) rough([[540 + (i - 4) * 120, 1180], [540 + (i - 4) * 330, 2100]], null, 4, false, K, 8); };
   const trunk = (x, y, s, open, t) => at(x, y, 0, s, () => { // front face 420x250, lid hinge at top
     if (open > 0) { for (let i = 0; i < 15; i++) { const a = -Math.PI * (i + .5) / 15; gouge(Math.cos(a) * 60, -230, (420 + 60 * Math.sin(t * 7 + i * 2)) * open, a, 46, i % 2 ? G : G2); } rough([[-180, -240], [180, -240], [150, -240 - 190 * open], [-150, -240 - 190 * open]], G, 5, true, K, 5); }
     const ly = -240 - 150 * open; if (open > 0) rough([[-215, -236], [215, -236], [240, ly - 170 * open], [-240, ly - 170 * open]].map(([a, b]) => [a, b]), null, 5, true, K, 26); else rough([[-215, -240], [-205, -300], [205, -300], [215, -240]], K, 5, true, P, 7);
@@ -84,8 +84,8 @@ export function buildShots() {
   cue(Wd('his', 6), 'heartbeat'); cue(op, 'slam'); cue(op + .05, 'swell', { dur: 1.6 });
   // 7 the files
   const s7 = L(7) - .15, fl = Wd('file', 7) - .15;
-  add('files', s7, (lt, d, t) => { bg(K); const q = eio(seg(lt, 0, fl - s7 + .1)), oy = -900 * (1 - q); for (let r = -5; r < 9; r++) for (let c = 0; c < 4; c++) { const x = 40 + c * 255, y = 175 + r * 185 - oy * .9 - 0; if (y < 0 || y > 1950) continue; if (r === 3 && c === 2) continue; rough(rect(x, y, 236, 166), P, 4); rough(rect(x + 70, y + 34, 96, 42), K, 3); rough(oval(x + 118, y + 118, 15), K, 3); cuts(x + 10, y + 90, 200, 60, 0, 18, 60, 4, K, .3, r * c); }
-    const k = eob(seg(t, fl, fl + .32)); if (k > 0) { const u = k; at(lerp(668, 540, u), lerp(812, 720, u), .5 * (1 - u) - .03, lerp(.4, 1.25, u), () => { rough(rect(-190, -275, 380, 550), G, 6, true, K, 12); for (let i = 0; i < 4; i++) gouge(-150, -220 + i * 34, 220 + 60 * rnd(i), 0, 11, K); thumb(0, 90, .72, -1, K, t); }); } label('ALREADY ON FILE', 540, 270, 92, t, fl + .1, { hot: 1 }); }, { zoom: .04 });
+  add('files', s7, (lt, d, t) => { bg(K); const q = eio(seg(lt, 0, fl - s7 + .1)), oy = -900 * (1 - q); for (let r = -5; r < 9; r++) for (let c = 0; c < 4; c++) { const x = 40 + c * 255, y = 175 + r * 185 - oy * .9 - 0; if (y < -180 || y > 1950) continue; if (r === 3 && c === 2) continue; rough(rect(x, y, 236, 166), P, 4); rough(rect(x + 70, y + 34, 96, 42), K, 3); rough(oval(x + 118, y + 118, 15), K, 3); cuts(x + 10, y + 90, 200, 60, 0, 18, 60, 4, K, .3, r * c); }
+    const k = eob(seg(t, fl, fl + .32)); if (t > fl) { const u = k; at(lerp(668, 540, u), lerp(812, 720, u), .5 * (1 - u) - .03, lerp(.4, 1.25, u), () => { rough(rect(-190, -275, 380, 550), G, 6, true, K, 12); for (let i = 0; i < 4; i++) gouge(-150, -220 + i * 34, 220 + 60 * rnd(i), 0, 11, K); thumb(0, 90, .72, -1, K, t); }); } label('ALREADY ON FILE', 540, 270, 92, t, fl + .1, { hot: 1 }); }, { zoom: .04 });
   cue(s7, 'slide', { dur: 1.2 }); cue(fl + .1, 'thud');
   // 8 right against left
   const s8 = L(8) - .15, rt = Wd('right', 8), lf = Wd('This', 8) - .05, lw = Wd('left', 8);
@@ -104,8 +104,8 @@ export function buildShots() {
     for (let i = 0; i < 5; i++) { const q = eo(seg(lt, .06 + i * .05, .3 + i * .05)); rough(rect(RX + 24 + i * 76, RY - 20 - 900 * (1 - q), 28, RH + 40), K, 4, true, P, 4); } fig(540, 1420, 1.7, { hat: 'cap' }); label('CAUGHT', 540, 270, 120, t, s9c + .3, { hot: 1 }); }, { zoom: .05 }); cue(s9c + .3, 'slam', { gain: .8 });
   // 10 his version: a night train through the Alps with one lit window
   const s10 = L(10) - .15;
-  add('train', s10, (lt, d, t) => { bg(K); rough(oval(800, 430, 105), P, 4); for (let j = 0; j < 3; j++) { const pts = [[-90, 2100]]; for (let i = 0; i <= 12; i++) { const n = i + j * 20; pts.push([-90 + i * 115 - ((t * 24 * (j + 1)) % 115) * 0 - 30 * lt * j, 930 + j * 90 - (i % 2 ? 300 - j * 80 : 40) * (.6 + .6 * rnd(n))]); } pts.push([1300, 2100]); rough(pts, j % 2 ? P : K, 6, true, j % 2 ? K : P, 7); for (let i = 1; i < pts.length - 1; i++) for (let c = 0; c < 4; c++) gouge(pts[i][0] + 8 + c * 12, pts[i][1] + 26 + c * 26, 130 - c * 14, 1.15, 9, j % 2 ? K : P); }
-    rough(rect(-90, 1215, 1260, 900), K, 4, true, P, 7); const mv = (t * 900) % 170; for (let i = -1; i < 8; i++) rough(rect(i * 170 - mv, 1246, 96, 26), P, 4);
+  add('train', s10, (lt, d, t) => { bg(K); rough(oval(800, 430, 105), P, 4); for (let j = 0; j < 3; j++) { const pts = [[-90, 2100]]; for (let i = 0; i <= 12; i++) { const n = i + j * 20; pts.push([-90 + i * 115 - ((t * 24 * (j + 1)) % 115) * 0 - 30 * lt * j, 700 + j * 50 - (i % 2 ? 330 - j * 80 : 40) * (.6 + .6 * rnd(n))]); } pts.push([1300, 2100]); rough(pts, j % 2 ? P : K, 6, true, j % 2 ? K : P, 7); for (let i = 1; i < pts.length - 1; i++) for (let c = 0; c < 4; c++) gouge(pts[i][0] + 8 + c * 12, pts[i][1] + 26 + c * 26, 130 - c * 14, 1.15, 9, j % 2 ? K : P); }
+    rough(rect(-90, 1215, 1260, 900), K, 4, true, P, 7); for (let i = 0; i < 16; i++) gouge(1200 - ((t * (700 + i * 60) + rnd(i) * 1700) % 1900), 1320 + i * 40, 330, 0, 13); const mv = (t * 900) % 170; for (let i = -1; i < 8; i++) rough(rect(i * 170 - mv, 1246, 96, 26), P, 4);
     const b = 4 * Math.sin(t * 24); rough([[-90, 720 + b], [1170, 720 + b], [1170, 1190 + b], [-90, 1190 + b]], K, 4, true, P, 9); gouge(-60, 760 + b, 1230, 0, 12); gouge(-60, 1130 + b, 1230, 0, 12);
     for (let i = 0; i < 4; i++) { const x = 30 + i * 275; if (i === 1) { gold(x, 800 + b, 210, 290, t); head(x + 60, 985 + b, .82, 'cap', { e: K }); } else { rough(rect(x, 800 + b, 210, 290), P, 4); cuts(x + 10, 815 + b, 190, 260, -.5, 30, 80, 7, K, .8, i); } }
     for (let i = 0; i < 6; i++) { const x = 90 + i * 190; rough(oval(x, 1205, 48), K, 3, true, P, 8); at(x, 1205, t * 12 + i, 1, () => { rough(rect(-40, -4, 80, 8), P, 1); rough(rect(-4, -40, 8, 80), P, 1); }); }

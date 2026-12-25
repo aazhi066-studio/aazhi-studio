@@ -7,6 +7,12 @@
  "music": "gen:frost",
  "music_seed": 70191,
  "music_db": -25,
+ "music_drop": [
+  [
+   21.8,
+   22.8
+  ]
+ ],
  "lines": [
   {
    "text": "Why did crowds rush to see an empty wall?",

@@ -60,9 +60,7 @@ export function label(s, x, y, size, t, t0, o = {}) { // cut block that stamps i
 export function thumb(x, y, s, mir, col, t, o = {}) { // ridge loops leaning left (mir 1) or right (mir -1)
   at(x, y, 0, s, () => { ctx.scale(mir, 1); const pts = oval(0, 0, 150, 205, 40); clip(pts, () => {
     ctx.strokeStyle = col; ctx.lineCap = 'round';
-    for (let i = 0; i < 17; i++) { const r = 10 + i * 19; ctx.lineWidth = 9.5; ctx.beginPath(); for (let q = 0; q <= 40; q++) { const u = q / 40, a = Math.PI * (1.12 - 1.3 * u); let px = -34 + Math.cos(a) * r * .78, py = -46 - Math.sin(a) * r * .95; const w = 3 * Math.sin(q * .9 + i * 1.7); ctx[q ? 'lineTo' : 'moveTo'](px + w * .5, py + w); }
-      ctx.quadraticCurveTo(30 + r * .5, 60 + r * .3, 130 - r * .1, 215 + i * 3); ctx.stroke(); }
-    for (let i = 0; i < 12; i++) { ctx.beginPath(); ctx.moveTo(-160, -20 + i * 21); ctx.quadraticCurveTo(-60 - i * 3, 10 + i * 22, 90 - i * 14, 225 + i * 3); ctx.lineWidth = 8; ctx.stroke(); } });
+    for (let i = 0; i < 17; i++) { const r = 7 + i * 17; ctx.lineWidth = 9; const gap = rnd(i * 4.3) * 6.28; ctx.beginPath(); for (let q = 0; q <= 64; q++) { const a = gap + q / 64 * 6.05, w = 1 + .05 * Math.sin(a * 3 + i * .5) + .03 * Math.sin(a * 7 + i), ex = Math.cos(a) * r * .62 * w, ey = Math.sin(a) * r * 1.15 * w, k = -.5 + i * .02; ctx[q ? 'lineTo' : 'moveTo'](-26 + i * 1.7 + ex * Math.cos(k) - ey * Math.sin(k), -34 + i * 2.2 + ex * Math.sin(k) + ey * Math.cos(k)); } ctx.stroke(); } });
     if (o.ring) rough(pts, null, 5, true, o.ring, 7); });
 }
 export function hooks(x, y, w, h) { for (const [a, b] of [[x + 50, y + 50], [x + w - 50, y + 50], [x + 50, y + h - 50], [x + w - 50, y + h - 50]]) { rough(oval(a, b, 13), K, 3); rough([[a - 5, b], [a - 5, b + 34], [a + 18, b + 34], [a + 18, b + 16]], null, 2, false, K, 9); } }

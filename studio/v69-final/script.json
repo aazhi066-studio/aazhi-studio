@@ -1,0 +1,93 @@
+{
+ "title": "How Did a Whole Lake Vanish Down One Hole? #shorts",
+ "voice": "af_heart",
+ "speed": 0.85,
+ "lead": 0.12,
+ "outro": 0.6,
+ "music": "gen:abyss",
+ "music_seed": 69317,
+ "music_db": -25,
+ "lines": [
+  {
+   "text": "How did a whole lake vanish down one hole?",
+   "caps": "how did a *whole lake | *vanish | down one *hole?",
+   "gap": 0.6
+  },
+  {
+   "text": "Louisiana, 1980. A crew drills for oil on Lake Peigneur.",
+   "caps": "*Louisiana, 1980 | a crew drills for *oil | on *Lake Peigneur",
+   "gap": 0.5
+  },
+  {
+   "text": "The lake is about ten feet deep.",
+   "caps": "the lake is | about *ten feet deep",
+   "gap": 0.5
+  },
+  {
+   "text": "Then the drill jams, and the rig tilts.",
+   "caps": "then the drill *jams | and the rig *tilts",
+   "gap": 0.4
+  },
+  {
+   "text": "The crew runs.",
+   "caps": "the crew *runs",
+   "gap": 0.5
+  },
+  {
+   "text": "Below them is a salt mine, with about fifty miners inside.",
+   "caps": "below them | is a *salt mine | with about *fifty miners inside",
+   "gap": 0.5
+  },
+  {
+   "text": "The drill was no wider than a large pizza.",
+   "caps": "the drill was | no wider than | a large *pizza",
+   "gap": 0.5
+  },
+  {
+   "text": "But fresh water dissolves salt.",
+   "caps": "but *fresh water | *dissolves salt",
+   "gap": 0.9
+  },
+  {
+   "text": "The lake was digging its own drain.",
+   "caps": "the lake was digging | its own *drain",
+   "gap": 0.6
+  },
+  {
+   "text": "It took the rig, the barges, even the shore.",
+   "caps": "it took *the rig | the *barges | even the *shore",
+   "gap": 0.5
+  },
+  {
+   "text": "A canal ran backward, and the sea came in.",
+   "caps": "a canal ran *backward | and the *sea came in",
+   "gap": 0.5
+  },
+  {
+   "text": "And the miners? Every one got out.",
+   "caps": "and the *miners? | *every one | got *out",
+   "gap": 0.7
+  },
+  {
+   "text": "Days later, sunken barges popped back up.",
+   "caps": "*days later | sunken barges | *popped back up",
+   "gap": 0.5
+  },
+  {
+   "text": "Whose mistake? Investigators could not prove it.",
+   "caps": "*whose mistake? | investigators | could *not prove it",
+   "gap": 0.8
+  },
+  {
+   "text": "Wrong map, or wrong spot? You decide.",
+   "caps": "wrong *map | or wrong *spot? | *you decide",
+   "gap": 0.4
+  }
+ ],
+ "music_drop": [
+  [
+   24.25,
+   25.0
+  ]
+ ]
+}

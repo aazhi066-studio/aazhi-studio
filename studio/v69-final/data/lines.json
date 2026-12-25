@@ -1,0 +1,110 @@
+{
+ "duration": 47.572,
+ "lines": [
+  {
+   "text": "How did a whole lake vanish down one hole?",
+   "caps": "how did a *whole lake | *vanish | down one *hole?",
+   "start": 0.12,
+   "end": 2.3,
+   "i": 0
+  },
+  {
+   "text": "Louisiana, 1980. A crew drills for oil on Lake Peigneur.",
+   "caps": "*Louisiana, 1980 | a crew drills for *oil | on *Lake Peigneur",
+   "start": 2.9,
+   "end": 7.533,
+   "i": 1
+  },
+  {
+   "text": "The lake is about ten feet deep.",
+   "caps": "the lake is | about *ten feet deep",
+   "start": 8.033,
+   "end": 9.959,
+   "i": 2
+  },
+  {
+   "text": "Then the drill jams, and the rig tilts.",
+   "caps": "then the drill *jams | and the rig *tilts",
+   "start": 10.459,
+   "end": 12.83,
+   "i": 3
+  },
+  {
+   "text": "The crew runs.",
+   "caps": "the crew *runs",
+   "start": 13.23,
+   "end": 14.231,
+   "i": 4
+  },
+  {
+   "text": "Below them is a salt mine, with about fifty miners inside.",
+   "caps": "below them | is a *salt mine | with about *fifty miners inside",
+   "start": 14.731,
+   "end": 18.685,
+   "i": 5
+  },
+  {
+   "text": "The drill was no wider than a large pizza.",
+   "caps": "the drill was | no wider than | a large *pizza",
+   "start": 19.185,
+   "end": 21.861,
+   "i": 6
+  },
+  {
+   "text": "But fresh water dissolves salt.",
+   "caps": "but *fresh water | *dissolves salt",
+   "start": 22.361,
+   "end": 24.185,
+   "i": 7
+  },
+  {
+   "text": "The lake was digging its own drain.",
+   "caps": "the lake was digging | its own *drain",
+   "start": 25.085,
+   "end": 26.999,
+   "i": 8
+  },
+  {
+   "text": "It took the rig, the barges, even the shore.",
+   "caps": "it took *the rig | the *barges | even the *shore",
+   "start": 27.599,
+   "end": 30.334,
+   "i": 9
+  },
+  {
+   "text": "A canal ran backward, and the sea came in.",
+   "caps": "a canal ran *backward | and the *sea came in",
+   "start": 30.834,
+   "end": 33.564,
+   "i": 10
+  },
+  {
+   "text": "And the miners? Every one got out.",
+   "caps": "and the *miners? | *every one | got *out",
+   "start": 34.064,
+   "end": 36.181,
+   "i": 11
+  },
+  {
+   "text": "Days later, sunken barges popped back up.",
+   "caps": "*days later | sunken barges | *popped back up",
+   "start": 36.881,
+   "end": 39.646,
+   "i": 12
+  },
+  {
+   "text": "Whose mistake? Investigators could not prove it.",
+   "caps": "*whose mistake? | investigators | could *not prove it",
+   "start": 40.146,
+   "end": 43.198,
+   "i": 13
+  },
+  {
+   "text": "Wrong map, or wrong spot? You decide.",
+   "caps": "wrong *map | or wrong *spot? | *you decide",
+   "start": 43.998,
+   "end": 46.572,
+   "i": 14
+  }
+ ]
+}

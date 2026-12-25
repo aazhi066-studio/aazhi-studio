@@ -5,7 +5,7 @@
  "speed": 0.85,
  "lead": 0.3,
  "outro": 2.5,
- "music": "gen:frost",
+ "music": "sections",
  "music_seed": 18310,
  "music_db": -26,
  "chapters": [
@@ -567,5 +567,69 @@
    "caps": "And the people living beside it may have no idea.",
    "gap": 1.0
   }
+ ],
+ "music_sections": [
+  {
+   "at": 0,
+   "style": "frost",
+   "seed": 18310
+  },
+  {
+   "at": 73.56,
+   "style": "ember",
+   "seed": 12573
+  },
+  {
+   "at": 153.73,
+   "style": "abyss",
+   "seed": 18084
+  },
+  {
+   "at": 217.97,
+   "style": "tide",
+   "seed": 14581
+  },
+  {
+   "at": 269.51,
+   "style": "abyss",
+   "seed": 5361
+  },
+  {
+   "at": 315.21,
+   "style": "frost",
+   "seed": 18316
+  },
+  {
+   "at": 388.38,
+   "style": "dust",
+   "seed": 18337
+  },
+  {
+   "at": 432.57,
+   "style": "frost",
+   "seed": 20229
+  }
+ ],
+ "music_drop": [
+  [
+   57.67,
+   58.37
+  ],
+  [
+   367.3,
+   368.2
+  ],
+  [
+   410.73,
+   411.93
+  ],
+  [
+   476.18,
+   477.08
+  ],
+  [
+   18.81,
+   19.71
+  ]
  ]
 }

@@ -202,7 +202,15 @@ if vf.exists():
 # music
 mus = script.get('music', 'bed')
 if mus and mus != 'none':
-    m = music_gen(mus.split(':')[1], int(script.get('music_seed', 7)), N, SR) if mus.startswith('gen:') else music_bed() if mus == 'bed' else music_tension() if mus == 'tension' else music_chola() if mus == 'chola' else None
+    if mus == 'sections':                                                        # long films: a different piece per chapter, 3 s crossfades
+        S = script['music_sections']; m = np.zeros(N); X = 3 * SR
+        for k, q in enumerate(S):
+            i0 = int(q['at'] * SR); i1 = min(N, int(S[k + 1]['at'] * SR) + X) if k + 1 < len(S) else N
+            y = music_gen(q['style'], int(q['seed']), i1 - i0, SR); y *= 0.17 / (np.sqrt(np.mean(y ** 2)) + 1e-9)
+            if k: y[:X] *= np.linspace(0, 1, X)
+            m[i0:i1] += y
+        m /= np.abs(m).max() + 1e-9
+    else: m = music_gen(mus.split(':')[1], int(script.get('music_seed', 7)), N, SR) if mus.startswith('gen:') else music_bed() if mus == 'bed' else music_tension() if mus == 'tension' else music_chola() if mus == 'chola' else None
     if m is None:
         a = load_audio(P / mus)[:N]; m = np.zeros(N); m[:len(a)] = a.mean(1); m /= np.abs(m).max() + 1e-9
     m = np.stack([m, m], 1) * db(float(script.get('music_db', -24)) if voice is not None else -20)

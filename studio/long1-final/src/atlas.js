@@ -54,7 +54,7 @@ export function label(s, x, y, size, lt, a = 0, { c = P.line, acc = P.amber, al 
 /** chapter heading, top left */
 export function chapter(n, s, lt, acc = P.amber) {
   const k = eo(seg(lt, .25, .9)), o = 1 - seg(lt, 4.6, 5.2); if (k <= 0 || o <= 0) return;
-  alpha(k * o, () => { ctx.fillStyle = 'rgba(5,11,30,.8)'; ctx.fillRect(90, 74, 1010, 172); ln([[90, 74], [90, 74 + 172 * k]], acc, 8); txt(n, 130, 118, 36, acc, { al: 'left', sp: 6 }); txt(s, 128, 188, 74, P.line, { al: 'left' }); });
+  ctx.font = '700 74px Caladea'; const w = ctx.measureText(s).width + 90; alpha(k * o, () => { ctx.fillStyle = 'rgba(5,11,30,.8)'; ctx.fillRect(90, 74, w, 172); ln([[90, 74], [90, 74 + 172 * k]], acc, 8); txt(n, 130, 118, 36, acc, { al: 'left', sp: 6 }); txt(s, 128, 188, 74, P.line, { al: 'left' }); });
 }
 // ---------- sky, sun, sea, stars ----------
 export function sky(top = P.deep, bot = P.ink, { c = P.dim, al = .16, y1 = H, t = 0 } = {}) {
@@ -88,7 +88,7 @@ export function mountain(x, y, w, h, seed = 1, { crater = .1, fill = P.ink, st =
 export function plume(x, y, h, t, u = 1, { c = P.mid, st = P.line, hot = P.ember, w = 1, lean = 0 } = {}) {
   if (u <= 0) return; glow(x, y, h * .55 * u + 20, hot, .75); const N = 46, q = [];
   for (let i = 0; i < N; i++) { const p = (t * .085 + i / N) % 1; q.push([p, i]); } q.sort((a, b) => b[0] - a[0]);
-  for (const [p, i] of q) { if (p > u * 1.05) continue; const top = p > .62 ? (p - .62) / .38 : 0, px = x + ((rnd(i) - .5) * h * (.07 + .16 * p + 1.15 * top * top) + lean * p * p * h) * w, py = y - h * (1 - Math.pow(1 - p, 1.8)) - top * h * .03 + (rnd(i + 70) - .5) * h * .08 * p, r = h * (.028 + .085 * p) * (.75 + .5 * rnd(i + 40));
+  for (const [p, i] of q) { if (p > u * 1.05) continue; const top = p > .62 ? (p - .62) / .38 : 0, px = x + ((rnd(i) - .5) * h * (.09 + .3 * p + 1.15 * top * top) + lean * p * p * h) * w, py = y - h * (1 - Math.pow(1 - p, 1.8)) - top * h * .03 + (rnd(i + 70) - .5) * h * .08 * p, r = h * (.034 + .11 * p) * (.75 + .5 * rnd(i + 40));
     ctx.beginPath(); ctx.arc(px, py, r, 0, TAU); ctx.fillStyle = mix(mix(hot, c, clamp(p * 4)), '#0B1737', p * .2); ctx.fill();
     ctx.strokeStyle = st; ctx.globalAlpha = .75; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.arc(px, py, r, 2.4, 5.4); ctx.stroke(); ctx.lineWidth = 1.3; for (let k = 1; k < 4; k++) { ctx.beginPath(); ctx.arc(px, py, r * (1 - k * .2), -.5 + k * .1, 1.5 - k * .1); ctx.stroke(); } ctx.globalAlpha = 1; }
   for (let i = 0; i < 26; i++) { const p = (t * .7 + rnd(i)) % 1, a = -1.57 + (rnd(i + 5) - .5) * 1.5, v = h * .45 * u; ctx.fillStyle = mix(hot, '#FFE2A0', rnd(i)); ctx.globalAlpha = 1 - p; ctx.beginPath(); ctx.arc(x + Math.cos(a) * v * p, y + Math.sin(a) * v * p * 1.2 + v * p * p * .8, 3 + 3 * rnd(i + 2), 0, TAU); ctx.fill(); } ctx.globalAlpha = 1;

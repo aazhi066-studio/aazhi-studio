@@ -1,3 +1,4 @@
+heartbeat: 2026-12-25T14:06Z (run 14:06 UTC 25 Dec: PUBLISH run starting, sheet read next; lock TAKEN)
 heartbeat: 2026-12-25T13:08Z (run 13:06 UTC 25 Dec finished: idle, nothing due; lock free)
 Run 13:06 UTC 25 Dec (18:36 IST 25 Dec): lock free (last heartbeat 12:06Z, run finished). Nothing due: lane Short IST 25 Dec 1/1 (v69), upload 1/1 (v69), long video of the week done (long #1, unlisted), publish not due until 19:00 IST. Zapier 0, Windsor 0. Next: PUBLISH at first run >= 13:30 UTC 25 Dec (read sheet once; lane video v69 if approved, else v45 Tiruvarur; long #1 on YouTube only if approved); study >= 14:30 UTC; LANE B Short from 18:30 UTC; long video #2 not before 1 Jan. Memory /areas/aazhi-channel.md still not reachable.
 heartbeat: 2026-12-25T12:06Z (run 12:06 UTC 25 Dec finished: idle, nothing due; lock free)

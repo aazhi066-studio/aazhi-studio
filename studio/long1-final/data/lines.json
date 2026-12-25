@@ -1,0 +1,733 @@
+{
+ "duration": 492.947,
+ "lines": [
+  {
+   "text": "In August 1831, the sun turned blue.",
+   "caps": "In August 1831, the sun turned blue.",
+   "start": 0.3,
+   "end": 3.425,
+   "i": 0
+  },
+  {
+   "text": "In some places it looked green. In others, purple.",
+   "caps": "In some places it looked green. In others, purple.",
+   "start": 4.125,
+   "end": 7.423,
+   "i": 1
+  },
+  {
+   "text": "Then the summer went cold, and nobody knew why.",
+   "caps": "Then the summer went cold, and nobody knew why.",
+   "start": 8.023,
+   "end": 10.854,
+   "i": 2
+  },
+  {
+   "text": "The answer was a volcano. One of the biggest eruptions of its century.",
+   "caps": "The answer was a volcano. One of the biggest eruptions of its century.",
+   "start": 11.454,
+   "end": 16.373,
+   "i": 3
+  },
+  {
+   "text": "And no one wrote that they had seen it.",
+   "caps": "And no one wrote that they had seen it.",
+   "start": 16.873,
+   "end": 18.813,
+   "i": 4
+  },
+  {
+   "text": "So how does the Earth explode, and nobody notice?",
+   "caps": "So how does the Earth explode, and nobody notice?",
+   "start": 19.713,
+   "end": 22.689,
+   "i": 5
+  },
+  {
+   "text": "We followed five of these missing volcanoes. Two have been found. Three are still out there.",
+   "caps": "We followed five of these missing volcanoes. Two have been found. Three are still out there.",
+   "start": 23.289,
+   "end": 29.013,
+   "i": 6
+  },
+  {
+   "text": "Start with the only witness that never sleeps.",
+   "caps": "Start with the only witness that never sleeps.",
+   "start": 30.013,
+   "end": 32.63,
+   "i": 7
+  },
+  {
+   "text": "On Greenland and Antarctica, snow falls every year, and the next year buries it.",
+   "caps": "On Greenland and Antarctica, snow falls every year, and the next year buries it.",
+   "start": 33.13,
+   "end": 38.538,
+   "i": 8
+  },
+  {
+   "text": "Press down centuries of snow, and you get a diary made of ice.",
+   "caps": "Press down centuries of snow, and you get a diary made of ice.",
+   "start": 38.938,
+   "end": 43.045,
+   "i": 9
+  },
+  {
+   "text": "A big eruption throws sulfur high above the clouds. It drifts for months, and some of it falls with the snow.",
+   "caps": "A big eruption throws sulfur high above the clouds. It drifts for months, and some of it falls with the snow.",
+   "start": 43.645,
+   "end": 50.991,
+   "i": 10
+  },
+  {
+   "text": "So drill a core, count the layers, and measure the sulfur.",
+   "caps": "So drill a core, count the layers, and measure the sulfur.",
+   "start": 51.491,
+   "end": 54.836,
+   "i": 11
+  },
+  {
+   "text": "Quiet year. Quiet year. Quiet year.",
+   "caps": "Quiet year. Quiet year. Quiet year.",
+   "start": 55.236,
+   "end": 57.668,
+   "i": 12
+  },
+  {
+   "text": "Spike.",
+   "caps": "Spike.",
+   "start": 58.268,
+   "end": 58.972,
+   "i": 13
+  },
+  {
+   "text": "If the spike is at only one end of the world, the volcano was probably near that end.",
+   "caps": "If the spike is at only one end of the world, the volcano was probably near that end.",
+   "start": 59.872,
+   "end": 65.201,
+   "i": 14
+  },
+  {
+   "text": "If it is at both ends, look to the tropics.",
+   "caps": "If it is at both ends, look to the tropics.",
+   "start": 65.601,
+   "end": 68.257,
+   "i": 15
+  },
+  {
+   "text": "The ice can tell you when. It can hint at where.",
+   "caps": "The ice can tell you when. It can hint at where.",
+   "start": 68.857,
+   "end": 71.645,
+   "i": 16
+  },
+  {
+   "text": "But it cannot give you a name.",
+   "caps": "But it cannot give you a name.",
+   "start": 72.045,
+   "end": 73.555,
+   "i": 17
+  },
+  {
+   "text": "In the layer for the late 1250s, there is a monster.",
+   "caps": "In the layer for the late 1250s, there is a monster.",
+   "start": 74.555,
+   "end": 77.965,
+   "i": 18
+  },
+  {
+   "text": "By one estimate, no eruption in seven thousand years had put more sulfur into the sky.",
+   "caps": "By one estimate, no eruption in seven thousand years had put more sulfur into the sky.",
+   "start": 78.465,
+   "end": 84.407,
+   "i": 19
+  },
+  {
+   "text": "For about thirty years, scientists knew the size of the crime, and not the place.",
+   "caps": "For about thirty years, scientists knew the size of the crime, and not the place.",
+   "start": 85.007,
+   "end": 90.019,
+   "i": 20
+  },
+  {
+   "text": "Then a team went to Lombok, an island in Indonesia, just east of Bali.",
+   "caps": "Then a team went to Lombok, an island in Indonesia, just east of Bali.",
+   "start": 90.619,
+   "end": 95.878,
+   "i": 21
+  },
+  {
+   "text": "They found thick pumice, and charred wood from the right century.",
+   "caps": "They found thick pumice, and charred wood from the right century.",
+   "start": 96.378,
+   "end": 100.034,
+   "i": 22
+  },
+  {
+   "text": "And they had something better. A story.",
+   "caps": "And they had something better. A story.",
+   "start": 100.534,
+   "end": 102.885,
+   "i": 23
+  },
+  {
+   "text": "Old texts, kept on palm leaves, told of a mountain called Samalas.",
+   "caps": "Old texts, kept on palm leaves, told of a mountain called Samalas.",
+   "start": 103.585,
+   "end": 108.0,
+   "i": 24
+  },
+  {
+   "text": "They said it collapsed, and buried a royal city named Pamatan.",
+   "caps": "They said it collapsed, and buried a royal city named Pamatan.",
+   "start": 108.4,
+   "end": 112.24,
+   "i": 25
+  },
+  {
+   "text": "In 2013, the team matched the island's volcanic glass to glass from the ice at both poles.",
+   "caps": "In 2013, the team matched the island's volcanic glass to glass from the ice at both poles.",
+   "start": 112.94,
+   "end": 119.438,
+   "i": 26
+  },
+  {
+   "text": "The mountain was real. The year was 1257.",
+   "caps": "The mountain was real. The year was 1257.",
+   "start": 119.938,
+   "end": 123.296,
+   "i": 27
+  },
+  {
+   "text": "Pamatan itself has never been confirmed. If the story is right, a whole city is still down there.",
+   "caps": "Pamatan itself has never been confirmed. If the story is right, a whole city is still down there.",
+   "start": 123.896,
+   "end": 130.27,
+   "i": 28
+  },
+  {
+   "text": "Now, a warning, because this story is often told too neatly.",
+   "caps": "Now, a warning, because this story is often told too neatly.",
+   "start": 130.97,
+   "end": 135.018,
+   "i": 29
+  },
+  {
+   "text": "In England, 1258 was a year of hunger. It is tempting to blame the volcano for all of it.",
+   "caps": "In England, 1258 was a year of hunger. It is tempting to blame the volcano for all of it.",
+   "start": 135.418,
+   "end": 142.168,
+   "i": 30
+  },
+  {
+   "text": "But a later study found that the famine had begun before the eruption.",
+   "caps": "But a later study found that the famine had begun before the eruption.",
+   "start": 142.668,
+   "end": 146.882,
+   "i": 31
+  },
+  {
+   "text": "The volcano did not start that disaster. It made it worse.",
+   "caps": "The volcano did not start that disaster. It made it worse.",
+   "start": 147.282,
+   "end": 151.125,
+   "i": 32
+  },
+  {
+   "text": "Remember that. It will matter again.",
+   "caps": "Remember that. It will matter again.",
+   "start": 151.725,
+   "end": 153.726,
+   "i": 33
+  },
+  {
+   "text": "Next, the coldest case.",
+   "caps": "Next, the coldest case.",
+   "start": 154.726,
+   "end": 156.36,
+   "i": 34
+  },
+  {
+   "text": "December 1808. Bogota, high in the Andes.",
+   "caps": "December 1808. Bogota, high in the Andes.",
+   "start": 156.86,
+   "end": 160.619,
+   "i": 35
+  },
+  {
+   "text": "Francisco Caldas runs the observatory. Every day, he measures the sky.",
+   "caps": "Francisco Caldas runs the observatory. Every day, he measures the sky.",
+   "start": 161.119,
+   "end": 166.297,
+   "i": 36
+  },
+  {
+   "text": "And from the eleventh of December, the sky is wrong.",
+   "caps": "And from the eleventh of December, the sky is wrong.",
+   "start": 166.797,
+   "end": 169.906,
+   "i": 37
+  },
+  {
+   "text": "He describes a transparent cloud that obstructs the sun's brilliance.",
+   "caps": "He describes a transparent cloud that obstructs the sun's brilliance.",
+   "start": 170.506,
+   "end": 174.691,
+   "i": 38
+  },
+  {
+   "text": "It does not rain. It does not move on. It stays for weeks.",
+   "caps": "It does not rain. It does not move on. It stays for weeks.",
+   "start": 175.091,
+   "end": 178.567,
+   "i": 39
+  },
+  {
+   "text": "Far to the south, in Lima, a doctor named Unanue is writing about strange glowing sunsets.",
+   "caps": "Far to the south, in Lima, a doctor named Unanue is writing about strange glowing sunsets.",
+   "start": 179.167,
+   "end": 185.71,
+   "i": 40
+  },
+  {
+   "text": "Neither man writes the word volcano.",
+   "caps": "Neither man writes the word volcano.",
+   "start": 186.21,
+   "end": 188.554,
+   "i": 41
+  },
+  {
+   "text": "They were looking at its shadow, spread over two hemispheres.",
+   "caps": "They were looking at its shadow, spread over two hemispheres.",
+   "start": 189.454,
+   "end": 192.782,
+   "i": 42
+  },
+  {
+   "text": "Eight years later, Caldas was dead, shot during the war for independence. As far as we know, he never learned what he had seen.",
+   "caps": "Eight years later, Caldas was dead, shot during the war for independence. As far as we know, he never learned what he had seen.",
+   "start": 193.282,
+   "end": 201.518,
+   "i": 43
+  },
+  {
+   "text": "It took two centuries for researchers to put the two notebooks beside the ice.",
+   "caps": "It took two centuries for researchers to put the two notebooks beside the ice.",
+   "start": 202.318,
+   "end": 206.812,
+   "i": 44
+  },
+  {
+   "text": "Together, they point to an eruption in the tropics, within a week or so of the fourth of December.",
+   "caps": "Together, they point to an eruption in the tropics, within a week or so of the fourth of December.",
+   "start": 207.312,
+   "end": 213.284,
+   "i": 45
+  },
+  {
+   "text": "We may know it almost to the day.",
+   "caps": "We may know it almost to the day.",
+   "start": 213.784,
+   "end": 215.7,
+   "i": 46
+  },
+  {
+   "text": "We still do not know the mountain.",
+   "caps": "We still do not know the mountain.",
+   "start": 216.1,
+   "end": 217.868,
+   "i": 47
+  },
+  {
+   "text": "Sometimes the detectives get their volcano. And it is the wrong one.",
+   "caps": "Sometimes the detectives get their volcano. And it is the wrong one.",
+   "start": 218.968,
+   "end": 223.349,
+   "i": 48
+  },
+  {
+   "text": "In the ice of the 1450s, there is another giant.",
+   "caps": "In the ice of the 1450s, there is another giant.",
+   "start": 223.949,
+   "end": 227.436,
+   "i": 49
+  },
+  {
+   "text": "For years, the suspect was Kuwae, a drowned crater in the Pacific, in Vanuatu.",
+   "caps": "For years, the suspect was Kuwae, a drowned crater in the Pacific, in Vanuatu.",
+   "start": 227.836,
+   "end": 233.562,
+   "i": 50
+  },
+  {
+   "text": "It had the size. It had local legends of an island torn apart.",
+   "caps": "It had the size. It had local legends of an island torn apart.",
+   "start": 234.062,
+   "end": 238.22,
+   "i": 51
+  },
+  {
+   "text": "Then the dating of the ice improved, and the spike moved to about 1458.",
+   "caps": "Then the dating of the ice improved, and the spike moved to about 1458.",
+   "start": 238.82,
+   "end": 244.074,
+   "i": 52
+  },
+  {
+   "text": "And in 2019, scientists tested tiny grains of glass from that layer at the South Pole.",
+   "caps": "And in 2019, scientists tested tiny grains of glass from that layer at the South Pole.",
+   "start": 244.574,
+   "end": 250.663,
+   "i": 53
+  },
+  {
+   "text": "Volcanic glass carries a chemical fingerprint. This one did not match Kuwae.",
+   "caps": "Volcanic glass carries a chemical fingerprint. This one did not match Kuwae.",
+   "start": 251.163,
+   "end": 256.198,
+   "i": 54
+  },
+  {
+   "text": "Not everyone has closed the file. But the prime suspect may be innocent.",
+   "caps": "Not everyone has closed the file. But the prime suspect may be innocent.",
+   "start": 256.998,
+   "end": 261.677,
+   "i": 55
+  },
+  {
+   "text": "And if it is, one of the largest eruptions in two thousand years belongs to a mountain nobody can name.",
+   "caps": "And if it is, one of the largest eruptions in two thousand years belongs to a mountain nobody can name.",
+   "start": 262.277,
+   "end": 269.407,
+   "i": 56
+  },
+  {
+   "text": "The oldest case is the darkest.",
+   "caps": "The oldest case is the darkest.",
+   "start": 270.507,
+   "end": 272.464,
+   "i": 57
+  },
+  {
+   "text": "The year is five thirty-six.",
+   "caps": "The year is five thirty-six.",
+   "start": 273.064,
+   "end": 274.753,
+   "i": 58
+  },
+  {
+   "text": "The historian Procopius writes that the sun gave forth its light without brightness.",
+   "caps": "The historian Procopius writes that the sun gave forth its light without brightness.",
+   "start": 275.253,
+   "end": 280.637,
+   "i": 59
+  },
+  {
+   "text": "In Italy, the statesman Cassiodorus marvels that at noon, people cast no shadows.",
+   "caps": "In Italy, the statesman Cassiodorus marvels that at noon, people cast no shadows.",
+   "start": 281.237,
+   "end": 286.928,
+   "i": 60
+  },
+  {
+   "text": "In the tree rings of the north, it may be the coldest year in two thousand years.",
+   "caps": "In the tree rings of the north, it may be the coldest year in two thousand years.",
+   "start": 287.728,
+   "end": 292.408,
+   "i": 61
+  },
+  {
+   "text": "Four years later, the ice shows a second eruption.",
+   "caps": "Four years later, the ice shows a second eruption.",
+   "start": 292.908,
+   "end": 295.962,
+   "i": 62
+  },
+  {
+   "text": "People have accused Iceland. Others point to North America, and perhaps more than one volcano at once.",
+   "caps": "People have accused Iceland. Others point to North America, and perhaps more than one volcano at once.",
+   "start": 296.562,
+   "end": 303.472,
+   "i": 63
+  },
+  {
+   "text": "No verdict has held.",
+   "caps": "No verdict has held.",
+   "start": 303.972,
+   "end": 305.319,
+   "i": 64
+  },
+  {
+   "text": "But notice what these witnesses have in common.",
+   "caps": "But notice what these witnesses have in common.",
+   "start": 305.919,
+   "end": 308.588,
+   "i": 65
+  },
+  {
+   "text": "They saw the sun. They felt the cold. They wrote it down.",
+   "caps": "They saw the sun. They felt the cold. They wrote it down.",
+   "start": 309.088,
+   "end": 312.284,
+   "i": 66
+  },
+  {
+   "text": "Not one of them could say where it came from.",
+   "caps": "Not one of them could say where it came from.",
+   "start": 312.784,
+   "end": 315.106,
+   "i": 67
+  },
+  {
+   "text": "Which brings us back to the blue sun.",
+   "caps": "Which brings us back to the blue sun.",
+   "start": 316.206,
+   "end": 318.073,
+   "i": 68
+  },
+  {
+   "text": "In that cold summer of 1831, the composer Felix Mendelssohn was crossing the Alps.",
+   "caps": "In that cold summer of 1831, the composer Felix Mendelssohn was crossing the Alps.",
+   "start": 318.673,
+   "end": 324.746,
+   "i": 69
+  },
+  {
+   "text": "He wrote that it was as cold as in winter.",
+   "caps": "He wrote that it was as cold as in winter.",
+   "start": 325.146,
+   "end": 327.518,
+   "i": 70
+  },
+  {
+   "text": "The ice in Greenland held over six times more of the sulfur than Antarctica. So, look north.",
+   "caps": "The ice in Greenland held over six times more of the sulfur than Antarctica. So, look north.",
+   "start": 328.218,
+   "end": 334.87,
+   "i": 71
+  },
+  {
+   "text": "Inside that ice were splinters of glass, a tenth as wide as a human hair.",
+   "caps": "Inside that ice were splinters of glass, a tenth as wide as a human hair.",
+   "start": 335.37,
+   "end": 340.353,
+   "i": 72
+  },
+  {
+   "text": "A team led from Scotland tested them, one by one.",
+   "caps": "A team led from Scotland tested them, one by one.",
+   "start": 340.853,
+   "end": 344.189,
+   "i": 73
+  },
+  {
+   "text": "Japan was close. But Japan kept careful records, and they showed no great eruption that year.",
+   "caps": "Japan was close. But Japan kept careful records, and they showed no great eruption that year.",
+   "start": 344.689,
+   "end": 350.968,
+   "i": 74
+  },
+  {
+   "text": "So the team looked beyond Japan, to the Kuril Islands. Remote. Foggy. Almost empty.",
+   "caps": "So the team looked beyond Japan, to the Kuril Islands. Remote. Foggy. Almost empty.",
+   "start": 351.468,
+   "end": 357.454,
+   "i": 75
+  },
+  {
+   "text": "Colleagues had collected ash there years before, for other reasons. One had been studying ancient tsunamis.",
+   "caps": "Colleagues had collected ash there years before, for other reasons. One had been studying ancient tsunamis.",
+   "start": 357.954,
+   "end": 364.732,
+   "i": 76
+  },
+  {
+   "text": "They compared the ash with the ice.",
+   "caps": "They compared the ash with the ice.",
+   "start": 365.332,
+   "end": 367.202,
+   "i": 77
+  },
+  {
+   "text": "A perfect fingerprint match.",
+   "caps": "A perfect fingerprint match.",
+   "start": 368.202,
+   "end": 369.829,
+   "i": 78
+  },
+  {
+   "text": "The volcano is called Zavaritskii, on an island called Simushir. The answer was published at the end of 2024.",
+   "caps": "The volcano is called Zavaritskii, on an island called Simushir. The answer was published at the end of 2024.",
+   "start": 370.529,
+   "end": 378.704,
+   "i": 79
+  },
+  {
+   "text": "In the Cold War, the Soviet navy hid a submarine base on that same island.",
+   "caps": "In the Cold War, the Soviet navy hid a submarine base on that same island.",
+   "start": 379.204,
+   "end": 384.222,
+   "i": 80
+  },
+  {
+   "text": "People had lived beside the answer, and kept a different secret.",
+   "caps": "People had lived beside the answer, and kept a different secret.",
+   "start": 384.622,
+   "end": 388.379,
+   "i": 81
+  },
+  {
+   "text": "Was it only a strange sun and a cold holiday?",
+   "caps": "Was it only a strange sun and a cold holiday?",
+   "start": 389.379,
+   "end": 392.269,
+   "i": 82
+  },
+  {
+   "text": "After 1831, the rains weakened over India and Africa.",
+   "caps": "After 1831, the rains weakened over India and Africa.",
+   "start": 392.869,
+   "end": 397.389,
+   "i": 83
+  },
+  {
+   "text": "In 1832 and 1833, famine struck Guntur, on India's southeast coast.",
+   "caps": "In 1832 and 1833, famine struck Guntur, on India's southeast coast.",
+   "start": 397.889,
+   "end": 404.353,
+   "i": 84
+  },
+  {
+   "text": "One later count says about a hundred and fifty thousand people died. Close to one in three.",
+   "caps": "One later count says about a hundred and fifty thousand people died. Close to one in three.",
+   "start": 404.953,
+   "end": 410.734,
+   "i": 85
+  },
+  {
+   "text": "Did a volcano seven thousand kilometres away kill them?",
+   "caps": "Did a volcano seven thousand kilometres away kill them?",
+   "start": 411.734,
+   "end": 415.272,
+   "i": 86
+  },
+  {
+   "text": "Remember England. The scientists say a link is plausible, not proven.",
+   "caps": "Remember England. The scientists say a link is plausible, not proven.",
+   "start": 415.872,
+   "end": 420.719,
+   "i": 87
+  },
+  {
+   "text": "And people in Guntur were also carrying heavy taxes, under the East India Company.",
+   "caps": "And people in Guntur were also carrying heavy taxes, under the East India Company.",
+   "start": 421.219,
+   "end": 426.859,
+   "i": 88
+  },
+  {
+   "text": "A volcano can take away the rain.",
+   "caps": "A volcano can take away the rain.",
+   "start": 427.359,
+   "end": 429.467,
+   "i": 89
+  },
+  {
+   "text": "What happens next is decided by people.",
+   "caps": "What happens next is decided by people.",
+   "start": 429.867,
+   "end": 432.469,
+   "i": 90
+  },
+  {
+   "text": "So, how does the Earth explode, and nobody notice?",
+   "caps": "So, how does the Earth explode, and nobody notice?",
+   "start": 433.569,
+   "end": 436.686,
+   "i": 91
+  },
+  {
+   "text": "Here is what the five cases say.",
+   "caps": "Here is what the five cases say.",
+   "start": 437.386,
+   "end": 439.569,
+   "i": 92
+  },
+  {
+   "text": "People did notice.",
+   "caps": "People did notice.",
+   "start": 440.069,
+   "end": 441.297,
+   "i": 93
+  },
+  {
+   "text": "A sky watcher in Bogota. A doctor in Lima. A composer in the snow.",
+   "caps": "A sky watcher in Bogota. A doctor in Lima. A composer in the snow.",
+   "start": 441.897,
+   "end": 446.911,
+   "i": 94
+  },
+  {
+   "text": "Each one held a single piece, and had no way to know there were others.",
+   "caps": "Each one held a single piece, and had no way to know there were others.",
+   "start": 447.411,
+   "end": 451.699,
+   "i": 95
+  },
+  {
+   "text": "Today we have satellites. A cloud like that could not hide.",
+   "caps": "Today we have satellites. A cloud like that could not hide.",
+   "start": 452.499,
+   "end": 456.02,
+   "i": 96
+  },
+  {
+   "text": "But the mountain can still surprise us, because most of the world's volcanoes are not closely watched.",
+   "caps": "But the mountain can still surprise us, because most of the world's volcanoes are not closely watched.",
+   "start": 456.52,
+   "end": 462.695,
+   "i": 97
+  },
+  {
+   "text": "In 2022, two researchers used the ice to estimate the odds of an eruption on the scale of Tambora, the giant of 1815.",
+   "caps": "In 2022, two researchers used the ice to estimate the odds of an eruption on the scale of Tambora, the giant of 1815.",
+   "start": 463.195,
+   "end": 472.983,
+   "i": 98
+  },
+  {
+   "text": "In the next hundred years, about one in six.",
+   "caps": "In the next hundred years, about one in six.",
+   "start": 473.383,
+   "end": 476.181,
+   "i": 99
+  },
+  {
+   "text": "The roll of a die.",
+   "caps": "The roll of a die.",
+   "start": 477.081,
+   "end": 478.197,
+   "i": 100
+  },
+  {
+   "text": "Three of these five volcanoes still have no name.",
+   "caps": "Three of these five volcanoes still have no name.",
+   "start": 478.997,
+   "end": 481.986,
+   "i": 101
+  },
+  {
+   "text": "Somewhere, there is a quiet mountain that once dimmed the sun.",
+   "caps": "Somewhere, there is a quiet mountain that once dimmed the sun.",
+   "start": 482.486,
+   "end": 486.007,
+   "i": 102
+  },
+  {
+   "text": "And the people living beside it may have no idea.",
+   "caps": "And the people living beside it may have no idea.",
+   "start": 486.607,
+   "end": 489.447,
+   "i": 103
+  }
+ ]
+}

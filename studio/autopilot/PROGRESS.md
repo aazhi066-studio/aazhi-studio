@@ -1,3 +1,4 @@
+heartbeat: 2026-12-25T14:07Z (run 14:06 UTC 25 Dec: v45 FB 1165096803007383 done, IG try 1 still processing, checking then retrying; lock TAKEN)
 heartbeat: 2026-12-25T14:07Z (run 14:06 UTC 25 Dec: v45 YT -rv36rVN-VM PUBLIC (PUT 200); FB + IG next; lock TAKEN)
 heartbeat: 2026-12-25T14:06Z (run 14:06 UTC 25 Dec: PUBLISH run starting, sheet read next; lock TAKEN)
 heartbeat: 2026-12-25T13:08Z (run 13:06 UTC 25 Dec finished: idle, nothing due; lock free)

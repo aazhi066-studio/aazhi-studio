@@ -545,3 +545,6 @@
 - Lane test: 0 of 8 lane videos published; v69, v70 (and Long 1) still Pending at the 14:07 UTC sheet read. No lane result possible until the user approves them.
 - Limits: no retention, average view duration, shares or 3-day snapshots by this route. Comment text not read and no replies sent (that step uses Windsor, paused).
 - Verdict: nothing changed today.
+
+## Lane test log, 27 Dec IST
+- v71 LANE C (India big story, unexpected angle) ROOPKUND, THE SKELETON LAKE. Hook options: (1) 'Why is this Himalayan lake full of skeletons?' (2) 'What were Mediterranean travellers doing in the Himalayas?' (3) 'One storm. Two dates. A thousand years apart.'; chosen (1): QUESTION, 7 words. Dramatic question: did one storm kill them all? (turn: DNA shows two main groups about 1,000 years apart, 14 with eastern Mediterranean ancestry). 111 words (over the 80-105 guide), 50.3 s, speed 0.85. Music gen:ember 71263 (music_sim PASS vs all 13 older ember tracks). Hashtags (13): #Ezhuthachan #shorts #history #mystery #facts #didyouknow #science #storytime #viral #explore #india #himalayas #roopkund (trending check 26 Dec: only year-end topic lists, no usable hashtag, none added). Real person in the story: ranger Hari Kishan Madhwal (named in the description only). Note: v69 and v71 are both 'lake' stories; keep the next ones away from lakes.

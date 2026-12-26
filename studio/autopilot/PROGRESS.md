@@ -1,3 +1,4 @@
+heartbeat: 2026-12-26T19:16Z (run 19:06 UTC 26 Dec: v71 ready, YouTube upload got 429 twice (no copy on the channel), retrying; lock TAKEN)
 heartbeat: 2026-12-26T19:14Z (run 19:06 UTC 26 Dec: v71 QA pass, on videos branch, YouTube upload next; lock TAKEN)
 heartbeat: 2026-12-26T19:11Z (run 19:06 UTC 26 Dec: v71 shots drafted, visual QA next; lock TAKEN)
 heartbeat: 2026-12-26T19:08Z (run 19:06 UTC 26 Dec: v71 (Roopkund, the skeleton lake) script + voice done, shots next; lock TAKEN)

@@ -535,3 +535,13 @@
 
 ## Lane test log, continued
 - v70 LANE B (world history mystery) MONA LISA THEFT 1911, uploaded unlisted aYCp6WuR9VY 25 Dec. Hook options: (1) 'Why did crowds rush to see an empty wall?' (2) 'Police questioned the thief. She was in his room.' (3) 'One wrong thumb hid the Mona Lisa.'; chosen (1): QUESTION, 9 words. Dramatic question: how did an empty wall make her famous? (turn: police believed the man who had her; his right thumb was on file, the print was his left). 121 words (over the 80-105 guide), 48.0 s, speed 0.85. Music gen:frost 70191 (music_sim PASS vs all 13 older frost tracks). Hashtags (12): #Ezhuthachan #shorts #history #mystery #facts #didyouknow #storytime #viral #explore #india #monalisa #art (trending check 25 Dec: no dated December 2026 list, none added). Named person: Vincenzo Peruggia. Shorten the next script to 105 words or fewer.
+
+## Daily study 2026-12-26 (run 15:06 UTC = 20:36 IST; YouTube API via Zapier, 2 calls, 0 billing tasks; no Windsor)
+- Channel: 31 subs (unchanged), 5,259 views (+475 since 25 Dec), 31 public videos. 30 of them read one by one; Kuyili's id was not in the request (last known 56 views).
+- Nearly all of the gain is ONE video: v45 Tiruvarur 'Would a King Crush His Own Son for a Calf?' = 455 views about 25 h after going public (2nd best series episode, 3rd best on the channel). v46 Nagapattinam: 6 views after 1 h, too early to read. Older videos together about +14 (Thanjavur 729, Thoothukudi 141, Mangammal 139, Pudukkottai 86).
+- Lifetime medians (different ages, NOT the 3-day comparison): AAZHI 38 #1-#13 = 98 (57-729); 17 non-series videos = 105 (30-945, Kuyili at its last known 56); series #6-#13 = 123.
+- Pattern to watch: the two series breakouts (#12 'No Son, No Kingdom?', #13 'Would a King Crush His Own Son for a Calf?') are both a king + his son + a short question title. n = 2, and other question titles stayed near 100, so a hint only. Consecutive episodes, so channel-level distribution is another possible cause.
+- Likes stay weak on the breakouts: Tiruvarur 1 / 455 (0.2%), Thanjavur 6 / 729 (0.8%), vs Lake Nyos 15 / 432 (3.5%) and Rajaraja 26 / 945 (2.8%). 0 new subscribers from the 475 views.
+- Lane test: 0 of 8 lane videos published; v69, v70 (and Long 1) still Pending at the 14:07 UTC sheet read. No lane result possible until the user approves them.
+- Limits: no retention, average view duration, shares or 3-day snapshots by this route. Comment text not read and no replies sent (that step uses Windsor, paused).
+- Verdict: nothing changed today.

@@ -1,0 +1,96 @@
+{
+ "duration": 50.349,
+ "lines": [
+  {
+   "text": "Why is this Himalayan lake full of skeletons?",
+   "caps": "why is this | *Himalayan lake | full of | *skeletons?",
+   "start": 0.12,
+   "end": 2.674,
+   "i": 0
+  },
+  {
+   "text": "India, 1942. A forest ranger climbs almost five thousand metres.",
+   "caps": "*India, 1942 | a forest *ranger | climbs almost | *five thousand metres",
+   "start": 3.274,
+   "end": 9.006,
+   "i": 1
+  },
+  {
+   "text": "When the ice melts, he sees bones. Perhaps hundreds of people.",
+   "caps": "when the *ice melts | he sees *bones | perhaps *hundreds | of people",
+   "start": 9.506,
+   "end": 13.502,
+   "i": 2
+  },
+  {
+   "text": "A local legend says pilgrims angered a god, who sent a hailstorm.",
+   "caps": "a local *legend says | pilgrims *angered | a *god | who sent | a *hailstorm",
+   "start": 14.052,
+   "end": 18.53,
+   "i": 3
+  },
+  {
+   "text": "Then scientists studied the skulls. Some were cracked, from above.",
+   "caps": "then *scientists | studied the *skulls | some were *cracked | from *above",
+   "start": 19.03,
+   "end": 22.847,
+   "i": 4
+  },
+  {
+   "text": "So, case closed?",
+   "caps": "so | case *closed?",
+   "start": 23.397,
+   "end": 24.671,
+   "i": 5
+  },
+  {
+   "text": "In 2019, they read the DNA.",
+   "caps": "in *2019 | they read | the *DNA",
+   "start": 25.671,
+   "end": 28.169,
+   "i": 6
+  },
+  {
+   "text": "Most were South Asian, from around the year 800.",
+   "caps": "most were | *South Asian | from around | the year *800",
+   "start": 28.669,
+   "end": 31.816,
+   "i": 7
+  },
+  {
+   "text": "But fourteen had roots in the eastern Mediterranean.",
+   "caps": "but *fourteen | had *roots | in the eastern | *Mediterranean",
+   "start": 32.366,
+   "end": 35.507,
+   "i": 8
+  },
+  {
+   "text": "They died a thousand years later.",
+   "caps": "they died | a *thousand years | *later",
+   "start": 36.056,
+   "end": 38.031,
+   "i": 9
+  },
+  {
+   "text": "No known record says who they were, or why they climbed.",
+   "caps": "no known *record | says *who | they were | or *why | they climbed",
+   "start": 38.981,
+   "end": 42.275,
+   "i": 10
+  },
+  {
+   "text": "One storm cannot kill people a thousand years apart.",
+   "caps": "*one storm | cannot kill | people | a *thousand | years *apart",
+   "start": 42.825,
+   "end": 46.14,
+   "i": 11
+  },
+  {
+   "text": "So what kept bringing strangers to this lake?",
+   "caps": "so what | kept bringing | *strangers | to this *lake?",
+   "start": 46.94,
+   "end": 49.249,
+   "i": 12
+  }
+ ]
+}

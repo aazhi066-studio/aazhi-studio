@@ -43,14 +43,15 @@ export const captionList = () => caps;
 export function drawCaption(t) {
   const c = caps.find((c) => t >= c.s && t < c.e); if (!c) return;
   const lt = t - c.s, sc = lt < 0.18 ? lerp(0.7, 1, eob(seg(lt, 0, 0.18))) : 1;
-  // woodcut handbill caption: cream strip, black double rule, the key word knocked into a gold block
+  // ice-slab caption: slanted navy shard, white type, the key word on a hot slab
   ctx.save(); ctx.translate(540, 1400); ctx.scale(sc, sc);
-  let size = 84; const txt = c.words.map((w) => w.txt.toUpperCase());
+  let size = 92; const txt = c.words.map((w) => w.txt.toUpperCase());
   ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-  const measure = () => { ctx.font = `900 ${size}px Inter`; const sp = size * 0.36; return { sp, ws: txt.map((x) => ctx.measureText(x).width) }; };
+  const measure = () => { ctx.font = `900 ${size}px Inter`; const sp = size * 0.4; return { sp, ws: txt.map((x) => ctx.measureText(x).width) }; };
   let m = measure(), tw = m.ws.reduce((a, b) => a + b, 0) + m.sp * (txt.length - 1);
-  if (tw > 860) { size *= 860 / tw; m = measure(); tw = m.ws.reduce((a, b) => a + b, 0) + m.sp * (txt.length - 1); }
-  const w = tw / 2 + 44; ctx.fillStyle = '#15110E'; ctx.fillRect(-w - 14, -90, 2 * w + 28, 180); ctx.fillStyle = '#F0E6CF'; ctx.fillRect(-w - 6, -82, 2 * w + 12, 164); ctx.strokeStyle = '#15110E'; ctx.lineWidth = 4; ctx.strokeRect(-w + 6, -70, 2 * w - 12, 140);
-  let x = -tw / 2; txt.forEach((s, i) => { if (c.words[i].hi) { ctx.fillStyle = '#EBA91F'; ctx.fillRect(x - size * .13, -size * .56, m.ws[i] + size * .26, size * 1.12); } ctx.fillStyle = '#15110E'; ctx.fillText(s, x, 5); x += m.ws[i] + m.sp; });
+  if (tw > 850) { size *= 850 / tw; m = measure(); tw = m.ws.reduce((a, b) => a + b, 0) + m.sp * (txt.length - 1); }
+  const slab = (x0, x1, h, k, col) => { ctx.beginPath(); ctx.moveTo(x0 + k, -h); ctx.lineTo(x1 + k, -h); ctx.lineTo(x1 - k, h); ctx.lineTo(x0 - k, h); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); };
+  slab(-tw / 2 - 44, tw / 2 + 44, 88, 16, '#E6F7F6'); slab(-tw / 2 - 36, tw / 2 + 36, 79, 14, '#0E1838');
+  let x = -tw / 2; txt.forEach((s, i) => { if (c.words[i].hi) slab(x - size * .15, x + m.ws[i] + size * .15, size * .58, 9, '#FF5530'); ctx.fillStyle = '#FFFFFF'; ctx.fillText(s, x, 5); x += m.ws[i] + m.sp; });
   ctx.restore();
 }

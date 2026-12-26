@@ -16,6 +16,7 @@ def _n2(n): return _ON[n] if n<20 else _TE[n//10]+('-'+_ON[n%10] if n%10 else ''
 def _num(m):
     s=m.group(0); n=int(s)
     if len(s)==4 and 1000<n<2000: hi,lo=divmod(n,100); return _n2(hi)+(' hundred' if lo==0 else ' oh '+_ON[lo] if lo<10 else ' '+_n2(lo))
+    if 2009<n<2100: return "twenty "+_n2(n-2000)
     if n<100: return _n2(n)
     if n<1000: return _ON[n//100]+' hundred'+(' '+_n2(n%100) if n%100 else '')
     return s

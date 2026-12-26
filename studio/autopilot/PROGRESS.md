@@ -1,3 +1,4 @@
+heartbeat: 2026-12-26T19:11Z (run 19:06 UTC 26 Dec: v71 shots drafted, visual QA next; lock TAKEN)
 heartbeat: 2026-12-26T19:08Z (run 19:06 UTC 26 Dec: v71 (Roopkund, the skeleton lake) script + voice done, shots next; lock TAKEN)
 heartbeat: 2026-12-26T19:07Z (run 19:06 UTC 26 Dec: LANE C Short v71 starting; lock TAKEN)
 heartbeat: 2026-12-26T18:08Z (run 18:06 UTC 26 Dec finished: idle, nothing due; lock free)

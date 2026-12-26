@@ -7,7 +7,16 @@
  "music": "gen:ember",
  "music_seed": 71263,
  "music_db": -25,
- "music_drop": [],
+ "music_drop": [
+  [
+   24.72,
+   25.62
+  ],
+  [
+   38.08,
+   38.93
+  ]
+ ],
  "lines": [
   {
    "text": "Why is this Himalayan lake full of skeletons?",

@@ -1,3 +1,4 @@
+heartbeat: 2026-12-26T19:08Z (run 19:06 UTC 26 Dec: v71 (Roopkund, the skeleton lake) script + voice done, shots next; lock TAKEN)
 heartbeat: 2026-12-26T19:07Z (run 19:06 UTC 26 Dec: LANE C Short v71 starting; lock TAKEN)
 heartbeat: 2026-12-26T18:08Z (run 18:06 UTC 26 Dec finished: idle, nothing due; lock free)
 Run 18:06 UTC 26 Dec (23:36 IST 26 Dec): lock free (last run finished 17:08Z). Nothing due: IST 26 Dec lane Short 1/1 (v70), upload 1/1 (v70), publish 1/1 (v46), study done, long video of the week done (long #1, unlisted). Zapier 0, Windsor 0. Next: LANE C Short (+ its upload) at first run >= 18:30 UTC 26 Dec (the 19:06 run); next publish at first run >= 13:30 UTC 27 Dec (v69 then v70 if approved, else v47 Mayiladuthurai); study >= 14:30 UTC 27 Dec (add Kuyili's video id to the list); long video #2 not before 1 Jan. Memory /areas/aazhi-channel.md still not reachable.

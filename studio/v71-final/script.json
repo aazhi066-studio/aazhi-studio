@@ -1,0 +1,78 @@
+{
+ "title": "Why Is This Himalayan Lake Full of Skeletons? #shorts",
+ "voice": "af_heart",
+ "speed": 0.85,
+ "lead": 0.12,
+ "outro": 0.7,
+ "music": "gen:ember",
+ "music_seed": 71263,
+ "music_db": -25,
+ "music_drop": [],
+ "lines": [
+  {
+   "text": "Why is this Himalayan lake full of skeletons?",
+   "caps": "why is this | *Himalayan lake | full of | *skeletons?",
+   "gap": 0.6
+  },
+  {
+   "text": "India, 1942. A forest ranger climbs almost five thousand metres.",
+   "caps": "*India, 1942 | a forest *ranger | climbs almost | *five thousand metres",
+   "gap": 0.5
+  },
+  {
+   "text": "When the ice melts, he sees bones. Perhaps hundreds of people.",
+   "caps": "when the *ice melts | he sees *bones | perhaps *hundreds | of people",
+   "gap": 0.55
+  },
+  {
+   "text": "A local legend says pilgrims angered a god, who sent a hailstorm.",
+   "caps": "a local *legend says | pilgrims *angered | a *god | who sent | a *hailstorm",
+   "gap": 0.5
+  },
+  {
+   "text": "Then scientists studied the skulls. Some were cracked, from above.",
+   "caps": "then *scientists | studied the *skulls | some were *cracked | from *above",
+   "gap": 0.55
+  },
+  {
+   "text": "So, case closed?",
+   "caps": "so | case *closed?",
+   "gap": 1.0
+  },
+  {
+   "text": "In 2019, they read the DNA.",
+   "caps": "in *2019 | they read | the *DNA",
+   "gap": 0.5
+  },
+  {
+   "text": "Most were South Asian, from around the year 800.",
+   "caps": "most were | *South Asian | from around | the year *800",
+   "gap": 0.55
+  },
+  {
+   "text": "But fourteen had roots in the eastern Mediterranean.",
+   "caps": "but *fourteen | had *roots | in the eastern | *Mediterranean",
+   "gap": 0.55
+  },
+  {
+   "text": "They died a thousand years later.",
+   "caps": "they died | a *thousand years | *later",
+   "gap": 0.95
+  },
+  {
+   "text": "No known record says who they were, or why they climbed.",
+   "caps": "no known *record | says *who | they were | or *why | they climbed",
+   "gap": 0.55
+  },
+  {
+   "text": "One storm cannot kill people a thousand years apart.",
+   "caps": "*one storm | cannot kill | people | a *thousand | years *apart",
+   "gap": 0.8
+  },
+  {
+   "text": "So what kept bringing strangers to this lake?",
+   "caps": "so what | kept bringing | *strangers | to this *lake?",
+   "gap": 0.4
+  }
+ ]
+}

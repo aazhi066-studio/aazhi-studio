@@ -1,7 +1,7 @@
 // v71 look: SHATTERED ICE. Everything is built from flat triangular shards that catch light; one hot signal colour.
 import { ctx, W, H, clamp, lerp, seg, eo, eio, eob, rnd, TAU } from './core/lib.js';
 export const N = '#0E1838', D = '#1B3566', B = '#2F7FA3', M = '#8FD6DC', I = '#E6F7F6', PCH = '#FFB88C', R = '#FF5530', GO = '#FFC94A', BN = '#F6ECDC', BN2 = '#A9969C', ROCK = '#33415F';
-const hx = (c) => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];
+const hx = (c) => c.length === 4 ? hx('#' + c[1] + c[1] + c[2] + c[2] + c[3] + c[3]) : [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];
 const cache = {}; const h3 = (c) => cache[c] || (cache[c] = hx(c));
 export function mix(a, b, t, k = 0) { const p = h3(a), q = h3(b); const f = (i) => clamp(Math.round(lerp(p[i], q[i], clamp(t)) * (1 + k)), 0, 255); return `rgb(${f(0)},${f(1)},${f(2)})`; }
 export function at(x, y, r, s, fn) { ctx.save(); ctx.translate(x, y); ctx.rotate(r); ctx.scale(s, s); fn(); ctx.restore(); }

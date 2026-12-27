@@ -550,3 +550,13 @@
 - v71 LANE C (India big story, unexpected angle) ROOPKUND, THE SKELETON LAKE. Hook options: (1) 'Why is this Himalayan lake full of skeletons?' (2) 'What were Mediterranean travellers doing in the Himalayas?' (3) 'One storm. Two dates. A thousand years apart.'; chosen (1): QUESTION, 7 words. Dramatic question: did one storm kill them all? (turn: DNA shows two main groups about 1,000 years apart, 14 with eastern Mediterranean ancestry). 111 words (over the 80-105 guide), 50.3 s, speed 0.85. Music gen:ember 71263 (music_sim PASS vs all 13 older ember tracks). Hashtags (13): #Ezhuthachan #shorts #history #mystery #facts #didyouknow #science #storytime #viral #explore #india #himalayas #roopkund (trending check 26 Dec: only year-end topic lists, no usable hashtag, none added). Real person in the story: ranger Hari Kishan Madhwal (named in the description only). Note: v69 and v71 are both 'lake' stories; keep the next ones away from lakes.
 
 - v69 LANE A published 27 Dec 14:09 UTC (19:39 IST), the 1st of 8 lane videos in the REACH MIX (9) test. 3-day reading due 30 Dec about 14:10 UTC. FB/IG hashtags without #india (US story), YouTube description unchanged.
+
+## Daily study 2026-12-27 (run 15:06 UTC = 20:36 IST; YouTube API via Zapier, 2 calls, 0 billing tasks; no Windsor)
+- Channel: 31 subs (unchanged), 32 public videos. Channel counter 5,590 views (+331 since 26 Dec); the 32 public videos added up one by one give 5757, so the channel counter lags. Kuyili included now (57).
+- Lane test, FIRST early reading: v69 Lake Peigneur (LANE A) = 133 views, 1 like about 1 h after going public. At the same age v46 Nagapattinam had 6 and v45 Tiruvarur 0. One video, and view counters update in jumps, so a hint only. The reading that counts is the 3-day one, due 30 Dec about 14:10 UTC.
+- v46 Nagapattinam: 287 views, 3 likes at about 25 h (v45 had 455 at that age). v45 Tiruvarur 497 (+42), Thanjavur 730 (+1). Older videos nearly flat.
+- Lifetime medians (different ages, NOT the 3-day comparison): AAZHI 38 #1-#14 = 107 (57-730); 17 non-series, non-lane videos = 105 (30-945).
+- The last three series episodes (#12 730, #13 497, #14 287) are all far above the series median, with different story types (son, son, tower). So the 26 Dec 'king + son' idea is weaker; a change in distribution is as likely. Not proven.
+- Likes still weak on these: 6/730, 1/497, 3/287. 0 new subscribers.
+- Lane test: 1 of 8 lane videos published. Limits: no retention, average view duration, shares or 3-day snapshots by this route; comment text not read, no replies sent (that step uses Windsor, paused).
+- Verdict: nothing changed today.

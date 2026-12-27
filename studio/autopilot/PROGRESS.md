@@ -1,3 +1,4 @@
+heartbeat: 2026-12-27T19:10Z (v72 LANE D Greenland fjord: voice + shots drafted; lock TAKEN)
 heartbeat: 2026-12-27T19:07Z (run 19:06 UTC 27 Dec: LANE D Short v72 production; lock TAKEN)
 heartbeat: 2026-12-27T18:06Z (run 18:06 UTC 27 Dec finished: idle, nothing due; lock free)
 Run 18:06 UTC 27 Dec (23:36 IST 27 Dec): lock free (last run finished 17:10Z). Nothing due: IST 27 Dec lane Short 1/1 (v71), upload 1/1 (v71), publish 1/1 (v69), study done, long video of the week done (long #1). Zapier 0, Windsor 0. Next: LANE D Short (+ its upload) at first run >= 18:30 UTC 27 Dec (not a lake story); PUBLISH at first run >= 13:30 UTC 28 Dec: v47 Mayiladuthurai (ynf51uv5_fA) AND Long 1 (sK4KsnVKtDM) public on YouTube only; v70 Mona Lisa on 29 Dec; study >= 14:30 UTC 28 Dec; v69 3-day reading 30 Dec; long video #2 not before 1 Jan. TOOLING: never fetch branch videos at the start (over 2 min). Memory /areas/aazhi-channel.md still not reachable.

@@ -1,0 +1,82 @@
+{
+ "title": "What Made the Whole Earth Hum for Nine Days? #shorts",
+ "voice": "af_heart",
+ "speed": 0.85,
+ "lead": 0.12,
+ "outro": 0.7,
+ "music": "gen:tide",
+ "music_seed": 72419,
+ "music_db": -25,
+ "music_drop": [
+  [
+   20.79,
+   21.69
+  ],
+  [
+   35.91,
+   36.76
+  ]
+ ],
+ "lines": [
+  {
+   "text": "What made the whole Earth hum for nine days?",
+   "caps": "what made | the *whole Earth | hum for | *nine days?",
+   "gap": 0.6
+  },
+  {
+   "text": "September 2023. Sensors around the world catch one slow pulse.",
+   "caps": "*September 2023 | *sensors around | the world | catch one | *slow pulse",
+   "gap": 0.5
+  },
+  {
+   "text": "Every ninety-two seconds. No normal earthquake does that.",
+   "caps": "every | *ninety-two seconds | no normal | *earthquake | does that",
+   "gap": 0.55
+  },
+  {
+   "text": "The trail leads to a narrow fjord in Greenland.",
+   "caps": "the *trail leads | to a | *narrow fjord | in *Greenland",
+   "gap": 0.5
+  },
+  {
+   "text": "A navy ship goes in. The water looks calm.",
+   "caps": "a *navy ship | goes in | the water | looks *calm",
+   "gap": 0.6
+  },
+  {
+   "text": "But part of a mountain is gone.",
+   "caps": "but part | of a *mountain | is *gone",
+   "gap": 1.0
+  },
+  {
+   "text": "The glacier below it had grown too thin.",
+   "caps": "the *glacier | below it | had grown | too *thin",
+   "gap": 0.5
+  },
+  {
+   "text": "The fall threw water two hundred metres high.",
+   "caps": "the *fall | threw water | *two hundred | *metres high",
+   "gap": 0.55
+  },
+  {
+   "text": "The wave was trapped. It rocked, wall to wall, for nine days.",
+   "caps": "the wave | was *trapped | it *rocked | wall to wall | for *nine days",
+   "gap": 0.55
+  },
+  {
+   "text": "Soon, it was too small to see. But the Earth still felt it.",
+   "caps": "soon it was | too *small to see | but the *Earth | still *felt it",
+   "gap": 0.95
+  },
+  {
+   "text": "One fjord rang the planet like a bell.",
+   "caps": "one *fjord | rang the | *planet | like a *bell",
+   "gap": 0.8
+  },
+  {
+   "text": "So what is ringing now, that nobody can feel?",
+   "caps": "so what is | *ringing now | that *nobody | can feel?",
+   "gap": 0.4
+  }
+ ]
+}

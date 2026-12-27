@@ -1,3 +1,4 @@
+heartbeat: 2026-12-27T19:13Z (v72 rendered + QA pass, mp4 on videos branch, NOT uploaded yet; lock TAKEN)
 heartbeat: 2026-12-27T19:10Z (v72 LANE D Greenland fjord: voice + shots drafted; lock TAKEN)
 heartbeat: 2026-12-27T19:07Z (run 19:06 UTC 27 Dec: LANE D Short v72 production; lock TAKEN)
 heartbeat: 2026-12-27T18:06Z (run 18:06 UTC 27 Dec finished: idle, nothing due; lock free)

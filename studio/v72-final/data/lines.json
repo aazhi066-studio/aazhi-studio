@@ -1,5 +1,5 @@
 {
- "duration": 43.689,
+ "duration": 43.821,
  "lines": [
   {
    "text": "What made the whole Earth hum for nine days?",
@@ -18,71 +18,71 @@
   {
    "text": "Every ninety-two seconds. No normal earthquake does that.",
    "caps": "every | *ninety-two seconds | no normal | *earthquake | does that",
-   "start": 8.362,
-   "end": 11.943,
+   "start": 8.462,
+   "end": 12.043,
    "i": 2
   },
   {
    "text": "The trail leads to a narrow fjord in Greenland.",
    "caps": "the *trail leads | to a | *narrow fjord | in *Greenland",
-   "start": 12.493,
-   "end": 15.273,
+   "start": 12.743,
+   "end": 15.523,
    "i": 3
   },
   {
    "text": "A navy ship goes in. The water looks calm.",
    "caps": "a *navy ship | goes in | the water | looks *calm",
-   "start": 15.773,
-   "end": 18.516,
+   "start": 16.123,
+   "end": 18.866,
    "i": 4
   },
   {
    "text": "But part of a mountain is gone.",
    "caps": "but part | of a *mountain | is *gone",
-   "start": 19.116,
-   "end": 20.741,
+   "start": 19.466,
+   "end": 21.091,
    "i": 5
   },
   {
    "text": "The glacier below it had grown too thin.",
    "caps": "the *glacier | below it | had grown | too *thin",
-   "start": 21.741,
-   "end": 24.024,
+   "start": 22.091,
+   "end": 24.374,
    "i": 6
   },
   {
    "text": "The fall threw water two hundred metres high.",
    "caps": "the *fall | threw water | *two hundred | *metres high",
-   "start": 24.524,
-   "end": 27.097,
+   "start": 24.974,
+   "end": 27.547,
    "i": 7
   },
   {
    "text": "The wave was trapped. It rocked, wall to wall, for nine days.",
    "caps": "the wave | was *trapped | it *rocked | wall to wall | for *nine days",
-   "start": 27.647,
-   "end": 31.667,
+   "start": 28.247,
+   "end": 32.267,
    "i": 8
   },
   {
    "text": "Soon, it was too small to see. But the Earth still felt it.",
    "caps": "soon it was | too *small to see | but the *Earth | still *felt it",
-   "start": 32.217,
-   "end": 35.858,
+   "start": 32.967,
+   "end": 36.608,
    "i": 9
   },
   {
    "text": "One fjord rang the planet like a bell.",
    "caps": "one *fjord | rang the | *planet | like a *bell",
-   "start": 36.808,
-   "end": 39.098,
+   "start": 37.558,
+   "end": 39.848,
    "i": 10
   },
   {
-   "text": "So what is ringing now, that nobody can feel?",
-   "caps": "so what is | *ringing now | that *nobody | can feel?",
-   "start": 39.898,
-   "end": 42.589,
+   "text": "So what else is ringing, right now?",
+   "caps": "so *what else | is ringing | *right now?",
+   "start": 40.648,
+   "end": 42.521,
    "i": 11
   }
  ]

@@ -561,3 +561,14 @@
 - Likes still weak on these: 6/730, 1/497, 3/287. 0 new subscribers.
 - Lane test: 1 of 8 lane videos published. Limits: no retention, average view duration, shares or 3-day snapshots by this route; comment text not read, no replies sent (that step uses Windsor, paused).
 - Verdict: nothing changed today.
+
+## Daily study 2026-12-28 (run 15:06 UTC = 20:36 IST; YouTube API via Zapier, 2 calls, 0 billing tasks; no Windsor)
+- Channel: 31 subs (unchanged), channel counter 6,007 views (+417 since 27 Dec), 34 public videos (33 Shorts + Long 1). The public videos added up one by one give 6,046.
+- Lane test, v69 Lake Peigneur (LANE A): 334 views, 2 likes at about 25 h. At about the same age: v45 455, v46 287. So it is in the range of the recent series episodes, not clearly better; the 133 views in its first hour did not mean a breakout. Reading that counts: 3 days, due 30 Dec about 14:10 UTC.
+- v47 Mayiladuthurai: 6 views at about 1 h, too early (v46 also had 6 at that age, and reached 287 at 25 h).
+- Long 1 (kept separate from Shorts): 1 view at about 1 h, too early.
+- Older videos: v46 Nagapattinam 346 (+59), v45 Tiruvarur 498 (+1), Thanjavur 732 (+2). v45 has stopped growing after about 2 days, v46 is slowing.
+- Lifetime medians (different ages, NOT the 3-day comparison): AAZHI 38 #1-#14 = 107 (58-732), same as 27 Dec; with #15 included 98; 17 non-series, non-lane Shorts = 105 (31-946).
+- Likes still weak on the recent Shorts: v69 2/334, v46 4/346, v45 1/498. 0 new subscribers. The API counts 1 comment on v40 Madurai (QS07Idhtw6Q); text not read.
+- Lane test: 1 of 8 lane videos published. Limits: no retention, average view duration, shares or 3-day snapshots by this route; no replies sent (that step uses Windsor, paused).
+- Verdict: nothing changed today.

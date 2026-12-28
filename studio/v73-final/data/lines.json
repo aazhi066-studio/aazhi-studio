@@ -1,0 +1,96 @@
+{
+ "duration": 49.312,
+ "lines": [
+  {
+   "text": "What killed all four engines on this jet?",
+   "caps": "what *killed | all *four engines | on this *jet?",
+   "start": 0.12,
+   "end": 2.456,
+   "i": 0
+  },
+  {
+   "text": "June 1982. A British jumbo flies past Java, at night.",
+   "caps": "*June 1982 | a British *jumbo | flies past *Java | at *night",
+   "start": 3.056,
+   "end": 7.787,
+   "i": 1
+  },
+  {
+   "text": "The weather radar shows nothing ahead.",
+   "caps": "the weather *radar | shows *nothing | ahead",
+   "start": 8.287,
+   "end": 10.384,
+   "i": 2
+  },
+  {
+   "text": "Then the windscreen begins to glow.",
+   "caps": "then the | *windscreen | begins to *glow",
+   "start": 10.934,
+   "end": 12.932,
+   "i": 3
+  },
+  {
+   "text": "One engine stops. Then all of them.",
+   "caps": "*one engine | stops | then *all | of them",
+   "start": 13.532,
+   "end": 15.964,
+   "i": 4
+  },
+  {
+   "text": "Captain Eric Moody tells the cabin, we have a small problem.",
+   "caps": "captain | *Eric Moody | tells the cabin | we have a | *small problem",
+   "start": 16.664,
+   "end": 20.422,
+   "i": 5
+  },
+  {
+   "text": "The jumbo is now a glider, sinking toward the sea.",
+   "caps": "the jumbo | is now a *glider | sinking toward | the *sea",
+   "start": 21.022,
+   "end": 24.204,
+   "i": 6
+  },
+  {
+   "text": "They had flown into the ash of a volcano.",
+   "caps": "they had flown | into the *ash | of a *volcano",
+   "start": 25.204,
+   "end": 27.58,
+   "i": 7
+  },
+  {
+   "text": "Inside the hot engines, the ash melted, and choked them.",
+   "caps": "inside the | *hot engines | the ash *melted | and *choked them",
+   "start": 28.23,
+   "end": 31.795,
+   "i": 8
+  },
+  {
+   "text": "But falling saved them. The engines cooled, and the glassy ash cracked away.",
+   "caps": "but *falling | *saved them | the engines | *cooled | and the *glassy ash | cracked *away",
+   "start": 32.395,
+   "end": 37.23,
+   "i": 9
+  },
+  {
+   "text": "At about four thousand metres, they roared back.",
+   "caps": "at about | *four thousand | metres | they *roared back",
+   "start": 37.93,
+   "end": 40.805,
+   "i": 10
+  },
+  {
+   "text": "They landed almost blind. Everyone lived.",
+   "caps": "they landed | almost *blind | *everyone lived",
+   "start": 41.405,
+   "end": 44.309,
+   "i": 11
+  },
+  {
+   "text": "The radar was working. So why did it see nothing?",
+   "caps": "the radar | was *working | so *why | did it see | *nothing?",
+   "start": 45.209,
+   "end": 48.112,
+   "i": 12
+  }
+ ]
+}

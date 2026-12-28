@@ -1,0 +1,87 @@
+{
+ "title": "What Killed All Four Engines on This Jet? #shorts",
+ "voice": "af_heart",
+ "speed": 0.85,
+ "lead": 0.12,
+ "outro": 0.8,
+ "music": "gen:dust",
+ "music_seed": 73519,
+ "music_db": -25,
+ "music_drop": [
+  [
+   24.25,
+   25.15
+  ],
+  [
+   44.36,
+   45.16
+  ]
+ ],
+ "lines": [
+  {
+   "text": "What killed all four engines on this jet?",
+   "caps": "what *killed | all *four engines | on this *jet?",
+   "gap": 0.6
+  },
+  {
+   "text": "June 1982. A British jumbo flies past Java, at night.",
+   "caps": "*June 1982 | a British *jumbo | flies past *Java | at *night",
+   "gap": 0.5
+  },
+  {
+   "text": "The weather radar shows nothing ahead.",
+   "caps": "the weather *radar | shows *nothing | ahead",
+   "gap": 0.55
+  },
+  {
+   "text": "Then the windscreen begins to glow.",
+   "caps": "then the | *windscreen | begins to *glow",
+   "gap": 0.6
+  },
+  {
+   "text": "One engine stops. Then all of them.",
+   "caps": "*one engine | stops | then *all | of them",
+   "gap": 0.7
+  },
+  {
+   "text": "Captain Eric Moody tells the cabin, we have a small problem.",
+   "caps": "captain | *Eric Moody | tells the cabin | we have a | *small problem",
+   "gap": 0.6
+  },
+  {
+   "text": "The jumbo is now a glider, sinking toward the sea.",
+   "caps": "the jumbo | is now a *glider | sinking toward | the *sea",
+   "gap": 1.0
+  },
+  {
+   "text": "They had flown into the ash of a volcano.",
+   "caps": "they had flown | into the *ash | of a *volcano",
+   "gap": 0.65
+  },
+  {
+   "text": "Inside the hot engines, the ash melted, and choked them.",
+   "caps": "inside the | *hot engines | the ash *melted | and *choked them",
+   "gap": 0.6
+  },
+  {
+   "text": "But falling saved them. The engines cooled, and the glassy ash cracked away.",
+   "caps": "but *falling | *saved them | the engines | *cooled | and the *glassy ash | cracked *away",
+   "gap": 0.7
+  },
+  {
+   "text": "At about four thousand metres, they roared back.",
+   "caps": "at about | *four thousand | metres | they *roared back",
+   "gap": 0.6
+  },
+  {
+   "text": "They landed almost blind. Everyone lived.",
+   "caps": "they landed | almost *blind | *everyone lived",
+   "gap": 0.9
+  },
+  {
+   "text": "The radar was working. So why did it see nothing?",
+   "caps": "the radar | was *working | so *why | did it see | *nothing?",
+   "gap": 0.4
+  }
+ ]
+}

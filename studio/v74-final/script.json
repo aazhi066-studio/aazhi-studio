@@ -1,0 +1,82 @@
+{
+ "title": "How Can Four Men Lift a Tank? #shorts",
+ "voice": "af_heart",
+ "speed": 0.85,
+ "lead": 0.12,
+ "outro": 1.0,
+ "music": "gen:ember",
+ "music_seed": 74611,
+ "music_db": -25,
+ "music_drop": [
+  [
+   18.4,
+   19.3
+  ],
+  [
+   43.41,
+   44.11
+  ]
+ ],
+ "lines": [
+  {
+   "text": "How can four men lift a tank?",
+   "caps": "how can | *four men | lift a *tank?",
+   "gap": 0.6
+  },
+  {
+   "text": "France, 1944. Two cyclists stray past an American guard.",
+   "caps": "*France 1944 | two *cyclists | stray past an | *American guard",
+   "gap": 0.5
+  },
+  {
+   "text": "They see four soldiers lift a Sherman, and turn it around.",
+   "caps": "they see | *four soldiers | lift a *Sherman | and *turn it | around",
+   "gap": 0.6
+  },
+  {
+   "text": "The guard, Arthur Shilstone, is hiding a secret.",
+   "caps": "the guard | *Arthur Shilstone | is hiding | a *secret",
+   "gap": 0.5
+  },
+  {
+   "text": "He tells them, the Americans are very strong.",
+   "caps": "he tells them | the *Americans | are *very strong",
+   "gap": 1.0
+  },
+  {
+   "text": "The tank was rubber, full of air.",
+   "caps": "the tank | was *rubber | full of *air",
+   "gap": 0.65
+  },
+  {
+   "text": "Its job? Make the enemy watch the wrong place.",
+   "caps": "its *job? | make the *enemy | watch the | *wrong place",
+   "gap": 0.6
+  },
+  {
+   "text": "On the Rhine in 1945, eleven hundred men played thirty thousand.",
+   "caps": "on the *Rhine | in *1945 | *eleven hundred men | played | *thirty thousand",
+   "gap": 0.6
+  },
+  {
+   "text": "Blow-up tanks. Loudspeakers, with the noise of an army.",
+   "caps": "*blow-up tanks | *loudspeakers | with the *noise | of an *army",
+   "gap": 0.6
+  },
+  {
+   "text": "Miles away, the real army crossed, and met little resistance.",
+   "caps": "*miles away | the *real army | *crossed | and met | *little resistance",
+   "gap": 0.8
+  },
+  {
+   "text": "The tanks were fake. The shells fired at them were real.",
+   "caps": "the tanks | were *fake | the *shells | fired at them | were *real",
+   "gap": 0.8
+  },
+  {
+   "text": "Would you have believed the guard?",
+   "caps": "would you | have *believed | the *guard?",
+   "gap": 0.4
+  }
+ ]
+}

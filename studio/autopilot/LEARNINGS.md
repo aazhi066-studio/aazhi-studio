@@ -574,3 +574,15 @@
 - Verdict: nothing changed today.
 
 - v73 LANE A (science and disaster) BRITISH AIRWAYS 9 / GALUNGGUNG 1982. NOT uploaded yet (finished 28 Dec UTC / 29 Dec IST; waits behind v72). Hook options: (1) 'What killed all four engines on this jet?' (2) 'Why did this jumbo jet start to glow?' (3) 'Falling was the only thing that saved them.'; chosen (1): QUESTION, 8 words. Dramatic question: what can stop four engines at once under a clear radar? (clue: the radar is clear but the stars ahead go out; turn: it was volcano ash; payoff: falling cooled the engines and the glass broke off). 114 words (over the 80-105 guide), 49.3 s, speed 0.85. Music gen:dust 73519 (music_sim PASS vs all older dust tracks). Hashtags (12): #Ezhuthachan #shorts #history #mystery #facts #didyouknow #science #storytime #viral #explore #aviation #volcano (trending check 28 Dec: only year-end topic lists, none added). Named person: Captain Eric Moody (died 2024), drawn faceless, with the captain's documented announcement.
+
+## Daily study 2026-12-29 (run 15:06 UTC = 20:36 IST; YouTube API via Zapier, 2 calls, 0 billing tasks; no Windsor)
+- Channel: 31 subs (unchanged), channel counter 6,214 views (+207 since 28 Dec, half of the day before), 35 public videos (34 Shorts + Long 1). The public videos added up one by one give 6,303.
+- Lane test, v70 Mona Lisa (LANE B): 85 views, 1 like at about 1 h (v69 had 133, v46 and v47 had 6 at that age). Early hint only: v69's fast first hour did not lead to a breakout.
+- Lane test, v69 Lake Peigneur (LANE A): 335 views, 3 likes at about 49 h, only +1 since 28 Dec. At that age v45 had 497 and v46 346, so it stands level with v46 and below v45. Reading that counts: 3 days, due 30 Dec about 14:10 UTC.
+- v47 Mayiladuthurai: 164 views, 0 likes at about 25 h; at that age v45 455, v69 334, v46 287, so it is the weakest of the last four.
+- Long 1 (kept separate from Shorts): 4 views at about 25 h (+3), 0 likes. Almost no distribution so far; one video, too little to judge the format.
+- Older videos: v46 Nagapattinam 348 (+2), v45 Tiruvarur 498 (0), Thanjavur 732 (0). Pattern in the Shorts with 2 or more days of data (Thanjavur, v45, v46, v69): most views come in the first day or two, then growth stops.
+- Lifetime medians (different ages, NOT the 3-day comparison): AAZHI 38 #1-#14 = 107, with #15 116; 17 non-series, non-lane Shorts = 105.
+- Likes still weak on the recent Shorts: v70 1/85, v47 0/164, v69 3/335, v46 4/348, v45 1/498. 0 new subscribers. 1 comment on v40 Madurai as before; text not read.
+- Lane test: 2 of 8 lane videos published. Limits: no retention, average view duration, shares or 3-day snapshots by this route; no replies sent (that step uses Windsor, paused).
+- Verdict: nothing changed today.

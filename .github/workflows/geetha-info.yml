@@ -1,0 +1,8 @@
+name: geetha-info
+on: { workflow_dispatch: { inputs: { x: { required: false } } } }
+jobs:
+  i:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q huggingface_hub && python voice/geetha/info.py

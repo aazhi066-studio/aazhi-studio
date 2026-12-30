@@ -589,3 +589,16 @@
 - v74 LANE B (world history mystery) THE GHOST ARMY 1944-45. NOT uploaded yet (finished 29 Dec UTC / 30 Dec IST; waits behind v72 and v73). Hook options: (1) 'How can four men lift a tank?' (2) 'Why would an army want to be shot at?' (3) 'Eleven hundred men pretended to be thirty thousand.'; chosen (1): QUESTION, 7 words. Dramatic question: how can four men lift a tank? (clue: the guard is hiding a secret; turn: rubber, full of air; payoff: it pulled eyes away from the real Rhine crossing). 106 words (one over the 80-105 guide), 47.1 s, speed 0.85. Music gen:ember 74611 (music_sim PASS vs all older ember tracks). Hashtags (12): #Ezhuthachan #shorts #history #mystery #facts #didyouknow #storytime #viral #explore #ww2 #worldhistory #ghostarmy (trending check 29 Dec: only year-end topic lists, none added). Named person: Cpl. Arthur Shilstone, simple drawn face, not a portrait.
 
 - 3-DAY READING v69 Lake Peigneur (LANE A), 30 Dec 14:09 UTC, about 72 h after publish: 340 views, 3 likes, 0 comments (+5 since the 49 h reading). First of the 8 lane readings needed for the REACH MIX decision; nothing changed.
+
+## Daily study 2026-12-30 (run 15:06 UTC = 20:36 IST; YouTube API via Zapier, 2 calls, 0 billing tasks; no Windsor)
+- Channel: 31 subs (unchanged), channel counter 6,511 views (+297 since 29 Dec), 36 public videos (35 Shorts + Long 1). The public videos added up one by one give 6,519.
+- Lane test, v70 Mona Lisa (LANE B): 268 views, 1 like at about 25 h (+183 in a day). At that age: v45 455, v69 334, v46 287, v47 164. Middle of the recent range, no breakout. Its 3-day reading is due 1 Jan about 14:10 UTC.
+- Lane test, v69 Lake Peigneur (LANE A): 340, no change since its 3-day reading an hour ago.
+- v47 Mayiladuthurai: 170 views, 0 likes at about 49 h (+6 in a day); at that age v45 497, v46 348, v69 335. Weakest of the last four with a day or more of data.
+- v48 Tiruchirappalli: 1 view at about 1 h, too early (v46 and v47 had 6 at that age, v45 0).
+- Long 1 (kept separate from Shorts): 4 views at about 49 h (0 new), 0 likes. Still almost no distribution; one video, too little to judge the format.
+- Older videos nearly flat: v45 501 (+3), v46 348 (0), Thanjavur 734 (+2).
+- Lifetime medians (different ages, NOT the 3-day comparison): AAZHI 38 #1-#14 = 107, with #15 116; 17 non-series, non-lane Shorts = 105. All as on 29 Dec.
+- Likes still weak on the recent Shorts: v70 1/268, v47 0/170, v69 3/340, v46 4/348, v45 1/501. 0 new subscribers. No comments on any of these.
+- Lane test: 2 of 8 lane videos published. Limits: no retention, average view duration, shares or 3-day snapshots by this route; no replies sent (that step uses Windsor, paused).
+- Verdict: nothing changed today.

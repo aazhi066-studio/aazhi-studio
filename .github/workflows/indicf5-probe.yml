@@ -9,3 +9,5 @@ jobs:
         with: { python-version: '3.11' }
       - run: pip install huggingface_hub
       - run: python voice/indicf5/probe.py
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}

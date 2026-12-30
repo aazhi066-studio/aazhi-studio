@@ -1,0 +1,19 @@
+name: asr
+on:
+  workflow_dispatch:
+    inputs:
+      job: { description: 'folder in voice/out', required: true }
+permissions: { contents: write }
+jobs:
+  asr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install -q faster-whisper
+      - env: { JOB: "${{ inputs.job }}" }
+        run: |
+          python voice/check/asr.py "$JOB"
+          git config user.name "aazhi-voice-bot"; git config user.email "bot@users.noreply.github.com"; git add voice/out; git commit -qm "ASR check"; git pull --rebase -q; git push

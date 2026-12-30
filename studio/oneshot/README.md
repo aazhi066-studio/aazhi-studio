@@ -1,0 +1,5 @@
+# ONE-SHOT 3D (first film: Dhanushkodi 1964, 30 Dec 2026)
+One real 3D scene (three.js, toon shading + ink outlines), ONE unbroken camera path, no cuts. Reference: the user's video 1000116324.mp4 (only its CAMERA WORK is the reference; never copy its art, people or story).
+Camera grammar measured from it: slow drift on a subject for 1-2.5 s (never fully still) -> launch 0.6-1.4 s at 5-10x the speed -> land on the next subject just before its word is spoken. Moves used: fly over a head, dive over a shoulder, pass THROUGH a door or window, whip round, race ahead to an object, pull back to a tiny figure, orbit to a face, foreground wipes.
+Exaggeration: wind-up (about 4.5% the opposite way) before a launch, 3% overshoot, then settle; roll up to 0.5 rad, fov 50 -> 80 -> 50 in launches; motion blur from camera velocity only.
+Files: v.py (voice, lines.json) -> w.html (scene, P = camera keys, shot(t)) -> aud.py (all sound, rushes read from P) -> run.py W first last out.mp4 (serve the folder on port 8123, npm i three@0.160.0). Check with cap.py stills and a 360 px full preview before the final. 1080 px takes long: render in parts.

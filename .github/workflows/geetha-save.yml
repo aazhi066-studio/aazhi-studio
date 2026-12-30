@@ -1,0 +1,16 @@
+name: geetha-save
+on:
+  workflow_dispatch:
+    inputs:
+      run: { description: 'JOB:RUN_ID of a geetha run', required: true }
+permissions: { contents: write, actions: read }
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env: { GH_TOKEN: "${{ github.token }}", RUN: "${{ inputs.run }}" }
+        run: |
+          JOB="${RUN%%:*}"; gh run download "${RUN##*:}" -D a; mkdir -p "voice/out/$JOB.geetha"; find a -name '*.wav' -exec cp {} "voice/out/$JOB.geetha/" \;
+          ls "voice/out/$JOB.geetha" | wc -l
+          git config user.name "aazhi-voice-bot"; git config user.email "bot@users.noreply.github.com"; git add -f voice/out; git commit -qm "Geetha Tamil audio"; git pull --rebase -q; git push

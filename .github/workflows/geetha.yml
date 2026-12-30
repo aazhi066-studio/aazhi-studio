@@ -43,5 +43,5 @@ jobs:
         with: { path: a, merge-multiple: true }
       - env: { JOB: "${{ inputs.job }}" }
         run: |
-          mkdir -p "voice/out/$JOB.geetha"; cp a/*.wav "voice/out/$JOB.geetha/"
-          git config user.name "aazhi-voice-bot"; git config user.email "bot@users.noreply.github.com"; git add voice/out; git commit -qm "Geetha Tamil audio" && git pull --rebase -q && git push
+          mkdir -p "voice/out/$JOB.geetha"; ls -la a; cp a/*.wav "voice/out/$JOB.geetha/"
+          git config user.name "aazhi-voice-bot"; git config user.email "bot@users.noreply.github.com"; git add -f voice/out; git commit -qm "Geetha Tamil audio" && git pull --rebase -q && git push

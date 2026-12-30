@@ -1,0 +1,17 @@
+# Dhanushkodi 1964, spoken Tamil, one-shot film (16 lines)
+speaker=arun style=FEAR | [breath] கடலோட சத்தம், உன் ரயில விட பெருசா கேக்குது.
+speaker=arun style=CONV | ஆயிரத்து தொள்ளாயிரத்து அறுபத்தி நாலு, டிசம்பர் இருபத்தி ரெண்டு. நடு ராத்திரி ஆகப் போகுது.
+speaker=arun style=FEAR | மழை மூஞ்சில அடிக்குது. உன் கையே உனக்குத் தெரியல.
+speaker=arun style=CONV | உனக்குப் பின்னாடி, நூத்திப் பத்து பேர் இருக்காங்க.
+speaker=arun style=SAD | அதுல சில பேர், படிக்கிற பசங்க.
+speaker=arun style=CONV | தனுஷ்கோடி வர, இன்னும் கொஞ்ச நேரம்தான்.
+speaker=arun style=SURPRISE | திடீர்னு, சிக்னல் அணைஞ்சு போச்சு!
+speaker=arun style=FEAR | ரயில் நின்னுடுச்சு. வெளிச்சம் இல்ல. ஒரு குரல் கூட இல்ல.
+speaker=arun style=FEAR | [breath] தண்ணி மட்டும்தான். ரொம்பப் பக்கத்துல.
+speaker=arun style=FEAR | இங்கேயே நிக்கலாமா? இல்ல, போயிடலாமா?
+speaker=arun style=CONV | நீளமா ஒரு விசில். சக்கரம் மெதுவா உருளுது.
+speaker=arun style=FEAR | [breath] அப்போ, உன் முன்னாடி இருந்த இருட்டு, எழுந்து நின்னுச்சு!
+speaker=arun style=SAD | அந்த ரயில்ல போனவங்க, யாருமே வீடு திரும்பல.
+speaker=arun style=SAD | இப்போ உன் கையப் பாரு. அது இன்னும், விசில விடல.
+speaker=arun style=SAD | நீ பயணி இல்ல.
+speaker=arun style=SAD | [breath] நீதான், அந்த ரயிலோட டிரைவர்.

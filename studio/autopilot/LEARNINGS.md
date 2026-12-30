@@ -602,3 +602,11 @@
 - Likes still weak on the recent Shorts: v70 1/268, v47 0/170, v69 3/340, v46 4/348, v45 1/501. 0 new subscribers. No comments on any of these.
 - Lane test: 2 of 8 lane videos published. Limits: no retention, average view duration, shares or 3-day snapshots by this route; no replies sent (that step uses Windsor, paused).
 - Verdict: nothing changed today.
+
+## DEEP ANALYSIS 30 Dec 2026 (YouTube Analytics API, 32 public Shorts with rows, data to 27 Dec)
+- Totals: 6,019 views but 1,638 engaged (27% stayed); 1,109 min watched; 23 subs gained in these rows.
+- By group (views / engaged / pooled stay rate / median stay rate / subs): first standalones v1-v11 2,633 / 959 / 36% / 39% / 20; later standalones v12, v13, v15-v18 420 / 133 / 32% / 32% / 0; AAZHI 38 #1-#14 2,641 / 397 / 15% / 20% / 3; lane v69 325 / 149 / 46% / - / 0 (one video).
+- The 'winners' Thanjavur 732 views, Tiruvarur 498, Nagapattinam 340 had stay rates 10%, 6%, 10%: feed pushes that were swiped away. Earlier notes calling them the best series episodes on views are WRONG as a success signal.
+- Best engaged: Rajaraja 361, Peigneur 149, Nyos 129, Thanjavur 75, Kallanai 72, Buckingham 70, Korkai 69.
+- Retention curves: Peigneur 103% at 10% of length, 65% at 20%, 48% at 50%, 24% at end. Thanjavur 77%, 46%, 24%, 7%; its series intro sits at about 3-8 s, where the fall is steepest (link likely, not proven).
+- Audience with known age: all 25+, mostly men 25-54.

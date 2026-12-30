@@ -1,0 +1,11 @@
+speaker=arun style=FEAR guide=4.2 takes=3 | [breath] நீ தனியாத்தான் இருக்க. ஆனா... இன்னொரு மூச்சுச் சத்தம் கேக்குது!
+speaker=arun style=FEAR guide=4.2 takes=3 | யாரு? யாரு அங்க? பதில் இல்ல. கதவு மட்டும்... தானா திறக்குது!
+speaker=arun style=FEAR guide=4.2 takes=3 | [breath] வெளிய ஒரு கம்பம். அதுக்கு மேல... ஐயோ! ஒரு மனுஷனோட தலை!
+speaker=arun style=FEAR guide=4.2 takes=3 | தினமும் நீ அதப் பாப்ப. ஆனா இன்னைக்கு... அது உன்னப் பாக்குது!
+speaker=arun style=FEAR guide=4.2 takes=3 | [breath] ஓடு! பின்னாடி காலடிச் சத்தம்! நீ நின்னா... அதுவும் நிக்குது.
+speaker=arun style=FEAR guide=4.2 takes=3 | பேயா? இல்ல. பேய்க்கு நிழல் கிடையாது. ஆனா செவுத்துல, உன் நிழலுக்குப் பக்கத்துல... இன்னும் சில நிழல்!
+speaker=arun style=FEAR guide=4.2 takes=3 | [breath] விளக்கு... அணைஞ்சு போச்சு.
+speaker=arun style=FEAR guide=4.2 takes=3 | [breath] அந்தத் தலைய வெட்டினது யாரு தெரியுமா? நீதான்!
+speaker=arun style=FEAR guide=4.2 takes=3 | உன் தம்பி, ஒரு நாள் தஞ்சாவூர் பெரிய கோயில கட்டுவான். ராஜராஜ சோழன்! ஆனா அதப் பாக்க, நீ இருக்க மாட்ட.
+speaker=arun style=FEAR guide=4.2 takes=3 | [breath] ஏன்னா நீ... ஆதித்த கரிகாலன்!
+speaker=arun style=FEAR guide=4.2 takes=3 | உன்னக் கொல்லச் சொன்னது யாரு? ஆயிரம் வருஷம் ஆச்சு. இன்னும்... யாருக்கும் உறுதியா தெரியாது.

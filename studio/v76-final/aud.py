@@ -53,9 +53,9 @@ def bell(a,h,g,d=5):
     k=K(d);put(sum(np.sin(2*np.pi*h*m*k+i)*q*np.exp(-k*z) for i,(m,q,z) in enumerate([(.5,.5,.6),(1,1,.8),(1.19,.5,1.2),(1.5,.35,1.5),(2,.5,1.9),(2.74,.3,3),(4.1,.15,5)]))*np.minimum(1,k*400),a,g)
 bell(33.4,330,.085);bell(35.1,247,.05);bell(43.0,330,.06);bell(46.6,247,.045);bell(50.3,165,.06)
 k=K(2.7);e=np.minimum(1,k*3)*np.exp(-k*1.2);put(f(rg.standard_normal(len(k)),300,6000)*e,34.95,.16,-.2);put(f(rg.standard_normal(len(k)),90,500)*e,34.95,.4,.2);growl(34.9,1.4,.12,70)
-cg=ss(36.5,41,t)*(1-ss(51.5,52.7,t));mod=lambda i:.7+.3*np.sin(t*.7+i)
+cg=ss(35.6,39,t)*(1-ss(51.5,52.7,t));mod=lambda i:.7+.3*np.sin(t*.7+i)
 for i,h in enumerate([82.4,123.5,164.8,207.7,246.9,329.6]):
-    for c in(0,1):st[c]+=np.sin(2*np.pi*h*(1+.0012*(c*2-1))*t+i)*cg*mod(i+c)*.013*(1.6 if i<2 else 1)
+    for c in(0,1):st[c]+=np.sin(2*np.pi*h*(1+.0012*(c*2-1))*t+i)*cg*mod(i+c)*.021*(1.6 if i<2 else 1)
 for i in range(16):  # birds at dawn
     a=43+rg.random()*8.6;k=K(.13);b=2600+rg.random()*1500
     for j in range(rg.integers(2,5)):put(np.sin(2*np.pi*(b*k+900*k*k*(1 if i%2 else -1)))*np.sin(np.pi*k/.13)**2,a+j*.17,.011,rg.uniform(-.8,.8))

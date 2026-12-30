@@ -610,3 +610,10 @@
 - Best engaged: Rajaraja 361, Peigneur 149, Nyos 129, Thanjavur 75, Kallanai 72, Buckingham 70, Korkai 69.
 - Retention curves: Peigneur 103% at 10% of length, 65% at 20%, 48% at 50%, 24% at end. Thanjavur 77%, 46%, 24%, 7%; its series intro sits at about 3-8 s, where the fall is steepest (link likely, not proven).
 - Audience with known age: all 25+, mostly men 25-54.
+
+## v76 KOLLIPAVAI (31 Dec 2026 IST; DARK TAMIL MIX, YOU ARE THERE + ONE-SHOT 3D, 1st of the autopilot)
+- Dramatic question: what is climbing toward you, and what will you do? Turn: the thing in the dark was the one in danger; "you" are the hill's guardian.
+- Hook options: (1) 'You are not alone on this hill.' (2) 'Something is climbing toward you.' (3) 'Do not blink. It is looking.' -> chose (1): 7 words, second person, inside the danger.
+- Clues planted: a hand that never moves, 'you don't blink', 'you don't move', moss and a crack on the hand. Legend label on screen 3.4-6.3 s. 102 words, 52.7 s, topic type legend / horror.
+- Hashtags: see studio/v76-final/hashtags.txt. The one trending search gave no hashtag data for history or mystery in India, so none was added.
+- Judge by stay rate and average % viewed, as in YOU ARE THERE (10).

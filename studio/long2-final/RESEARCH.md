@@ -66,7 +66,7 @@ WORDING TRAP: Mayotte, Greenland and the 26 s pulse are seismic waves far too lo
 # STAGES
 1 topic + research DONE. 2 script DONE (gen_script.py is the master text). 3 voice DONE: 569.2 s (9:29), 110 lines, 1,418 words. NOT listened to (no ears here); phonemes read through; word times are estimates inside exact line times.
 data/narration.m4a is committed; wav: ffmpeg -i data/narration.m4a -ar 24000 -ac 1 data/narration.wav. Raw -22.8 LUFS, mix to -14. tools/voice_ph.py now uses 4 processes and a per-line cache (VOICE_CACHE).
-4 art + shots DONE (src/soot.js kit, shots_a-d.js; land.json from tools/mkland.py + npm world-atlas@2). 5 render: 12 segments of 1423 frames, 4 at a time; mix with tools/mix.py, then volume 0.8 dB + alimiter 0.70 at 192 kHz, AAC 192k (the 160k encode made a loud click at 239.4 s: always check the decoded peak). 6 thumbnail thumb/long2_thumb.jpg and desc.txt DONE; QA + upload unlisted. Publish not before 4 Jan, after approval.
+4 art + shots DONE (src/soot.js kit, shots_a-d.js; land.json from tools/mkland.py + npm world-atlas@2). 5 render: 12 segments of 1423 frames, 4 at a time; mix with tools/mix.py, then volume 0.8 dB + alimiter 0.70 at 192 kHz, AAC 192k (the 160k encode made a loud click at 239.4 s: always check the decoded peak). 6 thumbnail thumb/long2_thumb.jpg and desc.txt DONE; QA + upload unlisted DONE (9GBT0KdjgYM). Final file: HEVC crf 27. Publish not before 4 Jan, after approval.
 Title: "The Earth Made a Noise. Everyone Guessed Wrong."
 
 # MUST: THE BLINK (the film's payoff depends on it)

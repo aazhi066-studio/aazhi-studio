@@ -14,6 +14,17 @@ def load(f):
                 for i in ring: s=A[i] if i>=0 else A[~i][::-1]; q+=s[1:] if q else s
                 R.append(q)
     return R
+def world(R):  # unwrap rings that cross the date line, close Antarctica over the pole, cut back to -180..180
+    out=[]
+    for P in R:
+        q=[P[0]]
+        for x,y in P[1:]:
+            while x-q[-1][0]>180: x-=360
+            while x-q[-1][0]<-180: x+=360
+            q.append((x,y))
+        if abs(q[-1][0]-q[0][0])>300: q+=[(q[-1][0],-90),(q[0][0],-90)]
+        out+=[[(x+s,y) for x,y in q] for s in(-360,0,360)]
+    return clip(out,-180,180,-90,90)
 def clip(R,x0,x1,y0,y1):
     def cut(P,ins,ix):
         o=[]
@@ -42,8 +53,8 @@ def flat(R,n,mn=0):
         xs=q[::2];ys=q[1::2]
         if len(xs)>2 and not (max(xs)-min(xs)>12 and max(ys)-min(ys)<1.5) and max(max(xs)-min(xs),max(ys)-min(ys))>=mn: o.append(q)
     return o
-a,b,c=load('land-110m.json'),load('land-50m.json'),load('land-10m.json')
+a,b,c=load('land-110m.json'),world(load('land-50m.json')),world(load('land-10m.json'))
 out={'src':'Natural Earth 1:110m, 1:50m, 1:10m land, public domain (world-atlas 2)','globe':flat(a,1),'reg':{
- 'bengal':flat(clip(c,82,97,15,29),3,.015),'mayotte':flat(clip(c,40,52,-18,-8),3,.01),'guinea':flat(clip(c,-12,22,-12,14),2,.03),
- 'greenland':flat(clip(b,-85,5,54,84.5),2,.2),'indian':flat(clip(b,5,178,-55,64),2,.2),'world':flat(b,1,.6)}}
+ 'bengal':flat(clip(c,82,97,15,29),3,.015),'mayotte':flat(clip(c,40,52,-18,-8),3,.01),'guinea':flat(clip(c,-16,44,-28,28),2,.04),
+ 'greenland':flat(clip(b,-100,60,40,84.5),2,.2),'indian':flat(clip(b,5,178,-55,64),2,.2),'world':flat(b,1,.6)}}
 s=json.dumps(out,separators=(',',':'));open(sys.argv[2],'w').write(s);print(len(s),{k:(len(v),sum(map(len,v))//2) for k,v in out['reg'].items()})

@@ -8,6 +8,73 @@
  "music": "sections",
  "music_seed": 26083,
  "music_db": -26,
+ "music_sections": [
+  {
+   "at": 0,
+   "style": "tide",
+   "seed": 26083
+  },
+  {
+   "at": 115.5,
+   "style": "dust",
+   "seed": 26117
+  },
+  {
+   "at": 194.6,
+   "style": "abyss",
+   "seed": 26154
+  },
+  {
+   "at": 274.7,
+   "style": "frost",
+   "seed": 26201
+  },
+  {
+   "at": 372.6,
+   "style": "ember",
+   "seed": 26249
+  },
+  {
+   "at": 443.3,
+   "style": "abyss",
+   "seed": 26293
+  },
+  {
+   "at": 524.4,
+   "style": "tide",
+   "seed": 26333
+  }
+ ],
+ "music_drop": [
+  [
+   9.1,
+   11.0
+  ],
+  [
+   214.8,
+   217.0
+  ],
+  [
+   252.7,
+   255.0
+  ],
+  [
+   387.2,
+   389.2
+  ],
+  [
+   442.7,
+   443.7
+  ],
+  [
+   482.8,
+   484.8
+  ],
+  [
+   562.2,
+   566.3
+  ]
+ ],
  "chapters": [
   {
    "title": "Cold open",

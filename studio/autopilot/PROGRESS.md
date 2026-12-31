@@ -1,3 +1,4 @@
+heartbeat: 2026-12-31T14:09Z (run 14:06 UTC 31 Dec ACTIVE: publish run)
 heartbeat: 2026-12-31T13:07Z (run 13:06 UTC 31 Dec: idle by plan; next PUBLISH first run >= 13:30 UTC 31 Dec, v75_tamil upload first run >= 18:30 UTC 31 Dec; lock free)
 Run 13:06 UTC 31 Dec (18:36 IST 31 Dec): idle by plan (IST 31 Dec: film 1 (v76), upload 1/1 (v30), publish 0/1, study not yet). Started before 19:00 IST, so the PUBLISH belongs to the next run. No production, no checks of videos. No new rules since the 12:06 UTC run; the ART OK is still not written, so no new dark film. Zapier 0, Windsor 0, no WhatsApp, no push notification.
 NEXT: PUBLISH in the 14:06 UTC run; otherwise unchanged, see the NEXT lists of the 22:06 and 19:06 UTC 30 Dec runs; point (4) NEXT FILM waits for the art OK. Memory /areas/aazhi-channel.md still not reachable.

@@ -1,6 +1,6 @@
 // SMOKED PAPER kit: everything is a scratch in warm soot. Colour K.<chapter> only for the thing that made the sound.
 import { ctx, W, H, clamp, lerp, seg, eo, eio, rnd, TAU } from './core/lib.js';
-export const K = { soot: '#15100D', deep: '#0B0806', smoke: '#241B16', ash: '#3A2D25', dust: '#6B5849', dim: '#A08C78', bone: '#EFE6D2',
+export const K = { soot: '#2B2019', deep: '#140E0A', smoke: '#3A2C23', ash: '#59463A', dust: '#8C7562', dim: '#C2AE97', bone: '#F6EEDC',
   ember: '#FF6B2C', ice: '#86DBF2', birth: '#F0506A', fjord: '#4FD3A4', pulse: '#FFC663' };
 let LAND = null;
 export async function loadLand() { LAND = await (await fetch('data/land.json')).json(); }
@@ -12,7 +12,7 @@ let paper = null, over = null;
 function makePaper() {
   paper = new OffscreenCanvas(W + 400, H + 400); const c = paper.getContext('2d'), w = W + 400, h = H + 400;
   c.fillStyle = K.soot; c.fillRect(0, 0, w, h);
-  for (let i = 0; i < 260; i++) { const x = rnd(i) * w, y = rnd(i + 500) * h, r = 80 + 340 * rnd(i + 900), g = c.createRadialGradient(x, y, 0, x, y, r), l = rnd(i + 77) > .5; g.addColorStop(0, l ? 'rgba(92,68,50,.075)' : 'rgba(0,0,0,.13)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); }
+  for (let i = 0; i < 260; i++) { const x = rnd(i) * w, y = rnd(i + 500) * h, r = 80 + 340 * rnd(i + 900), g = c.createRadialGradient(x, y, 0, x, y, r), l = rnd(i + 77) > .5; g.addColorStop(0, l ? 'rgba(150,112,82,.10)' : 'rgba(0,0,0,.13)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); }
   c.lineCap = 'round'; for (let i = 0; i < 900; i++) { const y = rnd(i + 3000) * h, x = rnd(i + 4000) * w, l = 60 + 500 * rnd(i + 5000); c.globalAlpha = .02 + .05 * rnd(i + 6000); c.strokeStyle = rnd(i + 7000) > .45 ? '#9A7C62' : '#000'; c.lineWidth = .6 + 2 * rnd(i + 8000); c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + l / 2, y + 8 * (rnd(i + 9000) - .5), x + l, y + 5 * (rnd(i + 9100) - .5)); c.stroke(); }
   c.fillStyle = '#C9AE90'; for (let i = 0; i < 1500; i++) { c.globalAlpha = .05 + .16 * rnd(i + 200); c.fillRect(rnd(i + 11) * w, rnd(i + 12000) * h, 1 + 1.6 * rnd(i + 13000), 1 + 1.4 * rnd(i + 14000)); }
 }
@@ -22,7 +22,7 @@ export function bg(dx = 0, dy = 0) { if (!paper) makePaper(); ctx.drawImage(pape
 export function finish() {
   if (!over) {
     over = new OffscreenCanvas(W, H); const c = over.getContext('2d'), g = c.createRadialGradient(960, 500, 520, 960, 540, 1180);
-    g.addColorStop(0, 'rgba(5,3,2,0)'); g.addColorStop(1, 'rgba(5,3,2,.68)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    g.addColorStop(0, 'rgba(5,3,2,0)'); g.addColorStop(1, 'rgba(8,5,3,.55)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
     c.fillStyle = '#000'; for (let i = 0; i < 5000; i++) { c.globalAlpha = .1 + .2 * rnd(i + 5); c.fillRect(rnd(i + 21) * W, rnd(i + 22000) * H, 1.5, 1.5); }
   }
   ctx.drawImage(over, 0, 0);
@@ -103,7 +103,7 @@ export function front(pr, lon, lat, deg, { c = K.bone, w = 3.5, a = 1 } = {}) {
   for (let i = 0; i <= 120; i++) { const b = i / 120 * TAU, p = Math.asin(Math.sin(la) * Math.cos(d) + Math.cos(la) * Math.sin(d) * Math.cos(b)), l = lo + Math.atan2(Math.sin(b) * Math.sin(d) * Math.cos(la), Math.cos(d) - Math.sin(la) * Math.sin(p)), q = pr(l / D, p / D); if (q[2] < 0 || i % 12 === 11) { up = 1; continue; } up ? ctx.moveTo(q[0], q[1]) : ctx.lineTo(q[0], q[1]); up = 0; }
   ctx.stroke(); ctx.restore();
 }
-/** flat map. reg: bengal(82-97E 15-29N) mayotte(40-52E 18-8S) guinea(12W-22E 12S-14N) greenland(85W-5E 54-84N) indian(35-135E 40S-30N) world. ppd = px per degree. returns pr(lon,lat)->[x,y] */
+/** flat map. reg: bengal(82-97E 15-29N) mayotte(40-52E 18-8S) guinea(12W-22E 12S-14N) greenland(85W-5E 54-84N) indian(5-178E 55S-64N) world. ppd = px per degree. returns pr(lon,lat)->[x,y] */
 export function map(reg, lon, lat, ppd, { land = K.ash, c = K.bone, cx = 960, cy = 480, w = 3, h = true, a = 1 } = {}) {
   const k = Math.cos(lat * D), pr = (lo, la) => [cx + (lo - lon) * ppd * k, cy - (la - lat) * ppd]; ctx.save(); ctx.globalAlpha *= a; ctx.lineJoin = 'round';
   ctx.beginPath(); for (const R of LAND.reg[reg]) { const q = []; let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (let i = 0; i < R.length; i += 2) { const p = pr(R[i], R[i + 1]); q.push(p); x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); } if (x1 < -60 || x0 > W + 60 || y1 < -60 || y0 > H + 60) continue; trace(q); ctx.closePath(); }

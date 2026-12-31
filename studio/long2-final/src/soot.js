@@ -4,8 +4,8 @@ export const K = { soot: '#2B2019', deep: '#140E0A', smoke: '#3A2C23', ash: '#59
   ember: '#FF6B2C', ice: '#86DBF2', birth: '#F0506A', fjord: '#4FD3A4', pulse: '#FFC663' };
 let LAND = null;
 export async function loadLand() { LAND = await (await fetch('data/land.json')).json(); }
-let now = 0, boil = 0;                                  // set per frame by main.js; the scratch "boils" 6 times a second
-export const setNow = (t) => { now = t; boil = Math.floor(t * 6) % 4; };
+let now = 0, boil = 0;                                  // set per frame by main.js; the scratch "boils" 4 times a second
+export const setNow = (t) => { now = t; boil = Math.floor(t * 4) % 4; };
 
 // ---------- cached textures ----------
 let paper = null, over = null;

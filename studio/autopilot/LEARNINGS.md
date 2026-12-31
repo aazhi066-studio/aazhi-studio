@@ -617,3 +617,13 @@
 - Clues planted: a hand that never moves, 'you don't blink', 'you don't move', moss and a crack on the hand. Legend label on screen 3.4-6.3 s. 102 words, 52.7 s, topic type legend / horror.
 - Hashtags: see studio/v76-final/hashtags.txt. The one trending search gave no hashtag data for history or mystery in India, so none was added.
 - Judge by stay rate and average % viewed, as in YOU ARE THERE (10).
+
+## Daily study 2026-12-31 (run 17:06 UTC = 22:36 IST; YouTube Analytics + Data API via Zapier; no Windsor)
+- Judged by STAY RATE = engagedViews / views (ENGAGED VIEWS RULES). Analytics rows reach 28 Dec only, so v70, v48 and v14 have no usable stay rate yet.
+- Channel: 31 subs (unchanged), 6,688 views (+177 since 30 Dec). 33 Shorts with real rows: 6,206 views, 1,661 engaged = 27% stayed (same as the 30 Dec analysis).
+- Lane test, v69 Lake Peigneur (LANE A): 332 views, 151 engaged = 45% stay, 58% average viewed, 0 subs. Well above the recent series episodes: v45 Tiruvarur 31/498 = 6%, v46 Nagapattinam 36/347 = 10%, v47 Mayiladuthurai 17/162 = 10% (its first day, may still change). Raw views alone had v69 level with v46 and below v45. One lane video only: a hint, not a decision.
+- Only Rajaraja (361) has more engaged views than v69 (151); then Nyos 129.
+- Channel by day: 27 Dec 165 engaged of 448 (37%); 28 Dec 25 of 189 (13%).
+- Live counters (plain views, no stay rate): v70 Mona Lisa 275 at about 51 h (+7 in a day); v48 Tiruchirappalli 148 at about 27 h; v14 Noses 17 at about 3 h; v47 175; Long 1 5.
+- 0 new subscribers in the 28 Dec rows; 1 like each on v70 and v14, 0 on v48 and v47. No new comments on the 37 videos checked. No replies sent (that step uses Windsor, paused).
+- Lane test: 2 of 8 published. Verdict: nothing changed today.

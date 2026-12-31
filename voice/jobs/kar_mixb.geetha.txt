@@ -1,0 +1,5 @@
+speaker=arun style=FEAR guide=2 takes=2 | Roomல நீ தனியாத்தான் இருக்க. ஆனா, வேற யாரோ மூச்சு விடுற sound கேக்குது. Lightட எடுத்துப் பாக்குற, யாருமே இல்ல. Door மட்டும், slowவா open ஆகுது.
+speaker=arun style=FEAR guide=2 takes=2 | ரூம்ல நீ தனியாத்தான் இருக்க. ஆனா, வேற யாரோ மூச்சு விடுற சத்தம் கேக்குது. லைட்ட எடுத்துப் பாக்குற, யாருமே இல்ல. கதவு மட்டும், ஸ்லோவா ஓப்பன் ஆகுது.
+speaker=arun style=FEAR guide=2 takes=2 | அப்படியே திரும்பி நடக்குற. பின்னாடி, யாரோ follow பண்ற மாதிரி sound. நீ நின்னா, அதுவும் நிக்குது.
+speaker=arun style=FEAR guide=2 takes=2 | அப்படியே திரும்பி நடக்குற. பின்னாடி, யாரோ ஃபாலோ பண்ற மாதிரி சத்தம். நீ நின்னா, அதுவும் நிக்குது.
+speaker=arun style=FEAR guide=2 takes=2 | திடீர்னு, light off ஆயிடுச்சு.

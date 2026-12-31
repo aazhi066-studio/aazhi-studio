@@ -1,3 +1,6 @@
+heartbeat: 2026-12-31T09:06Z (run 09:06 UTC 31 Dec: idle by plan; next PUBLISH first run >= 13:30 UTC 31 Dec, v75_tamil upload first run >= 18:30 UTC 31 Dec; lock free)
+Run 09:06 UTC 31 Dec (14:36 IST 31 Dec): idle by plan (IST 31 Dec: film 1 (v76), upload 1/1 (v30), publish 0/1, study not yet). No production, no checks of videos. New from the chat session: a painted cinematic 3D style sample (studio/styles/dark3d) and Karikalan voice files (voice/out/kar_col.geetha, 08:57 UTC): leave them alone; no style choice is written in SCHEDULE_PROMPT.md yet. Zapier 0, Windsor 0, no WhatsApp, no push notification.
+NEXT: unchanged, see the NEXT list of the 22:06 UTC 30 Dec run. Memory /areas/aazhi-channel.md still not reachable.
 heartbeat: 2026-12-31T08:08Z (run 08:06 UTC 31 Dec: idle by plan; next PUBLISH first run >= 13:30 UTC 31 Dec, v75_tamil upload first run >= 18:30 UTC 31 Dec; lock free)
 Run 08:06 UTC 31 Dec (13:36 IST 31 Dec): idle by plan (IST 31 Dec: film 1 (v76), upload 1/1 (v30), publish 0/1, study not yet). No production, no checks of videos. Karikalan is still being worked on in chat (last push 08:05 UTC): leave studio/next/karikalan, voice/jobs/kar_* and voice/out/kar_* alone. Zapier 0, Windsor 0, no WhatsApp, no push notification.
 NEXT: unchanged, see the NEXT list of the 22:06 UTC 30 Dec run. Memory /areas/aazhi-channel.md still not reachable.

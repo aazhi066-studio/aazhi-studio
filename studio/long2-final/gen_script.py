@@ -19,7 +19,7 @@ Then comes Indonesia. And there, Krakatoa was tearing itself open. {0.7}
 Four thousand, eight hundred kilometres. Sound needs about four hours to cross that. {0.5}
 So every shot he heard was already four hours old. {0.8}
 Near the volcano, more than thirty-six thousand people died, most of them in the waves. {0.8}
-Wallis could not have known. He had one pair of ears, and one honest guess. {0.6}
+Wallis could not have known. He had one pair of ears, and one honest description. {0.6}
 But that week, other witnesses were awake. In weather stations around the world, the needles of barometers jumped. {0.5}
 Then, hours later, they jumped again. The pressure wave had gone right around the planet, and come back. {0.5}
 It did that at least three times. {0.8}
@@ -122,7 +122,7 @@ This one has an address. It is still a mystery. {0.8}
 Go back to the policeman on his island. {0.5}
 He was wrong about the guns. But he wrote down the time, and the direction, and what it was like. {0.6}
 He did not say what it was. He said what it was like. {0.7}
-That is why we still know his name. And that is how every one of these was solved. {0.9}
+That is why we still know his name. And every answer in this film began the same way. Somebody kept a record. {0.9}
 So, the next time you hear something that you cannot explain, write it down. {0.5}
 You may be somebody's second ear. {1.0}
 And now, listen. {2.5}

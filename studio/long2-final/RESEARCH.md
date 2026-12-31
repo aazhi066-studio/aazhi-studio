@@ -50,5 +50,33 @@ WORDING TRAP: Mayotte, Greenland and the 26 s pulse are seismic waves far too lo
 - https://www.nature.com/articles/s43247-023-00837-y
 - https://www.discovermagazine.com/the-earth-is-pulsating-every-26-seconds-and-seismologists-dont-agree-why-41916
 
+## Checks closed in stage 2 (31 Dec 22:xx UTC, WebSearch summaries only)
+- Mayotte 11 Nov 2018: confirmed (Uppsala Univ., Wikipedia, National Geographic). Period 15.4-15.6 s in papers, about 17 s in the press; 20 to 30+ min. Script: "about every sixteen seconds, for twenty minutes or more". Island drifting east about 20 cm a year; largest quake 15 May 2018.
+- "Only one person noticed the odd signal" on the USGS live displays: National Geographic.
+- G. B. Scott, Nature 53:197 (1896): heard of the Barisal guns Dec 1871, steamer Calcutta to Assam through the Sundarbans; engine noise; a fellow passenger named them. (Search summary; letter not read.)
+- "Not heard after 1950": one account only (Financial Express / Daily Star, Bangladesh). Script says "by one account".
+- Barisal causes: no source found for a list of suspects, so the script names none; the shallow-quake line is USGS about AMERICAN booms only.
+- Krakatoa wave: up to seven passages at stations (four out, three back). "At least three times" kept. More than 36,000 dead: official count 36,417 (Wikipedia).
+- "Four hours old" = our arithmetic: 4,800 km / about 340 m/s = 3.9 h. Say so in the description.
+- Greenland: 68 scientists, 15 countries, "unidentified seismic object" (NPR). BEFORE-AFTER PHOTOS were the Danish Army, not a navy ship.
+- 26 s: "ten-kilometer-long clarinet" (Univ. Hamburg news 2023); the same page finds a volcanic system "particularly likely"; script keeps it open.
+- TRAP: the "iceberg grounding, about seven minutes, 62 S 60 W" text belongs to ANOTHER 1997 sound ("Slow Down", noise97139). Not the Bloop. Do not mix them.
+- Extra URLs: https://www.npr.org/2024/09/13/g-s1-22858/a-landslide-linked-to-climate-change-rang-the-earth-for-9-days-researchers-say | https://www.esrah.uni-hamburg.de/about/news/08-news-2023/2023-07-11-26-second-pulse-celine.html | https://thefinancialexpress.com.bd/others/barisal-guns-a-150-year-old-mystery-1669543767 | https://acousticstoday.org/issues/2010AT/Apr2010/files/basic-html/page18.html
+
 # STAGES
-1 topic + research: DONE 31 Dec 2026 UTC (1 Jan IST), two "check" items above still open. 2 script (next; no branding in the first 10 s). 3 voice. 4 art + shots. 5 render + mix. 6 own thumbnail, QA, upload unlisted. Publish not before 4 Jan, after approval.
+1 topic + research DONE. 2 script DONE (gen_script.py is the master text). 3 voice DONE: 569.2 s (9:29), 110 lines, 1,418 words. NOT listened to (no ears here); phonemes read through; word times are estimates inside exact line times.
+data/narration.m4a is committed; wav: ffmpeg -i data/narration.m4a -ar 24000 -ac 1 data/narration.wav. Raw -22.8 LUFS, mix to -14. tools/voice_ph.py now uses 4 processes and a per-line cache (VOICE_CACHE).
+4 art + shots NEXT. 5 render + mix. 6 thumbnail (THUMBNAIL RULES), desc.txt, QA, upload unlisted. Publish not before 4 Jan, after approval.
+Title: "The Earth Made a Noise. Everyone Guessed Wrong."
+
+# MUST: THE BLINK (the film's payoff depends on it)
+A small warm light in the top left corner blinks (0.5 s, soft) at t = 17.556 + 26*k seconds, from the start to the end, through EVERY shot: draw it in the shared overlay, not in the shots. 22 blinks in all. The last is at 563.556, in the silence between "And now, listen." and "There it was again."; there it also gets the only sound: one very soft low thud. If any line or pause changes, recompute: phase = (end of "And now, listen." + 1.5) mod 26. In chapter 6 the light grows until it fills the picture on "so does the Earth". Never draw attention to it before that.
+
+# ART PLAN (stage 4)
+Look "SMOKED PAPER": old seismographs scratched a white line into soot-blackened paper. Everything in the film is scratched out of warm black soot in bone white, with one colour per chapter used only for the thing that made the sound.
+Through-line: ONE needle line runs left to right through the whole film. It BECOMES each scene (horizon at Rodrigues, river bank in Bengal, sea surface, sea floor off Mayotte, fjord wall) and at the end becomes the pulse. Not Long 1's ice core or evidence table.
+Second device: EARS as small rings on a globe; one ring = a haze, two = a line, three = a point where circles cross. Barisal: many rings, no circles.
+Opening: frame 0 is already moving: a huge flash behind the horizon, a small lantern figure on the shore, seen from behind.
+1 circles crossing the ocean, barometer needles jump, then again. No bodies, no drowning. 2 flat delta, steamer, empty water, letters. 3 dark sea; the line swells into a monster, which cracks and turns out to be ice. 4 one clean wave crosses a globe; island slides; mountain rises out of soot. 5 fjord in section, water rocking wall to wall (NEW drawing, not v72). 6 the light. 7 the shore again, the same figure writing.
+People faceless, no portraits. Coastlines from ../long1-final/data/land.json (Natural Earth). Signals for Mayotte, Greenland and the pulse are drawings of the idea, not measured data; if made audible, label "SPED UP, OUR RECONSTRUCTION".
+Split: cold+1 / 2+3 / 4 / 5+6+7. Capture in parallel segments, long1 method.

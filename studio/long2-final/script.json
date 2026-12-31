@@ -1,0 +1,597 @@
+{
+ "title": "The Earth Made a Noise. Everyone Guessed Wrong.",
+ "format": "1920x1080",
+ "voice": "af_heart",
+ "speed": 0.85,
+ "lead": 0.3,
+ "outro": 2.5,
+ "music": "sections",
+ "music_seed": 26083,
+ "music_db": -26,
+ "chapters": [
+  {
+   "title": "Cold open",
+   "line": 0
+  },
+  {
+   "title": "1. The guns that were not there",
+   "line": 6
+  },
+  {
+   "title": "2. The guns of Barisal",
+   "line": 23
+  },
+  {
+   "title": "3. The monster",
+   "line": 35
+  },
+  {
+   "title": "4. The hum nobody felt",
+   "line": 51
+  },
+  {
+   "title": "5. Two clues, one fjord",
+   "line": 68
+  },
+  {
+   "title": "6. The one that never stopped",
+   "line": 83
+  },
+  {
+   "title": "7. What we hear",
+   "line": 100
+  }
+ ],
+ "lines": [
+  {
+   "text": "In August 1883, a policeman on a tiny island heard cannons.",
+   "caps": "In August 1883, a policeman on a tiny island heard cannons.",
+   "gap": 0.7
+  },
+  {
+   "text": "Heavy guns, far out at sea, all through the night.",
+   "caps": "Heavy guns, far out at sea, all through the night.",
+   "gap": 0.6
+  },
+  {
+   "text": "There were no guns.",
+   "caps": "There were no guns.",
+   "gap": 0.9
+  },
+  {
+   "text": "He was hearing a mountain blow itself apart, on the far side of an ocean.",
+   "caps": "He was hearing a mountain blow itself apart, on the far side of an ocean.",
+   "gap": 0.8
+  },
+  {
+   "text": "The Earth makes sounds like this more often than you think. And almost every time, we guess wrong.",
+   "caps": "The Earth makes sounds like this more often than you think. And almost every time, we guess wrong.",
+   "gap": 0.6
+  },
+  {
+   "text": "This is the story of six of them. One is still going, right now, as you watch.",
+   "caps": "This is the story of six of them. One is still going, right now, as you watch.",
+   "gap": 1.0
+  },
+  {
+   "text": "The island was Rodrigues, in the Indian Ocean. The policeman was James Wallis, its chief of police.",
+   "caps": "The island was Rodrigues, in the Indian Ocean. The policeman was James Wallis, its chief of police.",
+   "gap": 0.5
+  },
+  {
+   "text": "He did a simple, careful thing. He wrote it down.",
+   "caps": "He did a simple, careful thing. He wrote it down.",
+   "gap": 0.5
+  },
+  {
+   "text": "Sounds from the east, like the distant roar of heavy guns. Again, and again, until three the next afternoon.",
+   "caps": "Sounds from the east, like the distant roar of heavy guns. Again, and again, until three the next afternoon.",
+   "gap": 0.7
+  },
+  {
+   "text": "East of Rodrigues, there is almost nothing but water, for thousands of kilometres.",
+   "caps": "East of Rodrigues, there is almost nothing but water, for thousands of kilometres.",
+   "gap": 0.5
+  },
+  {
+   "text": "Then comes Indonesia. And there, Krakatoa was tearing itself open.",
+   "caps": "Then comes Indonesia. And there, Krakatoa was tearing itself open.",
+   "gap": 0.7
+  },
+  {
+   "text": "Four thousand, eight hundred kilometres. Sound needs about four hours to cross that.",
+   "caps": "Four thousand, eight hundred kilometres. Sound needs about four hours to cross that.",
+   "gap": 0.5
+  },
+  {
+   "text": "So every shot he heard was already four hours old.",
+   "caps": "So every shot he heard was already four hours old.",
+   "gap": 0.8
+  },
+  {
+   "text": "Near the volcano, more than thirty-six thousand people died, most of them in the waves.",
+   "caps": "Near the volcano, more than thirty-six thousand people died, most of them in the waves.",
+   "gap": 0.8
+  },
+  {
+   "text": "Wallis could not have known. He had one pair of ears, and one honest guess.",
+   "caps": "Wallis could not have known. He had one pair of ears, and one honest guess.",
+   "gap": 0.6
+  },
+  {
+   "text": "But that week, other witnesses were awake. In weather stations around the world, the needles of barometers jumped.",
+   "caps": "But that week, other witnesses were awake. In weather stations around the world, the needles of barometers jumped.",
+   "gap": 0.5
+  },
+  {
+   "text": "Then, hours later, they jumped again. The pressure wave had gone right around the planet, and come back.",
+   "caps": "Then, hours later, they jumped again. The pressure wave had gone right around the planet, and come back.",
+   "gap": 0.5
+  },
+  {
+   "text": "It did that at least three times.",
+   "caps": "It did that at least three times.",
+   "gap": 0.8
+  },
+  {
+   "text": "And here is the trick that runs through this whole story.",
+   "caps": "And here is the trick that runs through this whole story.",
+   "gap": 0.4
+  },
+  {
+   "text": "One ear tells you that something happened.",
+   "caps": "One ear tells you that something happened.",
+   "gap": 0.4
+  },
+  {
+   "text": "Two ears, with good clocks, can tell you which way.",
+   "caps": "Two ears, with good clocks, can tell you which way.",
+   "gap": 0.4
+  },
+  {
+   "text": "Three can give you a place.",
+   "caps": "Three can give you a place.",
+   "gap": 0.9
+  },
+  {
+   "text": "So what happens to a sound that never gets its second ear?",
+   "caps": "So what happens to a sound that never gets its second ear?",
+   "gap": 1.0
+  },
+  {
+   "text": "Go to the delta of Bengal, where great rivers come apart before they reach the sea.",
+   "caps": "Go to the delta of Bengal, where great rivers come apart before they reach the sea.",
+   "gap": 0.5
+  },
+  {
+   "text": "In the eighteen hundreds, people around the town of Barisal kept hearing guns.",
+   "caps": "In the eighteen hundreds, people around the town of Barisal kept hearing guns.",
+   "gap": 0.5
+  },
+  {
+   "text": "A dull boom, over flat water, with no ship, no fort, and no smoke.",
+   "caps": "A dull boom, over flat water, with no ship, no fort, and no smoke.",
+   "gap": 0.7
+  },
+  {
+   "text": "In December 1871, a traveller named Scott crossed the Sundarbans by steamer.",
+   "caps": "In December 1871, a traveller named Scott crossed the Sundarbans by steamer.",
+   "gap": 0.4
+  },
+  {
+   "text": "The engine was so loud that he could barely hear anything else. It was a fellow passenger who told him the name.",
+   "caps": "The engine was so loud that he could barely hear anything else. It was a fellow passenger who told him the name.",
+   "gap": 0.5
+  },
+  {
+   "text": "The Barisal guns.",
+   "caps": "The Barisal guns.",
+   "gap": 0.8
+  },
+  {
+   "text": "Learned men collected reports. A committee in Calcutta studied them. In 1895, the question reached the journal Nature, and letters came in for months.",
+   "caps": "Learned men collected reports. A committee in Calcutta studied them. In 1895, the question reached the journal Nature, and letters came in for months.",
+   "gap": 0.6
+  },
+  {
+   "text": "Belgium had a sound like it. So did Italy, and the coast of America. Each place had its own name for it.",
+   "caps": "Belgium had a sound like it. So did Italy, and the coast of America. Each place had its own name for it.",
+   "gap": 0.7
+  },
+  {
+   "text": "In America, scientists suspect small, shallow earthquakes. They also say that no one knows for sure.",
+   "caps": "In America, scientists suspect small, shallow earthquakes. They also say that no one knows for sure.",
+   "gap": 0.8
+  },
+  {
+   "text": "For Barisal, there may never be an answer. By one account, the guns have not been heard since about 1950.",
+   "caps": "For Barisal, there may never be an answer. By one account, the guns have not been heard since about 1950.",
+   "gap": 0.6
+  },
+  {
+   "text": "There were many ears. But as far as we know, there was no clock they all shared, and no needle writing it down.",
+   "caps": "There were many ears. But as far as we know, there was no clock they all shared, and no needle writing it down.",
+   "gap": 0.6
+  },
+  {
+   "text": "The sound came. Everyone looked up. And it was gone.",
+   "caps": "The sound came. Everyone looked up. And it was gone.",
+   "gap": 1.1
+  },
+  {
+   "text": "A century later, we had better ears. We put them under the sea.",
+   "caps": "A century later, we had better ears. We put them under the sea.",
+   "gap": 0.6
+  },
+  {
+   "text": "In 1997, scientists were listening to the Pacific for underwater volcanoes.",
+   "caps": "In 1997, scientists were listening to the Pacific for underwater volcanoes.",
+   "gap": 0.5
+  },
+  {
+   "text": "What they caught was something else.",
+   "caps": "What they caught was something else.",
+   "gap": 0.7
+  },
+  {
+   "text": "It was very low, and it climbed for about a minute. Speed it up sixteen times, and it says one word.",
+   "caps": "It was very low, and it climbed for about a minute. Speed it up sixteen times, and it says one word.",
+   "gap": 0.6
+  },
+  {
+   "text": "Bloop.",
+   "caps": "Bloop.",
+   "gap": 1.0
+  },
+  {
+   "text": "It was so loud that microphones thousands of kilometres apart all heard it.",
+   "caps": "It was so loud that microphones thousands of kilometres apart all heard it.",
+   "gap": 0.5
+  },
+  {
+   "text": "Louder than any animal we know. And that sentence was all the internet needed.",
+   "caps": "Louder than any animal we know. And that sentence was all the internet needed.",
+   "gap": 0.6
+  },
+  {
+   "text": "If no known animal is that loud, then it must be an unknown one. Something huge. Something down there.",
+   "caps": "If no known animal is that loud, then it must be an unknown one. Something huge. Something down there.",
+   "gap": 0.8
+  },
+  {
+   "text": "Look at what happened. In 1883, people who knew cannons heard cannons.",
+   "caps": "Look at what happened. In 1883, people who knew cannons heard cannons.",
+   "gap": 0.5
+  },
+  {
+   "text": "In our time, people who love monsters heard a monster.",
+   "caps": "In our time, people who love monsters heard a monster.",
+   "gap": 0.8
+  },
+  {
+   "text": "The scientists kept listening, further south. And near Antarctica, they recorded that kind of sound again, and again.",
+   "caps": "The scientists kept listening, further south. And near Antarctica, they recorded that kind of sound again, and again.",
+   "gap": 0.6
+  },
+  {
+   "text": "It was ice.",
+   "caps": "It was ice.",
+   "gap": 0.9
+  },
+  {
+   "text": "When a great body of ice cracks, it shakes the sea like a small earthquake.",
+   "caps": "When a great body of ice cracks, it shakes the sea like a small earthquake.",
+   "gap": 0.5
+  },
+  {
+   "text": "The Bloop matched. Nobody can point to the exact iceberg. But the monster was frozen water, breaking.",
+   "caps": "The Bloop matched. Nobody can point to the exact iceberg. But the monster was frozen water, breaking.",
+   "gap": 0.7
+  },
+  {
+   "text": "At least you could hear that one, with a little help.",
+   "caps": "At least you could hear that one, with a little help.",
+   "gap": 0.5
+  },
+  {
+   "text": "The next one went right around the world, and nobody felt a thing.",
+   "caps": "The next one went right around the world, and nobody felt a thing.",
+   "gap": 1.1
+  },
+  {
+   "text": "The eleventh of November, 2018.",
+   "caps": "The eleventh of November, 2018.",
+   "gap": 0.5
+  },
+  {
+   "text": "Instruments in Africa begin to draw a wave. Then instruments across the world draw it too.",
+   "caps": "Instruments in Africa begin to draw a wave. Then instruments across the world draw it too.",
+   "gap": 0.6
+  },
+  {
+   "text": "It is smooth. It is regular. One slow swing, about every sixteen seconds, for twenty minutes or more.",
+   "caps": "It is smooth. It is regular. One slow swing, about every sixteen seconds, for twenty minutes or more.",
+   "gap": 0.6
+  },
+  {
+   "text": "An earthquake is a mess, like a drawer of cutlery falling down the stairs. This was one clean note.",
+   "caps": "An earthquake is a mess, like a drawer of cutlery falling down the stairs. This was one clean note.",
+   "gap": 0.7
+  },
+  {
+   "text": "It was far too low for any ear. And as far as we know, not one person felt it.",
+   "caps": "It was far too low for any ear. And as far as we know, not one person felt it.",
+   "gap": 0.6
+  },
+  {
+   "text": "It could have been missed completely. One person, watching the live earthquake screens, noticed, and shared it.",
+   "caps": "It could have been missed completely. One person, watching the live earthquake screens, noticed, and shared it.",
+   "gap": 0.7
+  },
+  {
+   "text": "Now count the ears. Not one. Not three. A whole planet of them.",
+   "caps": "Now count the ears. Not one. Not three. A whole planet of them.",
+   "gap": 0.5
+  },
+  {
+   "text": "They pointed to the sea beside Mayotte, a small French island between Africa and Madagascar.",
+   "caps": "They pointed to the sea beside Mayotte, a small French island between Africa and Madagascar.",
+   "gap": 0.7
+  },
+  {
+   "text": "And Mayotte was already afraid.",
+   "caps": "And Mayotte was already afraid.",
+   "gap": 0.6
+  },
+  {
+   "text": "Since May, the ground there had been shaking, again and again. At first, nobody could tell the people why.",
+   "caps": "Since May, the ground there had been shaking, again and again. At first, nobody could tell the people why.",
+   "gap": 0.6
+  },
+  {
+   "text": "Satellite positioning showed that the whole island was sliding slowly to the east.",
+   "caps": "Satellite positioning showed that the whole island was sliding slowly to the east.",
+   "gap": 0.6
+  },
+  {
+   "text": "In May 2019, a research ship went to look at the sea floor.",
+   "caps": "In May 2019, a research ship went to look at the sea floor.",
+   "gap": 0.5
+  },
+  {
+   "text": "Fifty kilometres from the island, on what had been open sea floor, stood a mountain.",
+   "caps": "Fifty kilometres from the island, on what had been open sea floor, stood a mountain.",
+   "gap": 0.6
+  },
+  {
+   "text": "Eight hundred and twenty metres tall. Brand new.",
+   "caps": "Eight hundred and twenty metres tall. Brand new.",
+   "gap": 0.9
+  },
+  {
+   "text": "Magma had been draining out from under the island, to build a volcano in the dark.",
+   "caps": "Magma had been draining out from under the island, to build a volcano in the dark.",
+   "gap": 0.6
+  },
+  {
+   "text": "One leading explanation is that the emptying chamber was ringing, like air in a bottle when you blow across it.",
+   "caps": "One leading explanation is that the emptying chamber was ringing, like air in a bottle when you blow across it.",
+   "gap": 0.6
+  },
+  {
+   "text": "The Earth had announced the birth. And it took six months to find the child.",
+   "caps": "The Earth had announced the birth. And it took six months to find the child.",
+   "gap": 1.1
+  },
+  {
+   "text": "After that, you would think that nothing could fool us.",
+   "caps": "After that, you would think that nothing could fool us.",
+   "gap": 0.6
+  },
+  {
+   "text": "September 2023. The needles start to swing again. One beat every ninety-two seconds.",
+   "caps": "September 2023. The needles start to swing again. One beat every ninety-two seconds.",
+   "gap": 0.5
+  },
+  {
+   "text": "An hour later, still going. A day later, still going.",
+   "caps": "An hour later, still going. A day later, still going.",
+   "gap": 0.6
+  },
+  {
+   "text": "Nine days.",
+   "caps": "Nine days.",
+   "gap": 0.9
+  },
+  {
+   "text": "Seismologists have a half-joking name for a signal like this. An unidentified seismic object.",
+   "caps": "Seismologists have a half-joking name for a signal like this. An unidentified seismic object.",
+   "gap": 0.6
+  },
+  {
+   "text": "It took sixty-eight scientists, from fifteen countries, to take it apart.",
+   "caps": "It took sixty-eight scientists, from fifteen countries, to take it apart.",
+   "gap": 0.5
+  },
+  {
+   "text": "Because it was not one event. It was two.",
+   "caps": "Because it was not one event. It was two.",
+   "gap": 0.6
+  },
+  {
+   "text": "First, a mountainside fell into a fjord in Greenland, and threw up a giant wave. That part was over quickly.",
+   "caps": "First, a mountainside fell into a fjord in Greenland, and threw up a giant wave. That part was over quickly.",
+   "gap": 0.6
+  },
+  {
+   "text": "Then the water could not get out. It rocked from wall to wall, and each time, it leaned on the Earth.",
+   "caps": "Then the water could not get out. It rocked from wall to wall, and each time, it leaned on the Earth.",
+   "gap": 0.6
+  },
+  {
+   "text": "The crash was not the mystery. The mystery was the echo.",
+   "caps": "The crash was not the mystery. The mystery was the echo.",
+   "gap": 0.8
+  },
+  {
+   "text": "So, four sounds. A volcano. A crack of ice. A mountain being born. A fjord that could not be still.",
+   "caps": "So, four sounds. A volcano. A crack of ice. A mountain being born. A fjord that could not be still.",
+   "gap": 0.6
+  },
+  {
+   "text": "And one in Bengal that got away.",
+   "caps": "And one in Bengal that got away.",
+   "gap": 0.6
+  },
+  {
+   "text": "More ears, better clocks, and in the end, a name.",
+   "caps": "More ears, better clocks, and in the end, a name.",
+   "gap": 0.7
+  },
+  {
+   "text": "That would be a good place to stop.",
+   "caps": "That would be a good place to stop.",
+   "gap": 0.6
+  },
+  {
+   "text": "But I have not been honest with you.",
+   "caps": "But I have not been honest with you.",
+   "gap": 1.2
+  },
+  {
+   "text": "Since this film began, a small light has been blinking in the corner of the picture.",
+   "caps": "Since this film began, a small light has been blinking in the corner of the picture.",
+   "gap": 0.6
+  },
+  {
+   "text": "Perhaps you noticed. Perhaps you decided it did not matter.",
+   "caps": "Perhaps you noticed. Perhaps you decided it did not matter.",
+   "gap": 0.7
+  },
+  {
+   "text": "It blinks every twenty-six seconds.",
+   "caps": "It blinks every twenty-six seconds.",
+   "gap": 0.8
+  },
+  {
+   "text": "Because, more or less, so does the Earth.",
+   "caps": "Because, more or less, so does the Earth.",
+   "gap": 1.0
+  },
+  {
+   "text": "In the early 1960s, a scientist named Jack Oliver found a faint, steady pulse in his records.",
+   "caps": "In the early 1960s, a scientist named Jack Oliver found a faint, steady pulse in his records.",
+   "gap": 0.5
+  },
+  {
+   "text": "He traced it, roughly, to the Atlantic Ocean.",
+   "caps": "He traced it, roughly, to the Atlantic Ocean.",
+   "gap": 0.5
+  },
+  {
+   "text": "He had paper and a few stations, and there was only so far he could go.",
+   "caps": "He had paper and a few stations, and there was only so far he could go.",
+   "gap": 0.7
+  },
+  {
+   "text": "More than forty years later, researchers with computers and far more stations ran into the same pulse.",
+   "caps": "More than forty years later, researchers with computers and far more stations ran into the same pulse.",
+   "gap": 0.4
+  },
+  {
+   "text": "It was still there.",
+   "caps": "It was still there.",
+   "gap": 0.9
+  },
+  {
+   "text": "They have placed it in the Gulf of Guinea, in the corner where the coast of Africa turns.",
+   "caps": "They have placed it in the Gulf of Guinea, in the corner where the coast of Africa turns.",
+   "gap": 0.5
+  },
+  {
+   "text": "So we have the ears. We have the clocks. We have the place.",
+   "caps": "So we have the ears. We have the clocks. We have the place.",
+   "gap": 0.6
+  },
+  {
+   "text": "And we still cannot agree on what it is.",
+   "caps": "And we still cannot agree on what it is.",
+   "gap": 0.9
+  },
+  {
+   "text": "One group says ocean waves, striking the sea floor at just the right spot.",
+   "caps": "One group says ocean waves, striking the sea floor at just the right spot.",
+   "gap": 0.5
+  },
+  {
+   "text": "Another says a volcano. But no volcano is known at that exact place.",
+   "caps": "Another says a volcano. But no volcano is known at that exact place.",
+   "gap": 0.5
+  },
+  {
+   "text": "In 2023, a team found that the note does not always hold still. Sometimes, it slides.",
+   "caps": "In 2023, a team found that the note does not always hold still. Sometimes, it slides.",
+   "gap": 0.5
+  },
+  {
+   "text": "One of the researchers compared it to a clarinet, ten kilometres long, buried in the ground.",
+   "caps": "One of the researchers compared it to a clarinet, ten kilometres long, buried in the ground.",
+   "gap": 0.7
+  },
+  {
+   "text": "Nobody has seen the clarinet.",
+   "caps": "Nobody has seen the clarinet.",
+   "gap": 1.0
+  },
+  {
+   "text": "We like to think that a mystery ends when we find where it comes from.",
+   "caps": "We like to think that a mystery ends when we find where it comes from.",
+   "gap": 0.6
+  },
+  {
+   "text": "This one has an address. It is still a mystery.",
+   "caps": "This one has an address. It is still a mystery.",
+   "gap": 0.8
+  },
+  {
+   "text": "Go back to the policeman on his island.",
+   "caps": "Go back to the policeman on his island.",
+   "gap": 0.5
+  },
+  {
+   "text": "He was wrong about the guns. But he wrote down the time, and the direction, and what it was like.",
+   "caps": "He was wrong about the guns. But he wrote down the time, and the direction, and what it was like.",
+   "gap": 0.6
+  },
+  {
+   "text": "He did not say what it was. He said what it was like.",
+   "caps": "He did not say what it was. He said what it was like.",
+   "gap": 0.7
+  },
+  {
+   "text": "That is why we still know his name. And that is how every one of these was solved.",
+   "caps": "That is why we still know his name. And that is how every one of these was solved.",
+   "gap": 0.9
+  },
+  {
+   "text": "So, the next time you hear something that you cannot explain, write it down.",
+   "caps": "So, the next time you hear something that you cannot explain, write it down.",
+   "gap": 0.5
+  },
+  {
+   "text": "You may be somebody's second ear.",
+   "caps": "You may be somebody's second ear.",
+   "gap": 1.0
+  },
+  {
+   "text": "And now, listen.",
+   "caps": "And now, listen.",
+   "gap": 2.5
+  },
+  {
+   "text": "There it was again.",
+   "caps": "There it was again.",
+   "gap": 1.0
+  }
+ ]
+}

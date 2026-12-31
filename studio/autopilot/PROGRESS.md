@@ -1,3 +1,4 @@
+heartbeat: 2026-12-31T11:07Z (run 11:06 UTC 31 Dec active: opening checks v74, v21)
 heartbeat: 2026-12-31T10:10Z (run 10:06 UTC 31 Dec: idle by plan; next PUBLISH first run >= 13:30 UTC 31 Dec, v75_tamil upload first run >= 18:30 UTC 31 Dec; lock free)
 Run 10:06 UTC 31 Dec (15:36 IST 31 Dec): idle by plan (IST 31 Dec: film 1 (v76), upload 1/1 (v30), publish 0/1, study not yet). No production, no checks of videos. READ the UPDATE of 31 Dec 13:34 IST at the end of SCHEDULE_PROMPT.md: the voice is approved ("Karikalan full voice"), wording as everyday as possible; the ART look (studio/styles/dark3d/w2.html) still waits for the owner's OK, so NO new dark film before that OK is written there. Karikalan stays with the chat session. Zapier 0, Windsor 0, no WhatsApp, no push notification.
 NEXT: unchanged, see the NEXT list of the 22:06 UTC 30 Dec run, except that point (4) NEXT FILM also waits for the art OK. Memory /areas/aazhi-channel.md still not reachable.

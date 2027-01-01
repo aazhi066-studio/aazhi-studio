@@ -632,3 +632,14 @@
 - v70 Mona Lisa (LANE B): 275 views, 1 like, 0 comments at about 72 h. Analytics rows (they lag): 268 views, 138 engaged = 51% stay, 47% average viewed, 23 s, 0 subscribers.
 - Same table: v69 Peigneur (LANE A) 338 views, 154 engaged = 46% stay, 57% average viewed; v47 170 / 20 = 12%; v46 102 / 10 = 10% (v46 counts only from 27 Dec, the day after publishing).
 - Both lane videos hold 4 to 5 times more of the first-frame viewers than the two series episodes. Only 2 lane videos have analytics rows; nothing changed, the decision stays at 8. The daily study is still due in the 17:06 UTC run.
+
+## Daily study 2027-01-01 (run 17:06 UTC = 22:36 IST; YouTube Analytics + Data API via Zapier; no Windsor)
+- Judged by STAY RATE = engagedViews / views. Analytics rows reach 29 Dec only, so v48, v14, v71 and both New Year clips have no usable stay rate yet.
+- Channel: 31 subs (unchanged), 7,188 views (+500 since 31 Dec). The two New Year clips now hold 466 views (354 + 112) and explain most of that rise; they are not autopilot videos and stay out of the lane test.
+- 34 Shorts with rows (Long 1, an unlisted copy and v14 left out): 6,506 views, 1,813 engaged = 28% stayed (27% on 31 Dec).
+- Lane test: v69 Peigneur (LANE A) 154/338 = 46% stay, 57% average viewed; v70 Mona Lisa (LANE B) 139/269 = 52% stay, 47% average viewed (only its first day is in the rows). Together 48%. The last three series episodes with rows, v45-v47: 88/1,018 = 9% (6%, 10%, 12%). 0 subscribers from any of these five.
+- Channel by day: 28 Dec 25 of 189 (13%); 29 Dec, the v70 day, 151 of 299 (51%).
+- Live counters (plain views, no stay rate): v71 Roopkund (LANE C) 64 at about 3 h (v14 had 17 at about 3 h); v14 Noses 40 at about 27 h; v48 156 at about 51 h (+8); v70 275 (0 new); v69 340; v47 176; Long 1 6.
+- Likes: v14 1, v48 0, v71 0, v70 1, v69 3. No new comments on the 41 videos checked. No replies sent (that step uses Windsor, paused).
+- The Instagram screenshot of 31 Dec shows a 64.5% skip rate for v70 there. YouTube's 52% stay is a different measure on a different audience, so the two do not contradict each other.
+- Lane test: 3 of 8 published, 2 with rows. Two videos are a hint, not a decision. Verdict: nothing changed today.

@@ -627,3 +627,8 @@
 - Live counters (plain views, no stay rate): v70 Mona Lisa 275 at about 51 h (+7 in a day); v48 Tiruchirappalli 148 at about 27 h; v14 Noses 17 at about 3 h; v47 175; Long 1 5.
 - 0 new subscribers in the 28 Dec rows; 1 like each on v70 and v14, 0 on v48 and v47. No new comments on the 37 videos checked. No replies sent (that step uses Windsor, paused).
 - Lane test: 2 of 8 published. Verdict: nothing changed today.
+
+## v70 three-day reading, 1 Jan 2027 14:1x UTC (YouTube API + Analytics, startDate 27 Dec)
+- v70 Mona Lisa (LANE B): 275 views, 1 like, 0 comments at about 72 h. Analytics rows (they lag): 268 views, 138 engaged = 51% stay, 47% average viewed, 23 s, 0 subscribers.
+- Same table: v69 Peigneur (LANE A) 338 views, 154 engaged = 46% stay, 57% average viewed; v47 170 / 20 = 12%; v46 102 / 10 = 10% (v46 counts only from 27 Dec, the day after publishing).
+- Both lane videos hold 4 to 5 times more of the first-frame viewers than the two series episodes. Only 2 lane videos have analytics rows; nothing changed, the decision stays at 8. The daily study is still due in the 17:06 UTC run.

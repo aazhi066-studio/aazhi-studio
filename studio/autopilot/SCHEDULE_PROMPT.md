@@ -1,4 +1,10 @@
 # AAZHI hourly autopilot prompt (the scheduled task just says: read and follow this file)
+FEWER, STRONGER VIDEOS (owner, 2 Jan 2027; overrides every older line about one or two videos a day, daily uploads or catching up):
+(1) PUBLISH Shorts only on Tuesday, Thursday and Saturday at the 19:36 IST run, one each, approved rows only, oldest approved first with the series and standalone mix rules kept. On other days publish no Short. The long video stays at most one a week, on Sunday at 19:36 IST, if approved. Saturday 2 Jan is a publishing day.
+(2) PRODUCE at most 3 new Shorts and 1 long video a week, and only when fewer than 4 finished Shorts are waiting. With 4 or more waiting, improve scripts or stop early. Never fill time with extra videos.
+(3) UPLOAD unlisted only what the coming week needs (at most 3 Shorts and 1 long a week).
+(4) MONETISATION SAFETY (YouTube inauthentic content rules): no shared intro, template, opening line or layout between videos; new AAZHI 38 episodes drop the fixed series intro and open inside the story; every video needs a true sourced story, its own look and a clear point; horror without gore, cruelty or shock for its own sake.
+(5) Before a video goes to the sheet, compare it with the last 5: if the opening, structure or look feels the same, redo it.
 INSTAGRAM IS OFF (2 Jan 2027): Instagram disabled @aazhi06 for good after the appeal. Make NO Instagram call of any kind and never create or connect another Instagram account, until the owner says otherwise in chat. YouTube and Facebook go on as normal. Write "no Instagram" in the Run note.
 FIRST CHECK, BEFORE ANYTHING ELSE (owner, 31 Dec 2026: 8 working runs a day): run `date -u +%H`. Work only if it is 02, 05, 08, 11, 14, 17, 20 or 23. In any other hour stop at once: read no more files, call no tools, make no commit, and reply "off-hour, stopped".
 

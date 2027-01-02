@@ -643,3 +643,14 @@
 - Likes: v14 1, v48 0, v71 0, v70 1, v69 3. No new comments on the 41 videos checked. No replies sent (that step uses Windsor, paused).
 - The Instagram screenshot of 31 Dec shows a 64.5% skip rate for v70 there. YouTube's 52% stay is a different measure on a different audience, so the two do not contradict each other.
 - Lane test: 3 of 8 published, 2 with rows. Two videos are a hint, not a decision. Verdict: nothing changed today.
+
+## Daily study 2027-01-02 (run 17:06 UTC = 22:36 IST; YouTube Analytics + Data API via Zapier; no Windsor)
+- Judged by STAY RATE = engagedViews / views. Analytics rows reach 30 Dec only, so v14, v71, v72 and both New Year clips have no usable stay rate yet.
+- Channel: 31 subs (unchanged), 7,300 views (+112 since 1 Jan), 41 public videos.
+- 35 Shorts with rows (Long 1, an unlisted copy and v14 left out): 6,682 views, 1,828 engaged = 27% stayed (28% on 1 Jan).
+- First row for v48 Tiruchirappalli (series #16): 6/146 = 4% stay, the lowest of these 35 (its first day only). Series v45-v48 together: 96/1,172 = 8%.
+- Lane test: v69 Peigneur (LANE A) 154/339 = 45% stay, 57% average viewed; v70 Mona Lisa (LANE B) 140/275 = 51% stay, 48% average viewed. Together 48%. 0 subscribers from either, and 0 from v45-v48.
+- Channel by day: 29 Dec 150 of 298 (50%); 30 Dec, the v48 day, 16 of 177 (9%).
+- Live counters (plain views, no stay rate): v72 fjord (LANE D) 96 views, 3 likes at about 3 h (v71 had 64 and v14 17 at that age); v71 Roopkund (LANE C) 75, 0 likes at about 27 h (+11 in a day; v70 had 268 at about 25 h, v14 40 at about 27 h); v14 43 at about 51 h; v48 156 (0 new); v70 275 (0 new); v69 340 (0 new); Long 1 6 (0 new). New Year clips 357 + 112, kept out of the lane test.
+- Comments: 0 on every video from v45 on. No replies sent (that step uses Windsor, paused).
+- Lane test: 4 of 8 published, 2 with rows. v71 is getting little distribution so far, but without its stay rate the reason is unknown. A hint, not a decision. Verdict: nothing changed today.
